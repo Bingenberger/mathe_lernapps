@@ -98,6 +98,11 @@ body.no-speech .speak{ display:none; }
 .profile-tile span{ max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .profile-tile.is-last{ border-color:var(--accent); }
 .profile-tile:active{ transform:translateY(.1rem); }
+/* Gast wählt die Stufe: drei Kacheln mit Eule lila, Eule grau, Fuchs */
+.lp-tile{ display:flex; flex-direction:column; align-items:center; gap:.3rem; width:10rem; padding:.8rem .4rem .6rem; border:.12rem solid var(--line); border-bottom-width:.3rem; border-radius:1rem; background:var(--card); font-weight:700; }
+.lp-tile .mascot{ width:5rem; }
+.lp-tile.is-last{ border-color:var(--accent); }
+.lp-tile:active{ transform:translateY(.1rem); }
 .adult-note{ max-width:38rem; font-size:1rem; color:var(--mute); text-align:center; }
 
 /* ---------- Startbildschirm ---------- */
@@ -790,6 +795,10 @@ var LA_DATA = {
   "top.stars": "{n} Sterne gesammelt",
   "prof.title": "Wer bist du?",
   "prof.guest": "Gast",
+  "prof.lp.title": "Wie möchtest du üben?",
+  "prof.lp.F": "Kleine Schritte",
+  "prof.lp.S": "Standard",
+  "prof.lp.Fuchs": "Forscher",
   "prof.help": "Tippe auf dein Tier.",
   "prof.empty": "Für Lehrkräfte: Das Zahnrad oben rechts 3 Sekunden gedrückt halten, um Kinder anzulegen.",
   "home.hello": "Hallo {name}! Was möchtest du üben?",
@@ -2647,7 +2656,7 @@ var LA_DATA = {
 
     selectProfile(p) {
       const pdata = LA.profiles.loadData(p.id);
-      shell.session = { profile: p, lp: shell.params.profil || p.lp, pdata };
+      shell.session = { profile: p, lp: shell.params.profil || p.lp, pdata, guestDefault: p.guest ? LA.profiles.root.guestLp : null };
       if (LA.scorm.restore(pdata)) shell.save();
       if (!p.guest) { LA.profiles.root.last = p.id; LA.profiles.save(); }
       const modes = shell.modes();
@@ -2766,7 +2775,7 @@ var LA_DATA = {
       shell.currentText = () => t('prof.title');
       const list = h('div', { class: 'profile-grid' });
       const tile = p => {
-        const b = h('button', { type: 'button', class: 'profile-tile' + (LA.profiles.root.last === p.id ? ' is-last' : ''), onclick: () => shell.selectProfile(p) });
+        const b = h('button', { type: 'button', class: 'profile-tile' + (LA.profiles.root.last === p.id ? ' is-last' : ''), onclick: () => (p.guest && !shell.params.profil ? shell.showGuestLevels() : shell.selectProfile(p)) });
         b.innerHTML = LA.profiles.animalSvg(p.animal);
         b.append(h('span', { text: p.guest ? t('prof.guest') : p.name }));
         return b;
@@ -2778,6 +2787,21 @@ var LA_DATA = {
         list,
         LA.profiles.list().length ? null : h('p', { class: 'adult-note', text: t('prof.empty') }));
       shell.setScreen('profiles', node);
+    },
+
+    /** Gast: Das Kind wählt, wie es üben möchte (kleine Schritte, Standard, Forscher). Markiert ist die Voreinstellung
+        der Lehrkraft („Lernprofil Gast“). Die Wahl gilt für diese Sitzung; mit ?profil=… in der Adresse entfällt sie. */
+    showGuestLevels() {
+      shell.session = null;
+      shell.currentText = () => t('prof.lp.title');
+      const guest = LA.profiles.guest(), list = h('div', { class: 'profile-grid' });
+      for (const lp of ['F', 'S', 'Fuchs']) {
+        const b = h('button', { type: 'button', class: 'lp-tile' + (guest.lp === lp ? ' is-last' : ''), 'data-lp': lp,
+          onclick: () => shell.selectProfile(Object.assign(LA.profiles.guest(), { lp })) }, LA.feedback.mascot(lp), h('span', { text: t('prof.lp.' + lp) }));
+        list.append(b);
+      }
+      const node = h('section', { class: 'screen profiles' }, h('div', { class: 'hello' }, h('h2', { class: 'big-q', text: t('prof.lp.title') })), list);
+      shell.setScreen('guestlp', node, { back: () => shell.showProfiles() });
     },
 
     /* ---------- Startbildschirm ---------- */
@@ -3118,11 +3142,15 @@ var LA_DATA = {
       LA.speech.setEnabled(!!s.speech);
       if (shell.params.werkzeug) return shell.showTool();
       const cur = shell.session && LA.profiles.get(shell.session.profile.id);
-      if (cur && (shell.fixedProfile || shell.screen !== 'profiles')) { shell.session = null; return shell.selectProfileQuiet(cur); }
+      if (cur && (shell.fixedProfile || shell.screen !== 'profiles' && shell.screen !== 'guestlp')) {
+        // Gast: die selbst gewählte Stufe bleibt, solange die Lehrkraft die Voreinstellung nicht geändert hat
+        if (cur.guest && shell.session.guestDefault === cur.lp) cur.lp = shell.session.lp;
+        shell.session = null; return shell.selectProfileQuiet(cur);
+      }
       shell.showProfiles();
     },
     selectProfileQuiet(p) {
-      shell.session = { profile: p, lp: shell.params.profil || p.lp, pdata: LA.profiles.loadData(p.id) };
+      shell.session = { profile: p, lp: shell.params.profil || p.lp, pdata: LA.profiles.loadData(p.id), guestDefault: p.guest ? LA.profiles.root.guestLp : null };
       shell.showHome();
     }
   };
