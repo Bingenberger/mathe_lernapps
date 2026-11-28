@@ -1,0 +1,341 @@
+Kindertexte der App e6_sachaufgaben – bitte gegenlesen (Rechtschreibung, kurze Sätze, Du-Form, Fachwörter wie in den Heften).
+Platzhalter in {Klammern} werden von der App ersetzt.
+
+App-Texte (apps/e6_sachaufgaben/texts.json)
+-------------------------------------------
+[zu.p]  Welche Aufgabe passt zu der Geschichte?
+[zu.h1]  Was passiert in der Geschichte? Kommt etwas dazu, geht etwas weg, oder wird verglichen?
+[zu.h2]  Es passt: {term}.
+[zu.ok]  Richtig. Zur Geschichte passt {term}.
+[wi.p]  Welche Zahlen brauchst du für die Rechnung? Tippe sie an.
+[wi.h1]  Lies die Frage noch einmal. Welche Zahlen haben damit zu tun?
+[wi.h2]  Wichtig sind: {list}. Die Zahl {x} brauchst du nicht.
+[wi.ok]  Richtig. Wichtig sind {list}. Die {x} brauchst du nicht.
+[wi.num]  Zahl {n}
+[fr.p]  Welche Frage passt zu der Geschichte und lässt sich ausrechnen?
+[fr.h1]  Die Frage muss zu den Dingen in der Geschichte passen. Und man muss sie mit den Zahlen beantworten können.
+[fr.h2]  Es passt: {q}
+[fr.ok]  Richtig. Diese Frage kannst du ausrechnen: {term} = {r}.
+[fa.p]  Rechne und ergänze den Antwortsatz.
+[fa.p.einheit]  Rechne und ergänze den Antwortsatz. Wähle auch die Einheit.
+[fa.none]  ohne Einheit
+[fa.h1]  Überlege erst: Was ist gesucht? Dann suche die Zahlen, die du brauchst.
+[fa.h1.wort]  Achtung: Lies genau, wer mehr und wer weniger hat. Das Wort allein verrät die Rechnung nicht.
+[fa.h1.zwei]  Du brauchst zwei Rechnungen. Rechne zuerst {t1}.
+[fa.h2]  Rechnung: {term} = {r}. Antwort: {answer}
+[fa.ok]  Richtig. {term} = {r}. {answer}
+[zw.p.zuerst]  Du brauchst zwei Rechnungen. Was rechnest du zuerst?
+[zw.p]  Rechne in zwei Schritten.
+[zw.h1]  Was gehört zusammen? Suche die Zahlen, die im selben Satz stehen.
+[zw.h2.zuerst]  Zuerst {t1} = {r1}. Danach geht es mit {r1} weiter.
+[zw.ok.zuerst]  Richtig. Zuerst {t1} = {r1}, danach {term} = {r}.
+[sk.p]  Welche Skizze passt zu der Geschichte?
+[sk.h1]  Ist das Ganze gesucht, ein Teil, oder der Unterschied?
+[sk.h2.ganz]  Gesucht ist das Ganze: Beide Teile zusammen.
+[sk.h2.teil]  Gesucht ist ein Teil: Das Ganze und ein Teil sind bekannt.
+[sk.h2.diff]  Gesucht ist der Unterschied: Zwei Streifen werden verglichen.
+[sk.ok]  Richtig. Die Skizze passt: {term} = {r}.
+[sk.card]  Skizze {i}
+[ka.p]  Kann man die Frage mit den Angaben ausrechnen?
+[ka.ja]  Ja, das kann ich ausrechnen.
+[ka.nein]  Nein, das kann man nicht ausrechnen.
+[ka.h1]  Suche in der Geschichte die Angaben, die zur Frage gehören. Gibt es welche?
+[ka.h2.ja]  Die Angaben passen zur Frage: {term} = {r}.
+[ka.h2.nein]  In der Geschichte steht nichts, womit man diese Frage beantworten kann.
+[ka.ok.ja]  Richtig. Das lässt sich ausrechnen: {term} = {r}.
+[ka.ok.nein]  Richtig. Dazu steht nichts in der Geschichte. Rechnen hilft hier nicht.
+[er.p]  Baue eine Rechengeschichte zu {term}. Wähle in jeder Zeile einen Baustein.
+[er.h1]  Die Geschichte beginnt mit {a}. Dann passiert etwas mit {b}. Am Ende steht eine Frage, die man ausrechnen kann.
+[er.h2]  Zum Beispiel: {story}
+[er.ok]  Richtig. Deine Geschichte passt zu {term}: {story}
+[er.row1]  Anfang
+[er.row2]  Was passiert?
+[er.row3]  Frage
+[fe.annahme.p]  {q} Dafür brauchst du eine Annahme: {label}. Welche Zahl ist vernünftig?
+[fe.annahme.h1]  Stell dir die Zahl vor: Passt sie zu dem, was du kennst?
+[fe.annahme.h2]  Vernünftig ist: {label} ungefähr {val}.
+[fe.annahme.ok]  Richtig. {label}: ungefähr {val} ist eine vernünftige Annahme.
+[fe.rechne.p]  {q} Rechne mit diesen Annahmen: {list}.
+[fe.rechne.h1]  Rechne Schritt für Schritt: erst zwei Zahlen malnehmen, dann mit der dritten.
+[fe.rechne.h2]  {calc} = {r}.
+[fe.rechne.ok]  Richtig. Ungefähr {r}. Das ist eine Schätzung, kein genaues Ergebnis.
+[fe.warum.p]  {q} Niemand hat das gezählt. Warum darfst du trotzdem ein Ergebnis nennen? Wähle die Begründung.
+[fe.warum.a]  Ich treffe vernünftige Annahmen und rechne damit. Das Ergebnis ist eine gute Schätzung.
+[fe.warum.b]  Bei Schätzaufgaben ist jede Zahl richtig.
+[fe.warum.c]  Man darf einfach die größte Zahl nehmen, die einem einfällt.
+[fe.warum.h1]  Was brauchst du, bevor du rechnen kannst?
+[fe.warum.h2]  Du brauchst Annahmen, die zu dem passen, was du kennst. Damit rechnest du.
+[fe.warum.ok]  Richtig. Mit vernünftigen Annahmen wird aus Raten eine begründete Schätzung.
+[fe.finde.p]  {q} Welche Angaben brauchst du dafür? Finde alle.
+[fe.finde.h1]  Überlege: Womit würdest du rechnen?
+[fe.finde.h2]  Du brauchst: {list}.
+[fe.finde.ok]  Richtig. Du brauchst: {list}.
+[fe.bereich.p]  {q} Mit den Annahmen {list}: Welches Ergebnis passt ungefähr?
+[fe.bereich.h1]  Rechne grob im Kopf. Ist das Ergebnis eher klein oder sehr groß?
+[fe.bereich.h2]  {calc} = {r}. Es passt: ungefähr {r}.
+[fe.bereich.ok]  Richtig. Ungefähr {r}.
+[res.zuordnen.3]  Stark! Du findest die passende Aufgabe.
+[res.wichtig.3]  Stark! Du erkennst, welche Angaben wichtig sind.
+[res.frage.3]  Stark! Du findest passende Fragen.
+[res.fra.3]  Stark! Frage, Rechnung, Antwort – das sitzt.
+[res.zwei.3]  Stark! Du rechnest in zwei Schritten.
+[res.skizze.3]  Stark! Du wählst die passende Skizze.
+[res.kapitaen.3]  Stark! Du merkst, wenn man etwas nicht ausrechnen kann.
+[res.erfinden.3]  Stark! Du erfindest passende Rechengeschichten.
+[res.fermi.3]  Stark geforscht! Du schätzt mit guten Annahmen.
+
+Gemeinsame Texte aller Apps (core/texts.json)
+---------------------------------------------
+[np.ok]  OK
+[np.del]  Löschen
+[np.display]  Deine Eingabe
+[top.back]  Zurück
+[top.speak]  Vorlesen
+[top.help]  Hilfe
+[top.sound.on]  Ton ist an. Tippe für Ton aus.
+[top.sound.off]  Ton ist aus. Tippe für Ton an.
+[top.full]  Ganzer Bildschirm
+[top.gear]  Für Lehrkräfte
+[top.gear.tip]  Für Lehrkräfte: 3 Sekunden gedrückt halten.
+[top.profile]  Du bist {name}. Tippe, um zu wechseln.
+[top.stars]  {n} Sterne gesammelt
+[prof.title]  Wer bist du?
+[prof.guest]  Gast
+[prof.help]  Tippe auf dein Tier.
+[prof.empty]  Für Lehrkräfte: Das Zahnrad oben rechts 3 Sekunden gedrückt halten, um Kinder anzulegen.
+[home.hello]  Hallo {name}! Was möchtest du üben?
+[home.hello.guest]  Hallo! Was möchtest du üben?
+[home.modes]  Übungen
+[home.level]  Stufe
+[home.go]  Los
+[home.help]  Wähle eine Übung und eine Stufe. Tippe dann auf Los.
+[home.none]  Für dich ist gerade keine Übung freigegeben. Frage deine Lehrerin oder deinen Lehrer.
+[home.partner]  zu zweit
+[home.timed]  mit Zeit
+[home.done]  kannst du schon
+[help.none]  Hier gibt es gerade keine Hilfe.
+[round.progress]  Aufgabe {i} von {n}
+[round.next]  Weiter
+[round.understood]  Verstanden
+[round.ok]  Richtig!
+[round.ok]  Genau.
+[round.ok]  Das stimmt.
+[round.again]  Schau noch einmal genau hin.
+[round.hint]  Schau dir die Hilfe an. Versuche es noch einmal.
+[round.solution]  So geht es. Schau dir den Weg an.
+[round.repeat]  Diese Aufgaben üben wir noch einmal.
+[round.example]  So geht es:
+[round.example.go]  Jetzt du
+[easier.ask]  Das ist gerade schwer. Sollen wir eine Stufe leichter üben?
+[easier.yes]  Ja, leichter
+[easier.material]  Das ist gerade schwer. Sollen wir mit Material üben?
+[easier.material.yes]  Ja, mit Material
+[easier.no]  Nein, weiter
+[result.title]  Runde geschafft
+[result.stars]  {n} von 3 Sternen
+[result.count]  {correct} von {total} Aufgaben ohne Hilfe richtig.
+[result.3]  Stark! Das kannst du sicher.
+[result.2]  Gut gemacht. Das meiste klappt schon.
+[result.1]  Du hast geübt. Mit der Hilfe klappt es.
+[result.0]  Das war schwer. Wir üben es in Ruhe noch einmal.
+[result.again]  Noch eine Runde
+[result.other]  Andere Übung
+[result.up]  Du bist hier sicher. Möchtest du Stufe {n} probieren?
+[result.up.yes]  Stufe {n} probieren
+[result.down]  Sollen wir eine Stufe leichter üben?
+[result.down.yes]  Leichter üben
+[tool.none]  Diese App hat kein eigenes Werkzeug.
+[input.done]  Fertig
+[cover.label]  Das Material ist zugedeckt.
+[cover.text]  Augen zu
+[tf.label]  Plättchenfeld. Mit den Pfeiltasten bewegen, mit der Leertaste legen oder wenden.
+[tf.live]  {total} Plättchen, {red} {c1}, {blue} {c2}.
+[tf.live1]  1 Plättchen, {red} {c1}, {blue} {c2}.
+[tf.live.x]  {x} durchgestrichen.
+[tf.rule.row]  Fülle zuerst die obere Reihe.
+[tf.rule.frame]  Fülle zuerst das erste Zehnerfeld.
+[ab.label]  Rechenrahmen. Mit den Pfeiltasten nach oben und unten eine Stange wählen, nach links und rechts Kugeln schieben.
+[ab.live]  {total} Kugeln eingestellt. Je Stange: {rows}.
+[nl.label]  Zahlenstrahl. Mit den Pfeiltasten bewegen, mit der Leertaste setzen.
+[nl.live]  Gesetzt: {marks}. Sprünge: {jumps}.
+[pv.h]  Hunderter
+[pv.z]  Zehner
+[pv.e]  Einer
+[pv.add]  {name} dazulegen
+[pv.remove]  {name} wegnehmen
+[pv.bundle]  Bündeln
+[pv.unbundle]  Wechseln
+[pv.bundle.aria]  10 {from} zu 1 {to} bündeln
+[pv.unbundle.aria]  1 {from} in 10 {to} wechseln
+[pv.table]  Stellentafel
+[pv.live]  {text}. Das ist {n}.
+[nh.floor]  Stockwerk: {a} und {b}
+[nh.empty]  leer
+[nh.up]  Stockwerk {a} und {b} nach oben
+[nh.down]  Stockwerk {a} und {b} nach unten
+[nh.live]  Zahlenhaus {n}. Stockwerke: {floors}.
+[sb.hidden]  verdeckt
+[sb.live.closed]  Box mit {n} Plättchen. Noch nicht geschüttelt.
+[sb.live]  Box mit {n} Plättchen. Links: {left}. Rechts: {right}.
+[hc.blank]  leeres Feld, Zeile {r}, Spalte {c}
+[hc.colored]  markiert
+[hc.prev]  eine Seite zurück
+[hc.next]  eine Seite weiter
+[hc.live]  Tafel von {a} bis {b}. {n} Felder markiert.
+[ol.start]  Startzahl
+[ol.size.plus]  Sprung {i} nach rechts: wie weit?
+[ol.size.minus]  Sprung {i} nach links: wie weit?
+[ol.to]  Zielzahl nach Sprung {i}
+[ol.live.empty]  Rechenstrich ohne Startzahl.
+[ol.live]  Rechenstrich: {text}.
+[gr.box.teller]  Teller
+[gr.box.tuete]  Tüten
+[gr.box.kiste]  Kisten
+[gr.item.apfel]  Äpfel
+[gr.item.ei]  Eier
+[gr.item.perle]  Perlen
+[gr.item.bonbon]  Bonbons
+[gr.box.aria]  Gruppe {i}: {n} {item}
+[gr.take]  aus Gruppe {i} eins wegnehmen
+[gr.put]  in Gruppe {i} eins dazulegen
+[gr.pool]  Vorrat
+[gr.pool.aria]  Vorrat: {n} {item}
+[gr.count]  {box}
+[gr.each]  in jeder Gruppe
+[gr.less]  eins weniger
+[gr.more]  eins mehr
+[gr.live]  {k} Gruppen: {list}. Zusammen {total}.
+[df.aria]  Punktefeld mit Malwinkel: {r} Reihen mit je {c}. Das sind {p}.
+[df.aria.split]  Punktefeld mit Malwinkel: {r} Reihen mit je {c}, zerlegt in {a} und {b}. Zusammen {p}.
+[mt.cell]  {r} mal {c}
+[mt.live]  Einmaleins-Tafel. {n} Felder gewählt.
+[pt.cell]  {r} plus {c}
+[pt.live]  1+1-Tafel. {n} Felder gewählt.
+[sc.aria]  Rechenschema
+[sc.cell.num]  Ziffer, Spalte {col}
+[sc.cell.res]  Ergebnis, Spalte {col}
+[sc.cell.carry]  Übertrag, Spalte {col}
+[sc.cell.ex]  Wechselzahl, Spalte {col}
+[sc.col.dec]  Nachkommastelle {n}
+[mo.purse]  Geldbörse
+[mo.tray]  Theke mit {n} Geldstücken
+[mo.addit]  {v} hinlegen
+[mo.takeit]  {v} wegnehmen
+[mo.swapit]  {v} tauschen
+[mo.swap]  Tauschen
+[mo.bundle]  Bündeln
+[mo.clear]  Alles zurück
+[mo.live]  {n} Geldstücke liegen auf der Theke.
+[ck.aria]  Uhr, es ist {time}
+[ck.aria.raw]  Uhr mit Zeigern
+[ck.h.minus]  Stunde zurück
+[ck.h.plus]  Stunde vor
+[ck.m.minus]  Minuten zurück
+[ck.m.plus]  Minuten vor
+[cu.aria]  Würfelgebäude aus {n} Würfeln
+[cu.add]  Bauen
+[cu.take]  Wegnehmen
+[cu.clear]  Alles weg
+[cu.turn]  Drehen
+[cu.cell]  Feld Reihe {r}, Platz {c}: {h} Würfel
+[pf.aria]  Hunderterfeld: {n} Punkte markiert, {a} rot und {b} blau.
+[pf.aria.sheet]  Hunderterfeld mit Abdeckblatt: zu sehen sind {r} Zeilen mit je {c} Punkten, zusammen {p}.
+[nt.pips]  {n} Augen
+[nt.scene.ok]  Gefalteter Würfel
+[nt.scene.no]  Gefaltete Figur: Zwei Flächen liegen übereinander
+[nt.die]  Spielwürfel: oben {u}, vorn {s}, rechts {e}
+[nt.aria]  Karoraster mit {n} Quadraten
+[nt.cell.on]  Reihe {r}, Platz {c}: Quadrat
+[nt.cell.off]  Reihe {r}, Platz {c}: leer
+[nt.full]  Mehr als {n} Quadrate gehen nicht.
+[gb.unit]  Kästchen
+[gb.peg]  Nagel Reihe {r}, Platz {c}
+[gb.aria]  Geobrett mit {n} mal {n} Nägeln, {f} Figuren
+[gb.color]  Farbe des Gummis
+[gb.color.0]  Rot
+[gb.color.1]  Blau
+[gb.color.2]  Grün
+[gb.color.3]  Lila
+[gb.undo]  Zurück
+[gb.clear]  Alles weg
+[gb.del]  Gummi weg
+[gb.pick]  Gummi wählen
+[mg.aria]  Kästchengitter {c} mal {r}, {n} Kästchen gefärbt
+[mg.cell.on]  Reihe {r}, Platz {c}: {f}
+[mg.cell.off]  Reihe {r}, Platz {c}: leer
+[mg.color]  Farbe
+[mg.color.1]  Blau
+[mg.color.2]  Orange
+[mg.color.3]  Grün
+[mg.clear]  Alles weg
+[setup.wait]  Diese App muss erst eingestellt werden. Bitte hole deine Lehrerin oder deinen Lehrer.
+[setup.open]  Für Lehrkräfte: App einstellen
+[tw.tower]  Turm {i}
+[tw.aria]  {name}: {n} Würfel
+[tw.add]  {name}: einen Würfel aufstecken
+[tw.take]  {name}: einen Würfel wegnehmen
+[rl.aria]  Lineal und Gegenstand. Am Ende des Gegenstands steht {r}.
+[rl.aria.draw]  Lineal und gezeichnete Strecke: {r}.
+[rl.notreal]  Am Bildschirm sind die Zentimeter nicht echt.
+[rl.ruler.l10]  Lineal 1 cm nach links
+[rl.ruler.l1]  Lineal 1 mm nach links
+[rl.ruler.r1]  Lineal 1 mm nach rechts
+[rl.ruler.r10]  Lineal 1 cm nach rechts
+[rl.end.l10]  Strecke 1 cm kürzer
+[rl.end.l1]  Strecke 1 mm kürzer
+[rl.end.r1]  Strecke 1 mm länger
+[rl.end.r10]  Strecke 1 cm länger
+[bl.pieces]  Gewichtsstücke
+[bl.add]  {v} auf die Waage legen
+[bl.undo]  Zurück
+[bl.clear]  Alles weg
+[bl.hold]  festgehalten
+[bl.aria.hold]  Balkenwaage, sie wird festgehalten.
+[bl.aria.eq]  Die Waage ist im Gleichgewicht.
+[bl.aria.left]  Die linke Schale ist unten.
+[bl.aria.right]  Die rechte Schale ist unten.
+[tl.aria]  Legebrett. {n} Plättchen liegen auf dem Brett.
+[tl.rot]  Drehen
+[tl.flip]  Wenden
+[tl.home]  Zurücklegen
+[tl.clear]  Alles weg
+[gp.aria]  Gitterplan
+[gp.block]  Hindernis
+[gp.fig]  Figur
+[gp.goal]  Ziel
+[ch.tally]  Strichliste: {n} Striche, {b} Fünferbündel und {r} einzelne
+[ch.less]  {c}: Säule niedriger
+[ch.more]  {c}: Säule höher
+[cn.wheel]  Glücksrad mit {n} Feldern
+[cn.sector]  Feld {i}: {c}
+[cn.jar]  Glas mit {n} Kugeln
+[cn.coin]  Münze
+[cn.faces]  Würfel mit den Seiten {f}
+[cb.clear]  Leeren
+[cb.build]  Bauplatz: {k} von {n} Teilen gewählt
+[cb.coll]  Sammlung mit {n} Möglichkeiten
+[cb.count]  Gefunden: {n}
+[cb.new]  Neu!
+[cb.dup]  Hast du schon.
+[cb.dup.order]  Hast du schon. Hier ist die Reihenfolge egal.
+[cb.table]  Tabelle
+[cb.tree]  Baum
+
+Titel im Manifest
+-----------------
+[title]  Sachaufgaben-Werkstatt
+[subtitle]  Verstehen, wichtige Angaben finden, Frage klären, rechnen, antworten
+[modus zuordnen]  Bild – Text – Aufgabe
+[modus wichtig]  Was ist wichtig?
+[modus frage]  Welche Frage passt?
+[modus fra]  Frage – Rechnung – Antwort
+[modus zwei]  Zwei Rechenschritte
+[modus skizze]  Skizze hilft
+[modus kapitaen]  Kapitänsaufgaben
+[modus erfinden]  Rechengeschichte erfinden
+[modus fermi]  Schätz-Forscher
+[stufe 1]  Bildgeschichten bis 20
+[stufe 2]  Text bis 100, eine Rechnung
+[stufe 3]  Zwei Rechnungen
+[stufe 4]  Infotafeln und Tabellen
+[stufe 5]  Bis 1000 mit Größen

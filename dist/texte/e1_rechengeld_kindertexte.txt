@@ -1,0 +1,369 @@
+Kindertexte der App e1_rechengeld – bitte gegenlesen (Rechtschreibung, kurze Sätze, Du-Form, Fachwörter wie in den Heften).
+Platzhalter in {Klammern} werden von der App ersetzt.
+
+App-Texte (apps/e1_rechengeld/texts.json)
+-----------------------------------------
+[wv.p]  Wie viel Geld liegt auf der Theke?
+[wv.p.euro]  Wie viele Euro liegen auf der Theke?
+[wv.p.cent]  Wie viele Cent liegen auf der Theke?
+[wv.h1]  Beginne mit dem größten Stück und zähle die Werte weiter. Zähle nicht die Stücke.
+[wv.h2]  {chain}. Zusammen {amt}.
+[wv.ok]  Richtig. Es sind {amt}.
+[le.p]  Lege {amt}.
+[le.h1]  Beginne mit dem größten Stück, das passt: {first}.
+[le.h2]  Zum Beispiel so: {list}.
+[le.ok]  Richtig, das sind {amt}. Es geht auch mit weniger Stücken: {few}.
+[le.ok.stern]  Richtig, das sind {amt} – mit so wenigen Stücken wie möglich. Stern!
+[ta.p.anders]  Auf der Theke liegen {amt}. Lege denselben Betrag mit anderen Stücken. Der Knopf Tauschen hilft.
+[ta.p.buendeln]  Auf der Theke liegen viele Stücke. Lege denselben Betrag mit weniger Stücken.
+[ta.h1.anders]  Tippe auf Tauschen und dann auf ein Stück. Es wird zu kleineren Stücken.
+[ta.h1.buendeln]  Nimm kleine Stücke weg und lege dafür ein größeres: {ex}.
+[ta.h2]  Zum Beispiel so: {list}.
+[ta.ok.anders]  Richtig. Andere Stücke, derselbe Betrag: {amt}.
+[ta.ok.buendeln]  Richtig. Jetzt sind es {n} Stücke statt {old}: {amt}.
+[ta.ok.stern]  Richtig. {amt} mit so wenigen Stücken wie möglich. Stern!
+[rc.p]  Du hast {have}. Du möchtest kaufen: {list}. Reicht das Geld?
+[rc.ja]  Ja, das Geld reicht.
+[rc.nein]  Nein, das Geld reicht nicht.
+[rc.h1]  Rechne erst die Preise zusammen. Vergleiche dann mit deinem Geld.
+[rc.h2]  Die Sachen kosten zusammen {sum}. Du hast {have}.
+[rc.ok.ja]  Richtig. Zusammen {sum}, du hast {have}. Es bleiben {rest} übrig.
+[rc.ok.nein]  Richtig. Zusammen {sum}, du hast nur {have}. Es fehlen {rest}.
+[rc.have]  Dein Geld
+[rc.list]  Einkaufszettel
+[ek.p]  Du kaufst: {list}. Lege das Geld passend hin.
+[ek.h1]  Rechne erst die Preise zusammen.
+[ek.h2]  Zusammen {sum}. Zum Beispiel so: {pieces}.
+[ek.ok]  Richtig. Zusammen {sum}.
+[rg.p]  {item} kostet {price}. Du bezahlst mit {paid}. Lege das Rückgeld hin.
+[rg.hat]  hat
+[rg.kauft]  kauft für
+[rg.zurueck]  zurück
+[rg.h1]  Ergänze vom Preis bis zu deinem Geld: von {price} bis {paid}.
+[rg.h2]  Ergänzen: {chain}. Rückgeld {change}.
+[rg.ok]  Richtig. {price} und {change} sind {paid}.
+[ko.ct.p]  Wie viele Cent sind {amt}?
+[ko.ct.h1]  1 € sind 100 ct. Vor dem Komma stehen die Euro, dahinter die Cent.
+[ko.ct.h2]  {amt} = {e} € {c} ct = {total} ct.
+[ko.ct.ok]  Richtig. {amt} = {total} ct.
+[ko.euroct.p]  Schreibe {amt} mit Euro und Cent.
+[ko.euroct.h1]  Vor dem Komma stehen die Euro. Die zwei Stellen danach sind die Cent.
+[ko.euroct.h2]  {amt} = {e} € {c} ct.
+[ko.euroct.ok]  Richtig. {amt} = {e} € {c} ct.
+[ko.falle.p]  Welcher Betrag ist dasselbe wie {short}?
+[ko.falle.h1]  Nach dem Komma stehen bei Geld immer zwei Stellen. {short} hat nur eine.
+[ko.falle.h2]  {short} = {amt}. Die fehlende Stelle ist eine Null am Ende.
+[ko.falle.ok]  Richtig. {short} = {amt}.
+[ko.komma.p]  Schreibe mit Komma: {e} € {c} ct.
+[ko.komma.h1]  Die Cent brauchen zwei Stellen nach dem Komma.
+[ko.komma.h2]  {e} € {c} ct = {amt}.
+[ko.komma.ok]  Richtig. {e} € {c} ct = {amt}.
+[kl.p]  Kaufladen: {item} kostet {price}.
+[kl.kunde]  Kind {p} ist Kunde: Lege Geld hin und tippe auf Bezahlen.
+[kl.kasse]  Kind {p} ist an der Kasse: Der Kunde gibt {paid}. Lege das Rückgeld hin.
+[kl.pay]  Bezahlen
+[kl.give]  Rückgeld geben
+[kl.next]  Nächster Einkauf
+[kl.less]  Das reicht noch nicht. {item} kostet {price}.
+[kl.exact]  Passend bezahlt. Es gibt kein Rückgeld. Jetzt wird getauscht: Kind {p} ist Kunde.
+[kl.wrong]  Das Rückgeld stimmt noch nicht. Ergänze von {price} bis {paid}.
+[kl.right]  Richtig. {price} und {change} sind {paid}. Jetzt wird getauscht: Kind {p} ist Kunde.
+[kl.customer]  Kunde
+[kl.till]  Kasse
+[sc.p]  Was kostet ungefähr {item}?
+[sc.h1]  Denke an einen Einkauf: Bezahlt man das mit Münzen oder mit Scheinen?
+[sc.h2]  {item} kostet ungefähr {amt}.
+[sc.ok]  Richtig. {item} kostet ungefähr {amt}.
+[fo.wege.p]  Wie viele Möglichkeiten gibt es, {amt} zu legen – nur mit {a}- und {b}-Münzen?
+[fo.wege.h1]  Gehe der Reihe nach vor: erst keine {b}-Münze, dann eine, dann zwei …
+[fo.wege.h2]  Es gibt {n} Möglichkeiten: {list}.
+[fo.wege.ok]  Richtig. Es gibt {n} Möglichkeiten: {list}.
+[fo.finde.p]  Welche Karten zeigen genau {amt}? Finde alle.
+[fo.finde.h1]  Rechne jede Karte aus: Anzahl mal Wert.
+[fo.finde.h2]  Genau {amt} sind: {list}.
+[fo.finde.ok]  Richtig. Genau {amt} sind: {list}.
+[fo.wenig.p]  Wie viele Stücke brauchst du mindestens für {amt}?
+[fo.wenig.h1]  Nimm immer das größte Stück, das noch passt.
+[fo.wenig.h2]  {list}: Das sind {n} Stücke.
+[fo.wenig.ok]  Richtig. Mit {n} Stücken: {list}.
+[fo.warum.p]  Du suchst alle Möglichkeiten, {amt} mit {a}- und {b}-Münzen zu legen. Wie findest du sicher alle? Wähle die Begründung.
+[fo.warum.a]  Ich ordne: erst keine {b}-Münze, dann eine, dann zwei … So fehlt keine Möglichkeit.
+[fo.warum.b]  Ich probiere so lange, bis mir nichts mehr einfällt.
+[fo.warum.c]  Es gibt immer genau zwei Möglichkeiten.
+[fo.warum.h1]  Wie kannst du sicher sein, dass du nichts vergessen hast?
+[fo.warum.h2]  Mit Ordnung: {list}. Mehr {b}-Münzen passen nicht.
+[fo.warum.ok]  Richtig. Wer geordnet vorgeht, findet sicher alle Möglichkeiten.
+[fo.alle.p]  Lege {amt} nur mit {a}- und {b}-Münzen. Finde alle Möglichkeiten. Tippe nach jeder auf Merken.
+[fo.alle.keep]  Merken
+[fo.alle.kept]  Gemerkt:
+[fo.alle.not]  Das sind {t}, nicht {amt}.
+[fo.alle.dup]  Diese Möglichkeit hast du schon.
+[fo.alle.h1]  Gehe der Reihe nach vor: erst keine {b}-Münze, dann eine, dann zwei …
+[fo.alle.h2]  Es gibt {n} Möglichkeiten: {list}.
+[fo.alle.ok]  Richtig. Es gibt {n} Möglichkeiten: {list}.
+[res.wieviel.3]  Stark! Du zählst Geld sicher.
+[res.lege.3]  Stark! Du legst Beträge geschickt.
+[res.tauschen.3]  Stark! Du tauschst und bündelst sicher.
+[res.reicht.3]  Stark! Du weißt, ob das Geld reicht.
+[res.einkaufen.3]  Stark! Du bezahlst passend.
+[res.rueckgeld.3]  Stark! Du gibst das Rückgeld richtig heraus.
+[res.komma.3]  Stark! Du kennst die Kommaschreibweise.
+[res.schaetzen.3]  Stark! Du kannst Preise gut einschätzen.
+[res.forscher.3]  Stark geforscht! Du findest alle Möglichkeiten.
+
+Gemeinsame Texte aller Apps (core/texts.json)
+---------------------------------------------
+[np.ok]  OK
+[np.del]  Löschen
+[np.display]  Deine Eingabe
+[top.back]  Zurück
+[top.speak]  Vorlesen
+[top.help]  Hilfe
+[top.sound.on]  Ton ist an. Tippe für Ton aus.
+[top.sound.off]  Ton ist aus. Tippe für Ton an.
+[top.full]  Ganzer Bildschirm
+[top.gear]  Für Lehrkräfte
+[top.gear.tip]  Für Lehrkräfte: 3 Sekunden gedrückt halten.
+[top.profile]  Du bist {name}. Tippe, um zu wechseln.
+[top.stars]  {n} Sterne gesammelt
+[prof.title]  Wer bist du?
+[prof.guest]  Gast
+[prof.help]  Tippe auf dein Tier.
+[prof.empty]  Für Lehrkräfte: Das Zahnrad oben rechts 3 Sekunden gedrückt halten, um Kinder anzulegen.
+[home.hello]  Hallo {name}! Was möchtest du üben?
+[home.hello.guest]  Hallo! Was möchtest du üben?
+[home.modes]  Übungen
+[home.level]  Stufe
+[home.go]  Los
+[home.help]  Wähle eine Übung und eine Stufe. Tippe dann auf Los.
+[home.none]  Für dich ist gerade keine Übung freigegeben. Frage deine Lehrerin oder deinen Lehrer.
+[home.partner]  zu zweit
+[home.timed]  mit Zeit
+[home.done]  kannst du schon
+[help.none]  Hier gibt es gerade keine Hilfe.
+[round.progress]  Aufgabe {i} von {n}
+[round.next]  Weiter
+[round.understood]  Verstanden
+[round.ok]  Richtig!
+[round.ok]  Genau.
+[round.ok]  Das stimmt.
+[round.again]  Schau noch einmal genau hin.
+[round.hint]  Schau dir die Hilfe an. Versuche es noch einmal.
+[round.solution]  So geht es. Schau dir den Weg an.
+[round.repeat]  Diese Aufgaben üben wir noch einmal.
+[round.example]  So geht es:
+[round.example.go]  Jetzt du
+[easier.ask]  Das ist gerade schwer. Sollen wir eine Stufe leichter üben?
+[easier.yes]  Ja, leichter
+[easier.material]  Das ist gerade schwer. Sollen wir mit Material üben?
+[easier.material.yes]  Ja, mit Material
+[easier.no]  Nein, weiter
+[result.title]  Runde geschafft
+[result.stars]  {n} von 3 Sternen
+[result.count]  {correct} von {total} Aufgaben ohne Hilfe richtig.
+[result.3]  Stark! Das kannst du sicher.
+[result.2]  Gut gemacht. Das meiste klappt schon.
+[result.1]  Du hast geübt. Mit der Hilfe klappt es.
+[result.0]  Das war schwer. Wir üben es in Ruhe noch einmal.
+[result.again]  Noch eine Runde
+[result.other]  Andere Übung
+[result.up]  Du bist hier sicher. Möchtest du Stufe {n} probieren?
+[result.up.yes]  Stufe {n} probieren
+[result.down]  Sollen wir eine Stufe leichter üben?
+[result.down.yes]  Leichter üben
+[tool.none]  Diese App hat kein eigenes Werkzeug.
+[input.done]  Fertig
+[cover.label]  Das Material ist zugedeckt.
+[cover.text]  Augen zu
+[tf.label]  Plättchenfeld. Mit den Pfeiltasten bewegen, mit der Leertaste legen oder wenden.
+[tf.live]  {total} Plättchen, {red} {c1}, {blue} {c2}.
+[tf.live1]  1 Plättchen, {red} {c1}, {blue} {c2}.
+[tf.live.x]  {x} durchgestrichen.
+[tf.rule.row]  Fülle zuerst die obere Reihe.
+[tf.rule.frame]  Fülle zuerst das erste Zehnerfeld.
+[ab.label]  Rechenrahmen. Mit den Pfeiltasten nach oben und unten eine Stange wählen, nach links und rechts Kugeln schieben.
+[ab.live]  {total} Kugeln eingestellt. Je Stange: {rows}.
+[nl.label]  Zahlenstrahl. Mit den Pfeiltasten bewegen, mit der Leertaste setzen.
+[nl.live]  Gesetzt: {marks}. Sprünge: {jumps}.
+[pv.h]  Hunderter
+[pv.z]  Zehner
+[pv.e]  Einer
+[pv.add]  {name} dazulegen
+[pv.remove]  {name} wegnehmen
+[pv.bundle]  Bündeln
+[pv.unbundle]  Wechseln
+[pv.bundle.aria]  10 {from} zu 1 {to} bündeln
+[pv.unbundle.aria]  1 {from} in 10 {to} wechseln
+[pv.table]  Stellentafel
+[pv.live]  {text}. Das ist {n}.
+[nh.floor]  Stockwerk: {a} und {b}
+[nh.empty]  leer
+[nh.up]  Stockwerk {a} und {b} nach oben
+[nh.down]  Stockwerk {a} und {b} nach unten
+[nh.live]  Zahlenhaus {n}. Stockwerke: {floors}.
+[sb.hidden]  verdeckt
+[sb.live.closed]  Box mit {n} Plättchen. Noch nicht geschüttelt.
+[sb.live]  Box mit {n} Plättchen. Links: {left}. Rechts: {right}.
+[hc.blank]  leeres Feld, Zeile {r}, Spalte {c}
+[hc.colored]  markiert
+[hc.prev]  eine Seite zurück
+[hc.next]  eine Seite weiter
+[hc.live]  Tafel von {a} bis {b}. {n} Felder markiert.
+[ol.start]  Startzahl
+[ol.size.plus]  Sprung {i} nach rechts: wie weit?
+[ol.size.minus]  Sprung {i} nach links: wie weit?
+[ol.to]  Zielzahl nach Sprung {i}
+[ol.live.empty]  Rechenstrich ohne Startzahl.
+[ol.live]  Rechenstrich: {text}.
+[gr.box.teller]  Teller
+[gr.box.tuete]  Tüten
+[gr.box.kiste]  Kisten
+[gr.item.apfel]  Äpfel
+[gr.item.ei]  Eier
+[gr.item.perle]  Perlen
+[gr.item.bonbon]  Bonbons
+[gr.box.aria]  Gruppe {i}: {n} {item}
+[gr.take]  aus Gruppe {i} eins wegnehmen
+[gr.put]  in Gruppe {i} eins dazulegen
+[gr.pool]  Vorrat
+[gr.pool.aria]  Vorrat: {n} {item}
+[gr.count]  {box}
+[gr.each]  in jeder Gruppe
+[gr.less]  eins weniger
+[gr.more]  eins mehr
+[gr.live]  {k} Gruppen: {list}. Zusammen {total}.
+[df.aria]  Punktefeld mit Malwinkel: {r} Reihen mit je {c}. Das sind {p}.
+[df.aria.split]  Punktefeld mit Malwinkel: {r} Reihen mit je {c}, zerlegt in {a} und {b}. Zusammen {p}.
+[mt.cell]  {r} mal {c}
+[mt.live]  Einmaleins-Tafel. {n} Felder gewählt.
+[pt.cell]  {r} plus {c}
+[pt.live]  1+1-Tafel. {n} Felder gewählt.
+[sc.aria]  Rechenschema
+[sc.cell.num]  Ziffer, Spalte {col}
+[sc.cell.res]  Ergebnis, Spalte {col}
+[sc.cell.carry]  Übertrag, Spalte {col}
+[sc.cell.ex]  Wechselzahl, Spalte {col}
+[sc.col.dec]  Nachkommastelle {n}
+[mo.purse]  Geldbörse
+[mo.tray]  Theke mit {n} Geldstücken
+[mo.addit]  {v} hinlegen
+[mo.takeit]  {v} wegnehmen
+[mo.swapit]  {v} tauschen
+[mo.swap]  Tauschen
+[mo.bundle]  Bündeln
+[mo.clear]  Alles zurück
+[mo.live]  {n} Geldstücke liegen auf der Theke.
+[ck.aria]  Uhr, es ist {time}
+[ck.aria.raw]  Uhr mit Zeigern
+[ck.h.minus]  Stunde zurück
+[ck.h.plus]  Stunde vor
+[ck.m.minus]  Minuten zurück
+[ck.m.plus]  Minuten vor
+[cu.aria]  Würfelgebäude aus {n} Würfeln
+[cu.add]  Bauen
+[cu.take]  Wegnehmen
+[cu.clear]  Alles weg
+[cu.turn]  Drehen
+[cu.cell]  Feld Reihe {r}, Platz {c}: {h} Würfel
+[pf.aria]  Hunderterfeld: {n} Punkte markiert, {a} rot und {b} blau.
+[pf.aria.sheet]  Hunderterfeld mit Abdeckblatt: zu sehen sind {r} Zeilen mit je {c} Punkten, zusammen {p}.
+[nt.pips]  {n} Augen
+[nt.scene.ok]  Gefalteter Würfel
+[nt.scene.no]  Gefaltete Figur: Zwei Flächen liegen übereinander
+[nt.die]  Spielwürfel: oben {u}, vorn {s}, rechts {e}
+[nt.aria]  Karoraster mit {n} Quadraten
+[nt.cell.on]  Reihe {r}, Platz {c}: Quadrat
+[nt.cell.off]  Reihe {r}, Platz {c}: leer
+[nt.full]  Mehr als {n} Quadrate gehen nicht.
+[gb.unit]  Kästchen
+[gb.peg]  Nagel Reihe {r}, Platz {c}
+[gb.aria]  Geobrett mit {n} mal {n} Nägeln, {f} Figuren
+[gb.color]  Farbe des Gummis
+[gb.color.0]  Rot
+[gb.color.1]  Blau
+[gb.color.2]  Grün
+[gb.color.3]  Lila
+[gb.undo]  Zurück
+[gb.clear]  Alles weg
+[gb.del]  Gummi weg
+[gb.pick]  Gummi wählen
+[mg.aria]  Kästchengitter {c} mal {r}, {n} Kästchen gefärbt
+[mg.cell.on]  Reihe {r}, Platz {c}: {f}
+[mg.cell.off]  Reihe {r}, Platz {c}: leer
+[mg.color]  Farbe
+[mg.color.1]  Blau
+[mg.color.2]  Orange
+[mg.color.3]  Grün
+[mg.clear]  Alles weg
+[setup.wait]  Diese App muss erst eingestellt werden. Bitte hole deine Lehrerin oder deinen Lehrer.
+[setup.open]  Für Lehrkräfte: App einstellen
+[tw.tower]  Turm {i}
+[tw.aria]  {name}: {n} Würfel
+[tw.add]  {name}: einen Würfel aufstecken
+[tw.take]  {name}: einen Würfel wegnehmen
+[rl.aria]  Lineal und Gegenstand. Am Ende des Gegenstands steht {r}.
+[rl.aria.draw]  Lineal und gezeichnete Strecke: {r}.
+[rl.notreal]  Am Bildschirm sind die Zentimeter nicht echt.
+[rl.ruler.l10]  Lineal 1 cm nach links
+[rl.ruler.l1]  Lineal 1 mm nach links
+[rl.ruler.r1]  Lineal 1 mm nach rechts
+[rl.ruler.r10]  Lineal 1 cm nach rechts
+[rl.end.l10]  Strecke 1 cm kürzer
+[rl.end.l1]  Strecke 1 mm kürzer
+[rl.end.r1]  Strecke 1 mm länger
+[rl.end.r10]  Strecke 1 cm länger
+[bl.pieces]  Gewichtsstücke
+[bl.add]  {v} auf die Waage legen
+[bl.undo]  Zurück
+[bl.clear]  Alles weg
+[bl.hold]  festgehalten
+[bl.aria.hold]  Balkenwaage, sie wird festgehalten.
+[bl.aria.eq]  Die Waage ist im Gleichgewicht.
+[bl.aria.left]  Die linke Schale ist unten.
+[bl.aria.right]  Die rechte Schale ist unten.
+[tl.aria]  Legebrett. {n} Plättchen liegen auf dem Brett.
+[tl.rot]  Drehen
+[tl.flip]  Wenden
+[tl.home]  Zurücklegen
+[tl.clear]  Alles weg
+[gp.aria]  Gitterplan
+[gp.block]  Hindernis
+[gp.fig]  Figur
+[gp.goal]  Ziel
+[ch.tally]  Strichliste: {n} Striche, {b} Fünferbündel und {r} einzelne
+[ch.less]  {c}: Säule niedriger
+[ch.more]  {c}: Säule höher
+[cn.wheel]  Glücksrad mit {n} Feldern
+[cn.sector]  Feld {i}: {c}
+[cn.jar]  Glas mit {n} Kugeln
+[cn.coin]  Münze
+[cn.faces]  Würfel mit den Seiten {f}
+[cb.clear]  Leeren
+[cb.build]  Bauplatz: {k} von {n} Teilen gewählt
+[cb.coll]  Sammlung mit {n} Möglichkeiten
+[cb.count]  Gefunden: {n}
+[cb.new]  Neu!
+[cb.dup]  Hast du schon.
+[cb.dup.order]  Hast du schon. Hier ist die Reihenfolge egal.
+[cb.table]  Tabelle
+[cb.tree]  Baum
+
+Titel im Manifest
+-----------------
+[title]  Rechengeld
+[subtitle]  Geld zählen, legen, tauschen, einkaufen, Rückgeld und Kommaschreibweise
+[modus wieviel]  Wie viel Geld?
+[modus lege]  Lege den Betrag
+[modus tauschen]  Tauschen
+[modus reicht]  Reicht das Geld?
+[modus einkaufen]  Einkaufen
+[modus rueckgeld]  Rückgeld
+[modus komma]  Komma-Werkstatt
+[modus kaufladen]  Kaufladen
+[modus schaetzen]  Preise schätzen
+[modus forscher]  Geld-Forscher
+[stufe 1]  Euro bis 20
+[stufe 2]  Cent bis 100
+[stufe 3]  Euro und Cent bis 100 €
+[stufe 4]  Kommaschreibweise
+[stufe 5]  Rechnen mit Kommazahlen

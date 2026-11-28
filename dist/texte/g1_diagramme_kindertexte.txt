@@ -1,0 +1,337 @@
+Kindertexte der App g1_diagramme – bitte gegenlesen (Rechtschreibung, kurze Sätze, Du-Form, Fachwörter wie in den Heften).
+Platzhalter in {Klammern} werden von der App ersetzt.
+
+App-Texte (apps/g1_diagramme/texts.json)
+----------------------------------------
+[za.p]  Zähle. Tippe jedes Ding an.
+[za.table]  Strichliste
+[za.h1]  Tippe jedes Ding einmal an. Für jedes Ding kommt ein Strich. Der fünfte Strich liegt quer.
+[za.h2]  Ein Bündel sind 5. So viele sind es: {list}.
+[za.ok]  Richtig gezählt: {list}.
+[za.slot]  Anzahl {c}
+[ue.p]  Zeichne das Diagramm zur Strichliste.
+[ue.h1]  Ein Bündel sind 5 Striche. Schau auf die Zahlen an der Achse.
+[ue.h2]  So hoch sind die Säulen: {list}.
+[ue.ok]  Richtig. Das Diagramm passt zur Strichliste: {list}.
+[le.p]  Lies im Diagramm ab.
+[le.p.wahl]  Lies im Diagramm ab. Was stimmt?
+[le.q.wert]  Wie viele Stimmen hat „{a}“?
+[le.q.meisten]  Was hat die meisten Stimmen?
+[le.q.wenigsten]  Was hat die wenigsten Stimmen?
+[le.q.mehr]  Wie viele Stimmen hat „{a}“ mehr als „{b}“?
+[le.q.gesamt]  Wie viele Stimmen sind es zusammen?
+[le.h1]  Gehe von der Säule nach links zur Achse. Dort steht die Zahl.
+[le.h1.step]  Die Achse geht in {s}er-Schritten. Lies die Zahlen an der Achse.
+[le.w.wert]  „{a}“ hat {x} Stimmen
+[le.w.meisten]  „{a}“ hat die meisten Stimmen: {x}
+[le.w.wenigsten]  „{a}“ hat die wenigsten Stimmen: {x}
+[le.w.mehr]  {x} − {y} = {s}
+[le.w.gesamt]  {sum} = {s}
+[le.h2]  {way}.
+[le.ok]  Richtig. {way}.
+[fe.p]  Eine Säule passt nicht zur Tabelle. Welche?
+[fe.h1]  Vergleiche jede Säule mit der Zahl in der Tabelle.
+[fe.h2]  „{a}“ hat {x} Stimmen. Die Säule zeigt {y}.
+[fe.ok]  Richtig. „{a}“ hat {x} Stimmen, die Säule zeigt aber {y}.
+[sk.p]  Wähle die Schritte so, dass alle Säulen passen und möglichst hoch sind.
+[sk.step]  {s}er-Schritte
+[sk.h1]  Der größte Wert ist {m}. Die Achse hat 10 Linien.
+[sk.h2]  Mit {s}er-Schritten reicht die Achse bis {top}. Kleinere Schritte reichen nicht bis {m}.
+[sk.ok]  Richtig. Mit {s}er-Schritten reicht die Achse bis {top}.
+[tab.name]  Was
+[tab.n]  Anzahl
+[tab.tally]  Striche
+[uf.p]  Stimmt ab: Tippe für jede Stimme auf einen Knopf. Es wird nur gezählt.
+[uf.topic]  Thema
+[uf.vote]  Stimme für {c}
+[uf.total]  Stimmen zusammen: {n}
+[uf.reset]  Neu beginnen
+[uf.undo]  Letzte Stimme zurück
+[fo.skalen.p]  Die Diagramme sehen verschieden aus. Wie kommt das? Begründe.
+[fo.skalen.a]  Die Daten sind gleich. Nur die Schritte an der Achse sind verschieden: {s1}er und {s2}er.
+[fo.skalen.b]  Im niedrigeren Diagramm sind es weniger Stimmen.
+[fo.skalen.c]  Eines der Diagramme ist falsch gezeichnet.
+[fo.skalen.h1]  Lies bei beiden Diagrammen die Zahlen an der Achse.
+[fo.skalen.h2]  Beide zeigen {list}. Einmal sind es {s1}er-Schritte, einmal {s2}er-Schritte.
+[fo.skalen.ok]  Richtig begründet. Beide zeigen {list}. Nur die Schritte sind verschieden.
+[fo.gleich.p]  Finde alle Diagramme, die zur Tabelle passen.
+[fo.gleich.h1]  Achte auf die Schritte an der Achse. Lies jede Säule ab.
+[fo.gleich.h2]  Zur Tabelle passen: {list}.
+[fo.gleich.ok]  Richtig. Zur Tabelle passen die Diagramme {list}.
+[fo.fehlend.p]  Wie hoch ist die fehlende Säule?
+[fo.fehlend.s]  Zusammen sind es {t} Stimmen. Die Säule für „{a}“ fehlt.
+[fo.fehlend.h1]  Zähle die anderen Säulen zusammen. Ergänze bis {t}.
+[fo.fehlend.h2]  {sum} = {r}. {t} − {r} = {s}.
+[fo.fehlend.ok]  Richtig. {t} − {r} = {s}.
+[fo.doppelt.p]  Wie viele Stimmen hat „{c}“?
+[fo.doppelt.s]  „{b}“ hat doppelt so viele Stimmen wie „{a}“. „{c}“ hat {k} weniger als „{b}“.
+[fo.doppelt.h1]  Lies zuerst „{a}“ ab. Verdopple.
+[fo.doppelt.h2]  „{a}“: {x}. „{b}“: 2 · {x} = {y}. „{c}“: {y} − {k} = {s}.
+[fo.doppelt.ok]  Richtig. 2 · {x} = {y} und {y} − {k} = {s}.
+[fo.aussage.p]  Finde alle Sätze, die zum Diagramm passen.
+[fo.aussage.h1]  Prüfe jeden Satz am Diagramm. Rechne nach.
+[fo.aussage.h2]  Diese Sätze stimmen: {list}.
+[fo.aussage.ok]  Richtig. Es stimmen die Sätze {list}.
+[fo.s.meisten]  „{a}“ hat die meisten Stimmen.
+[fo.s.mehr]  „{a}“ hat {n} Stimmen mehr als „{b}“.
+[fo.s.gesamt]  Zusammen sind es {n} Stimmen.
+[fo.s.gleich]  „{a}“ und „{b}“ haben gleich viele Stimmen.
+[fo.s.doppelt]  „{a}“ hat doppelt so viele Stimmen wie „{b}“.
+[res.zaehlen.3]  Stark! Du zählst mit Fünferbündeln.
+[res.uebertragen.3]  Stark! Deine Diagramme passen genau.
+[res.lesen.3]  Stark! Du liest Diagramme sicher.
+[res.fehler.3]  Stark! Du findest Fehler im Diagramm.
+[res.skala.3]  Stark! Du wählst passende Schritte.
+[res.forscher.3]  Stark geforscht! Du schaust genau auf die Achse.
+
+Gemeinsame Texte aller Apps (core/texts.json)
+---------------------------------------------
+[np.ok]  OK
+[np.del]  Löschen
+[np.display]  Deine Eingabe
+[top.back]  Zurück
+[top.speak]  Vorlesen
+[top.help]  Hilfe
+[top.sound.on]  Ton ist an. Tippe für Ton aus.
+[top.sound.off]  Ton ist aus. Tippe für Ton an.
+[top.full]  Ganzer Bildschirm
+[top.gear]  Für Lehrkräfte
+[top.gear.tip]  Für Lehrkräfte: 3 Sekunden gedrückt halten.
+[top.profile]  Du bist {name}. Tippe, um zu wechseln.
+[top.stars]  {n} Sterne gesammelt
+[prof.title]  Wer bist du?
+[prof.guest]  Gast
+[prof.help]  Tippe auf dein Tier.
+[prof.empty]  Für Lehrkräfte: Das Zahnrad oben rechts 3 Sekunden gedrückt halten, um Kinder anzulegen.
+[home.hello]  Hallo {name}! Was möchtest du üben?
+[home.hello.guest]  Hallo! Was möchtest du üben?
+[home.modes]  Übungen
+[home.level]  Stufe
+[home.go]  Los
+[home.help]  Wähle eine Übung und eine Stufe. Tippe dann auf Los.
+[home.none]  Für dich ist gerade keine Übung freigegeben. Frage deine Lehrerin oder deinen Lehrer.
+[home.partner]  zu zweit
+[home.timed]  mit Zeit
+[home.done]  kannst du schon
+[help.none]  Hier gibt es gerade keine Hilfe.
+[round.progress]  Aufgabe {i} von {n}
+[round.next]  Weiter
+[round.understood]  Verstanden
+[round.ok]  Richtig!
+[round.ok]  Genau.
+[round.ok]  Das stimmt.
+[round.again]  Schau noch einmal genau hin.
+[round.hint]  Schau dir die Hilfe an. Versuche es noch einmal.
+[round.solution]  So geht es. Schau dir den Weg an.
+[round.repeat]  Diese Aufgaben üben wir noch einmal.
+[round.example]  So geht es:
+[round.example.go]  Jetzt du
+[easier.ask]  Das ist gerade schwer. Sollen wir eine Stufe leichter üben?
+[easier.yes]  Ja, leichter
+[easier.material]  Das ist gerade schwer. Sollen wir mit Material üben?
+[easier.material.yes]  Ja, mit Material
+[easier.no]  Nein, weiter
+[result.title]  Runde geschafft
+[result.stars]  {n} von 3 Sternen
+[result.count]  {correct} von {total} Aufgaben ohne Hilfe richtig.
+[result.3]  Stark! Das kannst du sicher.
+[result.2]  Gut gemacht. Das meiste klappt schon.
+[result.1]  Du hast geübt. Mit der Hilfe klappt es.
+[result.0]  Das war schwer. Wir üben es in Ruhe noch einmal.
+[result.again]  Noch eine Runde
+[result.other]  Andere Übung
+[result.up]  Du bist hier sicher. Möchtest du Stufe {n} probieren?
+[result.up.yes]  Stufe {n} probieren
+[result.down]  Sollen wir eine Stufe leichter üben?
+[result.down.yes]  Leichter üben
+[tool.none]  Diese App hat kein eigenes Werkzeug.
+[input.done]  Fertig
+[cover.label]  Das Material ist zugedeckt.
+[cover.text]  Augen zu
+[tf.label]  Plättchenfeld. Mit den Pfeiltasten bewegen, mit der Leertaste legen oder wenden.
+[tf.live]  {total} Plättchen, {red} {c1}, {blue} {c2}.
+[tf.live1]  1 Plättchen, {red} {c1}, {blue} {c2}.
+[tf.live.x]  {x} durchgestrichen.
+[tf.rule.row]  Fülle zuerst die obere Reihe.
+[tf.rule.frame]  Fülle zuerst das erste Zehnerfeld.
+[ab.label]  Rechenrahmen. Mit den Pfeiltasten nach oben und unten eine Stange wählen, nach links und rechts Kugeln schieben.
+[ab.live]  {total} Kugeln eingestellt. Je Stange: {rows}.
+[nl.label]  Zahlenstrahl. Mit den Pfeiltasten bewegen, mit der Leertaste setzen.
+[nl.live]  Gesetzt: {marks}. Sprünge: {jumps}.
+[pv.h]  Hunderter
+[pv.z]  Zehner
+[pv.e]  Einer
+[pv.add]  {name} dazulegen
+[pv.remove]  {name} wegnehmen
+[pv.bundle]  Bündeln
+[pv.unbundle]  Wechseln
+[pv.bundle.aria]  10 {from} zu 1 {to} bündeln
+[pv.unbundle.aria]  1 {from} in 10 {to} wechseln
+[pv.table]  Stellentafel
+[pv.live]  {text}. Das ist {n}.
+[nh.floor]  Stockwerk: {a} und {b}
+[nh.empty]  leer
+[nh.up]  Stockwerk {a} und {b} nach oben
+[nh.down]  Stockwerk {a} und {b} nach unten
+[nh.live]  Zahlenhaus {n}. Stockwerke: {floors}.
+[sb.hidden]  verdeckt
+[sb.live.closed]  Box mit {n} Plättchen. Noch nicht geschüttelt.
+[sb.live]  Box mit {n} Plättchen. Links: {left}. Rechts: {right}.
+[hc.blank]  leeres Feld, Zeile {r}, Spalte {c}
+[hc.colored]  markiert
+[hc.prev]  eine Seite zurück
+[hc.next]  eine Seite weiter
+[hc.live]  Tafel von {a} bis {b}. {n} Felder markiert.
+[ol.start]  Startzahl
+[ol.size.plus]  Sprung {i} nach rechts: wie weit?
+[ol.size.minus]  Sprung {i} nach links: wie weit?
+[ol.to]  Zielzahl nach Sprung {i}
+[ol.live.empty]  Rechenstrich ohne Startzahl.
+[ol.live]  Rechenstrich: {text}.
+[gr.box.teller]  Teller
+[gr.box.tuete]  Tüten
+[gr.box.kiste]  Kisten
+[gr.item.apfel]  Äpfel
+[gr.item.ei]  Eier
+[gr.item.perle]  Perlen
+[gr.item.bonbon]  Bonbons
+[gr.box.aria]  Gruppe {i}: {n} {item}
+[gr.take]  aus Gruppe {i} eins wegnehmen
+[gr.put]  in Gruppe {i} eins dazulegen
+[gr.pool]  Vorrat
+[gr.pool.aria]  Vorrat: {n} {item}
+[gr.count]  {box}
+[gr.each]  in jeder Gruppe
+[gr.less]  eins weniger
+[gr.more]  eins mehr
+[gr.live]  {k} Gruppen: {list}. Zusammen {total}.
+[df.aria]  Punktefeld mit Malwinkel: {r} Reihen mit je {c}. Das sind {p}.
+[df.aria.split]  Punktefeld mit Malwinkel: {r} Reihen mit je {c}, zerlegt in {a} und {b}. Zusammen {p}.
+[mt.cell]  {r} mal {c}
+[mt.live]  Einmaleins-Tafel. {n} Felder gewählt.
+[pt.cell]  {r} plus {c}
+[pt.live]  1+1-Tafel. {n} Felder gewählt.
+[sc.aria]  Rechenschema
+[sc.cell.num]  Ziffer, Spalte {col}
+[sc.cell.res]  Ergebnis, Spalte {col}
+[sc.cell.carry]  Übertrag, Spalte {col}
+[sc.cell.ex]  Wechselzahl, Spalte {col}
+[sc.col.dec]  Nachkommastelle {n}
+[mo.purse]  Geldbörse
+[mo.tray]  Theke mit {n} Geldstücken
+[mo.addit]  {v} hinlegen
+[mo.takeit]  {v} wegnehmen
+[mo.swapit]  {v} tauschen
+[mo.swap]  Tauschen
+[mo.bundle]  Bündeln
+[mo.clear]  Alles zurück
+[mo.live]  {n} Geldstücke liegen auf der Theke.
+[ck.aria]  Uhr, es ist {time}
+[ck.aria.raw]  Uhr mit Zeigern
+[ck.h.minus]  Stunde zurück
+[ck.h.plus]  Stunde vor
+[ck.m.minus]  Minuten zurück
+[ck.m.plus]  Minuten vor
+[cu.aria]  Würfelgebäude aus {n} Würfeln
+[cu.add]  Bauen
+[cu.take]  Wegnehmen
+[cu.clear]  Alles weg
+[cu.turn]  Drehen
+[cu.cell]  Feld Reihe {r}, Platz {c}: {h} Würfel
+[pf.aria]  Hunderterfeld: {n} Punkte markiert, {a} rot und {b} blau.
+[pf.aria.sheet]  Hunderterfeld mit Abdeckblatt: zu sehen sind {r} Zeilen mit je {c} Punkten, zusammen {p}.
+[nt.pips]  {n} Augen
+[nt.scene.ok]  Gefalteter Würfel
+[nt.scene.no]  Gefaltete Figur: Zwei Flächen liegen übereinander
+[nt.die]  Spielwürfel: oben {u}, vorn {s}, rechts {e}
+[nt.aria]  Karoraster mit {n} Quadraten
+[nt.cell.on]  Reihe {r}, Platz {c}: Quadrat
+[nt.cell.off]  Reihe {r}, Platz {c}: leer
+[nt.full]  Mehr als {n} Quadrate gehen nicht.
+[gb.unit]  Kästchen
+[gb.peg]  Nagel Reihe {r}, Platz {c}
+[gb.aria]  Geobrett mit {n} mal {n} Nägeln, {f} Figuren
+[gb.color]  Farbe des Gummis
+[gb.color.0]  Rot
+[gb.color.1]  Blau
+[gb.color.2]  Grün
+[gb.color.3]  Lila
+[gb.undo]  Zurück
+[gb.clear]  Alles weg
+[gb.del]  Gummi weg
+[gb.pick]  Gummi wählen
+[mg.aria]  Kästchengitter {c} mal {r}, {n} Kästchen gefärbt
+[mg.cell.on]  Reihe {r}, Platz {c}: {f}
+[mg.cell.off]  Reihe {r}, Platz {c}: leer
+[mg.color]  Farbe
+[mg.color.1]  Blau
+[mg.color.2]  Orange
+[mg.color.3]  Grün
+[mg.clear]  Alles weg
+[setup.wait]  Diese App muss erst eingestellt werden. Bitte hole deine Lehrerin oder deinen Lehrer.
+[setup.open]  Für Lehrkräfte: App einstellen
+[tw.tower]  Turm {i}
+[tw.aria]  {name}: {n} Würfel
+[tw.add]  {name}: einen Würfel aufstecken
+[tw.take]  {name}: einen Würfel wegnehmen
+[rl.aria]  Lineal und Gegenstand. Am Ende des Gegenstands steht {r}.
+[rl.aria.draw]  Lineal und gezeichnete Strecke: {r}.
+[rl.notreal]  Am Bildschirm sind die Zentimeter nicht echt.
+[rl.ruler.l10]  Lineal 1 cm nach links
+[rl.ruler.l1]  Lineal 1 mm nach links
+[rl.ruler.r1]  Lineal 1 mm nach rechts
+[rl.ruler.r10]  Lineal 1 cm nach rechts
+[rl.end.l10]  Strecke 1 cm kürzer
+[rl.end.l1]  Strecke 1 mm kürzer
+[rl.end.r1]  Strecke 1 mm länger
+[rl.end.r10]  Strecke 1 cm länger
+[bl.pieces]  Gewichtsstücke
+[bl.add]  {v} auf die Waage legen
+[bl.undo]  Zurück
+[bl.clear]  Alles weg
+[bl.hold]  festgehalten
+[bl.aria.hold]  Balkenwaage, sie wird festgehalten.
+[bl.aria.eq]  Die Waage ist im Gleichgewicht.
+[bl.aria.left]  Die linke Schale ist unten.
+[bl.aria.right]  Die rechte Schale ist unten.
+[tl.aria]  Legebrett. {n} Plättchen liegen auf dem Brett.
+[tl.rot]  Drehen
+[tl.flip]  Wenden
+[tl.home]  Zurücklegen
+[tl.clear]  Alles weg
+[gp.aria]  Gitterplan
+[gp.block]  Hindernis
+[gp.fig]  Figur
+[gp.goal]  Ziel
+[ch.tally]  Strichliste: {n} Striche, {b} Fünferbündel und {r} einzelne
+[ch.less]  {c}: Säule niedriger
+[ch.more]  {c}: Säule höher
+[cn.wheel]  Glücksrad mit {n} Feldern
+[cn.sector]  Feld {i}: {c}
+[cn.jar]  Glas mit {n} Kugeln
+[cn.coin]  Münze
+[cn.faces]  Würfel mit den Seiten {f}
+[cb.clear]  Leeren
+[cb.build]  Bauplatz: {k} von {n} Teilen gewählt
+[cb.coll]  Sammlung mit {n} Möglichkeiten
+[cb.count]  Gefunden: {n}
+[cb.new]  Neu!
+[cb.dup]  Hast du schon.
+[cb.dup.order]  Hast du schon. Hier ist die Reihenfolge egal.
+[cb.table]  Tabelle
+[cb.tree]  Baum
+
+Titel im Manifest
+-----------------
+[title]  Strichliste und Diagramm
+[subtitle]  Zählen, Strichliste, Tabelle, Kästchen- und Säulendiagramm
+[modus zaehlen]  Zählen mit Strichliste
+[modus uebertragen]  Strichliste – Diagramm
+[modus lesen]  Diagramm lesen
+[modus fehler]  Fehler im Diagramm finden
+[modus skala]  Skalierung wählen
+[modus umfrage]  Klassen-Umfrage
+[modus forscher]  Diagramm-Fuchs
+[stufe 1]  Strichliste und Kästchendiagramm
+[stufe 2]  Säulendiagramm mit 2er- und 5er-Schritten
+[stufe 3]  Skalen wählen, 10er-Schritte

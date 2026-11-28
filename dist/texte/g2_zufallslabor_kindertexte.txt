@@ -1,0 +1,380 @@
+Kindertexte der App g2_zufallslabor – bitte gegenlesen (Rechtschreibung, kurze Sätze, Du-Form, Fachwörter wie in den Heften).
+Platzhalter in {Klammern} werden von der App ersetzt.
+
+App-Texte (apps/g2_zufallslabor/texts.json)
+-------------------------------------------
+[ev.jar]  Du ziehst eine {adj} Kugel.
+[ev.wheel]  Der Zeiger bleibt auf {c} stehen.
+[kl.sicher]  sicher
+[kl.moeglich]  möglich
+[kl.unmoeglich]  unmöglich
+[kl.wahrscheinlich]  wahrscheinlich
+[kl.unwahrscheinlich]  möglich, aber unwahrscheinlich
+[si.p]  Wie ist das?
+[si.h1.jar]  Zähle die Kugeln. Wie viele sind {adj}?
+[si.h1.wheel]  Zähle die Felder. Wie viele sind {c}?
+[si.h2]  {k} von {n} sind {c}. Das ist {kl}.
+[si.ok]  Richtig. {k} von {n} sind {c}. Das ist {kl}.
+[wa.p]  Was ist wahrscheinlicher?
+[wa.p.glas]  Aus welchem Glas ziehst du eher eine {adj} Kugel?
+[wa.gleich]  gleich wahrscheinlich
+[wa.A]  Glas A
+[wa.B]  Glas B
+[wa.h1]  Zähle für jede Farbe. Mehr Felder oder Kugeln heißt: wahrscheinlicher.
+[wa.h2]  {c1}: {k1} von {n}. {c2}: {k2} von {n}.
+[wa.ok]  Richtig. {c1}: {k1} von {n}. {c2}: {k2} von {n}.
+[wa.h1.glas]  Schau nicht nur auf die {adj}n Kugeln. Wie viele Kugeln sind es zusammen?
+[wa.h2.glas]  Glas A: {k1} von {n1}. Glas B: {k2} von {n2}. {why}
+[wa.ok.glas]  Richtig. Glas A: {k1} von {n1}. Glas B: {k2} von {n2}. {why}
+[wa.why.total]  Bei gleich vielen Kugeln zählt, wo mehr {adj} sind.
+[wa.why.same]  Gleich viele {adj}, aber in einem Glas sind weniger andere Kugeln.
+[wa.why.half]  In beiden Gläsern ist derselbe Anteil {adj}.
+[wa.why.share]  Vergleiche die Anteile, nicht nur die Anzahl.
+[ba.p.meist]  Baue ein Glücksrad: {c} soll am häufigsten kommen.
+[ba.p.gleich]  Baue ein Glücksrad: {c} und {c2} sollen gleich wahrscheinlich sein.
+[ba.p.unmoeglich]  Baue ein Glücksrad: {c} soll unmöglich sein.
+[ba.p.sicher]  Baue ein Glücksrad: {c} soll sicher sein.
+[ba.p.selten]  Baue ein Glücksrad: {c} soll möglich sein, aber am seltensten kommen.
+[ba.p.doppelt]  Baue ein Glücksrad: {c} soll doppelt so wahrscheinlich sein wie {c2}.
+[ba.h1]  Tippe auf ein Feld. Dann wechselt die Farbe. Zähle die Felder jeder Farbe.
+[ba.h2]  So kann es aussehen: {list}.
+[ba.ok]  Richtig. Dein Rad hat {list}.
+[ba.spin]  Drehen
+[ba.count]  {list}
+[ve.p.oft]  Was kommt bei 100 Versuchen am häufigsten?
+[ve.p.selten]  Was kommt bei 100 Versuchen am seltensten?
+[ve.h1]  Zähle für jedes Ergebnis die Felder, Kugeln oder Seiten.
+[ve.h2]  {c} hat {k} von {n}. Schau dir den Versuch an.
+[ve.ok]  Richtig vermutet. {c} hat {k} von {n}.
+[ve.result]  100 Versuche: {list}.
+[ve.run]  100 Versuche
+[la.p]  Wähle ein Gerät. Mache Versuche und schau auf das Diagramm.
+[la.die]  1 Würfel
+[la.sum2]  2 Würfel (Summe)
+[la.coin]  Münze
+[la.wheel]  Glücksrad
+[la.jar]  Kugelglas
+[la.n]  {n} mal
+[la.one]  1 mal
+[la.reset]  Neu beginnen
+[la.total]  Versuche: {n}
+[la.last]  Letztes Ergebnis: {x}
+[re.p]  Jedes Kind wählt ein Pferd. Dann würfelt ihr. Das Pferd mit der Summe läuft ein Feld.
+[re.k1]  Kind 1
+[re.k2]  Kind 2
+[re.horse]  Pferd {n}
+[re.pick]  {k} wählt Pferd {n}
+[re.roll]  Würfeln
+[re.roll10]  10 mal würfeln
+[re.new]  Neues Rennen
+[re.sum]  {a} + {b} = {s}. Pferd {s} läuft.
+[re.win]  Pferd {s} ist im Ziel! Welches Pferd ist am besten? Warum?
+[re.why]  Möglichkeiten für jede Summe
+[fa.p]  Ist das Spiel fair?
+[fa.fair]  Das Spiel ist fair.
+[fa.A]  Kind A hat bessere Chancen.
+[fa.B]  Kind B hat bessere Chancen.
+[fa.rule]  Kind A gewinnt bei {a}. Kind B gewinnt bei {b}.
+[fa.h1]  Zähle die Möglichkeiten für Kind A und für Kind B.
+[fa.h2]  Kind A: {ka} von {n} Möglichkeiten. Kind B: {kb} von {n}.
+[fa.ok]  Richtig. Kind A: {ka} von {n} Möglichkeiten. Kind B: {kb} von {n}.
+[fa.even]  einer geraden Zahl
+[fa.odd]  einer ungeraden Zahl
+[fa.low]  1, 2 oder 3
+[fa.high]  4, 5 oder 6
+[fa.two]  1 oder 2
+[fa.four]  3, 4, 5 oder 6
+[fa.six]  einer 6
+[fa.one]  einer 1
+[fa.big]  5 oder 6
+[fa.small]  1, 2, 3 oder 4
+[fa.sum]  der Summe {s}
+[fo.erfinde.p]  Erfinde ein faires Würfelspiel. Verteile alle sechs Zahlen auf Kind A und Kind B.
+[fo.erfinde.s]  Ein Würfel. Die {a} gehört Kind A. Die {b} gehört Kind B.
+[fo.erfinde.h1]  Fair heißt: Beide haben gleich viele Zahlen. Tippe eine Zahl an, dann wechselt sie.
+[fo.erfinde.h2]  Zum Beispiel: Kind A {la}, Kind B {lb}.
+[fo.erfinde.ok]  Richtig. Beide haben {k} von 6 Möglichkeiten. Das Spiel ist fair.
+[fo.erfindesumme.p]  Erfinde ein faires Spiel mit zwei Würfeln. Gib Kind B passende Summen.
+[fo.erfindesumme.s]  Zwei Würfel. Kind A gewinnt bei der Summe {a}. Bei welchen Summen soll Kind B gewinnen?
+[fo.erfindesumme.h1]  Für die Summe {a} gibt es {w} Möglichkeiten. Kind B braucht genauso viele.
+[fo.erfindesumme.h2]  Zum Beispiel: Kind B gewinnt bei {lb}. Das sind auch {w} Möglichkeiten.
+[fo.erfindesumme.ok]  Richtig. Beide haben {w} von 36 Möglichkeiten. Das Spiel ist fair.
+[fo.summen.p]  Finde alle Würfelpaare mit der Summe {s}.
+[fo.summen.h1]  Rechne bei jeder Karte die beiden Würfel zusammen.
+[fo.summen.h2]  Die Summe {s} haben: {list}.
+[fo.summen.ok]  Richtig. Die Summe {s} haben: {list}.
+[fo.begruende.p]  Stimmt das? Begründe.
+[fo.begruende.s]  {name} sagt: „Mit zwei Würfeln kommt die Summe {a} genauso oft wie die Summe {b}.“
+[fo.begruende.a]  Nein. Für die {a} gibt es {wa} Möglichkeiten, für die {b} nur {wb}.
+[fo.begruende.b]  Ja. Jede Summe ist gleich wahrscheinlich.
+[fo.begruende.c]  Nein. Die größere Summe kommt öfter, weil sie mehr Punkte hat.
+[fo.begruende.h1]  Schreibe alle Würfelpaare für die {a} und für die {b} auf.
+[fo.begruende.h2]  Summe {a}: {wa} Möglichkeiten. Summe {b}: {wb} Möglichkeiten.
+[fo.begruende.ok]  Richtig begründet. Summe {a}: {wa} Möglichkeiten, Summe {b}: {wb}.
+[fo.wieviele.p]  Wie viele Möglichkeiten: Summe {s}?
+[fo.wieviele.s]  Ein roter und ein blauer Würfel. 2 und 5 ist etwas anderes als 5 und 2.
+[fo.wieviele.h1]  Gehe der Reihe nach: roter Würfel 1, 2, 3 … Was muss der blaue zeigen?
+[fo.wieviele.h2]  Summe {s}: {list}. Das sind {n}.
+[fo.wieviele.ok]  Richtig. Summe {s}: {list}. Das sind {n} Möglichkeiten.
+[fo.chip.A]  {n}: Kind A
+[fo.chip.B]  {n}: Kind B
+[fo.chip.0]  {n}: niemand
+[res.sicher.3]  Stark! Du weißt, was sicher, möglich und unmöglich ist.
+[res.wahrscheinlicher.3]  Stark! Du vergleichst Chancen.
+[res.bauen.3]  Stark! Deine Glücksräder passen genau.
+[res.vermuten.3]  Stark! Du vermutest klug.
+[res.fair.3]  Stark! Du erkennst faire Spiele.
+[res.forscher.3]  Stark geforscht! Du zählst Möglichkeiten.
+
+Gemeinsame Texte aller Apps (core/texts.json)
+---------------------------------------------
+[np.ok]  OK
+[np.del]  Löschen
+[np.display]  Deine Eingabe
+[top.back]  Zurück
+[top.speak]  Vorlesen
+[top.help]  Hilfe
+[top.sound.on]  Ton ist an. Tippe für Ton aus.
+[top.sound.off]  Ton ist aus. Tippe für Ton an.
+[top.full]  Ganzer Bildschirm
+[top.gear]  Für Lehrkräfte
+[top.gear.tip]  Für Lehrkräfte: 3 Sekunden gedrückt halten.
+[top.profile]  Du bist {name}. Tippe, um zu wechseln.
+[top.stars]  {n} Sterne gesammelt
+[prof.title]  Wer bist du?
+[prof.guest]  Gast
+[prof.help]  Tippe auf dein Tier.
+[prof.empty]  Für Lehrkräfte: Das Zahnrad oben rechts 3 Sekunden gedrückt halten, um Kinder anzulegen.
+[home.hello]  Hallo {name}! Was möchtest du üben?
+[home.hello.guest]  Hallo! Was möchtest du üben?
+[home.modes]  Übungen
+[home.level]  Stufe
+[home.go]  Los
+[home.help]  Wähle eine Übung und eine Stufe. Tippe dann auf Los.
+[home.none]  Für dich ist gerade keine Übung freigegeben. Frage deine Lehrerin oder deinen Lehrer.
+[home.partner]  zu zweit
+[home.timed]  mit Zeit
+[home.done]  kannst du schon
+[help.none]  Hier gibt es gerade keine Hilfe.
+[round.progress]  Aufgabe {i} von {n}
+[round.next]  Weiter
+[round.understood]  Verstanden
+[round.ok]  Richtig!
+[round.ok]  Genau.
+[round.ok]  Das stimmt.
+[round.again]  Schau noch einmal genau hin.
+[round.hint]  Schau dir die Hilfe an. Versuche es noch einmal.
+[round.solution]  So geht es. Schau dir den Weg an.
+[round.repeat]  Diese Aufgaben üben wir noch einmal.
+[round.example]  So geht es:
+[round.example.go]  Jetzt du
+[easier.ask]  Das ist gerade schwer. Sollen wir eine Stufe leichter üben?
+[easier.yes]  Ja, leichter
+[easier.material]  Das ist gerade schwer. Sollen wir mit Material üben?
+[easier.material.yes]  Ja, mit Material
+[easier.no]  Nein, weiter
+[result.title]  Runde geschafft
+[result.stars]  {n} von 3 Sternen
+[result.count]  {correct} von {total} Aufgaben ohne Hilfe richtig.
+[result.3]  Stark! Das kannst du sicher.
+[result.2]  Gut gemacht. Das meiste klappt schon.
+[result.1]  Du hast geübt. Mit der Hilfe klappt es.
+[result.0]  Das war schwer. Wir üben es in Ruhe noch einmal.
+[result.again]  Noch eine Runde
+[result.other]  Andere Übung
+[result.up]  Du bist hier sicher. Möchtest du Stufe {n} probieren?
+[result.up.yes]  Stufe {n} probieren
+[result.down]  Sollen wir eine Stufe leichter üben?
+[result.down.yes]  Leichter üben
+[tool.none]  Diese App hat kein eigenes Werkzeug.
+[input.done]  Fertig
+[cover.label]  Das Material ist zugedeckt.
+[cover.text]  Augen zu
+[tf.label]  Plättchenfeld. Mit den Pfeiltasten bewegen, mit der Leertaste legen oder wenden.
+[tf.live]  {total} Plättchen, {red} {c1}, {blue} {c2}.
+[tf.live1]  1 Plättchen, {red} {c1}, {blue} {c2}.
+[tf.live.x]  {x} durchgestrichen.
+[tf.rule.row]  Fülle zuerst die obere Reihe.
+[tf.rule.frame]  Fülle zuerst das erste Zehnerfeld.
+[ab.label]  Rechenrahmen. Mit den Pfeiltasten nach oben und unten eine Stange wählen, nach links und rechts Kugeln schieben.
+[ab.live]  {total} Kugeln eingestellt. Je Stange: {rows}.
+[nl.label]  Zahlenstrahl. Mit den Pfeiltasten bewegen, mit der Leertaste setzen.
+[nl.live]  Gesetzt: {marks}. Sprünge: {jumps}.
+[pv.h]  Hunderter
+[pv.z]  Zehner
+[pv.e]  Einer
+[pv.add]  {name} dazulegen
+[pv.remove]  {name} wegnehmen
+[pv.bundle]  Bündeln
+[pv.unbundle]  Wechseln
+[pv.bundle.aria]  10 {from} zu 1 {to} bündeln
+[pv.unbundle.aria]  1 {from} in 10 {to} wechseln
+[pv.table]  Stellentafel
+[pv.live]  {text}. Das ist {n}.
+[nh.floor]  Stockwerk: {a} und {b}
+[nh.empty]  leer
+[nh.up]  Stockwerk {a} und {b} nach oben
+[nh.down]  Stockwerk {a} und {b} nach unten
+[nh.live]  Zahlenhaus {n}. Stockwerke: {floors}.
+[sb.hidden]  verdeckt
+[sb.live.closed]  Box mit {n} Plättchen. Noch nicht geschüttelt.
+[sb.live]  Box mit {n} Plättchen. Links: {left}. Rechts: {right}.
+[hc.blank]  leeres Feld, Zeile {r}, Spalte {c}
+[hc.colored]  markiert
+[hc.prev]  eine Seite zurück
+[hc.next]  eine Seite weiter
+[hc.live]  Tafel von {a} bis {b}. {n} Felder markiert.
+[ol.start]  Startzahl
+[ol.size.plus]  Sprung {i} nach rechts: wie weit?
+[ol.size.minus]  Sprung {i} nach links: wie weit?
+[ol.to]  Zielzahl nach Sprung {i}
+[ol.live.empty]  Rechenstrich ohne Startzahl.
+[ol.live]  Rechenstrich: {text}.
+[gr.box.teller]  Teller
+[gr.box.tuete]  Tüten
+[gr.box.kiste]  Kisten
+[gr.item.apfel]  Äpfel
+[gr.item.ei]  Eier
+[gr.item.perle]  Perlen
+[gr.item.bonbon]  Bonbons
+[gr.box.aria]  Gruppe {i}: {n} {item}
+[gr.take]  aus Gruppe {i} eins wegnehmen
+[gr.put]  in Gruppe {i} eins dazulegen
+[gr.pool]  Vorrat
+[gr.pool.aria]  Vorrat: {n} {item}
+[gr.count]  {box}
+[gr.each]  in jeder Gruppe
+[gr.less]  eins weniger
+[gr.more]  eins mehr
+[gr.live]  {k} Gruppen: {list}. Zusammen {total}.
+[df.aria]  Punktefeld mit Malwinkel: {r} Reihen mit je {c}. Das sind {p}.
+[df.aria.split]  Punktefeld mit Malwinkel: {r} Reihen mit je {c}, zerlegt in {a} und {b}. Zusammen {p}.
+[mt.cell]  {r} mal {c}
+[mt.live]  Einmaleins-Tafel. {n} Felder gewählt.
+[pt.cell]  {r} plus {c}
+[pt.live]  1+1-Tafel. {n} Felder gewählt.
+[sc.aria]  Rechenschema
+[sc.cell.num]  Ziffer, Spalte {col}
+[sc.cell.res]  Ergebnis, Spalte {col}
+[sc.cell.carry]  Übertrag, Spalte {col}
+[sc.cell.ex]  Wechselzahl, Spalte {col}
+[sc.col.dec]  Nachkommastelle {n}
+[mo.purse]  Geldbörse
+[mo.tray]  Theke mit {n} Geldstücken
+[mo.addit]  {v} hinlegen
+[mo.takeit]  {v} wegnehmen
+[mo.swapit]  {v} tauschen
+[mo.swap]  Tauschen
+[mo.bundle]  Bündeln
+[mo.clear]  Alles zurück
+[mo.live]  {n} Geldstücke liegen auf der Theke.
+[ck.aria]  Uhr, es ist {time}
+[ck.aria.raw]  Uhr mit Zeigern
+[ck.h.minus]  Stunde zurück
+[ck.h.plus]  Stunde vor
+[ck.m.minus]  Minuten zurück
+[ck.m.plus]  Minuten vor
+[cu.aria]  Würfelgebäude aus {n} Würfeln
+[cu.add]  Bauen
+[cu.take]  Wegnehmen
+[cu.clear]  Alles weg
+[cu.turn]  Drehen
+[cu.cell]  Feld Reihe {r}, Platz {c}: {h} Würfel
+[pf.aria]  Hunderterfeld: {n} Punkte markiert, {a} rot und {b} blau.
+[pf.aria.sheet]  Hunderterfeld mit Abdeckblatt: zu sehen sind {r} Zeilen mit je {c} Punkten, zusammen {p}.
+[nt.pips]  {n} Augen
+[nt.scene.ok]  Gefalteter Würfel
+[nt.scene.no]  Gefaltete Figur: Zwei Flächen liegen übereinander
+[nt.die]  Spielwürfel: oben {u}, vorn {s}, rechts {e}
+[nt.aria]  Karoraster mit {n} Quadraten
+[nt.cell.on]  Reihe {r}, Platz {c}: Quadrat
+[nt.cell.off]  Reihe {r}, Platz {c}: leer
+[nt.full]  Mehr als {n} Quadrate gehen nicht.
+[gb.unit]  Kästchen
+[gb.peg]  Nagel Reihe {r}, Platz {c}
+[gb.aria]  Geobrett mit {n} mal {n} Nägeln, {f} Figuren
+[gb.color]  Farbe des Gummis
+[gb.color.0]  Rot
+[gb.color.1]  Blau
+[gb.color.2]  Grün
+[gb.color.3]  Lila
+[gb.undo]  Zurück
+[gb.clear]  Alles weg
+[gb.del]  Gummi weg
+[gb.pick]  Gummi wählen
+[mg.aria]  Kästchengitter {c} mal {r}, {n} Kästchen gefärbt
+[mg.cell.on]  Reihe {r}, Platz {c}: {f}
+[mg.cell.off]  Reihe {r}, Platz {c}: leer
+[mg.color]  Farbe
+[mg.color.1]  Blau
+[mg.color.2]  Orange
+[mg.color.3]  Grün
+[mg.clear]  Alles weg
+[setup.wait]  Diese App muss erst eingestellt werden. Bitte hole deine Lehrerin oder deinen Lehrer.
+[setup.open]  Für Lehrkräfte: App einstellen
+[tw.tower]  Turm {i}
+[tw.aria]  {name}: {n} Würfel
+[tw.add]  {name}: einen Würfel aufstecken
+[tw.take]  {name}: einen Würfel wegnehmen
+[rl.aria]  Lineal und Gegenstand. Am Ende des Gegenstands steht {r}.
+[rl.aria.draw]  Lineal und gezeichnete Strecke: {r}.
+[rl.notreal]  Am Bildschirm sind die Zentimeter nicht echt.
+[rl.ruler.l10]  Lineal 1 cm nach links
+[rl.ruler.l1]  Lineal 1 mm nach links
+[rl.ruler.r1]  Lineal 1 mm nach rechts
+[rl.ruler.r10]  Lineal 1 cm nach rechts
+[rl.end.l10]  Strecke 1 cm kürzer
+[rl.end.l1]  Strecke 1 mm kürzer
+[rl.end.r1]  Strecke 1 mm länger
+[rl.end.r10]  Strecke 1 cm länger
+[bl.pieces]  Gewichtsstücke
+[bl.add]  {v} auf die Waage legen
+[bl.undo]  Zurück
+[bl.clear]  Alles weg
+[bl.hold]  festgehalten
+[bl.aria.hold]  Balkenwaage, sie wird festgehalten.
+[bl.aria.eq]  Die Waage ist im Gleichgewicht.
+[bl.aria.left]  Die linke Schale ist unten.
+[bl.aria.right]  Die rechte Schale ist unten.
+[tl.aria]  Legebrett. {n} Plättchen liegen auf dem Brett.
+[tl.rot]  Drehen
+[tl.flip]  Wenden
+[tl.home]  Zurücklegen
+[tl.clear]  Alles weg
+[gp.aria]  Gitterplan
+[gp.block]  Hindernis
+[gp.fig]  Figur
+[gp.goal]  Ziel
+[ch.tally]  Strichliste: {n} Striche, {b} Fünferbündel und {r} einzelne
+[ch.less]  {c}: Säule niedriger
+[ch.more]  {c}: Säule höher
+[cn.wheel]  Glücksrad mit {n} Feldern
+[cn.sector]  Feld {i}: {c}
+[cn.jar]  Glas mit {n} Kugeln
+[cn.coin]  Münze
+[cn.faces]  Würfel mit den Seiten {f}
+[cb.clear]  Leeren
+[cb.build]  Bauplatz: {k} von {n} Teilen gewählt
+[cb.coll]  Sammlung mit {n} Möglichkeiten
+[cb.count]  Gefunden: {n}
+[cb.new]  Neu!
+[cb.dup]  Hast du schon.
+[cb.dup.order]  Hast du schon. Hier ist die Reihenfolge egal.
+[cb.table]  Tabelle
+[cb.tree]  Baum
+
+Titel im Manifest
+-----------------
+[title]  Zufallslabor
+[subtitle]  Sicher, möglich, unmöglich – Versuche, Glücksräder und faire Spiele
+[modus sicher]  Sicher – möglich – unmöglich
+[modus wahrscheinlicher]  Was ist wahrscheinlicher?
+[modus bauen]  Glücksrad bauen
+[modus vermuten]  Vermuten – Versuch – Vergleich
+[modus labor]  Frei experimentieren
+[modus rennen]  Augensummen-Rennen
+[modus fair]  Ist das Spiel fair?
+[modus forscher]  Zufalls-Fuchs
+[stufe 1]  Sicher, möglich, unmöglich
+[stufe 2]  Wahrscheinlicher, Glücksrad, Versuche
+[stufe 3]  Faire Spiele und Augensummen

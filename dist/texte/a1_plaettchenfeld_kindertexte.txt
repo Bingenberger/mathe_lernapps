@@ -1,0 +1,414 @@
+Kindertexte der App a1_plaettchenfeld – bitte gegenlesen (Rechtschreibung, kurze Sätze, Du-Form, Fachwörter wie in den Heften).
+Platzhalter in {Klammern} werden von der App ersetzt.
+
+App-Texte (apps/a1_plaettchenfeld/texts.json)
+---------------------------------------------
+[tb.color1]  {C1}
+[tb.color2]  {C2}
+[tb.cross]  Streichen
+[tb.flip]  Alle wenden
+[tb.clear]  Leeren
+[tb.number]  Zahl zeigen
+[tb.term]  Aufgabe zeigen
+[tb.cover]  Tuch
+[tb.flash]  Blitz
+[tb.field]  Feld
+[field.5]  Fünferfeld
+[field.10]  Zehnerfeld
+[field.20]  Zwanzigerfeld
+[field.d10]  Zwei Zehnerfelder
+[free.grip]  Geht es auch mit einem Griff? Ziehe mit dem Finger über die Felder.
+[lege.p]  Lege {n}.
+[lege.h1.small]  Zähle die Felder mit. Lege {n} Plättchen.
+[lege.h1.five]  Denke an die Fünf: {n} sind 5 und {b}.
+[lege.h1.ten]  Denke an die Zehn: {n} sind 10 und {b}.
+[lege.h2.small]  So sehen {n} Plättchen aus.
+[lege.h2]  {a} und {b} sind {n}.
+[lege.ok.small]  Richtig. Das sind {n}.
+[lege.ok]  Richtig. Mit {a} und {b} geht es auf einen Blick.
+[lege.ok.unstruct]  Richtig, das sind {n}. Lege beim nächsten Mal ohne Lücken. Dann sieht man die Zahl sofort.
+[lege.ok.count]  Richtig, das sind {n}. Geht es auch mit einem Griff?
+[wv.p]  Wie viele Plättchen sind es?
+[wv.h1.small]  Schau genau: Wie viele Felder sind voll?
+[wv.h1.five]  Schau auf die Fünf. Es sind 5 und noch ein paar.
+[wv.h1.ten]  Schau auf die Zehn. Es sind 10 und noch ein paar.
+[wv.h1.sort]  Ich ordne die Plättchen. Schau jetzt auf die Fünf und die Zehn.
+[wv.h2.small]  Es sind {n} Plättchen.
+[wv.h2]  {a} und {b} sind {n}.
+[wv.ok.small]  Richtig. Das sind {n}.
+[wv.ok]  Richtig. {a} und {b} sind {n}.
+[wv.pattern]  Ich sehe ___ und ___. Das sind ___.
+[blitz.p]  Blitzblick: Wie viele Plättchen siehst du?
+[blitz.start]  Zeig mir das Feld
+[blitz.h1]  Ich zeige es dir noch einmal etwas länger. Schau auf die Fünf.
+[blitz.how]  Wie hast du es gesehen?
+[blitz.how.glance]  auf einen Blick
+[blitz.how.parts]  {a} und {b}
+[blitz.how.other]  anders
+[blitz.how.counted]  gezählt
+[blitz.how.thanks]  Danke. Mit der Fünf und der Zehn siehst du schneller.
+[zer.p.plus]  Schreibe die Plusaufgabe zum Feld.
+[zer.p.tausch]  Schreibe beide Tauschaufgaben zum Feld.
+[zer.pattern]  Ich sehe ___ {c1pl} und ___ {c2pl} Plättchen. Zusammen sind es ___.
+[zer.h1.plus]  Zähle erst die {c1pl}n, dann die {c2pl}n Plättchen.
+[zer.h1.tausch]  Bei der Tauschaufgabe tauschen die beiden Zahlen die Plätze.
+[zer.h2.plus]  {r} {c1pl} und {b} {c2pl}. {r} + {b} = {n}.
+[zer.h2.tausch]  {r} + {b} = {n}. Die Tauschaufgabe ist {b} + {r} = {n}.
+[zer.ok.plus]  Richtig. {r} + {b} = {n}.
+[zer.ok.tausch]  Richtig. {r} + {b} und {b} + {r} haben das gleiche Ergebnis.
+[fr.p1]  Wie viele fehlen bis {T}? Lege sie dazu. Tippe dann die Zahl.
+[fr.p2]  Wie viele fehlen bis {T}?
+[fr.p3]  Augen zu: Im Feld liegen {n} Plättchen. Wie viele fehlen bis {T}?
+[fr.pattern]  Bis {T} fehlen ___.
+[fr.h1]  Schau auf die leeren Felder. {n} und wie viele sind {T}?
+[fr.h2]  {n} und {m} sind {T}.
+[fr.ok]  Richtig. {n} und {m} sind {T}.
+[pm.p.plus.F]  Lege {b} dazu. Wie viele sind es zusammen?
+[pm.p.minus.F]  Streiche {b} durch. Wie viele bleiben übrig?
+[pm.p]  Rechne die Aufgabe. Das Feld hilft dir.
+[pm.h1.plus]  Im Feld liegen {a}. Lege {b} dazu und schau auf die Fünf und die Zehn.
+[pm.h1.plus.x]  Erst bis 10: {a} + {d} = 10. Dann noch {rest} dazu.
+[pm.h1.minus]  Im Feld liegen {a}. Streiche {b} von hinten durch.
+[pm.h1.minus.x]  Erst bis 10: {a} − {d} = 10. Dann noch {rest} weg.
+[pm.h2.plus]  {a} + {b} = {s}.
+[pm.h2.plus.x]  {a} + {d} = 10. 10 + {rest} = {s}.
+[pm.h2.minus]  {a} − {b} = {s}.
+[pm.h2.minus.x]  {a} − {d} = 10. 10 − {rest} = {s}.
+[pm.ok.plus]  Richtig. {a} + {b} = {s}.
+[pm.ok.plus.x]  Richtig. Du hast die 10 voll gemacht: {a} + {d} + {rest} = {s}.
+[pm.ok.minus]  Richtig. {a} − {b} = {s}.
+[pm.ok.minus.x]  Richtig. Erst bis 10, dann weiter: {a} − {d} − {rest} = {s}.
+[dp.p]  Lege unten genauso viele. Wie viele sind es zusammen?
+[dp.h1]  Unten liegen genauso viele wie oben: {n} und {n}.
+[dp.h2]  {n} + {n} = {s}.
+[dp.ok]  Richtig. Das Doppelte von {n} ist {s}.
+[pa.p]  Passt die Aufgabe zum Feld?
+[pa.yes]  Stimmt
+[pa.no]  Stimmt nicht
+[pa.fix]  Verbessere die Aufgabe:
+[pa.h1]  Zähle die {c1pl}n und die {c2pl}n Plättchen. Vergleiche mit der Aufgabe.
+[pa.h2.fit]  {r} {c1pl} und {b} {c2pl}: {x} + {y} = {z} passt.
+[pa.h2.tausch]  {r} + {b} = {n}. Die Tauschaufgabe {b} + {r} = {n} passt auch.
+[pa.h2.not]  {r} {c1pl} und {b} {c2pl}: Es passt {r} + {b} = {n}.
+[pa.ok.fit]  Richtig. {x} + {y} = {z} passt zum Feld.
+[pa.ok.tausch]  Richtig. Die Tauschaufgabe passt auch.
+[pa.ok.not]  Richtig. Zum Feld passt {r} + {b} = {n}.
+[fo.alle.p]  Lege {n} mit genau zwei Farben: erst {c1pl}, dann {c2pl} Plättchen. Finde alle Arten. Wie viele sind es?
+[fo.alle.found]  Gefunden:
+[fo.alle.h1]  Gehe der Reihe nach vor: 1 und {n1}, 2 und {n2}, 3 und …
+[fo.alle.h2]  Die erste Zahl kann 1, 2, 3 … bis {n1} sein. Das sind {n1} Arten.
+[fo.alle.ok]  Richtig. Es sind {n1} Arten: von 1 + {n1} bis {n1} + 1.
+[fo.warum.p]  Für {n} gibt es {n1} Arten mit zwei Farben. Warum? Wähle die Begründung.
+[fo.warum.a]  Die erste Zahl kann 1, 2, 3 … bis {n1} sein. Die zweite Zahl ist immer der Rest.
+[fo.warum.gerade]  Weil {n} eine gerade Zahl ist.
+[fo.warum.ungerade]  Weil {n} eine ungerade Zahl ist.
+[fo.warum.feld]  Weil das Feld {size} Plätze hat.
+[fo.warum.h1]  Lege es nach: erst 1 {c1s}, dann 2, dann 3 … Was ändert sich?
+[fo.warum.h2]  Die erste Zahl kann jede Zahl von 1 bis {n1} sein. Darum sind es {n1} Arten.
+[fo.warum.ok]  Richtig. Das stimmt, weil die erste Zahl von 1 bis {n1} gehen kann.
+[fo.gleich.p]  Bei welchen Zahlen liegen in beiden Reihen gleich viele Plättchen? Tippe alle an.
+[fo.gleich.h1]  Probiere es am Feld: Lege eine Zahl in zwei Reihen. Bleibt ein Plättchen übrig?
+[fo.gleich.h2]  Es geht mit {list}. Das sind die geraden Zahlen. Man kann sie halbieren.
+[fo.gleich.ok]  Richtig. Es sind die geraden Zahlen: {list}.
+[fo.geht.p]  Kannst du {n} so legen, dass in beiden Reihen gleich viele liegen?
+[fo.geht.ja]  Ja, {k} und {k}.
+[fo.geht.nein]  Nein, ein Plättchen bleibt übrig.
+[fo.geht.falsch]  Ja, {k1} und {k2}.
+[fo.geht.h1]  Lege {n} in zwei Reihen. Bleibt ein Plättchen übrig?
+[fo.geht.h2.ja]  {n} sind {k} und {k}. Es geht.
+[fo.geht.h2.nein]  {n} sind {k} und {k} und 1. Ein Plättchen bleibt übrig.
+[fo.geht.ok.ja]  Richtig. {n} ist gerade: {k} und {k}.
+[fo.geht.ok.nein]  Richtig. {n} ist ungerade. Ein Plättchen bleibt übrig.
+[fo.anders.p]  Im Bild liegen {r} {c1pl} und {b} {c2pl} Plättchen. Lege {n} anders: wieder mit zwei Farben, aber anders aufgeteilt.
+[fo.anders.h1]  Es müssen wieder {n} Plättchen sein. Nimm mehr oder weniger {c1pl} als im Bild.
+[fo.anders.h2]  Zum Beispiel {r2} und {b2}. Das sind auch {n}.
+[fo.anders.ok]  Richtig. {r2} und {b2} sind auch {n}.
+[mem.alone]  Allein
+[mem.two]  Zu zweit
+[mem.turn]  Kind {p} ist dran.
+[mem.pairs]  Paare
+[mem.pair]  Paar
+[mem.find]  Finde zwei Karten, die zusammenpassen: ein Feld und seine Zahl.
+[mem.done]  Alle Paare sind gefunden.
+[mem.again]  Noch einmal
+[mem.card]  Karte {i}, verdeckt
+[mem.player]  Kind {p}
+[du.ready]  Schaut beide auf das Feld. Wer zuerst die richtige Zahl antippt, bekommt den Stern.
+[du.go]  Los
+[du.next]  Weiter
+[du.star]  Stern für dich
+[du.none]  Diesmal kein Stern. Es waren {n}.
+[du.was]  Es waren {n}.
+[du.done]  Das Duell ist vorbei. Ihr habt beide geübt.
+[du.again]  Noch einmal
+[du.stars]  {n} Sterne
+[res.lege.3]  Stark! Du legst Zahlen auf einen Blick.
+[res.wieviele.3]  Stark! Du siehst die Anzahl, ohne zu zählen.
+[res.blitz.3]  Stark! Du siehst die Zahl im Blitz.
+[res.zerlegen.3]  Stark! Du siehst die Plusaufgabe im Feld.
+[res.freunde.3]  Stark! Du kennst die Zehnerfreunde.
+[res.plusminus.3]  Stark! Du rechnest sicher am Feld.
+[res.doppel.3]  Stark! Du kannst sicher verdoppeln.
+[res.passt.3]  Stark! Du prüfst genau, ob Feld und Aufgabe passen.
+[res.forscher.3]  Stark geforscht! Du findest alle Möglichkeiten und kannst sie begründen.
+
+Gemeinsame Texte aller Apps (core/texts.json)
+---------------------------------------------
+[np.ok]  OK
+[np.del]  Löschen
+[np.display]  Deine Eingabe
+[top.back]  Zurück
+[top.speak]  Vorlesen
+[top.help]  Hilfe
+[top.sound.on]  Ton ist an. Tippe für Ton aus.
+[top.sound.off]  Ton ist aus. Tippe für Ton an.
+[top.full]  Ganzer Bildschirm
+[top.gear]  Für Lehrkräfte
+[top.gear.tip]  Für Lehrkräfte: 3 Sekunden gedrückt halten.
+[top.profile]  Du bist {name}. Tippe, um zu wechseln.
+[top.stars]  {n} Sterne gesammelt
+[prof.title]  Wer bist du?
+[prof.guest]  Gast
+[prof.help]  Tippe auf dein Tier.
+[prof.empty]  Für Lehrkräfte: Das Zahnrad oben rechts 3 Sekunden gedrückt halten, um Kinder anzulegen.
+[home.hello]  Hallo {name}! Was möchtest du üben?
+[home.hello.guest]  Hallo! Was möchtest du üben?
+[home.modes]  Übungen
+[home.level]  Stufe
+[home.go]  Los
+[home.help]  Wähle eine Übung und eine Stufe. Tippe dann auf Los.
+[home.none]  Für dich ist gerade keine Übung freigegeben. Frage deine Lehrerin oder deinen Lehrer.
+[home.partner]  zu zweit
+[home.timed]  mit Zeit
+[home.done]  kannst du schon
+[help.none]  Hier gibt es gerade keine Hilfe.
+[round.progress]  Aufgabe {i} von {n}
+[round.next]  Weiter
+[round.understood]  Verstanden
+[round.ok]  Richtig!
+[round.ok]  Genau.
+[round.ok]  Das stimmt.
+[round.again]  Schau noch einmal genau hin.
+[round.hint]  Schau dir die Hilfe an. Versuche es noch einmal.
+[round.solution]  So geht es. Schau dir den Weg an.
+[round.repeat]  Diese Aufgaben üben wir noch einmal.
+[round.example]  So geht es:
+[round.example.go]  Jetzt du
+[easier.ask]  Das ist gerade schwer. Sollen wir eine Stufe leichter üben?
+[easier.yes]  Ja, leichter
+[easier.material]  Das ist gerade schwer. Sollen wir mit Material üben?
+[easier.material.yes]  Ja, mit Material
+[easier.no]  Nein, weiter
+[result.title]  Runde geschafft
+[result.stars]  {n} von 3 Sternen
+[result.count]  {correct} von {total} Aufgaben ohne Hilfe richtig.
+[result.3]  Stark! Das kannst du sicher.
+[result.2]  Gut gemacht. Das meiste klappt schon.
+[result.1]  Du hast geübt. Mit der Hilfe klappt es.
+[result.0]  Das war schwer. Wir üben es in Ruhe noch einmal.
+[result.again]  Noch eine Runde
+[result.other]  Andere Übung
+[result.up]  Du bist hier sicher. Möchtest du Stufe {n} probieren?
+[result.up.yes]  Stufe {n} probieren
+[result.down]  Sollen wir eine Stufe leichter üben?
+[result.down.yes]  Leichter üben
+[tool.none]  Diese App hat kein eigenes Werkzeug.
+[input.done]  Fertig
+[cover.label]  Das Material ist zugedeckt.
+[cover.text]  Augen zu
+[tf.label]  Plättchenfeld. Mit den Pfeiltasten bewegen, mit der Leertaste legen oder wenden.
+[tf.live]  {total} Plättchen, {red} {c1}, {blue} {c2}.
+[tf.live1]  1 Plättchen, {red} {c1}, {blue} {c2}.
+[tf.live.x]  {x} durchgestrichen.
+[tf.rule.row]  Fülle zuerst die obere Reihe.
+[tf.rule.frame]  Fülle zuerst das erste Zehnerfeld.
+[ab.label]  Rechenrahmen. Mit den Pfeiltasten nach oben und unten eine Stange wählen, nach links und rechts Kugeln schieben.
+[ab.live]  {total} Kugeln eingestellt. Je Stange: {rows}.
+[nl.label]  Zahlenstrahl. Mit den Pfeiltasten bewegen, mit der Leertaste setzen.
+[nl.live]  Gesetzt: {marks}. Sprünge: {jumps}.
+[pv.h]  Hunderter
+[pv.z]  Zehner
+[pv.e]  Einer
+[pv.add]  {name} dazulegen
+[pv.remove]  {name} wegnehmen
+[pv.bundle]  Bündeln
+[pv.unbundle]  Wechseln
+[pv.bundle.aria]  10 {from} zu 1 {to} bündeln
+[pv.unbundle.aria]  1 {from} in 10 {to} wechseln
+[pv.table]  Stellentafel
+[pv.live]  {text}. Das ist {n}.
+[nh.floor]  Stockwerk: {a} und {b}
+[nh.empty]  leer
+[nh.up]  Stockwerk {a} und {b} nach oben
+[nh.down]  Stockwerk {a} und {b} nach unten
+[nh.live]  Zahlenhaus {n}. Stockwerke: {floors}.
+[sb.hidden]  verdeckt
+[sb.live.closed]  Box mit {n} Plättchen. Noch nicht geschüttelt.
+[sb.live]  Box mit {n} Plättchen. Links: {left}. Rechts: {right}.
+[hc.blank]  leeres Feld, Zeile {r}, Spalte {c}
+[hc.colored]  markiert
+[hc.prev]  eine Seite zurück
+[hc.next]  eine Seite weiter
+[hc.live]  Tafel von {a} bis {b}. {n} Felder markiert.
+[ol.start]  Startzahl
+[ol.size.plus]  Sprung {i} nach rechts: wie weit?
+[ol.size.minus]  Sprung {i} nach links: wie weit?
+[ol.to]  Zielzahl nach Sprung {i}
+[ol.live.empty]  Rechenstrich ohne Startzahl.
+[ol.live]  Rechenstrich: {text}.
+[gr.box.teller]  Teller
+[gr.box.tuete]  Tüten
+[gr.box.kiste]  Kisten
+[gr.item.apfel]  Äpfel
+[gr.item.ei]  Eier
+[gr.item.perle]  Perlen
+[gr.item.bonbon]  Bonbons
+[gr.box.aria]  Gruppe {i}: {n} {item}
+[gr.take]  aus Gruppe {i} eins wegnehmen
+[gr.put]  in Gruppe {i} eins dazulegen
+[gr.pool]  Vorrat
+[gr.pool.aria]  Vorrat: {n} {item}
+[gr.count]  {box}
+[gr.each]  in jeder Gruppe
+[gr.less]  eins weniger
+[gr.more]  eins mehr
+[gr.live]  {k} Gruppen: {list}. Zusammen {total}.
+[df.aria]  Punktefeld mit Malwinkel: {r} Reihen mit je {c}. Das sind {p}.
+[df.aria.split]  Punktefeld mit Malwinkel: {r} Reihen mit je {c}, zerlegt in {a} und {b}. Zusammen {p}.
+[mt.cell]  {r} mal {c}
+[mt.live]  Einmaleins-Tafel. {n} Felder gewählt.
+[pt.cell]  {r} plus {c}
+[pt.live]  1+1-Tafel. {n} Felder gewählt.
+[sc.aria]  Rechenschema
+[sc.cell.num]  Ziffer, Spalte {col}
+[sc.cell.res]  Ergebnis, Spalte {col}
+[sc.cell.carry]  Übertrag, Spalte {col}
+[sc.cell.ex]  Wechselzahl, Spalte {col}
+[sc.col.dec]  Nachkommastelle {n}
+[mo.purse]  Geldbörse
+[mo.tray]  Theke mit {n} Geldstücken
+[mo.addit]  {v} hinlegen
+[mo.takeit]  {v} wegnehmen
+[mo.swapit]  {v} tauschen
+[mo.swap]  Tauschen
+[mo.bundle]  Bündeln
+[mo.clear]  Alles zurück
+[mo.live]  {n} Geldstücke liegen auf der Theke.
+[ck.aria]  Uhr, es ist {time}
+[ck.aria.raw]  Uhr mit Zeigern
+[ck.h.minus]  Stunde zurück
+[ck.h.plus]  Stunde vor
+[ck.m.minus]  Minuten zurück
+[ck.m.plus]  Minuten vor
+[cu.aria]  Würfelgebäude aus {n} Würfeln
+[cu.add]  Bauen
+[cu.take]  Wegnehmen
+[cu.clear]  Alles weg
+[cu.turn]  Drehen
+[cu.cell]  Feld Reihe {r}, Platz {c}: {h} Würfel
+[pf.aria]  Hunderterfeld: {n} Punkte markiert, {a} rot und {b} blau.
+[pf.aria.sheet]  Hunderterfeld mit Abdeckblatt: zu sehen sind {r} Zeilen mit je {c} Punkten, zusammen {p}.
+[nt.pips]  {n} Augen
+[nt.scene.ok]  Gefalteter Würfel
+[nt.scene.no]  Gefaltete Figur: Zwei Flächen liegen übereinander
+[nt.die]  Spielwürfel: oben {u}, vorn {s}, rechts {e}
+[nt.aria]  Karoraster mit {n} Quadraten
+[nt.cell.on]  Reihe {r}, Platz {c}: Quadrat
+[nt.cell.off]  Reihe {r}, Platz {c}: leer
+[nt.full]  Mehr als {n} Quadrate gehen nicht.
+[gb.unit]  Kästchen
+[gb.peg]  Nagel Reihe {r}, Platz {c}
+[gb.aria]  Geobrett mit {n} mal {n} Nägeln, {f} Figuren
+[gb.color]  Farbe des Gummis
+[gb.color.0]  Rot
+[gb.color.1]  Blau
+[gb.color.2]  Grün
+[gb.color.3]  Lila
+[gb.undo]  Zurück
+[gb.clear]  Alles weg
+[gb.del]  Gummi weg
+[gb.pick]  Gummi wählen
+[mg.aria]  Kästchengitter {c} mal {r}, {n} Kästchen gefärbt
+[mg.cell.on]  Reihe {r}, Platz {c}: {f}
+[mg.cell.off]  Reihe {r}, Platz {c}: leer
+[mg.color]  Farbe
+[mg.color.1]  Blau
+[mg.color.2]  Orange
+[mg.color.3]  Grün
+[mg.clear]  Alles weg
+[setup.wait]  Diese App muss erst eingestellt werden. Bitte hole deine Lehrerin oder deinen Lehrer.
+[setup.open]  Für Lehrkräfte: App einstellen
+[tw.tower]  Turm {i}
+[tw.aria]  {name}: {n} Würfel
+[tw.add]  {name}: einen Würfel aufstecken
+[tw.take]  {name}: einen Würfel wegnehmen
+[rl.aria]  Lineal und Gegenstand. Am Ende des Gegenstands steht {r}.
+[rl.aria.draw]  Lineal und gezeichnete Strecke: {r}.
+[rl.notreal]  Am Bildschirm sind die Zentimeter nicht echt.
+[rl.ruler.l10]  Lineal 1 cm nach links
+[rl.ruler.l1]  Lineal 1 mm nach links
+[rl.ruler.r1]  Lineal 1 mm nach rechts
+[rl.ruler.r10]  Lineal 1 cm nach rechts
+[rl.end.l10]  Strecke 1 cm kürzer
+[rl.end.l1]  Strecke 1 mm kürzer
+[rl.end.r1]  Strecke 1 mm länger
+[rl.end.r10]  Strecke 1 cm länger
+[bl.pieces]  Gewichtsstücke
+[bl.add]  {v} auf die Waage legen
+[bl.undo]  Zurück
+[bl.clear]  Alles weg
+[bl.hold]  festgehalten
+[bl.aria.hold]  Balkenwaage, sie wird festgehalten.
+[bl.aria.eq]  Die Waage ist im Gleichgewicht.
+[bl.aria.left]  Die linke Schale ist unten.
+[bl.aria.right]  Die rechte Schale ist unten.
+[tl.aria]  Legebrett. {n} Plättchen liegen auf dem Brett.
+[tl.rot]  Drehen
+[tl.flip]  Wenden
+[tl.home]  Zurücklegen
+[tl.clear]  Alles weg
+[gp.aria]  Gitterplan
+[gp.block]  Hindernis
+[gp.fig]  Figur
+[gp.goal]  Ziel
+[ch.tally]  Strichliste: {n} Striche, {b} Fünferbündel und {r} einzelne
+[ch.less]  {c}: Säule niedriger
+[ch.more]  {c}: Säule höher
+[cn.wheel]  Glücksrad mit {n} Feldern
+[cn.sector]  Feld {i}: {c}
+[cn.jar]  Glas mit {n} Kugeln
+[cn.coin]  Münze
+[cn.faces]  Würfel mit den Seiten {f}
+[cb.clear]  Leeren
+[cb.build]  Bauplatz: {k} von {n} Teilen gewählt
+[cb.coll]  Sammlung mit {n} Möglichkeiten
+[cb.count]  Gefunden: {n}
+[cb.new]  Neu!
+[cb.dup]  Hast du schon.
+[cb.dup.order]  Hast du schon. Hier ist die Reihenfolge egal.
+[cb.table]  Tabelle
+[cb.tree]  Baum
+
+Titel im Manifest
+-----------------
+[title]  Plättchenfeld
+[subtitle]  Zahlen bis 20 legen und sehen
+[modus frei]  Freies Legen
+[modus lege]  Lege die Zahl
+[modus wieviele]  Wie viele?
+[modus blitz]  Blitzblick
+[modus zerlegen]  Zerlegen sehen
+[modus freunde]  Zehnerfreunde
+[modus plusminus]  Plus und Minus legen
+[modus doppel]  Verdoppeln
+[modus passt]  Passt das?
+[modus memory]  Memory
+[modus duell]  Zahl-Duell
+[modus forscher]  Lege anders
+[stufe 1]  Fünferfeld bis 5
+[stufe 2]  Zehnerfeld bis 10
+[stufe 3]  Zehnerfeld, beliebige Lage
+[stufe 4]  Zwanzigerfeld bis 20
+[stufe 5]  Zwanzigerfeld, beliebige Lage
+[stufe 6]  Plus und Minus ohne Zehnerübergang
+[stufe 7]  Plus und Minus mit Zehnerübergang

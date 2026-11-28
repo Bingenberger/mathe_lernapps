@@ -1,0 +1,357 @@
+Kindertexte der App b1_zehneruebergang – bitte gegenlesen (Rechtschreibung, kurze Sätze, Du-Form, Fachwörter wie in den Heften).
+Platzhalter in {Klammern} werden von der App ersetzt.
+
+App-Texte (apps/b1_zehneruebergang/texts.json)
+----------------------------------------------
+[mat.feld]  Zwanzigerfeld
+[mat.rahmen]  Rechenrahmen
+[mat.reihe]  Zahlenreihe
+[mat.pick]  Material wählen
+[sheet.slot]  Zahl eintragen
+[sheet.op]  Rechenzeichen wechseln: jetzt {op}
+[sheet.plus]  plus
+[sheet.minus]  minus
+[sheet.halt]  Halt bei
+[ze.p.plus]  Rechne {a} + {b} am Material. Mache erst die {t} voll.
+[ze.p.minus]  Rechne {a} − {b} am Material. Gehe erst zurück zur {t}.
+[ze.say.start.plus]  Es liegen {a}. Lege {b} dazu.
+[ze.say.start.minus]  Es liegen {a}. Nimm {b} weg.
+[ze.say.ten.plus]  Jetzt sind es {t}. Der Zehner ist voll. Noch {y} dazu.
+[ze.say.ten.minus]  Jetzt sind es {t}. Noch {y} weg.
+[ze.say.done]  Geschafft: {r}.
+[ze.h1.plus]  Bis zur {t} fehlen {x}. Lege erst {x} dazu.
+[ze.h1.minus]  Bis zur {t} sind es {x}. Nimm erst {x} weg.
+[ze.h2.plus]  Erst {a} + {x} = {t}. Dann {t} + {y} = {r}.
+[ze.h2.minus]  Erst {a} − {x} = {t}. Dann {t} − {y} = {r}.
+[ze.ok.plus]  Richtig. {a} + {x} = {t} und {t} + {y} = {r}. Also {a} + {b} = {r}.
+[ze.ok.minus]  Richtig. {a} − {x} = {t} und {t} − {y} = {r}. Also {a} − {b} = {r}.
+[zl.p.zehn]  Wie viele fehlen bis zur 10?
+[zl.p.plus]  Zerlege die {b}: erst bis zur {t}, dann der Rest.
+[zl.p.minus]  Zerlege die {b}: erst zurück zur {t}, dann der Rest.
+[zl.h1.zehn]  Schau auf das Zehnerfeld: {a} liegen. Wie viele Felder sind leer?
+[zl.h2.zehn]  {a} + {x} = 10. {a} und {x} sind Zehnerfreunde.
+[zl.ok.zehn]  Richtig. {a} und {x} sind Zehnerfreunde.
+[zl.h1.plus]  Wie viele fehlen von {a} bis zur {t}? Das ist der erste Teil.
+[zl.h1.minus]  Wie viele sind es von {a} zurück zur {t}? Das ist der erste Teil.
+[zl.h2]  {b} = {x} + {y}. Erst {x} bis zur {t}, dann noch {y}.
+[zl.ok]  Richtig. {b} = {x} + {y}: erst {x} bis zur {t}, dann noch {y}.
+[st.p]  Rechne in Schritten.
+[st.p.kopf]  Rechne im Kopf in Schritten.
+[st.h1.plus]  Erst bis zur {t}: {a} + {x} = {t}. Dann der Rest.
+[st.h1.minus]  Erst zurück zur {t}: {a} − {x} = {t}. Dann der Rest.
+[st.ok.plus]  Richtig. {a} + {x} = {t}, {t} + {y} = {r}.
+[st.ok.minus]  Richtig. {a} − {x} = {t}, {t} − {y} = {r}.
+[az.p]  Das Material ist verdeckt. Wo machst du Halt? Was kommt heraus?
+[az.h1]  Schau kurz hin. Merke dir: Wie viele sind es bis zur {t}?
+[wi.p.plus]  Rechne {a} + {b} auf deinem Weg. Schreibe deine Schritte auf.
+[wi.p.minus]  Rechne {a} − {b} auf deinem Weg. Schreibe deine Schritte auf.
+[wi.h1]  Du kannst erst bis zur {t} rechnen. Du kannst auch verdoppeln oder eine leichte Aufgabe daneben nutzen.
+[wi.ok.zehn]  Richtig. Du rechnest über die {t}: {weg}.
+[wi.ok.doppel]  Richtig. Du verdoppelst: {weg}.
+[wi.ok.direkt]  Richtig. Du weißt es auswendig: {weg}.
+[wi.ok.anders]  Richtig. Dein Weg stimmt: {weg}.
+[ke.p]  Rechne die Kette. Was fällt dir auf?
+[ke.h1]  Rechne die erste Aufgabe in Schritten. Die nächste Aufgabe ist nur 1 anders.
+[ke.h2]  {list}
+[ke.ok.plus]  Richtig. Die zweite Zahl wird immer 1 größer. Das Ergebnis wird auch 1 größer.
+[ke.ok.minus]  Richtig. Du nimmst immer 1 mehr weg. Das Ergebnis wird 1 kleiner.
+[br.p.zehn]  Die Eule will über den Fluss. {a} + _ = 10. Welcher Stein passt?
+[br.p.plus]  Die Eule rechnet {a} + {b}. Welcher Stein führt zuerst zur {t}?
+[br.p.minus]  Die Eule rechnet {a} − {b}. Welcher Stein führt zuerst zurück zur {t}?
+[br.stone]  Stein {n}
+[br.h1.plus]  Von {a} bis zur {t}: Wie viele fehlen?
+[br.h1.minus]  Von {a} zurück zur {t}: Wie viele sind das?
+[br.h2.plus]  {a} + {x} = {t}. Der Stein {x} passt.
+[br.h2.minus]  {a} − {x} = {t}. Der Stein {x} passt.
+[br.ok.plus]  Richtig. {a} + {x} = {t}. Die Eule ist drüben.
+[br.ok.minus]  Richtig. {a} − {x} = {t}. Die Eule ist drüben.
+[fo.wege.p]  Welche Wege passen zu {a} + {b}? Tippe alle an.
+[fo.wege.h1]  Rechne jeden Weg nach. Kommt am Ende {r} heraus? Passen die Zahlen zu {a} + {b}?
+[fo.wege.h2]  Es passen: {list}.
+[fo.wege.ok]  Richtig. Alle diese Wege führen zu {r}: {list}.
+[fo.geschickt.p]  {a} + {b}: Welcher Weg ist hier am geschicktesten? Wähle die Begründung.
+[fo.geschickt.a.neun]  Erst bis 10, denn von {a} fehlt nur {x} bis zur 10.
+[fo.geschickt.a.doppel]  Verdoppeln, denn {a} und {b} liegen direkt nebeneinander: {d} + {d} und dann {e}.
+[fo.geschickt.b]  Alle {b} einzeln weiterzählen, denn Zählen ist immer am schnellsten.
+[fo.geschickt.c]  Erst {a} + {a} + {a} rechnen, denn dreimal ist mehr.
+[fo.geschickt.h1]  Schau auf die Zahlen: Ist eine nah an der 10? Sind beide fast gleich?
+[fo.geschickt.h2.neun]  Von {a} fehlt nur {x} bis zur 10. Dann bleibt {y}: 10 + {y} = {r}.
+[fo.geschickt.h2.doppel]  {d} + {d} = {dd}, dann {e}: {r}.
+[fo.geschickt.ok.neun]  Richtig. Von {a} ist es nur {x} bis zur 10. Das geht hier am schnellsten.
+[fo.geschickt.ok.doppel]  Richtig. Fast gleiche Zahlen kannst du geschickt verdoppeln.
+[fo.ueber.p]  Bei welchen Aufgaben gehst du über die 10? Tippe alle an.
+[fo.ueber.h1]  Prüfe: Ist das Ergebnis größer als 10?
+[fo.ueber.h2]  Über die 10 gehen: {list}.
+[fo.ueber.ok]  Richtig. Bei {list} ist das Ergebnis größer als 10.
+[fo.doppel.p]  {a} + {b} mit Verdoppeln: {a} + {a} = {dd}. Wie viele kommen noch dazu?
+[fo.doppel.h1]  {b} ist mehr als {a}. Wie viel mehr?
+[fo.doppel.h2]  {b} = {a} + {s}. Also {dd} + {s} = {r}.
+[fo.doppel.ok]  Richtig. {a} + {a} = {dd} und noch {s}: {r}.
+[fo.gleich.p]  {a} + {b} = 10 + _
+[fo.gleich.h1]  Gib {x} von der {b} an die {a} ab. Dann wird aus {a} die 10.
+[fo.gleich.h2]  {a} + {x} = 10. Von {b} bleiben {s}. Also {a} + {b} = 10 + {s}.
+[fo.gleich.ok]  Richtig. {a} + {b} = 10 + {s}. Eine Zahl wird größer, die andere kleiner.
+[res.zeig.3]  Stark! Du rechnest am Material sicher über den Zehner.
+[res.zerlege.3]  Stark! Du zerlegst passend zum Zehner.
+[res.schritt.3]  Stark! Du rechnest sicher in Schritten.
+[res.augenzu.3]  Stark! Du siehst den Weg über den Zehner schon im Kopf.
+[res.wie.3]  Stark! Du findest gute Rechenwege.
+[res.kette.3]  Stark! Du nutzt eine Aufgabe für die nächste.
+[res.bruecke.3]  Stark! Die Eule kommt jedes Mal über den Fluss.
+[res.forscher.3]  Stark geforscht! Du vergleichst Rechenwege und begründest.
+
+Gemeinsame Texte aller Apps (core/texts.json)
+---------------------------------------------
+[np.ok]  OK
+[np.del]  Löschen
+[np.display]  Deine Eingabe
+[top.back]  Zurück
+[top.speak]  Vorlesen
+[top.help]  Hilfe
+[top.sound.on]  Ton ist an. Tippe für Ton aus.
+[top.sound.off]  Ton ist aus. Tippe für Ton an.
+[top.full]  Ganzer Bildschirm
+[top.gear]  Für Lehrkräfte
+[top.gear.tip]  Für Lehrkräfte: 3 Sekunden gedrückt halten.
+[top.profile]  Du bist {name}. Tippe, um zu wechseln.
+[top.stars]  {n} Sterne gesammelt
+[prof.title]  Wer bist du?
+[prof.guest]  Gast
+[prof.help]  Tippe auf dein Tier.
+[prof.empty]  Für Lehrkräfte: Das Zahnrad oben rechts 3 Sekunden gedrückt halten, um Kinder anzulegen.
+[home.hello]  Hallo {name}! Was möchtest du üben?
+[home.hello.guest]  Hallo! Was möchtest du üben?
+[home.modes]  Übungen
+[home.level]  Stufe
+[home.go]  Los
+[home.help]  Wähle eine Übung und eine Stufe. Tippe dann auf Los.
+[home.none]  Für dich ist gerade keine Übung freigegeben. Frage deine Lehrerin oder deinen Lehrer.
+[home.partner]  zu zweit
+[home.timed]  mit Zeit
+[home.done]  kannst du schon
+[help.none]  Hier gibt es gerade keine Hilfe.
+[round.progress]  Aufgabe {i} von {n}
+[round.next]  Weiter
+[round.understood]  Verstanden
+[round.ok]  Richtig!
+[round.ok]  Genau.
+[round.ok]  Das stimmt.
+[round.again]  Schau noch einmal genau hin.
+[round.hint]  Schau dir die Hilfe an. Versuche es noch einmal.
+[round.solution]  So geht es. Schau dir den Weg an.
+[round.repeat]  Diese Aufgaben üben wir noch einmal.
+[round.example]  So geht es:
+[round.example.go]  Jetzt du
+[easier.ask]  Das ist gerade schwer. Sollen wir eine Stufe leichter üben?
+[easier.yes]  Ja, leichter
+[easier.material]  Das ist gerade schwer. Sollen wir mit Material üben?
+[easier.material.yes]  Ja, mit Material
+[easier.no]  Nein, weiter
+[result.title]  Runde geschafft
+[result.stars]  {n} von 3 Sternen
+[result.count]  {correct} von {total} Aufgaben ohne Hilfe richtig.
+[result.3]  Stark! Das kannst du sicher.
+[result.2]  Gut gemacht. Das meiste klappt schon.
+[result.1]  Du hast geübt. Mit der Hilfe klappt es.
+[result.0]  Das war schwer. Wir üben es in Ruhe noch einmal.
+[result.again]  Noch eine Runde
+[result.other]  Andere Übung
+[result.up]  Du bist hier sicher. Möchtest du Stufe {n} probieren?
+[result.up.yes]  Stufe {n} probieren
+[result.down]  Sollen wir eine Stufe leichter üben?
+[result.down.yes]  Leichter üben
+[tool.none]  Diese App hat kein eigenes Werkzeug.
+[input.done]  Fertig
+[cover.label]  Das Material ist zugedeckt.
+[cover.text]  Augen zu
+[tf.label]  Plättchenfeld. Mit den Pfeiltasten bewegen, mit der Leertaste legen oder wenden.
+[tf.live]  {total} Plättchen, {red} {c1}, {blue} {c2}.
+[tf.live1]  1 Plättchen, {red} {c1}, {blue} {c2}.
+[tf.live.x]  {x} durchgestrichen.
+[tf.rule.row]  Fülle zuerst die obere Reihe.
+[tf.rule.frame]  Fülle zuerst das erste Zehnerfeld.
+[ab.label]  Rechenrahmen. Mit den Pfeiltasten nach oben und unten eine Stange wählen, nach links und rechts Kugeln schieben.
+[ab.live]  {total} Kugeln eingestellt. Je Stange: {rows}.
+[nl.label]  Zahlenstrahl. Mit den Pfeiltasten bewegen, mit der Leertaste setzen.
+[nl.live]  Gesetzt: {marks}. Sprünge: {jumps}.
+[pv.h]  Hunderter
+[pv.z]  Zehner
+[pv.e]  Einer
+[pv.add]  {name} dazulegen
+[pv.remove]  {name} wegnehmen
+[pv.bundle]  Bündeln
+[pv.unbundle]  Wechseln
+[pv.bundle.aria]  10 {from} zu 1 {to} bündeln
+[pv.unbundle.aria]  1 {from} in 10 {to} wechseln
+[pv.table]  Stellentafel
+[pv.live]  {text}. Das ist {n}.
+[nh.floor]  Stockwerk: {a} und {b}
+[nh.empty]  leer
+[nh.up]  Stockwerk {a} und {b} nach oben
+[nh.down]  Stockwerk {a} und {b} nach unten
+[nh.live]  Zahlenhaus {n}. Stockwerke: {floors}.
+[sb.hidden]  verdeckt
+[sb.live.closed]  Box mit {n} Plättchen. Noch nicht geschüttelt.
+[sb.live]  Box mit {n} Plättchen. Links: {left}. Rechts: {right}.
+[hc.blank]  leeres Feld, Zeile {r}, Spalte {c}
+[hc.colored]  markiert
+[hc.prev]  eine Seite zurück
+[hc.next]  eine Seite weiter
+[hc.live]  Tafel von {a} bis {b}. {n} Felder markiert.
+[ol.start]  Startzahl
+[ol.size.plus]  Sprung {i} nach rechts: wie weit?
+[ol.size.minus]  Sprung {i} nach links: wie weit?
+[ol.to]  Zielzahl nach Sprung {i}
+[ol.live.empty]  Rechenstrich ohne Startzahl.
+[ol.live]  Rechenstrich: {text}.
+[gr.box.teller]  Teller
+[gr.box.tuete]  Tüten
+[gr.box.kiste]  Kisten
+[gr.item.apfel]  Äpfel
+[gr.item.ei]  Eier
+[gr.item.perle]  Perlen
+[gr.item.bonbon]  Bonbons
+[gr.box.aria]  Gruppe {i}: {n} {item}
+[gr.take]  aus Gruppe {i} eins wegnehmen
+[gr.put]  in Gruppe {i} eins dazulegen
+[gr.pool]  Vorrat
+[gr.pool.aria]  Vorrat: {n} {item}
+[gr.count]  {box}
+[gr.each]  in jeder Gruppe
+[gr.less]  eins weniger
+[gr.more]  eins mehr
+[gr.live]  {k} Gruppen: {list}. Zusammen {total}.
+[df.aria]  Punktefeld mit Malwinkel: {r} Reihen mit je {c}. Das sind {p}.
+[df.aria.split]  Punktefeld mit Malwinkel: {r} Reihen mit je {c}, zerlegt in {a} und {b}. Zusammen {p}.
+[mt.cell]  {r} mal {c}
+[mt.live]  Einmaleins-Tafel. {n} Felder gewählt.
+[pt.cell]  {r} plus {c}
+[pt.live]  1+1-Tafel. {n} Felder gewählt.
+[sc.aria]  Rechenschema
+[sc.cell.num]  Ziffer, Spalte {col}
+[sc.cell.res]  Ergebnis, Spalte {col}
+[sc.cell.carry]  Übertrag, Spalte {col}
+[sc.cell.ex]  Wechselzahl, Spalte {col}
+[sc.col.dec]  Nachkommastelle {n}
+[mo.purse]  Geldbörse
+[mo.tray]  Theke mit {n} Geldstücken
+[mo.addit]  {v} hinlegen
+[mo.takeit]  {v} wegnehmen
+[mo.swapit]  {v} tauschen
+[mo.swap]  Tauschen
+[mo.bundle]  Bündeln
+[mo.clear]  Alles zurück
+[mo.live]  {n} Geldstücke liegen auf der Theke.
+[ck.aria]  Uhr, es ist {time}
+[ck.aria.raw]  Uhr mit Zeigern
+[ck.h.minus]  Stunde zurück
+[ck.h.plus]  Stunde vor
+[ck.m.minus]  Minuten zurück
+[ck.m.plus]  Minuten vor
+[cu.aria]  Würfelgebäude aus {n} Würfeln
+[cu.add]  Bauen
+[cu.take]  Wegnehmen
+[cu.clear]  Alles weg
+[cu.turn]  Drehen
+[cu.cell]  Feld Reihe {r}, Platz {c}: {h} Würfel
+[pf.aria]  Hunderterfeld: {n} Punkte markiert, {a} rot und {b} blau.
+[pf.aria.sheet]  Hunderterfeld mit Abdeckblatt: zu sehen sind {r} Zeilen mit je {c} Punkten, zusammen {p}.
+[nt.pips]  {n} Augen
+[nt.scene.ok]  Gefalteter Würfel
+[nt.scene.no]  Gefaltete Figur: Zwei Flächen liegen übereinander
+[nt.die]  Spielwürfel: oben {u}, vorn {s}, rechts {e}
+[nt.aria]  Karoraster mit {n} Quadraten
+[nt.cell.on]  Reihe {r}, Platz {c}: Quadrat
+[nt.cell.off]  Reihe {r}, Platz {c}: leer
+[nt.full]  Mehr als {n} Quadrate gehen nicht.
+[gb.unit]  Kästchen
+[gb.peg]  Nagel Reihe {r}, Platz {c}
+[gb.aria]  Geobrett mit {n} mal {n} Nägeln, {f} Figuren
+[gb.color]  Farbe des Gummis
+[gb.color.0]  Rot
+[gb.color.1]  Blau
+[gb.color.2]  Grün
+[gb.color.3]  Lila
+[gb.undo]  Zurück
+[gb.clear]  Alles weg
+[gb.del]  Gummi weg
+[gb.pick]  Gummi wählen
+[mg.aria]  Kästchengitter {c} mal {r}, {n} Kästchen gefärbt
+[mg.cell.on]  Reihe {r}, Platz {c}: {f}
+[mg.cell.off]  Reihe {r}, Platz {c}: leer
+[mg.color]  Farbe
+[mg.color.1]  Blau
+[mg.color.2]  Orange
+[mg.color.3]  Grün
+[mg.clear]  Alles weg
+[setup.wait]  Diese App muss erst eingestellt werden. Bitte hole deine Lehrerin oder deinen Lehrer.
+[setup.open]  Für Lehrkräfte: App einstellen
+[tw.tower]  Turm {i}
+[tw.aria]  {name}: {n} Würfel
+[tw.add]  {name}: einen Würfel aufstecken
+[tw.take]  {name}: einen Würfel wegnehmen
+[rl.aria]  Lineal und Gegenstand. Am Ende des Gegenstands steht {r}.
+[rl.aria.draw]  Lineal und gezeichnete Strecke: {r}.
+[rl.notreal]  Am Bildschirm sind die Zentimeter nicht echt.
+[rl.ruler.l10]  Lineal 1 cm nach links
+[rl.ruler.l1]  Lineal 1 mm nach links
+[rl.ruler.r1]  Lineal 1 mm nach rechts
+[rl.ruler.r10]  Lineal 1 cm nach rechts
+[rl.end.l10]  Strecke 1 cm kürzer
+[rl.end.l1]  Strecke 1 mm kürzer
+[rl.end.r1]  Strecke 1 mm länger
+[rl.end.r10]  Strecke 1 cm länger
+[bl.pieces]  Gewichtsstücke
+[bl.add]  {v} auf die Waage legen
+[bl.undo]  Zurück
+[bl.clear]  Alles weg
+[bl.hold]  festgehalten
+[bl.aria.hold]  Balkenwaage, sie wird festgehalten.
+[bl.aria.eq]  Die Waage ist im Gleichgewicht.
+[bl.aria.left]  Die linke Schale ist unten.
+[bl.aria.right]  Die rechte Schale ist unten.
+[tl.aria]  Legebrett. {n} Plättchen liegen auf dem Brett.
+[tl.rot]  Drehen
+[tl.flip]  Wenden
+[tl.home]  Zurücklegen
+[tl.clear]  Alles weg
+[gp.aria]  Gitterplan
+[gp.block]  Hindernis
+[gp.fig]  Figur
+[gp.goal]  Ziel
+[ch.tally]  Strichliste: {n} Striche, {b} Fünferbündel und {r} einzelne
+[ch.less]  {c}: Säule niedriger
+[ch.more]  {c}: Säule höher
+[cn.wheel]  Glücksrad mit {n} Feldern
+[cn.sector]  Feld {i}: {c}
+[cn.jar]  Glas mit {n} Kugeln
+[cn.coin]  Münze
+[cn.faces]  Würfel mit den Seiten {f}
+[cb.clear]  Leeren
+[cb.build]  Bauplatz: {k} von {n} Teilen gewählt
+[cb.coll]  Sammlung mit {n} Möglichkeiten
+[cb.count]  Gefunden: {n}
+[cb.new]  Neu!
+[cb.dup]  Hast du schon.
+[cb.dup.order]  Hast du schon. Hier ist die Reihenfolge egal.
+[cb.table]  Tabelle
+[cb.tree]  Baum
+
+Titel im Manifest
+-----------------
+[title]  Erst bis 10
+[subtitle]  Zehnerübergang: Plus und Minus in Schritten
+[modus zeig]  Zeig es mir
+[modus zerlege]  Zerlege richtig
+[modus schritt]  Schritt für Schritt
+[modus augenzu]  Augen zu
+[modus wie]  Wie rechnest du?
+[modus kette]  Ableiten-Kette
+[modus bruecke]  Brücke bauen
+[modus forscher]  Strategie-Vergleich
+[stufe 1]  Ergänzen zur 10
+[stufe 2]  Plus, Zerlegung vorgegeben
+[stufe 3]  Plus, selbst zerlegen
+[stufe 4]  Minus
+[stufe 5]  Plus und Minus gemischt
+[stufe 6]  Bis 100: über den Zehner

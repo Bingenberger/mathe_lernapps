@@ -1,0 +1,368 @@
+Kindertexte der App e2_lernuhr – bitte gegenlesen (Rechtschreibung, kurze Sätze, Du-Form, Fachwörter wie in den Heften).
+Platzhalter in {Klammern} werden von der App ersetzt.
+
+App-Texte (apps/e2_lernuhr/texts.json)
+--------------------------------------
+[st.p]  Stelle die Uhr auf {time}.
+[st.p.wort]  Stelle die Uhr: Es ist {say}.
+[st.h1]  Der kurze, dicke Zeiger zeigt die Stunde. Der lange, dünne Zeiger zeigt die Minuten.
+[st.h1.halb]  Bei „halb“ steht der lange Zeiger auf der 6. Der kurze Zeiger steht zwischen zwei Zahlen.
+[st.h2]  So steht die Uhr um {time}.
+[st.ok]  Richtig. Die Uhr zeigt {time}.
+[st.ok.wort]  Richtig. Es ist {say}, also {time}.
+[le.p]  Wie spät ist es?
+[le.p.stunde]  Wie viel Uhr ist es?
+[le.p.24]  Es ist {tag}. Wie spät ist es? Schreibe mit den Stunden von 13 bis 24.
+[tag.pm]  Nachmittag
+[tag.eve]  Abend
+[le.h1]  Lies erst den kurzen Zeiger für die Stunde. Der lange Zeiger zeigt die Minuten: Jede Zahl sind 5 Minuten.
+[le.h1.24]  Am Nachmittag und Abend zählst du 12 Stunden dazu.
+[le.h2]  Es ist {time}.
+[le.ok]  Richtig. Es ist {time}.
+[zu.p]  Welche Uhr zeigt {time}? Tippe sie an.
+[zu.h1]  Achte auf den kurzen Zeiger: Er wandert in einer Stunde langsam zur nächsten Zahl.
+[zu.h2]  Der lange Zeiger steht auf {mnum}, der kurze {where}.
+[wo.auf]  auf der {h}
+[wo.zw]  zwischen {h} und {h2}
+[zu.ok]  Richtig. Diese Uhr zeigt {time}.
+[zu.card]  Uhr {i}
+[vn.p.zu12]  {h} Uhr ist am Nachmittag. Wie viel Uhr zeigt die Uhr mit den Zahlen bis 12?
+[vn.p.zu24]  {h12} Uhr nachmittags: Wie heißt die Uhrzeit mit den Stunden bis 24?
+[vn.h1.zu12]  Ziehe 12 Stunden ab.
+[vn.h1.zu24]  Zähle 12 Stunden dazu.
+[vn.h2]  {h} Uhr ist {h12} Uhr nachmittags. Der Unterschied ist immer 12.
+[vn.ok]  Richtig. {h} Uhr ist {h12} Uhr nachmittags.
+[sp.p.spaeter]  Es ist {time}. Wie spät ist es {d} Minuten später?
+[sp.p.frueher]  Es ist {time}. Wie spät war es vor {d} Minuten?
+[sp.h1.spaeter]  Gehe erst bis zur vollen Stunde: Das sind {a} Minuten. Dann noch {b} Minuten.
+[sp.h1.frueher]  Gehe erst zurück bis zur vollen Stunde: Das sind {a} Minuten. Dann noch {b} Minuten.
+[sp.h1.kurz]  Der lange Zeiger wandert {d} Minuten weiter. Jede Zahl sind 5 Minuten.
+[sp.h2]  Es ist dann {goal}.
+[sp.ok]  Richtig. {d} Minuten später ist es {goal}.
+[sp.ok.frueher]  Richtig. Vor {d} Minuten war es {goal}.
+[za.p]  Von {a} bis {b}. Wie lange dauert das?
+[za.h1]  Gehe am Zeitstrahl erst bis zur vollen Stunde, dann in ganzen Stunden weiter, dann den Rest.
+[za.h2]  {steps}. Zusammen {span}.
+[za.ok]  Richtig. Von {a} bis {b} sind es {span}.
+[za.s.zu.p]  Wie viele Sekunden sind {m} min {s} s?
+[za.s.zu.h1]  1 Minute hat 60 Sekunden. Rechne erst {m} · 60.
+[za.s.zu.h2]  {m} · 60 = {ms}. Dazu {s}: {t} s.
+[za.s.zu.ok]  Richtig. {m} min {s} s = {t} s.
+[za.s.von.p]  Schreibe {t} s mit Minuten und Sekunden.
+[za.s.von.h1]  Wie oft passen 60 Sekunden in {t}?
+[za.s.von.h2]  {m} · 60 = {ms}. Es bleiben {s}. Also {m} min {s} s.
+[za.s.von.ok]  Richtig. {t} s = {m} min {s} s.
+[fp.p.dauer]  Wie viele Minuten fährt der Bus von {x} bis {y}?
+[fp.p.warten]  Du kommst um {time} zur Haltestelle {x}. Wie viele Minuten wartest du auf den Bus?
+[fp.h1.dauer]  Suche im Fahrplan beide Zeiten: {x} und {y}.
+[fp.h1.warten]  Suche im Fahrplan die Abfahrt an der Haltestelle {x}.
+[fp.h2.dauer]  Abfahrt {a}, Ankunft {b}. Das sind {s} Minuten.
+[fp.h2.warten]  Der Bus fährt um {b}. Von {a} bis {b} sind es {s} Minuten.
+[fp.ok.dauer]  Richtig. Von {a} bis {b} sind es {s} Minuten.
+[fp.ok.warten]  Richtig. Du wartest {s} Minuten.
+[fp.head.stop]  Haltestelle
+[fp.head.time]  Abfahrt
+[tg.p]  Wann ist das ungefähr? {what}
+[tg.h1]  Denke an deinen Tag: Ist das morgens, mittags oder abends?
+[tg.h2]  {what} Das ist ungefähr um {time}.
+[tg.ok]  Richtig. {what} Das ist ungefähr um {time}.
+[me.p]  Deckt zwei Karten auf. Ein Paar sind eine Uhr und die passende Uhrzeit.
+[me.turn]  Kind {p} ist dran.
+[me.pair]  Ein Paar! Die Uhr zeigt {time}. Kind {p} darf noch einmal.
+[me.nopair]  Kein Paar. Kind {p} ist dran.
+[me.end]  Alle Paare gefunden. Kind 1: {a} · Kind 2: {b}.
+[me.player]  Kind {p}: {n}
+[me.again]  Neues Spiel
+[me.card]  Karte {i}
+[fo.ueber.p]  Wie oft stehen die beiden Zeiger in {n} Stunden genau übereinander? Probiere es mit der Uhr aus.
+[fo.ueber.h1]  Um 12 Uhr stehen sie übereinander. Das nächste Mal kurz nach 1 Uhr, dann kurz nach 2 Uhr …
+[fo.ueber.h2]  In 12 Stunden holt der lange Zeiger den kurzen 11-mal ein. In {n} Stunden: {s}-mal.
+[fo.ueber.ok]  Richtig. In {n} Stunden stehen die Zeiger {s}-mal übereinander.
+[fo.umsteigen.p]  Dein Zug kommt um {a} an. Der nächste Zug fährt um {b} ab. Wie viele Minuten hast du zum Umsteigen?
+[fo.umsteigen.h1]  Gehe erst bis zur vollen Stunde, dann weiter.
+[fo.umsteigen.h2]  Von {a} bis {b} sind es {s} Minuten.
+[fo.umsteigen.ok]  Richtig. Du hast {s} Minuten zum Umsteigen.
+[fo.warum.p]  Um halb {h2} steht der kurze Zeiger zwischen {h} und {h2}. Warum? Wähle die Begründung.
+[fo.warum.a]  Der kurze Zeiger wandert in einer Stunde von einer Zahl zur nächsten. Nach einer halben Stunde ist er auf halbem Weg.
+[fo.warum.b]  Weil die Uhr dann nicht richtig geht.
+[fo.warum.c]  Weil der lange Zeiger den kurzen wegschiebt.
+[fo.warum.h1]  Wo steht der kurze Zeiger um {h} Uhr? Und um {h2} Uhr?
+[fo.warum.h2]  Um {h} Uhr steht er auf der {h}, um {h2} Uhr auf der {h2}. Dazwischen wandert er langsam.
+[fo.warum.ok]  Richtig. Der kurze Zeiger wandert langsam mit: nach einer halben Stunde den halben Weg.
+[fo.finde.p]  Bei welchen Uhrzeiten steht der lange Zeiger auf der {k}? Finde alle.
+[fo.finde.h1]  Jede Zahl sind 5 Minuten. Die {k} bedeutet {min} Minuten.
+[fo.finde.h2]  Es sind: {list}.
+[fo.finde.ok]  Richtig. Bei {list} steht der lange Zeiger auf der {k}.
+[fo.zeiger.p]  Wie viele Minuten braucht der lange Zeiger von der {a} bis zur {b}?
+[fo.zeiger.h1]  Von einer Zahl zur nächsten sind es 5 Minuten.
+[fo.zeiger.h2]  Es sind {n} Schritte. {n} · 5 = {s} Minuten.
+[fo.zeiger.ok]  Richtig. {n} · 5 = {s} Minuten.
+[res.stellen.3]  Stark! Du stellst die Uhr sicher.
+[res.lesen.3]  Stark! Du liest die Uhr sicher.
+[res.zuordnen.3]  Stark! Du erkennst die passende Uhr.
+[res.vornach.3]  Stark! Du kennst die Stunden bis 24.
+[res.spaeter.3]  Stark! Du rechnest mit Uhrzeiten.
+[res.spanne.3]  Stark! Du berechnest Zeitspannen.
+[res.fahrplan.3]  Stark! Du liest Fahrpläne.
+[res.tag.3]  Stark! Du kennst deinen Tagesablauf.
+[res.forscher.3]  Stark geforscht! Du kennst dich mit den Zeigern aus.
+
+Gemeinsame Texte aller Apps (core/texts.json)
+---------------------------------------------
+[np.ok]  OK
+[np.del]  Löschen
+[np.display]  Deine Eingabe
+[top.back]  Zurück
+[top.speak]  Vorlesen
+[top.help]  Hilfe
+[top.sound.on]  Ton ist an. Tippe für Ton aus.
+[top.sound.off]  Ton ist aus. Tippe für Ton an.
+[top.full]  Ganzer Bildschirm
+[top.gear]  Für Lehrkräfte
+[top.gear.tip]  Für Lehrkräfte: 3 Sekunden gedrückt halten.
+[top.profile]  Du bist {name}. Tippe, um zu wechseln.
+[top.stars]  {n} Sterne gesammelt
+[prof.title]  Wer bist du?
+[prof.guest]  Gast
+[prof.help]  Tippe auf dein Tier.
+[prof.empty]  Für Lehrkräfte: Das Zahnrad oben rechts 3 Sekunden gedrückt halten, um Kinder anzulegen.
+[home.hello]  Hallo {name}! Was möchtest du üben?
+[home.hello.guest]  Hallo! Was möchtest du üben?
+[home.modes]  Übungen
+[home.level]  Stufe
+[home.go]  Los
+[home.help]  Wähle eine Übung und eine Stufe. Tippe dann auf Los.
+[home.none]  Für dich ist gerade keine Übung freigegeben. Frage deine Lehrerin oder deinen Lehrer.
+[home.partner]  zu zweit
+[home.timed]  mit Zeit
+[home.done]  kannst du schon
+[help.none]  Hier gibt es gerade keine Hilfe.
+[round.progress]  Aufgabe {i} von {n}
+[round.next]  Weiter
+[round.understood]  Verstanden
+[round.ok]  Richtig!
+[round.ok]  Genau.
+[round.ok]  Das stimmt.
+[round.again]  Schau noch einmal genau hin.
+[round.hint]  Schau dir die Hilfe an. Versuche es noch einmal.
+[round.solution]  So geht es. Schau dir den Weg an.
+[round.repeat]  Diese Aufgaben üben wir noch einmal.
+[round.example]  So geht es:
+[round.example.go]  Jetzt du
+[easier.ask]  Das ist gerade schwer. Sollen wir eine Stufe leichter üben?
+[easier.yes]  Ja, leichter
+[easier.material]  Das ist gerade schwer. Sollen wir mit Material üben?
+[easier.material.yes]  Ja, mit Material
+[easier.no]  Nein, weiter
+[result.title]  Runde geschafft
+[result.stars]  {n} von 3 Sternen
+[result.count]  {correct} von {total} Aufgaben ohne Hilfe richtig.
+[result.3]  Stark! Das kannst du sicher.
+[result.2]  Gut gemacht. Das meiste klappt schon.
+[result.1]  Du hast geübt. Mit der Hilfe klappt es.
+[result.0]  Das war schwer. Wir üben es in Ruhe noch einmal.
+[result.again]  Noch eine Runde
+[result.other]  Andere Übung
+[result.up]  Du bist hier sicher. Möchtest du Stufe {n} probieren?
+[result.up.yes]  Stufe {n} probieren
+[result.down]  Sollen wir eine Stufe leichter üben?
+[result.down.yes]  Leichter üben
+[tool.none]  Diese App hat kein eigenes Werkzeug.
+[input.done]  Fertig
+[cover.label]  Das Material ist zugedeckt.
+[cover.text]  Augen zu
+[tf.label]  Plättchenfeld. Mit den Pfeiltasten bewegen, mit der Leertaste legen oder wenden.
+[tf.live]  {total} Plättchen, {red} {c1}, {blue} {c2}.
+[tf.live1]  1 Plättchen, {red} {c1}, {blue} {c2}.
+[tf.live.x]  {x} durchgestrichen.
+[tf.rule.row]  Fülle zuerst die obere Reihe.
+[tf.rule.frame]  Fülle zuerst das erste Zehnerfeld.
+[ab.label]  Rechenrahmen. Mit den Pfeiltasten nach oben und unten eine Stange wählen, nach links und rechts Kugeln schieben.
+[ab.live]  {total} Kugeln eingestellt. Je Stange: {rows}.
+[nl.label]  Zahlenstrahl. Mit den Pfeiltasten bewegen, mit der Leertaste setzen.
+[nl.live]  Gesetzt: {marks}. Sprünge: {jumps}.
+[pv.h]  Hunderter
+[pv.z]  Zehner
+[pv.e]  Einer
+[pv.add]  {name} dazulegen
+[pv.remove]  {name} wegnehmen
+[pv.bundle]  Bündeln
+[pv.unbundle]  Wechseln
+[pv.bundle.aria]  10 {from} zu 1 {to} bündeln
+[pv.unbundle.aria]  1 {from} in 10 {to} wechseln
+[pv.table]  Stellentafel
+[pv.live]  {text}. Das ist {n}.
+[nh.floor]  Stockwerk: {a} und {b}
+[nh.empty]  leer
+[nh.up]  Stockwerk {a} und {b} nach oben
+[nh.down]  Stockwerk {a} und {b} nach unten
+[nh.live]  Zahlenhaus {n}. Stockwerke: {floors}.
+[sb.hidden]  verdeckt
+[sb.live.closed]  Box mit {n} Plättchen. Noch nicht geschüttelt.
+[sb.live]  Box mit {n} Plättchen. Links: {left}. Rechts: {right}.
+[hc.blank]  leeres Feld, Zeile {r}, Spalte {c}
+[hc.colored]  markiert
+[hc.prev]  eine Seite zurück
+[hc.next]  eine Seite weiter
+[hc.live]  Tafel von {a} bis {b}. {n} Felder markiert.
+[ol.start]  Startzahl
+[ol.size.plus]  Sprung {i} nach rechts: wie weit?
+[ol.size.minus]  Sprung {i} nach links: wie weit?
+[ol.to]  Zielzahl nach Sprung {i}
+[ol.live.empty]  Rechenstrich ohne Startzahl.
+[ol.live]  Rechenstrich: {text}.
+[gr.box.teller]  Teller
+[gr.box.tuete]  Tüten
+[gr.box.kiste]  Kisten
+[gr.item.apfel]  Äpfel
+[gr.item.ei]  Eier
+[gr.item.perle]  Perlen
+[gr.item.bonbon]  Bonbons
+[gr.box.aria]  Gruppe {i}: {n} {item}
+[gr.take]  aus Gruppe {i} eins wegnehmen
+[gr.put]  in Gruppe {i} eins dazulegen
+[gr.pool]  Vorrat
+[gr.pool.aria]  Vorrat: {n} {item}
+[gr.count]  {box}
+[gr.each]  in jeder Gruppe
+[gr.less]  eins weniger
+[gr.more]  eins mehr
+[gr.live]  {k} Gruppen: {list}. Zusammen {total}.
+[df.aria]  Punktefeld mit Malwinkel: {r} Reihen mit je {c}. Das sind {p}.
+[df.aria.split]  Punktefeld mit Malwinkel: {r} Reihen mit je {c}, zerlegt in {a} und {b}. Zusammen {p}.
+[mt.cell]  {r} mal {c}
+[mt.live]  Einmaleins-Tafel. {n} Felder gewählt.
+[pt.cell]  {r} plus {c}
+[pt.live]  1+1-Tafel. {n} Felder gewählt.
+[sc.aria]  Rechenschema
+[sc.cell.num]  Ziffer, Spalte {col}
+[sc.cell.res]  Ergebnis, Spalte {col}
+[sc.cell.carry]  Übertrag, Spalte {col}
+[sc.cell.ex]  Wechselzahl, Spalte {col}
+[sc.col.dec]  Nachkommastelle {n}
+[mo.purse]  Geldbörse
+[mo.tray]  Theke mit {n} Geldstücken
+[mo.addit]  {v} hinlegen
+[mo.takeit]  {v} wegnehmen
+[mo.swapit]  {v} tauschen
+[mo.swap]  Tauschen
+[mo.bundle]  Bündeln
+[mo.clear]  Alles zurück
+[mo.live]  {n} Geldstücke liegen auf der Theke.
+[ck.aria]  Uhr, es ist {time}
+[ck.aria.raw]  Uhr mit Zeigern
+[ck.h.minus]  Stunde zurück
+[ck.h.plus]  Stunde vor
+[ck.m.minus]  Minuten zurück
+[ck.m.plus]  Minuten vor
+[cu.aria]  Würfelgebäude aus {n} Würfeln
+[cu.add]  Bauen
+[cu.take]  Wegnehmen
+[cu.clear]  Alles weg
+[cu.turn]  Drehen
+[cu.cell]  Feld Reihe {r}, Platz {c}: {h} Würfel
+[pf.aria]  Hunderterfeld: {n} Punkte markiert, {a} rot und {b} blau.
+[pf.aria.sheet]  Hunderterfeld mit Abdeckblatt: zu sehen sind {r} Zeilen mit je {c} Punkten, zusammen {p}.
+[nt.pips]  {n} Augen
+[nt.scene.ok]  Gefalteter Würfel
+[nt.scene.no]  Gefaltete Figur: Zwei Flächen liegen übereinander
+[nt.die]  Spielwürfel: oben {u}, vorn {s}, rechts {e}
+[nt.aria]  Karoraster mit {n} Quadraten
+[nt.cell.on]  Reihe {r}, Platz {c}: Quadrat
+[nt.cell.off]  Reihe {r}, Platz {c}: leer
+[nt.full]  Mehr als {n} Quadrate gehen nicht.
+[gb.unit]  Kästchen
+[gb.peg]  Nagel Reihe {r}, Platz {c}
+[gb.aria]  Geobrett mit {n} mal {n} Nägeln, {f} Figuren
+[gb.color]  Farbe des Gummis
+[gb.color.0]  Rot
+[gb.color.1]  Blau
+[gb.color.2]  Grün
+[gb.color.3]  Lila
+[gb.undo]  Zurück
+[gb.clear]  Alles weg
+[gb.del]  Gummi weg
+[gb.pick]  Gummi wählen
+[mg.aria]  Kästchengitter {c} mal {r}, {n} Kästchen gefärbt
+[mg.cell.on]  Reihe {r}, Platz {c}: {f}
+[mg.cell.off]  Reihe {r}, Platz {c}: leer
+[mg.color]  Farbe
+[mg.color.1]  Blau
+[mg.color.2]  Orange
+[mg.color.3]  Grün
+[mg.clear]  Alles weg
+[setup.wait]  Diese App muss erst eingestellt werden. Bitte hole deine Lehrerin oder deinen Lehrer.
+[setup.open]  Für Lehrkräfte: App einstellen
+[tw.tower]  Turm {i}
+[tw.aria]  {name}: {n} Würfel
+[tw.add]  {name}: einen Würfel aufstecken
+[tw.take]  {name}: einen Würfel wegnehmen
+[rl.aria]  Lineal und Gegenstand. Am Ende des Gegenstands steht {r}.
+[rl.aria.draw]  Lineal und gezeichnete Strecke: {r}.
+[rl.notreal]  Am Bildschirm sind die Zentimeter nicht echt.
+[rl.ruler.l10]  Lineal 1 cm nach links
+[rl.ruler.l1]  Lineal 1 mm nach links
+[rl.ruler.r1]  Lineal 1 mm nach rechts
+[rl.ruler.r10]  Lineal 1 cm nach rechts
+[rl.end.l10]  Strecke 1 cm kürzer
+[rl.end.l1]  Strecke 1 mm kürzer
+[rl.end.r1]  Strecke 1 mm länger
+[rl.end.r10]  Strecke 1 cm länger
+[bl.pieces]  Gewichtsstücke
+[bl.add]  {v} auf die Waage legen
+[bl.undo]  Zurück
+[bl.clear]  Alles weg
+[bl.hold]  festgehalten
+[bl.aria.hold]  Balkenwaage, sie wird festgehalten.
+[bl.aria.eq]  Die Waage ist im Gleichgewicht.
+[bl.aria.left]  Die linke Schale ist unten.
+[bl.aria.right]  Die rechte Schale ist unten.
+[tl.aria]  Legebrett. {n} Plättchen liegen auf dem Brett.
+[tl.rot]  Drehen
+[tl.flip]  Wenden
+[tl.home]  Zurücklegen
+[tl.clear]  Alles weg
+[gp.aria]  Gitterplan
+[gp.block]  Hindernis
+[gp.fig]  Figur
+[gp.goal]  Ziel
+[ch.tally]  Strichliste: {n} Striche, {b} Fünferbündel und {r} einzelne
+[ch.less]  {c}: Säule niedriger
+[ch.more]  {c}: Säule höher
+[cn.wheel]  Glücksrad mit {n} Feldern
+[cn.sector]  Feld {i}: {c}
+[cn.jar]  Glas mit {n} Kugeln
+[cn.coin]  Münze
+[cn.faces]  Würfel mit den Seiten {f}
+[cb.clear]  Leeren
+[cb.build]  Bauplatz: {k} von {n} Teilen gewählt
+[cb.coll]  Sammlung mit {n} Möglichkeiten
+[cb.count]  Gefunden: {n}
+[cb.new]  Neu!
+[cb.dup]  Hast du schon.
+[cb.dup.order]  Hast du schon. Hier ist die Reihenfolge egal.
+[cb.table]  Tabelle
+[cb.tree]  Baum
+
+Titel im Manifest
+-----------------
+[title]  Lernuhr
+[subtitle]  Uhr stellen und lesen, 24 Stunden, Zeitspannen, Fahrplan
+[modus stellen]  Uhr stellen
+[modus lesen]  Uhr lesen
+[modus zuordnen]  Welche Uhr passt?
+[modus vornach]  Vormittag oder Nachmittag?
+[modus spaeter]  Später und früher
+[modus spanne]  Zeitspannen am Zeitstrahl
+[modus fahrplan]  Fahrplan lesen
+[modus tag]  Mein Tag
+[modus memory]  Uhren-Memory
+[modus forscher]  Uhren-Forscher
+[stufe 1]  Volle Stunden
+[stufe 2]  Halbe Stunden
+[stufe 3]  Viertelstunden
+[stufe 4]  5 Minuten
+[stufe 5]  Minuten
+[stufe 6]  24 Stunden
+[stufe 7]  Zeitspannen
+[stufe 8]  Sekunden

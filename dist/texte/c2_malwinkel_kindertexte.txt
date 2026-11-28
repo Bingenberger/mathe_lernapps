@@ -1,0 +1,348 @@
+Kindertexte der App c2_malwinkel – bitte gegenlesen (Rechtschreibung, kurze Sätze, Du-Form, Fachwörter wie in den Heften).
+Platzhalter in {Klammern} werden von der App ersetzt.
+
+App-Texte (apps/c2_malwinkel/texts.json)
+----------------------------------------
+[turn]  Drehen
+[line.h]  Linie quer
+[line.v]  Linie längs
+[line.none]  Linie weg
+[mode.angle]  Winkel stellen
+[mode.split]  Linie setzen
+[ek.p]  Ziehe den Malwinkel. Setze eine Linie und drehe das Feld.
+[ek.term]  {r} · {c} = {p}
+[ek.parts]  {a} + {b} = {p}
+[ze.p]  Stelle den Malwinkel auf {r} · {c} ein.
+[ze.h1]  {r} · {c} heißt: {r} Reihen mit je {c} Punkten.
+[ze.h2]  {r} Reihen mit je {c} Punkten: {r} · {c} = {p}.
+[ze.ok]  Richtig. {r} Reihen mit je {c}: {r} · {c} = {p}.
+[ze.ok.tausch]  Du zeigst {c} · {r}. Das Ergebnis ist gleich. {r} · {c} sind {r} Reihen mit je {c}.
+[si.p]  Welche Aufgabe zeigt der Malwinkel?
+[si.p.blitz]  Blitzblick: Welche Aufgabe hat der Malwinkel gezeigt?
+[si.h1]  Zähle die Reihen. Zähle die Punkte in einer Reihe. Nutze die Lücke nach 5.
+[si.h2]  Es sind {r} Reihen mit je {cu}: {r} · {cu} = {p}.
+[si.ok]  Richtig. {r} Reihen mit je {cu}: {r} · {cu} = {p}.
+[si.ok.tausch]  Das Ergebnis stimmt. Im Feld sind es {r} Reihen mit je {cu}: {r} · {cu}.
+[ke.p]  Welche Kernaufgabe steckt in {r} · {c} und hilft dir?
+[ke.h1]  Kernaufgaben sind leicht: 2 mal, 5 mal und 10 mal. Welche passt ganz in das Feld?
+[ke.h2]  In {r} · {c} steckt {k} · {c} = {kp}. Dann fehlen noch {rest} · {c}.
+[ke.ok]  Richtig. {k} · {c} = {kp} steckt im Feld. Dann fehlen noch {rest} · {c}.
+[zl.p]  Zerlege {r} · {c} mit einer Linie. Rechne.
+[zl.line]  Setze erst eine Linie in das Feld.
+[zl.sum]  zusammen
+[zl.h1]  Tippe auf einen Punkt in der 5. Reihe. Dann liegt die Linie unter 5 · {c}.
+[zl.h2]  {a} · {c} = {pa} und {b} · {c} = {pb}. Zusammen {p}.
+[zl.ok]  Richtig. {a} · {c} = {pa} und {b} · {c} = {pb}. Zusammen: {r} · {c} = {p}.
+[na.p.plus]  {k} · {c} = {kp}. Eine Reihe kommt dazu. Wie viel kommt dazu? Wie viel ist {r} · {c}?
+[na.p.minus]  {k} · {c} = {kp}. Eine Reihe geht weg. Wie viel geht weg? Wie viel ist {r} · {c}?
+[na.h1]  In einer Reihe sind {c} Punkte.
+[na.h2.plus]  Es kommen {c} dazu: {kp} + {c} = {p}.
+[na.h2.minus]  Es gehen {c} weg: {kp} − {c} = {p}.
+[na.ok.plus]  Richtig. {r} · {c} = {k} · {c} + {c} = {p}.
+[na.ok.minus]  Richtig. {r} · {c} = {k} · {c} − {c} = {p}.
+[az.p]  {r} · {c}: Du weißt {k} · {c} = {kp}. Wie geht es weiter? Das Feld ist verdeckt.
+[az.h1]  Schau kurz hin: Unter der Linie sind noch {rest} Reihen.
+[az.ok]  Richtig. {k} · {c} = {kp} und {rest} · {c} = {pb}. Zusammen: {r} · {c} = {p}.
+[re.p]  Blitz-Reihe mit {cu}: Wie viel ist {r} · {cu}?
+[re.h1]  Nutze eine Blitz-Aufgabe in der Nähe: {k} · {cu} = {kp}.
+[re.h2.plus]  {k} · {cu} = {kp}. Dazu {d} · {cu} = {dp}: {p}.
+[re.h2.minus]  {k} · {cu} = {kp}. Davon {d} · {cu} = {dp} weg: {p}.
+[re.ok]  Richtig. {r} · {cu} = {p}.
+[re.blitz]  Blitz-Aufgabe
+[du.set]  Kind 1: Stelle den Malwinkel ein. Kind 2 schaut weg.
+[du.hide]  Verdecken
+[du.ask]  Kind 2: Das Ergebnis ist {p}. Nenne eine passende Malaufgabe.
+[du.open]  Aufdecken
+[du.done]  Im Feld ist {r} · {c} = {p}. Auch richtig: {list}.
+[du.done.one]  Im Feld ist {r} · {c} = {p}. Das geht nur so.
+[du.again]  Noch einmal
+[fo.einmal.p]  Welche Ergebnisse kommen im kleinen Einmaleins nur einmal vor? Tippe alle an.
+[fo.einmal.h1]  Suche Ergebnisse, die nur als Quadrataufgabe gehen, zum Beispiel 7 · 7.
+[fo.einmal.h2]  Nur einmal kommen vor: {list}.
+[fo.einmal.ok]  Richtig. {list} gibt es nur einmal: als Quadrataufgabe ohne Tauschaufgabe.
+[fo.warum.p]  {p} kommt im kleinen Einmaleins nur einmal vor. Warum? Wähle die Begründung.
+[fo.warum.a]  {p} geht nur als {q} · {q}. Eine Quadrataufgabe hat keine andere Tauschaufgabe.
+[fo.warum.b]  Weil {p} eine große Zahl ist.
+[fo.warum.c]  Weil {p} in der {q}er-Reihe an erster Stelle steht.
+[fo.warum.h1]  Suche alle Malaufgaben mit dem Ergebnis {p}.
+[fo.warum.h2]  Es gibt nur {q} · {q}. Die Tauschaufgabe ist dieselbe Aufgabe.
+[fo.warum.ok]  Richtig. {p} geht nur als {q} · {q}, und die Tauschaufgabe ist dieselbe.
+[fo.end.p]  Welche Endziffern kommen in der {c}er-Reihe vor? Tippe alle an.
+[fo.end.h1]  Schreibe die Reihe auf: {c}, {c2}, {c3} … Schau auf die letzte Ziffer.
+[fo.end.h2]  Die Endziffern sind: {list}.
+[fo.end.ok]  Richtig. In der {c}er-Reihe enden die Zahlen auf {list}.
+[fo.quadrat.p]  {q} · {q} = {qq}. Wie viel ist {a} · {b}?
+[fo.quadrat.h1]  Eine Zahl ist 1 kleiner, die andere 1 größer. Vergleiche mit {qq}.
+[fo.quadrat.h2]  {a} · {b} = {s}. Das ist 1 weniger als {q} · {q}.
+[fo.quadrat.ok]  Richtig. {a} · {b} = {s}. Das ist immer 1 weniger als die Quadrataufgabe.
+[fo.oft.p]  Wie oft kommt {p} im kleinen Einmaleins als Ergebnis vor? Zähle auch die Tauschaufgaben.
+[fo.oft.h1]  Suche alle Malaufgaben bis 10 · 10 mit dem Ergebnis {p}.
+[fo.oft.h2]  {p} kommt {s}-mal vor: {list}.
+[fo.oft.ok]  Richtig. {p} kommt {s}-mal vor: {list}.
+[res.zeige.3]  Stark! Du stellst jede Aufgabe am Malwinkel ein.
+[res.siehst.3]  Stark! Du liest Malaufgaben sicher ab.
+[res.kern.3]  Stark! Du findest die Kernaufgabe in schweren Aufgaben.
+[res.zerlegen.3]  Stark! Du zerlegst schwere Aufgaben in leichte.
+[res.nachbar.3]  Stark! Du nutzt Nachbaraufgaben.
+[res.augenzu.3]  Stark! Du rechnest schwere Aufgaben im Kopf aus leichten.
+[res.reihe.3]  Stark! Die Reihe sitzt.
+[res.forscher.3]  Stark geforscht! Du entdeckst Muster im Einmaleins.
+
+Gemeinsame Texte aller Apps (core/texts.json)
+---------------------------------------------
+[np.ok]  OK
+[np.del]  Löschen
+[np.display]  Deine Eingabe
+[top.back]  Zurück
+[top.speak]  Vorlesen
+[top.help]  Hilfe
+[top.sound.on]  Ton ist an. Tippe für Ton aus.
+[top.sound.off]  Ton ist aus. Tippe für Ton an.
+[top.full]  Ganzer Bildschirm
+[top.gear]  Für Lehrkräfte
+[top.gear.tip]  Für Lehrkräfte: 3 Sekunden gedrückt halten.
+[top.profile]  Du bist {name}. Tippe, um zu wechseln.
+[top.stars]  {n} Sterne gesammelt
+[prof.title]  Wer bist du?
+[prof.guest]  Gast
+[prof.help]  Tippe auf dein Tier.
+[prof.empty]  Für Lehrkräfte: Das Zahnrad oben rechts 3 Sekunden gedrückt halten, um Kinder anzulegen.
+[home.hello]  Hallo {name}! Was möchtest du üben?
+[home.hello.guest]  Hallo! Was möchtest du üben?
+[home.modes]  Übungen
+[home.level]  Stufe
+[home.go]  Los
+[home.help]  Wähle eine Übung und eine Stufe. Tippe dann auf Los.
+[home.none]  Für dich ist gerade keine Übung freigegeben. Frage deine Lehrerin oder deinen Lehrer.
+[home.partner]  zu zweit
+[home.timed]  mit Zeit
+[home.done]  kannst du schon
+[help.none]  Hier gibt es gerade keine Hilfe.
+[round.progress]  Aufgabe {i} von {n}
+[round.next]  Weiter
+[round.understood]  Verstanden
+[round.ok]  Richtig!
+[round.ok]  Genau.
+[round.ok]  Das stimmt.
+[round.again]  Schau noch einmal genau hin.
+[round.hint]  Schau dir die Hilfe an. Versuche es noch einmal.
+[round.solution]  So geht es. Schau dir den Weg an.
+[round.repeat]  Diese Aufgaben üben wir noch einmal.
+[round.example]  So geht es:
+[round.example.go]  Jetzt du
+[easier.ask]  Das ist gerade schwer. Sollen wir eine Stufe leichter üben?
+[easier.yes]  Ja, leichter
+[easier.material]  Das ist gerade schwer. Sollen wir mit Material üben?
+[easier.material.yes]  Ja, mit Material
+[easier.no]  Nein, weiter
+[result.title]  Runde geschafft
+[result.stars]  {n} von 3 Sternen
+[result.count]  {correct} von {total} Aufgaben ohne Hilfe richtig.
+[result.3]  Stark! Das kannst du sicher.
+[result.2]  Gut gemacht. Das meiste klappt schon.
+[result.1]  Du hast geübt. Mit der Hilfe klappt es.
+[result.0]  Das war schwer. Wir üben es in Ruhe noch einmal.
+[result.again]  Noch eine Runde
+[result.other]  Andere Übung
+[result.up]  Du bist hier sicher. Möchtest du Stufe {n} probieren?
+[result.up.yes]  Stufe {n} probieren
+[result.down]  Sollen wir eine Stufe leichter üben?
+[result.down.yes]  Leichter üben
+[tool.none]  Diese App hat kein eigenes Werkzeug.
+[input.done]  Fertig
+[cover.label]  Das Material ist zugedeckt.
+[cover.text]  Augen zu
+[tf.label]  Plättchenfeld. Mit den Pfeiltasten bewegen, mit der Leertaste legen oder wenden.
+[tf.live]  {total} Plättchen, {red} {c1}, {blue} {c2}.
+[tf.live1]  1 Plättchen, {red} {c1}, {blue} {c2}.
+[tf.live.x]  {x} durchgestrichen.
+[tf.rule.row]  Fülle zuerst die obere Reihe.
+[tf.rule.frame]  Fülle zuerst das erste Zehnerfeld.
+[ab.label]  Rechenrahmen. Mit den Pfeiltasten nach oben und unten eine Stange wählen, nach links und rechts Kugeln schieben.
+[ab.live]  {total} Kugeln eingestellt. Je Stange: {rows}.
+[nl.label]  Zahlenstrahl. Mit den Pfeiltasten bewegen, mit der Leertaste setzen.
+[nl.live]  Gesetzt: {marks}. Sprünge: {jumps}.
+[pv.h]  Hunderter
+[pv.z]  Zehner
+[pv.e]  Einer
+[pv.add]  {name} dazulegen
+[pv.remove]  {name} wegnehmen
+[pv.bundle]  Bündeln
+[pv.unbundle]  Wechseln
+[pv.bundle.aria]  10 {from} zu 1 {to} bündeln
+[pv.unbundle.aria]  1 {from} in 10 {to} wechseln
+[pv.table]  Stellentafel
+[pv.live]  {text}. Das ist {n}.
+[nh.floor]  Stockwerk: {a} und {b}
+[nh.empty]  leer
+[nh.up]  Stockwerk {a} und {b} nach oben
+[nh.down]  Stockwerk {a} und {b} nach unten
+[nh.live]  Zahlenhaus {n}. Stockwerke: {floors}.
+[sb.hidden]  verdeckt
+[sb.live.closed]  Box mit {n} Plättchen. Noch nicht geschüttelt.
+[sb.live]  Box mit {n} Plättchen. Links: {left}. Rechts: {right}.
+[hc.blank]  leeres Feld, Zeile {r}, Spalte {c}
+[hc.colored]  markiert
+[hc.prev]  eine Seite zurück
+[hc.next]  eine Seite weiter
+[hc.live]  Tafel von {a} bis {b}. {n} Felder markiert.
+[ol.start]  Startzahl
+[ol.size.plus]  Sprung {i} nach rechts: wie weit?
+[ol.size.minus]  Sprung {i} nach links: wie weit?
+[ol.to]  Zielzahl nach Sprung {i}
+[ol.live.empty]  Rechenstrich ohne Startzahl.
+[ol.live]  Rechenstrich: {text}.
+[gr.box.teller]  Teller
+[gr.box.tuete]  Tüten
+[gr.box.kiste]  Kisten
+[gr.item.apfel]  Äpfel
+[gr.item.ei]  Eier
+[gr.item.perle]  Perlen
+[gr.item.bonbon]  Bonbons
+[gr.box.aria]  Gruppe {i}: {n} {item}
+[gr.take]  aus Gruppe {i} eins wegnehmen
+[gr.put]  in Gruppe {i} eins dazulegen
+[gr.pool]  Vorrat
+[gr.pool.aria]  Vorrat: {n} {item}
+[gr.count]  {box}
+[gr.each]  in jeder Gruppe
+[gr.less]  eins weniger
+[gr.more]  eins mehr
+[gr.live]  {k} Gruppen: {list}. Zusammen {total}.
+[df.aria]  Punktefeld mit Malwinkel: {r} Reihen mit je {c}. Das sind {p}.
+[df.aria.split]  Punktefeld mit Malwinkel: {r} Reihen mit je {c}, zerlegt in {a} und {b}. Zusammen {p}.
+[mt.cell]  {r} mal {c}
+[mt.live]  Einmaleins-Tafel. {n} Felder gewählt.
+[pt.cell]  {r} plus {c}
+[pt.live]  1+1-Tafel. {n} Felder gewählt.
+[sc.aria]  Rechenschema
+[sc.cell.num]  Ziffer, Spalte {col}
+[sc.cell.res]  Ergebnis, Spalte {col}
+[sc.cell.carry]  Übertrag, Spalte {col}
+[sc.cell.ex]  Wechselzahl, Spalte {col}
+[sc.col.dec]  Nachkommastelle {n}
+[mo.purse]  Geldbörse
+[mo.tray]  Theke mit {n} Geldstücken
+[mo.addit]  {v} hinlegen
+[mo.takeit]  {v} wegnehmen
+[mo.swapit]  {v} tauschen
+[mo.swap]  Tauschen
+[mo.bundle]  Bündeln
+[mo.clear]  Alles zurück
+[mo.live]  {n} Geldstücke liegen auf der Theke.
+[ck.aria]  Uhr, es ist {time}
+[ck.aria.raw]  Uhr mit Zeigern
+[ck.h.minus]  Stunde zurück
+[ck.h.plus]  Stunde vor
+[ck.m.minus]  Minuten zurück
+[ck.m.plus]  Minuten vor
+[cu.aria]  Würfelgebäude aus {n} Würfeln
+[cu.add]  Bauen
+[cu.take]  Wegnehmen
+[cu.clear]  Alles weg
+[cu.turn]  Drehen
+[cu.cell]  Feld Reihe {r}, Platz {c}: {h} Würfel
+[pf.aria]  Hunderterfeld: {n} Punkte markiert, {a} rot und {b} blau.
+[pf.aria.sheet]  Hunderterfeld mit Abdeckblatt: zu sehen sind {r} Zeilen mit je {c} Punkten, zusammen {p}.
+[nt.pips]  {n} Augen
+[nt.scene.ok]  Gefalteter Würfel
+[nt.scene.no]  Gefaltete Figur: Zwei Flächen liegen übereinander
+[nt.die]  Spielwürfel: oben {u}, vorn {s}, rechts {e}
+[nt.aria]  Karoraster mit {n} Quadraten
+[nt.cell.on]  Reihe {r}, Platz {c}: Quadrat
+[nt.cell.off]  Reihe {r}, Platz {c}: leer
+[nt.full]  Mehr als {n} Quadrate gehen nicht.
+[gb.unit]  Kästchen
+[gb.peg]  Nagel Reihe {r}, Platz {c}
+[gb.aria]  Geobrett mit {n} mal {n} Nägeln, {f} Figuren
+[gb.color]  Farbe des Gummis
+[gb.color.0]  Rot
+[gb.color.1]  Blau
+[gb.color.2]  Grün
+[gb.color.3]  Lila
+[gb.undo]  Zurück
+[gb.clear]  Alles weg
+[gb.del]  Gummi weg
+[gb.pick]  Gummi wählen
+[mg.aria]  Kästchengitter {c} mal {r}, {n} Kästchen gefärbt
+[mg.cell.on]  Reihe {r}, Platz {c}: {f}
+[mg.cell.off]  Reihe {r}, Platz {c}: leer
+[mg.color]  Farbe
+[mg.color.1]  Blau
+[mg.color.2]  Orange
+[mg.color.3]  Grün
+[mg.clear]  Alles weg
+[setup.wait]  Diese App muss erst eingestellt werden. Bitte hole deine Lehrerin oder deinen Lehrer.
+[setup.open]  Für Lehrkräfte: App einstellen
+[tw.tower]  Turm {i}
+[tw.aria]  {name}: {n} Würfel
+[tw.add]  {name}: einen Würfel aufstecken
+[tw.take]  {name}: einen Würfel wegnehmen
+[rl.aria]  Lineal und Gegenstand. Am Ende des Gegenstands steht {r}.
+[rl.aria.draw]  Lineal und gezeichnete Strecke: {r}.
+[rl.notreal]  Am Bildschirm sind die Zentimeter nicht echt.
+[rl.ruler.l10]  Lineal 1 cm nach links
+[rl.ruler.l1]  Lineal 1 mm nach links
+[rl.ruler.r1]  Lineal 1 mm nach rechts
+[rl.ruler.r10]  Lineal 1 cm nach rechts
+[rl.end.l10]  Strecke 1 cm kürzer
+[rl.end.l1]  Strecke 1 mm kürzer
+[rl.end.r1]  Strecke 1 mm länger
+[rl.end.r10]  Strecke 1 cm länger
+[bl.pieces]  Gewichtsstücke
+[bl.add]  {v} auf die Waage legen
+[bl.undo]  Zurück
+[bl.clear]  Alles weg
+[bl.hold]  festgehalten
+[bl.aria.hold]  Balkenwaage, sie wird festgehalten.
+[bl.aria.eq]  Die Waage ist im Gleichgewicht.
+[bl.aria.left]  Die linke Schale ist unten.
+[bl.aria.right]  Die rechte Schale ist unten.
+[tl.aria]  Legebrett. {n} Plättchen liegen auf dem Brett.
+[tl.rot]  Drehen
+[tl.flip]  Wenden
+[tl.home]  Zurücklegen
+[tl.clear]  Alles weg
+[gp.aria]  Gitterplan
+[gp.block]  Hindernis
+[gp.fig]  Figur
+[gp.goal]  Ziel
+[ch.tally]  Strichliste: {n} Striche, {b} Fünferbündel und {r} einzelne
+[ch.less]  {c}: Säule niedriger
+[ch.more]  {c}: Säule höher
+[cn.wheel]  Glücksrad mit {n} Feldern
+[cn.sector]  Feld {i}: {c}
+[cn.jar]  Glas mit {n} Kugeln
+[cn.coin]  Münze
+[cn.faces]  Würfel mit den Seiten {f}
+[cb.clear]  Leeren
+[cb.build]  Bauplatz: {k} von {n} Teilen gewählt
+[cb.coll]  Sammlung mit {n} Möglichkeiten
+[cb.count]  Gefunden: {n}
+[cb.new]  Neu!
+[cb.dup]  Hast du schon.
+[cb.dup.order]  Hast du schon. Hier ist die Reihenfolge egal.
+[cb.table]  Tabelle
+[cb.tree]  Baum
+
+Titel im Manifest
+-----------------
+[title]  Malwinkel
+[subtitle]  Einmaleins am Punktefeld: Kernaufgaben, Zerlegen, Nachbaraufgaben
+[modus erkunden]  Malwinkel erkunden
+[modus zeige]  Zeige die Aufgabe
+[modus siehst]  Welche Aufgabe siehst du?
+[modus kern]  Kernaufgaben finden
+[modus zerlegen]  Zerlegen
+[modus nachbar]  Nachbaraufgaben
+[modus augenzu]  Augen zu
+[modus reihe]  Blitz-Reihe
+[modus duell]  Malwinkel-Duell
+[modus forscher]  Malforscher
+[stufe 1]  Reihen mit 2, 5 und 10
+[stufe 2]  Quadrataufgaben
+[stufe 3]  Reihen mit 4 und 8
+[stufe 4]  Reihen mit 3 und 6
+[stufe 5]  Reihen mit 9 und 7
+[stufe 6]  Gemischt
+[stufe 7]  Mit Zehnerzahlen (3 · 40)

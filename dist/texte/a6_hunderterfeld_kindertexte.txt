@@ -1,0 +1,336 @@
+Kindertexte der App a6_hunderterfeld – bitte gegenlesen (Rechtschreibung, kurze Sätze, Du-Form, Fachwörter wie in den Heften).
+Platzhalter in {Klammern} werden von der App ersetzt.
+
+App-Texte (apps/a6_hunderterfeld/texts.json)
+--------------------------------------------
+[col.1]  rot
+[col.2]  blau
+[col.0]  Radieren
+[col.pick]  Farbe wählen
+[clear]  Alles löschen
+[keep]  Merken
+[kept]  Gemerkt:
+[ze.p]  Zeige {n} im Hunderterfeld.
+[ze.h1]  {n} hat {z} Zehner und {e} Einer. Tippe links auf den Pfeil: Das ist eine ganze Zeile.
+[ze.h1.z]  {n} sind {z} Zehner. Tippe links auf den Pfeil: Das ist eine ganze Zeile.
+[ze.h2]  {z} volle Zeilen und {e} Punkte: {n}.
+[ze.h2.z]  {z} volle Zeilen: {n}.
+[ze.ok]  Richtig. {z} volle Zeilen und {e} Punkte sind {n}.
+[ze.ok.z]  Richtig. {z} volle Zeilen sind {n}.
+[ze.ok.unstrukt]  Richtig, das sind {n}. Mit vollen Zeilen sieht man es schneller: {z} Zeilen und {e} Punkte.
+[ze.ok.einzeln]  Richtig, das sind {n}. Tippe beim nächsten Mal auf den Pfeil: Dann ist eine ganze Zeile sofort da.
+[wv.p]  Wie viele Punkte sind markiert?
+[wv.p.blitz]  Blitzblick: Wie viele Punkte waren markiert?
+[wv.h1]  Zähle erst die vollen Zeilen: Jede Zeile hat 10.
+[wv.h1.streu]  Die Punkte liegen verstreut. Zähle Zeile für Zeile.
+[wv.h2]  {z} Zehner und {e} Einer: {n}.
+[wv.ok]  Richtig. {z} Zehner und {e} Einer sind {n}.
+[wv.ok.streu]  Richtig. Es sind {n} Punkte.
+[b1.p]  {n} Punkte sind markiert. Wie viele Punkte sind nicht markiert?
+[b1.h1]  Erst bis zum nächsten Zehner: Es fehlen {e2}. Dann die leeren Zeilen: {z2} Zehner.
+[b1.h2]  {n} + {s} = 100. Nicht markiert sind {s}.
+[b1.ok]  Richtig. {n} + {s} = 100.
+[re.p.plus]  {a} + {b}: Markiere {b} Punkte in Blau dazu. Wie viele sind es zusammen?
+[re.p.minus]  {a} − {b}: Markiere {b} rote Punkte in Blau. Sie gehen weg. Wie viele rote bleiben?
+[re.blue]  Markiere erst {b} Punkte in Blau.
+[re.h1.plus]  Markiere erst die Zehner von {b}: {bz} ganze Zeilen. Dann die Einer.
+[re.h1.minus]  Nimm erst die Zehner von {b} weg: {bz} ganze Zeilen. Dann die Einer.
+[re.h2.plus]  {a} + {b} = {r}.
+[re.h2.minus]  {a} − {b} = {r}.
+[re.ok.plus]  Richtig. {a} + {b} = {r}.
+[re.ok.minus]  Richtig. {a} − {b} = {r}.
+[zl.p]  Zeige {n} auf drei verschiedene Arten mit Rot und Blau. Tippe nach jeder Art auf Merken.
+[zl.not]  Das sind {t}, nicht {n}.
+[zl.dup]  Diese Art hast du schon.
+[zl.one]  Nimm beide Farben.
+[zl.h1]  Markiere erst einen Teil rot, den Rest blau. Zum Beispiel {a} und {b}.
+[zl.h2]  Zum Beispiel: {list}.
+[zl.ok]  Richtig. Dreimal {n}: {list}.
+[fo.blatt.p]  Verschiebe das Abdeckblatt so, dass du genau {p} Punkte siehst. Finde alle Möglichkeiten. Wie viele gibt es?
+[fo.found]  Gefunden:
+[fo.blatt.h1]  Probiere: 1 Zeile, 2 Zeilen, 3 Zeilen … Geht {p} dann auf?
+[fo.blatt.h2]  Es gibt {s} Möglichkeiten: {list}.
+[fo.blatt.ok]  Richtig. Es gibt {s} Möglichkeiten: {list}.
+[fo.warum.p]  Mit dem Blatt kannst du nie genau {p} Punkte sehen. Warum? Wähle die Begründung.
+[fo.warum.a]  {p} lässt sich nicht als Zeilen mal Punkte schreiben, wenn beides höchstens 10 ist.
+[fo.warum.b]  Weil {p} eine ungerade Zahl ist.
+[fo.warum.c]  Weil das Feld nur 10 Zeilen hat und {p} mehr als 10 ist.
+[fo.warum.h1]  Probiere 2, 3, 4 … Zeilen. Bleibt immer ein Rest? Oder wird die Zeile zu lang?
+[fo.warum.h2]  {p} geht nur als 1 mal {p}. Eine Zeile hat aber nur 10 Punkte.
+[fo.warum.ok]  Richtig. {p} passt in kein Rechteck mit höchstens 10 Zeilen und 10 Punkten je Zeile.
+[fo.finde.p]  Welche Anzahlen kannst du mit dem Abdeckblatt genau zeigen? Tippe alle an.
+[fo.finde.h1]  Suche zu jeder Zahl eine Malaufgabe mit Zahlen bis 10.
+[fo.finde.h2]  Es gehen: {list}.
+[fo.finde.ok]  Richtig. {list} passen als Rechteck ins Feld.
+[fo.rest.p]  Du siehst {r} Zeilen mit je {c} Punkten. Wie viele Punkte sind abgedeckt?
+[fo.rest.h1]  Wie viele Punkte siehst du? Wie viele fehlen bis 100?
+[fo.rest.h2]  Du siehst {v}. Abgedeckt sind 100 − {v} = {s}.
+[fo.rest.ok]  Richtig. Du siehst {v}, abgedeckt sind {s}.
+[fo.lang.p]  Du siehst {p} Punkte in {r} Zeilen. Wie viele Punkte hat jede Zeile?
+[fo.lang.h1]  Verteile {p} gleichmäßig auf {r} Zeilen.
+[fo.lang.h2]  {r} Zeilen mit je {c} Punkten sind {p}.
+[fo.lang.ok]  Richtig. {r} Zeilen mit je {c} Punkten sind {p}.
+[res.zeigen.3]  Stark! Du zeigst Zahlen mit Zehnern und Einern.
+[res.wieviele.3]  Stark! Du erfasst Zahlen im Hunderterfeld auf einen Blick.
+[res.bis100.3]  Stark! Du ergänzt sicher bis 100.
+[res.rechnen.3]  Stark! Du rechnest im Hunderterfeld.
+[res.zerlegen.3]  Stark! Du findest viele Zerlegungen.
+[res.forscher.3]  Stark geforscht! Du untersuchst Abdeckungen mit System.
+[wv.start]  Zeigen
+[wv.h1.blitz]  Schau noch einmal hin. Achte auf die vollen Zeilen.
+[b1.h1.z]  Zähle die leeren Zeilen: {z2} Zehner.
+[zl.h1.z]  Markiere erst einen Teil rot, den Rest blau. Zum Beispiel {a} und {b}.
+[fo.blatt.one]  {r} Zeilen mit je {c}
+[fo.lang.card]  {p} Punkte in {r} Zeilen
+
+Gemeinsame Texte aller Apps (core/texts.json)
+---------------------------------------------
+[np.ok]  OK
+[np.del]  Löschen
+[np.display]  Deine Eingabe
+[top.back]  Zurück
+[top.speak]  Vorlesen
+[top.help]  Hilfe
+[top.sound.on]  Ton ist an. Tippe für Ton aus.
+[top.sound.off]  Ton ist aus. Tippe für Ton an.
+[top.full]  Ganzer Bildschirm
+[top.gear]  Für Lehrkräfte
+[top.gear.tip]  Für Lehrkräfte: 3 Sekunden gedrückt halten.
+[top.profile]  Du bist {name}. Tippe, um zu wechseln.
+[top.stars]  {n} Sterne gesammelt
+[prof.title]  Wer bist du?
+[prof.guest]  Gast
+[prof.help]  Tippe auf dein Tier.
+[prof.empty]  Für Lehrkräfte: Das Zahnrad oben rechts 3 Sekunden gedrückt halten, um Kinder anzulegen.
+[home.hello]  Hallo {name}! Was möchtest du üben?
+[home.hello.guest]  Hallo! Was möchtest du üben?
+[home.modes]  Übungen
+[home.level]  Stufe
+[home.go]  Los
+[home.help]  Wähle eine Übung und eine Stufe. Tippe dann auf Los.
+[home.none]  Für dich ist gerade keine Übung freigegeben. Frage deine Lehrerin oder deinen Lehrer.
+[home.partner]  zu zweit
+[home.timed]  mit Zeit
+[home.done]  kannst du schon
+[help.none]  Hier gibt es gerade keine Hilfe.
+[round.progress]  Aufgabe {i} von {n}
+[round.next]  Weiter
+[round.understood]  Verstanden
+[round.ok]  Richtig!
+[round.ok]  Genau.
+[round.ok]  Das stimmt.
+[round.again]  Schau noch einmal genau hin.
+[round.hint]  Schau dir die Hilfe an. Versuche es noch einmal.
+[round.solution]  So geht es. Schau dir den Weg an.
+[round.repeat]  Diese Aufgaben üben wir noch einmal.
+[round.example]  So geht es:
+[round.example.go]  Jetzt du
+[easier.ask]  Das ist gerade schwer. Sollen wir eine Stufe leichter üben?
+[easier.yes]  Ja, leichter
+[easier.material]  Das ist gerade schwer. Sollen wir mit Material üben?
+[easier.material.yes]  Ja, mit Material
+[easier.no]  Nein, weiter
+[result.title]  Runde geschafft
+[result.stars]  {n} von 3 Sternen
+[result.count]  {correct} von {total} Aufgaben ohne Hilfe richtig.
+[result.3]  Stark! Das kannst du sicher.
+[result.2]  Gut gemacht. Das meiste klappt schon.
+[result.1]  Du hast geübt. Mit der Hilfe klappt es.
+[result.0]  Das war schwer. Wir üben es in Ruhe noch einmal.
+[result.again]  Noch eine Runde
+[result.other]  Andere Übung
+[result.up]  Du bist hier sicher. Möchtest du Stufe {n} probieren?
+[result.up.yes]  Stufe {n} probieren
+[result.down]  Sollen wir eine Stufe leichter üben?
+[result.down.yes]  Leichter üben
+[tool.none]  Diese App hat kein eigenes Werkzeug.
+[input.done]  Fertig
+[cover.label]  Das Material ist zugedeckt.
+[cover.text]  Augen zu
+[tf.label]  Plättchenfeld. Mit den Pfeiltasten bewegen, mit der Leertaste legen oder wenden.
+[tf.live]  {total} Plättchen, {red} {c1}, {blue} {c2}.
+[tf.live1]  1 Plättchen, {red} {c1}, {blue} {c2}.
+[tf.live.x]  {x} durchgestrichen.
+[tf.rule.row]  Fülle zuerst die obere Reihe.
+[tf.rule.frame]  Fülle zuerst das erste Zehnerfeld.
+[ab.label]  Rechenrahmen. Mit den Pfeiltasten nach oben und unten eine Stange wählen, nach links und rechts Kugeln schieben.
+[ab.live]  {total} Kugeln eingestellt. Je Stange: {rows}.
+[nl.label]  Zahlenstrahl. Mit den Pfeiltasten bewegen, mit der Leertaste setzen.
+[nl.live]  Gesetzt: {marks}. Sprünge: {jumps}.
+[pv.h]  Hunderter
+[pv.z]  Zehner
+[pv.e]  Einer
+[pv.add]  {name} dazulegen
+[pv.remove]  {name} wegnehmen
+[pv.bundle]  Bündeln
+[pv.unbundle]  Wechseln
+[pv.bundle.aria]  10 {from} zu 1 {to} bündeln
+[pv.unbundle.aria]  1 {from} in 10 {to} wechseln
+[pv.table]  Stellentafel
+[pv.live]  {text}. Das ist {n}.
+[nh.floor]  Stockwerk: {a} und {b}
+[nh.empty]  leer
+[nh.up]  Stockwerk {a} und {b} nach oben
+[nh.down]  Stockwerk {a} und {b} nach unten
+[nh.live]  Zahlenhaus {n}. Stockwerke: {floors}.
+[sb.hidden]  verdeckt
+[sb.live.closed]  Box mit {n} Plättchen. Noch nicht geschüttelt.
+[sb.live]  Box mit {n} Plättchen. Links: {left}. Rechts: {right}.
+[hc.blank]  leeres Feld, Zeile {r}, Spalte {c}
+[hc.colored]  markiert
+[hc.prev]  eine Seite zurück
+[hc.next]  eine Seite weiter
+[hc.live]  Tafel von {a} bis {b}. {n} Felder markiert.
+[ol.start]  Startzahl
+[ol.size.plus]  Sprung {i} nach rechts: wie weit?
+[ol.size.minus]  Sprung {i} nach links: wie weit?
+[ol.to]  Zielzahl nach Sprung {i}
+[ol.live.empty]  Rechenstrich ohne Startzahl.
+[ol.live]  Rechenstrich: {text}.
+[gr.box.teller]  Teller
+[gr.box.tuete]  Tüten
+[gr.box.kiste]  Kisten
+[gr.item.apfel]  Äpfel
+[gr.item.ei]  Eier
+[gr.item.perle]  Perlen
+[gr.item.bonbon]  Bonbons
+[gr.box.aria]  Gruppe {i}: {n} {item}
+[gr.take]  aus Gruppe {i} eins wegnehmen
+[gr.put]  in Gruppe {i} eins dazulegen
+[gr.pool]  Vorrat
+[gr.pool.aria]  Vorrat: {n} {item}
+[gr.count]  {box}
+[gr.each]  in jeder Gruppe
+[gr.less]  eins weniger
+[gr.more]  eins mehr
+[gr.live]  {k} Gruppen: {list}. Zusammen {total}.
+[df.aria]  Punktefeld mit Malwinkel: {r} Reihen mit je {c}. Das sind {p}.
+[df.aria.split]  Punktefeld mit Malwinkel: {r} Reihen mit je {c}, zerlegt in {a} und {b}. Zusammen {p}.
+[mt.cell]  {r} mal {c}
+[mt.live]  Einmaleins-Tafel. {n} Felder gewählt.
+[pt.cell]  {r} plus {c}
+[pt.live]  1+1-Tafel. {n} Felder gewählt.
+[sc.aria]  Rechenschema
+[sc.cell.num]  Ziffer, Spalte {col}
+[sc.cell.res]  Ergebnis, Spalte {col}
+[sc.cell.carry]  Übertrag, Spalte {col}
+[sc.cell.ex]  Wechselzahl, Spalte {col}
+[sc.col.dec]  Nachkommastelle {n}
+[mo.purse]  Geldbörse
+[mo.tray]  Theke mit {n} Geldstücken
+[mo.addit]  {v} hinlegen
+[mo.takeit]  {v} wegnehmen
+[mo.swapit]  {v} tauschen
+[mo.swap]  Tauschen
+[mo.bundle]  Bündeln
+[mo.clear]  Alles zurück
+[mo.live]  {n} Geldstücke liegen auf der Theke.
+[ck.aria]  Uhr, es ist {time}
+[ck.aria.raw]  Uhr mit Zeigern
+[ck.h.minus]  Stunde zurück
+[ck.h.plus]  Stunde vor
+[ck.m.minus]  Minuten zurück
+[ck.m.plus]  Minuten vor
+[cu.aria]  Würfelgebäude aus {n} Würfeln
+[cu.add]  Bauen
+[cu.take]  Wegnehmen
+[cu.clear]  Alles weg
+[cu.turn]  Drehen
+[cu.cell]  Feld Reihe {r}, Platz {c}: {h} Würfel
+[pf.aria]  Hunderterfeld: {n} Punkte markiert, {a} rot und {b} blau.
+[pf.aria.sheet]  Hunderterfeld mit Abdeckblatt: zu sehen sind {r} Zeilen mit je {c} Punkten, zusammen {p}.
+[nt.pips]  {n} Augen
+[nt.scene.ok]  Gefalteter Würfel
+[nt.scene.no]  Gefaltete Figur: Zwei Flächen liegen übereinander
+[nt.die]  Spielwürfel: oben {u}, vorn {s}, rechts {e}
+[nt.aria]  Karoraster mit {n} Quadraten
+[nt.cell.on]  Reihe {r}, Platz {c}: Quadrat
+[nt.cell.off]  Reihe {r}, Platz {c}: leer
+[nt.full]  Mehr als {n} Quadrate gehen nicht.
+[gb.unit]  Kästchen
+[gb.peg]  Nagel Reihe {r}, Platz {c}
+[gb.aria]  Geobrett mit {n} mal {n} Nägeln, {f} Figuren
+[gb.color]  Farbe des Gummis
+[gb.color.0]  Rot
+[gb.color.1]  Blau
+[gb.color.2]  Grün
+[gb.color.3]  Lila
+[gb.undo]  Zurück
+[gb.clear]  Alles weg
+[gb.del]  Gummi weg
+[gb.pick]  Gummi wählen
+[mg.aria]  Kästchengitter {c} mal {r}, {n} Kästchen gefärbt
+[mg.cell.on]  Reihe {r}, Platz {c}: {f}
+[mg.cell.off]  Reihe {r}, Platz {c}: leer
+[mg.color]  Farbe
+[mg.color.1]  Blau
+[mg.color.2]  Orange
+[mg.color.3]  Grün
+[mg.clear]  Alles weg
+[setup.wait]  Diese App muss erst eingestellt werden. Bitte hole deine Lehrerin oder deinen Lehrer.
+[setup.open]  Für Lehrkräfte: App einstellen
+[tw.tower]  Turm {i}
+[tw.aria]  {name}: {n} Würfel
+[tw.add]  {name}: einen Würfel aufstecken
+[tw.take]  {name}: einen Würfel wegnehmen
+[rl.aria]  Lineal und Gegenstand. Am Ende des Gegenstands steht {r}.
+[rl.aria.draw]  Lineal und gezeichnete Strecke: {r}.
+[rl.notreal]  Am Bildschirm sind die Zentimeter nicht echt.
+[rl.ruler.l10]  Lineal 1 cm nach links
+[rl.ruler.l1]  Lineal 1 mm nach links
+[rl.ruler.r1]  Lineal 1 mm nach rechts
+[rl.ruler.r10]  Lineal 1 cm nach rechts
+[rl.end.l10]  Strecke 1 cm kürzer
+[rl.end.l1]  Strecke 1 mm kürzer
+[rl.end.r1]  Strecke 1 mm länger
+[rl.end.r10]  Strecke 1 cm länger
+[bl.pieces]  Gewichtsstücke
+[bl.add]  {v} auf die Waage legen
+[bl.undo]  Zurück
+[bl.clear]  Alles weg
+[bl.hold]  festgehalten
+[bl.aria.hold]  Balkenwaage, sie wird festgehalten.
+[bl.aria.eq]  Die Waage ist im Gleichgewicht.
+[bl.aria.left]  Die linke Schale ist unten.
+[bl.aria.right]  Die rechte Schale ist unten.
+[tl.aria]  Legebrett. {n} Plättchen liegen auf dem Brett.
+[tl.rot]  Drehen
+[tl.flip]  Wenden
+[tl.home]  Zurücklegen
+[tl.clear]  Alles weg
+[gp.aria]  Gitterplan
+[gp.block]  Hindernis
+[gp.fig]  Figur
+[gp.goal]  Ziel
+[ch.tally]  Strichliste: {n} Striche, {b} Fünferbündel und {r} einzelne
+[ch.less]  {c}: Säule niedriger
+[ch.more]  {c}: Säule höher
+[cn.wheel]  Glücksrad mit {n} Feldern
+[cn.sector]  Feld {i}: {c}
+[cn.jar]  Glas mit {n} Kugeln
+[cn.coin]  Münze
+[cn.faces]  Würfel mit den Seiten {f}
+[cb.clear]  Leeren
+[cb.build]  Bauplatz: {k} von {n} Teilen gewählt
+[cb.coll]  Sammlung mit {n} Möglichkeiten
+[cb.count]  Gefunden: {n}
+[cb.new]  Neu!
+[cb.dup]  Hast du schon.
+[cb.dup.order]  Hast du schon. Hier ist die Reihenfolge egal.
+[cb.table]  Tabelle
+[cb.tree]  Baum
+
+Titel im Manifest
+-----------------
+[title]  Hunderterfeld
+[subtitle]  Zahlen bis 100 als Punkte: zeigen, erfassen, ergänzen, rechnen
+[modus zeigen]  Zahl zeigen
+[modus wieviele]  Wie viele?
+[modus bis100]  Bis 100
+[modus rechnen]  Plus und Minus im Feld
+[modus zerlegen]  Zerlegungen
+[modus forscher]  Punkte-Rätsel
+[stufe 1]  Zehnerzahlen
+[stufe 2]  Bis 100 mit Zehnern und Einern
+[stufe 3]  Ergänzen bis 100
+[stufe 4]  Rechnen im Feld

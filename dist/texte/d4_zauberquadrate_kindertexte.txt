@@ -1,0 +1,351 @@
+Kindertexte der App d4_zauberquadrate – bitte gegenlesen (Rechtschreibung, kurze Sätze, Du-Form, Fachwörter wie in den Heften).
+Platzhalter in {Klammern} werden von der App ersetzt.
+
+App-Texte (apps/d4_zauberquadrate/texts.json)
+---------------------------------------------
+[magic]  Zauberzahl: {s}
+[cell]  Feld Reihe {r}, Platz {c}
+[card]  Karte {n}
+[place]  Stelle {i}
+[back]  Zurück
+[sum.row]  Reihe {i}: {s}
+[sum.col]  Spalte {i}: {s}
+[sum.d1]  Diagonale: {s}
+[sum.d2]  Diagonale: {s}
+[fu.p]  Fülle die Lücken. In jeder Reihe, jeder Spalte und beiden Diagonalen kommt dieselbe Summe heraus.
+[fu.h1]  Suche eine Reihe, Spalte oder Diagonale mit nur einer Lücke: {known} und wie viel bis {s}?
+[fu.h2]  So ist das Zauberquadrat vollständig. Überall ist die Summe {s}.
+[fu.ok]  Richtig. Überall ist die Summe {s}.
+[le.p]  Lege die Zahlen 1 bis 9 so, dass überall die Summe 15 herauskommt. Tippe eine Karte an, dann ein Feld.
+[le.h1]  Die 5 gehört in die Mitte. Gegenüber liegende Zahlen ergeben zusammen 10.
+[le.h2]  So geht es zum Beispiel. Überall ist die Summe 15.
+[le.ok]  Richtig. Überall ist die Summe 15.
+[we.p.plus]  Zu jeder Zahl im Zauberquadrat wird {k} addiert. Wie groß ist die neue Zauberzahl?
+[we.p.mal]  Jede Zahl im Zauberquadrat wird verdoppelt. Wie groß ist die neue Zauberzahl?
+[we.p.mitte]  Die Zauberzahl ist {s}. Welche Zahl steht in der Mitte?
+[we.h1.plus]  In jeder Reihe stehen drei Zahlen. Jede wird um {k} größer.
+[we.h1.mal]  Wenn jede Zahl doppelt so groß ist, ist auch jede Summe doppelt so groß.
+[we.h1.mitte]  Die Mitte ist immer ein Drittel der Zauberzahl.
+[we.h2.plus]  {s} + 3 · {k} = {n}.
+[we.h2.mal]  2 · {s} = {n}.
+[we.h2.mitte]  {s} : 3 = {n}.
+[we.ok.plus]  Richtig. {s} + 3 · {k} = {n}. Es ist wieder ein Zauberquadrat.
+[we.ok.mal]  Richtig. 2 · {s} = {n}. Es ist wieder ein Zauberquadrat.
+[we.ok.mitte]  Richtig. {s} : 3 = {n}.
+[gr.p.max]  Lege mit allen Karten die größte Zahl. Tippe die Karten der Reihe nach an.
+[gr.p.min]  Lege mit allen Karten die kleinste Zahl. Tippe die Karten der Reihe nach an.
+[gr.h1.max]  Die größte Ziffer gehört an die größte Stelle: ganz nach links.
+[gr.h1.min]  Die kleinste Ziffer gehört ganz nach links.
+[gr.h1.null]  Die kleinste Ziffer gehört ganz nach links – aber eine Zahl beginnt nicht mit 0.
+[gr.h2]  Die Zahl heißt {n}.
+[gr.ok.max]  Richtig. {n} ist die größte Zahl aus diesen Karten.
+[gr.ok.min]  Richtig. {n} ist die kleinste Zahl aus diesen Karten.
+[zi.p]  Lege alle Karten so, dass die Summe möglichst nah an {t} liegt.
+[zi.h1]  Schau zuerst auf die vorderen Stellen: Sie entscheiden am meisten.
+[zi.h2]  Zum Beispiel {x} + {y} = {s}.
+[zi.ok.best]  Richtig. {x} + {y} = {s}. Näher an {t} geht es nicht.
+[zi.ok.near]  Gut. {x} + {y} = {s}. Noch näher wäre {bx} + {by} = {bs}.
+[zi.sum]  Summe: {s}
+[du.p]  Zieht abwechselnd eine Ziffer und setzt sie in eure Zahl. Wer hat am Ende die größere Zahl?
+[du.draw]  Ziffer ziehen
+[du.again]  Neues Spiel
+[du.player]  Kind {p}
+[du.turn]  Kind {p}: Setze die {d} an eine Stelle.
+[du.wait]  Kind {p} zieht eine Ziffer.
+[du.end]  Kind {p} gewinnt: {a} ist größer als {b}.
+[du.tie]  Unentschieden: beide haben {a}.
+[ta.p]  Kind 1 erfindet ein Zauberquadrat mit Lücken: Tippe Felder an und trage Zahlen ein.
+[ta.give]  Weitergeben
+[ta.check]  Prüfen
+[ta.new]  Neues Quadrat
+[ta.few]  Trage noch mehr Zahlen ein. Mit so wenigen Zahlen gibt es viele Zauberquadrate.
+[ta.full]  Lass mindestens eine Lücke für Kind 2.
+[ta.bad]  Daraus wird kein Zauberquadrat. Ändere eine Zahl.
+[ta.solve]  Kind 2: Fülle die Lücken.
+[ta.good]  Richtig: ein Zauberquadrat mit der Zauberzahl {s}. Jetzt erfindet Kind 2 ein Quadrat.
+[ta.again]  Noch kein Zauberquadrat. Rechnet die Reihen, Spalten und Diagonalen nach.
+[ta.code]  Code zum Weitergeben:
+[ta.load]  Quadrat laden
+[ta.codein]  Code eintippen
+[ta.badcode]  Dieser Code passt zu keinem Zauberquadrat.
+[fo.mitte.p]  Im Zauberquadrat aus den Zahlen 1 bis 9 steht immer die 5 in der Mitte. Begründe: Warum?
+[fo.mitte.a]  Die Mitte gehört zu vier Linien. Rechnet man diese vier Linien zusammen, kommt jede Zahl einmal vor und die Mitte dreimal mehr: 4 · 15 = 45 + 3 · Mitte.
+[fo.mitte.b]  Die 5 ist die mittlere Zahl von 1 bis 9. Mittlere Zahlen stehen immer in der Mitte.
+[fo.mitte.c]  Die 5 ist ungerade, und in der Mitte muss eine ungerade Zahl stehen.
+[fo.mitte.h1]  Zähle: In wie vielen Linien kommt das Mittelfeld vor? Und ein Eckfeld?
+[fo.mitte.h2]  Vier Linien gehen durch die Mitte: 4 · 15 = 60. Alle Zahlen zusammen sind 45. 60 − 45 = 15 = 3 · 5.
+[fo.mitte.ok]  Richtig begründet. 4 · 15 = 45 + 3 · 5.
+[fo.anzahl.p]  Wie viele verschiedene dreistellige Zahlen kannst du aus den Karten {ds} legen?
+[fo.anzahl.h1]  Ordne: Welche Karte liegt vorn? Wie viele Möglichkeiten gibt es dann für die beiden anderen?
+[fo.anzahl.h2]  Es sind {s} Zahlen: {list}.
+[fo.anzahl.ok]  Richtig. Es sind {s} Zahlen: {list}.
+[fo.finde.p]  Welche Quadrate sind Zauberquadrate? Finde alle.
+[fo.finde.h1]  Rechne alle Reihen, Spalten und beide Diagonalen. Überall muss dieselbe Summe herauskommen.
+[fo.finde.h2]  {n} Quadrate sind Zauberquadrate.
+[fo.finde.ok]  Richtig. {n} Quadrate sind Zauberquadrate.
+[fo.zahl.p]  Ein Zauberquadrat wird aus den Zahlen {a} bis {b} gelegt, jede einmal. Wie groß ist die Zauberzahl?
+[fo.zahl.h1]  Alle neun Zahlen zusammen verteilen sich auf drei Reihen. Oder: dreimal die mittlere Zahl.
+[fo.zahl.h2]  Die mittlere Zahl ist {m}. 3 · {m} = {s}.
+[fo.zahl.ok]  Richtig. 3 · {m} = {s}.
+[fo.ecke.p]  Im Zauberquadrat aus 1 bis 9: Welche Zahlen können in einer Ecke stehen? Finde alle.
+[fo.ecke.h1]  Eine Ecke gehört zu drei Linien. Die Zahl braucht also drei verschiedene Paare, die sie zu 15 ergänzen.
+[fo.ecke.h2]  In den Ecken stehen immer die geraden Zahlen: 2, 4, 6, 8.
+[fo.ecke.ok]  Richtig. In den Ecken stehen immer 2, 4, 6 und 8.
+[res.fuellen.3]  Stark! Du füllst Zauberquadrate sicher.
+[res.legen.3]  Stark! Du legst das Zauberquadrat.
+[res.wenn.3]  Stark! Du weißt, wie sich die Zauberzahl ändert.
+[res.groesste.3]  Stark! Du kennst den Wert der Stellen.
+[res.ziel.3]  Stark! Du triffst die Zielzahl.
+[res.forscher.3]  Stark geforscht! Du kennst die Geheimnisse der Zauberquadrate.
+
+Gemeinsame Texte aller Apps (core/texts.json)
+---------------------------------------------
+[np.ok]  OK
+[np.del]  Löschen
+[np.display]  Deine Eingabe
+[top.back]  Zurück
+[top.speak]  Vorlesen
+[top.help]  Hilfe
+[top.sound.on]  Ton ist an. Tippe für Ton aus.
+[top.sound.off]  Ton ist aus. Tippe für Ton an.
+[top.full]  Ganzer Bildschirm
+[top.gear]  Für Lehrkräfte
+[top.gear.tip]  Für Lehrkräfte: 3 Sekunden gedrückt halten.
+[top.profile]  Du bist {name}. Tippe, um zu wechseln.
+[top.stars]  {n} Sterne gesammelt
+[prof.title]  Wer bist du?
+[prof.guest]  Gast
+[prof.help]  Tippe auf dein Tier.
+[prof.empty]  Für Lehrkräfte: Das Zahnrad oben rechts 3 Sekunden gedrückt halten, um Kinder anzulegen.
+[home.hello]  Hallo {name}! Was möchtest du üben?
+[home.hello.guest]  Hallo! Was möchtest du üben?
+[home.modes]  Übungen
+[home.level]  Stufe
+[home.go]  Los
+[home.help]  Wähle eine Übung und eine Stufe. Tippe dann auf Los.
+[home.none]  Für dich ist gerade keine Übung freigegeben. Frage deine Lehrerin oder deinen Lehrer.
+[home.partner]  zu zweit
+[home.timed]  mit Zeit
+[home.done]  kannst du schon
+[help.none]  Hier gibt es gerade keine Hilfe.
+[round.progress]  Aufgabe {i} von {n}
+[round.next]  Weiter
+[round.understood]  Verstanden
+[round.ok]  Richtig!
+[round.ok]  Genau.
+[round.ok]  Das stimmt.
+[round.again]  Schau noch einmal genau hin.
+[round.hint]  Schau dir die Hilfe an. Versuche es noch einmal.
+[round.solution]  So geht es. Schau dir den Weg an.
+[round.repeat]  Diese Aufgaben üben wir noch einmal.
+[round.example]  So geht es:
+[round.example.go]  Jetzt du
+[easier.ask]  Das ist gerade schwer. Sollen wir eine Stufe leichter üben?
+[easier.yes]  Ja, leichter
+[easier.material]  Das ist gerade schwer. Sollen wir mit Material üben?
+[easier.material.yes]  Ja, mit Material
+[easier.no]  Nein, weiter
+[result.title]  Runde geschafft
+[result.stars]  {n} von 3 Sternen
+[result.count]  {correct} von {total} Aufgaben ohne Hilfe richtig.
+[result.3]  Stark! Das kannst du sicher.
+[result.2]  Gut gemacht. Das meiste klappt schon.
+[result.1]  Du hast geübt. Mit der Hilfe klappt es.
+[result.0]  Das war schwer. Wir üben es in Ruhe noch einmal.
+[result.again]  Noch eine Runde
+[result.other]  Andere Übung
+[result.up]  Du bist hier sicher. Möchtest du Stufe {n} probieren?
+[result.up.yes]  Stufe {n} probieren
+[result.down]  Sollen wir eine Stufe leichter üben?
+[result.down.yes]  Leichter üben
+[tool.none]  Diese App hat kein eigenes Werkzeug.
+[input.done]  Fertig
+[cover.label]  Das Material ist zugedeckt.
+[cover.text]  Augen zu
+[tf.label]  Plättchenfeld. Mit den Pfeiltasten bewegen, mit der Leertaste legen oder wenden.
+[tf.live]  {total} Plättchen, {red} {c1}, {blue} {c2}.
+[tf.live1]  1 Plättchen, {red} {c1}, {blue} {c2}.
+[tf.live.x]  {x} durchgestrichen.
+[tf.rule.row]  Fülle zuerst die obere Reihe.
+[tf.rule.frame]  Fülle zuerst das erste Zehnerfeld.
+[ab.label]  Rechenrahmen. Mit den Pfeiltasten nach oben und unten eine Stange wählen, nach links und rechts Kugeln schieben.
+[ab.live]  {total} Kugeln eingestellt. Je Stange: {rows}.
+[nl.label]  Zahlenstrahl. Mit den Pfeiltasten bewegen, mit der Leertaste setzen.
+[nl.live]  Gesetzt: {marks}. Sprünge: {jumps}.
+[pv.h]  Hunderter
+[pv.z]  Zehner
+[pv.e]  Einer
+[pv.add]  {name} dazulegen
+[pv.remove]  {name} wegnehmen
+[pv.bundle]  Bündeln
+[pv.unbundle]  Wechseln
+[pv.bundle.aria]  10 {from} zu 1 {to} bündeln
+[pv.unbundle.aria]  1 {from} in 10 {to} wechseln
+[pv.table]  Stellentafel
+[pv.live]  {text}. Das ist {n}.
+[nh.floor]  Stockwerk: {a} und {b}
+[nh.empty]  leer
+[nh.up]  Stockwerk {a} und {b} nach oben
+[nh.down]  Stockwerk {a} und {b} nach unten
+[nh.live]  Zahlenhaus {n}. Stockwerke: {floors}.
+[sb.hidden]  verdeckt
+[sb.live.closed]  Box mit {n} Plättchen. Noch nicht geschüttelt.
+[sb.live]  Box mit {n} Plättchen. Links: {left}. Rechts: {right}.
+[hc.blank]  leeres Feld, Zeile {r}, Spalte {c}
+[hc.colored]  markiert
+[hc.prev]  eine Seite zurück
+[hc.next]  eine Seite weiter
+[hc.live]  Tafel von {a} bis {b}. {n} Felder markiert.
+[ol.start]  Startzahl
+[ol.size.plus]  Sprung {i} nach rechts: wie weit?
+[ol.size.minus]  Sprung {i} nach links: wie weit?
+[ol.to]  Zielzahl nach Sprung {i}
+[ol.live.empty]  Rechenstrich ohne Startzahl.
+[ol.live]  Rechenstrich: {text}.
+[gr.box.teller]  Teller
+[gr.box.tuete]  Tüten
+[gr.box.kiste]  Kisten
+[gr.item.apfel]  Äpfel
+[gr.item.ei]  Eier
+[gr.item.perle]  Perlen
+[gr.item.bonbon]  Bonbons
+[gr.box.aria]  Gruppe {i}: {n} {item}
+[gr.take]  aus Gruppe {i} eins wegnehmen
+[gr.put]  in Gruppe {i} eins dazulegen
+[gr.pool]  Vorrat
+[gr.pool.aria]  Vorrat: {n} {item}
+[gr.count]  {box}
+[gr.each]  in jeder Gruppe
+[gr.less]  eins weniger
+[gr.more]  eins mehr
+[gr.live]  {k} Gruppen: {list}. Zusammen {total}.
+[df.aria]  Punktefeld mit Malwinkel: {r} Reihen mit je {c}. Das sind {p}.
+[df.aria.split]  Punktefeld mit Malwinkel: {r} Reihen mit je {c}, zerlegt in {a} und {b}. Zusammen {p}.
+[mt.cell]  {r} mal {c}
+[mt.live]  Einmaleins-Tafel. {n} Felder gewählt.
+[pt.cell]  {r} plus {c}
+[pt.live]  1+1-Tafel. {n} Felder gewählt.
+[sc.aria]  Rechenschema
+[sc.cell.num]  Ziffer, Spalte {col}
+[sc.cell.res]  Ergebnis, Spalte {col}
+[sc.cell.carry]  Übertrag, Spalte {col}
+[sc.cell.ex]  Wechselzahl, Spalte {col}
+[sc.col.dec]  Nachkommastelle {n}
+[mo.purse]  Geldbörse
+[mo.tray]  Theke mit {n} Geldstücken
+[mo.addit]  {v} hinlegen
+[mo.takeit]  {v} wegnehmen
+[mo.swapit]  {v} tauschen
+[mo.swap]  Tauschen
+[mo.bundle]  Bündeln
+[mo.clear]  Alles zurück
+[mo.live]  {n} Geldstücke liegen auf der Theke.
+[ck.aria]  Uhr, es ist {time}
+[ck.aria.raw]  Uhr mit Zeigern
+[ck.h.minus]  Stunde zurück
+[ck.h.plus]  Stunde vor
+[ck.m.minus]  Minuten zurück
+[ck.m.plus]  Minuten vor
+[cu.aria]  Würfelgebäude aus {n} Würfeln
+[cu.add]  Bauen
+[cu.take]  Wegnehmen
+[cu.clear]  Alles weg
+[cu.turn]  Drehen
+[cu.cell]  Feld Reihe {r}, Platz {c}: {h} Würfel
+[pf.aria]  Hunderterfeld: {n} Punkte markiert, {a} rot und {b} blau.
+[pf.aria.sheet]  Hunderterfeld mit Abdeckblatt: zu sehen sind {r} Zeilen mit je {c} Punkten, zusammen {p}.
+[nt.pips]  {n} Augen
+[nt.scene.ok]  Gefalteter Würfel
+[nt.scene.no]  Gefaltete Figur: Zwei Flächen liegen übereinander
+[nt.die]  Spielwürfel: oben {u}, vorn {s}, rechts {e}
+[nt.aria]  Karoraster mit {n} Quadraten
+[nt.cell.on]  Reihe {r}, Platz {c}: Quadrat
+[nt.cell.off]  Reihe {r}, Platz {c}: leer
+[nt.full]  Mehr als {n} Quadrate gehen nicht.
+[gb.unit]  Kästchen
+[gb.peg]  Nagel Reihe {r}, Platz {c}
+[gb.aria]  Geobrett mit {n} mal {n} Nägeln, {f} Figuren
+[gb.color]  Farbe des Gummis
+[gb.color.0]  Rot
+[gb.color.1]  Blau
+[gb.color.2]  Grün
+[gb.color.3]  Lila
+[gb.undo]  Zurück
+[gb.clear]  Alles weg
+[gb.del]  Gummi weg
+[gb.pick]  Gummi wählen
+[mg.aria]  Kästchengitter {c} mal {r}, {n} Kästchen gefärbt
+[mg.cell.on]  Reihe {r}, Platz {c}: {f}
+[mg.cell.off]  Reihe {r}, Platz {c}: leer
+[mg.color]  Farbe
+[mg.color.1]  Blau
+[mg.color.2]  Orange
+[mg.color.3]  Grün
+[mg.clear]  Alles weg
+[setup.wait]  Diese App muss erst eingestellt werden. Bitte hole deine Lehrerin oder deinen Lehrer.
+[setup.open]  Für Lehrkräfte: App einstellen
+[tw.tower]  Turm {i}
+[tw.aria]  {name}: {n} Würfel
+[tw.add]  {name}: einen Würfel aufstecken
+[tw.take]  {name}: einen Würfel wegnehmen
+[rl.aria]  Lineal und Gegenstand. Am Ende des Gegenstands steht {r}.
+[rl.aria.draw]  Lineal und gezeichnete Strecke: {r}.
+[rl.notreal]  Am Bildschirm sind die Zentimeter nicht echt.
+[rl.ruler.l10]  Lineal 1 cm nach links
+[rl.ruler.l1]  Lineal 1 mm nach links
+[rl.ruler.r1]  Lineal 1 mm nach rechts
+[rl.ruler.r10]  Lineal 1 cm nach rechts
+[rl.end.l10]  Strecke 1 cm kürzer
+[rl.end.l1]  Strecke 1 mm kürzer
+[rl.end.r1]  Strecke 1 mm länger
+[rl.end.r10]  Strecke 1 cm länger
+[bl.pieces]  Gewichtsstücke
+[bl.add]  {v} auf die Waage legen
+[bl.undo]  Zurück
+[bl.clear]  Alles weg
+[bl.hold]  festgehalten
+[bl.aria.hold]  Balkenwaage, sie wird festgehalten.
+[bl.aria.eq]  Die Waage ist im Gleichgewicht.
+[bl.aria.left]  Die linke Schale ist unten.
+[bl.aria.right]  Die rechte Schale ist unten.
+[tl.aria]  Legebrett. {n} Plättchen liegen auf dem Brett.
+[tl.rot]  Drehen
+[tl.flip]  Wenden
+[tl.home]  Zurücklegen
+[tl.clear]  Alles weg
+[gp.aria]  Gitterplan
+[gp.block]  Hindernis
+[gp.fig]  Figur
+[gp.goal]  Ziel
+[ch.tally]  Strichliste: {n} Striche, {b} Fünferbündel und {r} einzelne
+[ch.less]  {c}: Säule niedriger
+[ch.more]  {c}: Säule höher
+[cn.wheel]  Glücksrad mit {n} Feldern
+[cn.sector]  Feld {i}: {c}
+[cn.jar]  Glas mit {n} Kugeln
+[cn.coin]  Münze
+[cn.faces]  Würfel mit den Seiten {f}
+[cb.clear]  Leeren
+[cb.build]  Bauplatz: {k} von {n} Teilen gewählt
+[cb.coll]  Sammlung mit {n} Möglichkeiten
+[cb.count]  Gefunden: {n}
+[cb.new]  Neu!
+[cb.dup]  Hast du schon.
+[cb.dup.order]  Hast du schon. Hier ist die Reihenfolge egal.
+[cb.table]  Tabelle
+[cb.tree]  Baum
+
+Titel im Manifest
+-----------------
+[title]  Zauberquadrate
+[subtitle]  Zauberquadrate und Ziffernkarten: gleiche Summen, größte und kleinste Zahlen, Zielzahlen
+[modus fuellen]  Zauberquadrat vervollständigen
+[modus legen]  Zauberquadrat aus 1 bis 9 legen
+[modus wenn]  Was passiert, wenn …?
+[modus groesste]  Größte und kleinste Zahl
+[modus ziel]  Ziffernkarten-Ziele
+[modus duell]  Ziffern-Duell
+[modus tausch]  Quadrat-Tausch
+[modus forscher]  Zauber-Fuchs
+[stufe 1]  Zahlen bis 20, zwei Ziffernkarten
+[stufe 2]  Zahlen bis 100, drei Ziffernkarten

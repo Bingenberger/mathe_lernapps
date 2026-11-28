@@ -1,0 +1,370 @@
+Kindertexte der App e4_laengen – bitte gegenlesen (Rechtschreibung, kurze Sätze, Du-Form, Fachwörter wie in den Heften).
+Platzhalter in {Klammern} werden von der App ersetzt.
+
+App-Texte (apps/e4_laengen/texts.json)
+--------------------------------------
+[me.p]  Wie lang ist der Streifen?
+[me.h1]  Schiebe das Lineal. Die 0 muss genau am Anfang liegen.
+[me.h2]  Die 0 liegt am Anfang. Am Ende steht {r}.
+[me.ok]  Richtig. Der Streifen ist {r} lang.
+[me.cm]  Zentimeter
+[me.mm]  Millimeter
+[ze.p]  Zeichne eine Strecke: {r}.
+[ze.h1]  Beginne bei der 0. Ziehe bis {r}.
+[ze.h2]  Die Strecke geht von der 0 bis {r}.
+[ze.ok]  Richtig. Deine Strecke ist {r} lang.
+[ol.p]  Ordne nach der Länge. Beginne mit der kürzesten.
+[ol.h1]  Schau auf die Einheit. Wandle alles in {u} um.
+[ol.h2]  So ist es richtig: {list}.
+[ol.ok]  Richtig. {list}.
+[ol.back]  Zurück
+[um.p]  Wandle um.
+[um.h1]  Denke an die Treppe: {rule}.
+[um.h2]  {way}.
+[um.ok]  Richtig. {way}.
+[sc.h1]  Schau auf die Stützpunkte. Was passt?
+[sc.h2]  {satz}
+[sc.ok]  Richtig. {satz}
+[sc.p.ding]  Was passt zu {l}?
+[sc.title]  Stützpunkte
+[sc.mm]  1 mm – so dick wie ein Fingernagel
+[sc.cm]  1 cm – so breit wie ein Finger
+[sc.m]  1 m – ein großer Schritt
+[sc.km]  1 km – 15 Minuten gehen
+[lr.ok]  Richtig. {way}.
+[lr.h2]  {way}.
+[lr.h1.m]  1 m = 100 cm. Rechne in cm.
+[lr.h1.mm]  1 cm = 10 mm. Rechne in mm.
+[lr.h1.km]  1 km = 1000 m.
+[lr.h1.mal]  Rechne mal: {n} · {a}.
+[du.p]  Wie lang ist der Strich? Beide schätzen. Dann messt ihr nach.
+[du.k1]  Kind 1
+[du.k2]  Kind 2
+[du.less]  {k}: 1 cm weniger
+[du.more]  {k}: 1 cm mehr
+[du.measure]  Messen
+[du.new]  Neuer Strich
+[du.win]  Der Strich ist {l} lang. {k} ist näher dran.
+[du.tie]  Der Strich ist {l} lang. Ihr seid gleich nah dran.
+[du.score]  {a} : {b}
+[ka.p]  Lege ein echtes Lineal an den Strich. Stelle ihn genau auf 10 cm ein.
+[ka.less]  kürzer
+[ka.more]  länger
+[ka.less1]  ein wenig kürzer
+[ka.more1]  ein wenig länger
+[ka.save]  Speichern
+[ka.reset]  Zurücksetzen
+[ka.saved]  Gespeichert. Auf diesem Gerät sind die Zentimeter jetzt echt.
+[ka.none]  Noch nicht eingestellt. Am Bildschirm sind die Zentimeter nicht echt.
+[ka.is]  Eingestellt. Auf diesem Gerät sind die Zentimeter echt.
+[ka.label]  10 cm
+[fo.schulweg.h1]  Hin und zurück an 5 Tagen: Das sind 10 Wege.
+[fo.schulweg.h2]  10 · {w} m = {W} m = {k} km.
+[fo.schulweg.ok]  Richtig. 10 · {w} m = {W} m = {k} km.
+[fo.stimmt.p]  Kann das stimmen? Begründe.
+[fo.stimmt.h1]  Hin und zurück an 5 Tagen: Das sind 10 Wege.
+[fo.stimmt.h2]  10 · {w} m = {W} m = {k} km.
+[fo.stimmt.ok]  Richtig begründet. 10 · {w} m = {W} m = {k} km.
+[fo.stimmt.ja]  Ja. 10 Wege sind {W} m. Das sind {k} km.
+[fo.stimmt.nein]  Nein. 10 Wege sind {W} m. Das sind nur {k} km.
+[fo.stimmt.x.ja]  Ja. 10 Wege sind {W} m. Das sind {c} km.
+[fo.stimmt.x.fast]  Ja. Meter und Kilometer sind fast gleich lang.
+[fo.stimmt.x.fuenf]  Nein. 5 Wege sind {h} m. Das ist viel weniger.
+[fo.stimmt.x.nie]  Nein. Meter kann man nicht in Kilometer umwandeln.
+[fo.gleich.p]  Finde alle Längen, die genauso lang sind wie {l}.
+[fo.gleich.h1]  Wandle alles in cm um. {l} = {c} cm.
+[fo.gleich.h2]  Genauso lang sind: {list}.
+[fo.gleich.ok]  Richtig. Genauso lang wie {l}: {list}.
+[fo.stapel.h1]  Rechne erst in mm: {n} · {t} mm.
+[fo.stapel.h2]  {n} · {t} mm = {s} mm = {k} cm.
+[fo.stapel.ok]  Richtig. {n} · {t} mm = {s} mm = {k} cm.
+[fo.kette.h1]  1 m = 100 cm. Wie oft passt {a} cm hinein?
+[fo.kette.h2]  {k} · {a} cm = 100 cm = 1 m.
+[fo.kette.ok]  Richtig. {k} · {a} cm = 100 cm = 1 m.
+[res.messen.3]  Stark! Du legst das Lineal bei der 0 an.
+[res.zeichnen.3]  Stark! Du zeichnest Strecken genau.
+[res.ordnen.3]  Stark! Du achtest auf die Einheit.
+[res.umwandeln.3]  Stark! Du wandelst Längen sicher um.
+[res.schaetzen.3]  Stark! Du kennst die Stützpunkte.
+[res.raetsel.3]  Stark! Du rechnest mit Längen.
+[res.forscher.3]  Stark geforscht! Du kennst dich mit Längen aus.
+[ol.h1.cm]  Vergleiche die Zahlen. Die kleinste Zahl kommt zuerst.
+[lr.rest.s]  Ein Band ist 1 m lang. {name} schneidet {a} cm ab.
+[lr.rest.q]  Wie viele cm bleiben übrig?
+[lr.rest.w]  1 m = 100 cm. 100 cm − {a} cm = {s} cm
+[lr.reihe.s]  {n} Stifte liegen hintereinander. Jeder Stift ist {a} cm lang.
+[lr.reihe.q]  Wie lang ist die Reihe in cm?
+[lr.reihe.w]  {n} · {a} cm = {s} cm
+[lr.groesser.s]  {name} ist 1 m {b} cm groß. {name2} ist {c} cm größer.
+[lr.groesser.q]  Wie groß ist {name2} in cm?
+[lr.groesser.w]  1 m {b} cm = {g} cm. {g} cm + {c} cm = {s} cm
+[lr.unterschied.s]  Der rote Streifen ist {a} cm lang. Der blaue Streifen ist {b} mm lang.
+[lr.unterschied.q]  Wie viele mm ist der rote länger?
+[lr.unterschied.w]  {a} cm = {A} mm. {A} mm − {b} mm = {s} mm
+[lr.weg.s]  Ein Rundweg ist 1 km lang. Nach {a} m macht {name} eine Pause.
+[lr.weg.q]  Wie viele m fehlen noch?
+[lr.weg.w]  1 km = 1000 m. 1000 m − {a} m = {s} m
+[lr.runden.s]  Eine Runde ist {a} m lang. {name} läuft {n} Runden.
+[lr.runden.q]  Wie viele km sind das?
+[lr.runden.w]  {n} · {a} m = {T} m = {s} km
+[fo.schulweg.s]  Der Schulweg von {name} ist {w} m lang. {name} geht an 5 Tagen hin und zurück.
+[fo.schulweg.p]  Wie viele km in einer Woche?
+[fo.stimmt.s]  {name} sagt: „Mein Schulweg ist {w} m lang. Ich gehe an 5 Tagen hin und zurück. Das sind {c} km in einer Woche.“
+[fo.stapel.s]  Ein Heft ist {t} mm dick. {n} Hefte liegen auf einem Stapel.
+[fo.stapel.p]  Wie hoch ist der Stapel in cm?
+[fo.kette.s]  Ein Stäbchen ist {a} cm lang. Du legst Stäbchen hintereinander, bis 1 m voll ist.
+[fo.kette.p]  Wie viele Stäbchen brauchst du?
+
+Gemeinsame Texte aller Apps (core/texts.json)
+---------------------------------------------
+[np.ok]  OK
+[np.del]  Löschen
+[np.display]  Deine Eingabe
+[top.back]  Zurück
+[top.speak]  Vorlesen
+[top.help]  Hilfe
+[top.sound.on]  Ton ist an. Tippe für Ton aus.
+[top.sound.off]  Ton ist aus. Tippe für Ton an.
+[top.full]  Ganzer Bildschirm
+[top.gear]  Für Lehrkräfte
+[top.gear.tip]  Für Lehrkräfte: 3 Sekunden gedrückt halten.
+[top.profile]  Du bist {name}. Tippe, um zu wechseln.
+[top.stars]  {n} Sterne gesammelt
+[prof.title]  Wer bist du?
+[prof.guest]  Gast
+[prof.help]  Tippe auf dein Tier.
+[prof.empty]  Für Lehrkräfte: Das Zahnrad oben rechts 3 Sekunden gedrückt halten, um Kinder anzulegen.
+[home.hello]  Hallo {name}! Was möchtest du üben?
+[home.hello.guest]  Hallo! Was möchtest du üben?
+[home.modes]  Übungen
+[home.level]  Stufe
+[home.go]  Los
+[home.help]  Wähle eine Übung und eine Stufe. Tippe dann auf Los.
+[home.none]  Für dich ist gerade keine Übung freigegeben. Frage deine Lehrerin oder deinen Lehrer.
+[home.partner]  zu zweit
+[home.timed]  mit Zeit
+[home.done]  kannst du schon
+[help.none]  Hier gibt es gerade keine Hilfe.
+[round.progress]  Aufgabe {i} von {n}
+[round.next]  Weiter
+[round.understood]  Verstanden
+[round.ok]  Richtig!
+[round.ok]  Genau.
+[round.ok]  Das stimmt.
+[round.again]  Schau noch einmal genau hin.
+[round.hint]  Schau dir die Hilfe an. Versuche es noch einmal.
+[round.solution]  So geht es. Schau dir den Weg an.
+[round.repeat]  Diese Aufgaben üben wir noch einmal.
+[round.example]  So geht es:
+[round.example.go]  Jetzt du
+[easier.ask]  Das ist gerade schwer. Sollen wir eine Stufe leichter üben?
+[easier.yes]  Ja, leichter
+[easier.material]  Das ist gerade schwer. Sollen wir mit Material üben?
+[easier.material.yes]  Ja, mit Material
+[easier.no]  Nein, weiter
+[result.title]  Runde geschafft
+[result.stars]  {n} von 3 Sternen
+[result.count]  {correct} von {total} Aufgaben ohne Hilfe richtig.
+[result.3]  Stark! Das kannst du sicher.
+[result.2]  Gut gemacht. Das meiste klappt schon.
+[result.1]  Du hast geübt. Mit der Hilfe klappt es.
+[result.0]  Das war schwer. Wir üben es in Ruhe noch einmal.
+[result.again]  Noch eine Runde
+[result.other]  Andere Übung
+[result.up]  Du bist hier sicher. Möchtest du Stufe {n} probieren?
+[result.up.yes]  Stufe {n} probieren
+[result.down]  Sollen wir eine Stufe leichter üben?
+[result.down.yes]  Leichter üben
+[tool.none]  Diese App hat kein eigenes Werkzeug.
+[input.done]  Fertig
+[cover.label]  Das Material ist zugedeckt.
+[cover.text]  Augen zu
+[tf.label]  Plättchenfeld. Mit den Pfeiltasten bewegen, mit der Leertaste legen oder wenden.
+[tf.live]  {total} Plättchen, {red} {c1}, {blue} {c2}.
+[tf.live1]  1 Plättchen, {red} {c1}, {blue} {c2}.
+[tf.live.x]  {x} durchgestrichen.
+[tf.rule.row]  Fülle zuerst die obere Reihe.
+[tf.rule.frame]  Fülle zuerst das erste Zehnerfeld.
+[ab.label]  Rechenrahmen. Mit den Pfeiltasten nach oben und unten eine Stange wählen, nach links und rechts Kugeln schieben.
+[ab.live]  {total} Kugeln eingestellt. Je Stange: {rows}.
+[nl.label]  Zahlenstrahl. Mit den Pfeiltasten bewegen, mit der Leertaste setzen.
+[nl.live]  Gesetzt: {marks}. Sprünge: {jumps}.
+[pv.h]  Hunderter
+[pv.z]  Zehner
+[pv.e]  Einer
+[pv.add]  {name} dazulegen
+[pv.remove]  {name} wegnehmen
+[pv.bundle]  Bündeln
+[pv.unbundle]  Wechseln
+[pv.bundle.aria]  10 {from} zu 1 {to} bündeln
+[pv.unbundle.aria]  1 {from} in 10 {to} wechseln
+[pv.table]  Stellentafel
+[pv.live]  {text}. Das ist {n}.
+[nh.floor]  Stockwerk: {a} und {b}
+[nh.empty]  leer
+[nh.up]  Stockwerk {a} und {b} nach oben
+[nh.down]  Stockwerk {a} und {b} nach unten
+[nh.live]  Zahlenhaus {n}. Stockwerke: {floors}.
+[sb.hidden]  verdeckt
+[sb.live.closed]  Box mit {n} Plättchen. Noch nicht geschüttelt.
+[sb.live]  Box mit {n} Plättchen. Links: {left}. Rechts: {right}.
+[hc.blank]  leeres Feld, Zeile {r}, Spalte {c}
+[hc.colored]  markiert
+[hc.prev]  eine Seite zurück
+[hc.next]  eine Seite weiter
+[hc.live]  Tafel von {a} bis {b}. {n} Felder markiert.
+[ol.start]  Startzahl
+[ol.size.plus]  Sprung {i} nach rechts: wie weit?
+[ol.size.minus]  Sprung {i} nach links: wie weit?
+[ol.to]  Zielzahl nach Sprung {i}
+[ol.live.empty]  Rechenstrich ohne Startzahl.
+[ol.live]  Rechenstrich: {text}.
+[gr.box.teller]  Teller
+[gr.box.tuete]  Tüten
+[gr.box.kiste]  Kisten
+[gr.item.apfel]  Äpfel
+[gr.item.ei]  Eier
+[gr.item.perle]  Perlen
+[gr.item.bonbon]  Bonbons
+[gr.box.aria]  Gruppe {i}: {n} {item}
+[gr.take]  aus Gruppe {i} eins wegnehmen
+[gr.put]  in Gruppe {i} eins dazulegen
+[gr.pool]  Vorrat
+[gr.pool.aria]  Vorrat: {n} {item}
+[gr.count]  {box}
+[gr.each]  in jeder Gruppe
+[gr.less]  eins weniger
+[gr.more]  eins mehr
+[gr.live]  {k} Gruppen: {list}. Zusammen {total}.
+[df.aria]  Punktefeld mit Malwinkel: {r} Reihen mit je {c}. Das sind {p}.
+[df.aria.split]  Punktefeld mit Malwinkel: {r} Reihen mit je {c}, zerlegt in {a} und {b}. Zusammen {p}.
+[mt.cell]  {r} mal {c}
+[mt.live]  Einmaleins-Tafel. {n} Felder gewählt.
+[pt.cell]  {r} plus {c}
+[pt.live]  1+1-Tafel. {n} Felder gewählt.
+[sc.aria]  Rechenschema
+[sc.cell.num]  Ziffer, Spalte {col}
+[sc.cell.res]  Ergebnis, Spalte {col}
+[sc.cell.carry]  Übertrag, Spalte {col}
+[sc.cell.ex]  Wechselzahl, Spalte {col}
+[sc.col.dec]  Nachkommastelle {n}
+[mo.purse]  Geldbörse
+[mo.tray]  Theke mit {n} Geldstücken
+[mo.addit]  {v} hinlegen
+[mo.takeit]  {v} wegnehmen
+[mo.swapit]  {v} tauschen
+[mo.swap]  Tauschen
+[mo.bundle]  Bündeln
+[mo.clear]  Alles zurück
+[mo.live]  {n} Geldstücke liegen auf der Theke.
+[ck.aria]  Uhr, es ist {time}
+[ck.aria.raw]  Uhr mit Zeigern
+[ck.h.minus]  Stunde zurück
+[ck.h.plus]  Stunde vor
+[ck.m.minus]  Minuten zurück
+[ck.m.plus]  Minuten vor
+[cu.aria]  Würfelgebäude aus {n} Würfeln
+[cu.add]  Bauen
+[cu.take]  Wegnehmen
+[cu.clear]  Alles weg
+[cu.turn]  Drehen
+[cu.cell]  Feld Reihe {r}, Platz {c}: {h} Würfel
+[pf.aria]  Hunderterfeld: {n} Punkte markiert, {a} rot und {b} blau.
+[pf.aria.sheet]  Hunderterfeld mit Abdeckblatt: zu sehen sind {r} Zeilen mit je {c} Punkten, zusammen {p}.
+[nt.pips]  {n} Augen
+[nt.scene.ok]  Gefalteter Würfel
+[nt.scene.no]  Gefaltete Figur: Zwei Flächen liegen übereinander
+[nt.die]  Spielwürfel: oben {u}, vorn {s}, rechts {e}
+[nt.aria]  Karoraster mit {n} Quadraten
+[nt.cell.on]  Reihe {r}, Platz {c}: Quadrat
+[nt.cell.off]  Reihe {r}, Platz {c}: leer
+[nt.full]  Mehr als {n} Quadrate gehen nicht.
+[gb.unit]  Kästchen
+[gb.peg]  Nagel Reihe {r}, Platz {c}
+[gb.aria]  Geobrett mit {n} mal {n} Nägeln, {f} Figuren
+[gb.color]  Farbe des Gummis
+[gb.color.0]  Rot
+[gb.color.1]  Blau
+[gb.color.2]  Grün
+[gb.color.3]  Lila
+[gb.undo]  Zurück
+[gb.clear]  Alles weg
+[gb.del]  Gummi weg
+[gb.pick]  Gummi wählen
+[mg.aria]  Kästchengitter {c} mal {r}, {n} Kästchen gefärbt
+[mg.cell.on]  Reihe {r}, Platz {c}: {f}
+[mg.cell.off]  Reihe {r}, Platz {c}: leer
+[mg.color]  Farbe
+[mg.color.1]  Blau
+[mg.color.2]  Orange
+[mg.color.3]  Grün
+[mg.clear]  Alles weg
+[setup.wait]  Diese App muss erst eingestellt werden. Bitte hole deine Lehrerin oder deinen Lehrer.
+[setup.open]  Für Lehrkräfte: App einstellen
+[tw.tower]  Turm {i}
+[tw.aria]  {name}: {n} Würfel
+[tw.add]  {name}: einen Würfel aufstecken
+[tw.take]  {name}: einen Würfel wegnehmen
+[rl.aria]  Lineal und Gegenstand. Am Ende des Gegenstands steht {r}.
+[rl.aria.draw]  Lineal und gezeichnete Strecke: {r}.
+[rl.notreal]  Am Bildschirm sind die Zentimeter nicht echt.
+[rl.ruler.l10]  Lineal 1 cm nach links
+[rl.ruler.l1]  Lineal 1 mm nach links
+[rl.ruler.r1]  Lineal 1 mm nach rechts
+[rl.ruler.r10]  Lineal 1 cm nach rechts
+[rl.end.l10]  Strecke 1 cm kürzer
+[rl.end.l1]  Strecke 1 mm kürzer
+[rl.end.r1]  Strecke 1 mm länger
+[rl.end.r10]  Strecke 1 cm länger
+[bl.pieces]  Gewichtsstücke
+[bl.add]  {v} auf die Waage legen
+[bl.undo]  Zurück
+[bl.clear]  Alles weg
+[bl.hold]  festgehalten
+[bl.aria.hold]  Balkenwaage, sie wird festgehalten.
+[bl.aria.eq]  Die Waage ist im Gleichgewicht.
+[bl.aria.left]  Die linke Schale ist unten.
+[bl.aria.right]  Die rechte Schale ist unten.
+[tl.aria]  Legebrett. {n} Plättchen liegen auf dem Brett.
+[tl.rot]  Drehen
+[tl.flip]  Wenden
+[tl.home]  Zurücklegen
+[tl.clear]  Alles weg
+[gp.aria]  Gitterplan
+[gp.block]  Hindernis
+[gp.fig]  Figur
+[gp.goal]  Ziel
+[ch.tally]  Strichliste: {n} Striche, {b} Fünferbündel und {r} einzelne
+[ch.less]  {c}: Säule niedriger
+[ch.more]  {c}: Säule höher
+[cn.wheel]  Glücksrad mit {n} Feldern
+[cn.sector]  Feld {i}: {c}
+[cn.jar]  Glas mit {n} Kugeln
+[cn.coin]  Münze
+[cn.faces]  Würfel mit den Seiten {f}
+[cb.clear]  Leeren
+[cb.build]  Bauplatz: {k} von {n} Teilen gewählt
+[cb.coll]  Sammlung mit {n} Möglichkeiten
+[cb.count]  Gefunden: {n}
+[cb.new]  Neu!
+[cb.dup]  Hast du schon.
+[cb.dup.order]  Hast du schon. Hier ist die Reihenfolge egal.
+[cb.table]  Tabelle
+[cb.tree]  Baum
+
+Titel im Manifest
+-----------------
+[title]  Lineal und Längen
+[subtitle]  Messen, zeichnen, ordnen, umwandeln und schätzen
+[modus messen]  Messen
+[modus zeichnen]  Strecke zeichnen
+[modus ordnen]  Ordnen nach Länge
+[modus umwandeln]  Umwandeln
+[modus schaetzen]  Schätzen mit Stützpunkten
+[modus raetsel]  Längen-Rätsel
+[modus duell]  Schätz-Duell
+[modus einstellen]  Lineal einstellen
+[modus forscher]  Längen-Fuchs
+[stufe 1]  Zentimeter
+[stufe 2]  Zentimeter und Millimeter, Meter
+[stufe 3]  Meter und Kilometer
