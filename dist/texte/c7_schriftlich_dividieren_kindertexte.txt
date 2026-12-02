@@ -1,0 +1,348 @@
+Kindertexte der App c7_schriftlich_dividieren – bitte gegenlesen (Rechtschreibung, kurze Sätze, Du-Form, Fachwörter wie in den Heften).
+Platzhalter in {Klammern} werden von der App ersetzt.
+
+App-Texte (apps/c7_schriftlich_dividieren/texts.json)
+-----------------------------------------------------
+[scheme]  Rechenschema {n} : {d}
+[p.calc]  Rechne schriftlich: {n} : {d}
+[p.verteilen]  Verteile {n} auf {d} Teller. Tippe auf „Nächster Schritt“ und trage das Ergebnis ein.
+[p.begleitet]  Rechne {n} : {d} Schritt für Schritt. Die Einmaleins-Leiste hilft.
+[p.nullen]  Rechne {n} : {d}. Achtung: Im Ergebnis kommt eine Null vor.
+[p.zehner]  Rechne {n} : {d}. Tipp: Das geht wie {nz} : {dz}.
+[p.stellen]  Wie viele Stellen hat das Ergebnis von {n} : {d}?
+[p.probe]  Rechne {n} : {d} mit Rest. Mache dann die Probe.
+[step.next]  Nächster Schritt
+[leiste]  Einmaleins-Leiste mit {d}
+[say]  {cur} {pl} : {d} = {qd} {pl}. {qd} · {d} = {prod}, {cur} − {prod} = {rem}. Hole die {nx} herunter.
+[say.last]  {cur} {pl} : {d} = {qd} {pl}. {qd} · {d} = {prod}, {cur} − {prod} = {rem}. Fertig, der Rest ist {rem}.
+[plates.head]  {have} {pl} auf {d} Teller verteilen
+[plates.aria]  {have} {pl} auf {d} Teller: je {per}, Rest {rest}
+[plates.rest]  Rest: {rest} {pl} → umtauschen in {ex} {npl}, mit der nächsten Ziffer {next} {npl}
+[plates.restE]  Rest: {rest} {pl}
+[h1]  Wie oft passt {d} in die erste Teil-Zahl? Die Einmaleins-Leiste hilft. Das Ergebnis hat {len} Stellen.
+[h2]  {n} : {d} = {q}.
+[h2.r]  {n} : {d} = {q} Rest {r}, denn {q} · {d} + {r} = {n}.
+[nu.h1]  Wenn die Teil-Zahl kleiner ist als {d}, steht im Ergebnis eine 0. Dann die nächste Ziffer herunterholen.
+[ze.h1]  {n} : {d} hat dasselbe Ergebnis wie {nz} : {dz}.
+[ok]  Richtig. {n} : {d} = {q}.
+[ok.r]  Richtig. {n} : {d} = {q} Rest {r}.
+[st.h1]  Die erste Teil-Zahl ist {first}. Sie hat {fl} Stellen. Jede weitere Ziffer bringt eine Stelle im Ergebnis.
+[st.h2]  Das Ergebnis hat {len} Stellen.
+[st.ok]  Richtig. Das Ergebnis hat {len} Stellen.
+[pr.label]  Probe:
+[pr.h1]  Probe: Ergebnis mal {d}, dann den Rest dazu. Es muss {n} herauskommen.
+[pr.h2]  {q} · {d} = {m}, {m} + {r} = {n}.
+[pr.ok]  Richtig. {n} : {d} = {q} Rest {r}. Probe: {m} + {r} = {n}.
+[de.file]  Detektivakte
+[de.p]  {n} : {d} = {shown}. Das stimmt nicht. Was ist passiert?
+[de.h1]  Rechne selbst: {n} : {d} = {q}. Vergleiche.
+[de.h2.NULL_IM_QUOTIENT]  Im Ergebnis fehlt eine Null.
+[de.h2.REST_ZU_GROSS]  Der Rest ist größer als {d} – da passt noch einmal {d} hinein.
+[de.h2.HERUNTERHOLEN]  Beim Herunterholen wurde eine Ziffer vergessen.
+[de.ok]  Richtig erkannt. Richtig ist {q}.
+[err.NULL_IM_QUOTIENT]  Null im Ergebnis vergessen
+[err.REST_ZU_GROSS]  Rest zu groß
+[err.HERUNTERHOLEN]  Ziffer nicht heruntergeholt
+[fo.kleinste.p]  Welche ist die kleinste vierstellige Zahl, die beim Teilen durch {list} immer den Rest {r} lässt?
+[fo.anzahl.p]  Wie viele vierstellige Zahlen lassen beim Teilen durch {list} immer den Rest {r}?
+[fo.rest.h1]  Ohne den Rest {r} ist die Zahl durch alle teilbar, also ein Vielfaches von {l}.
+[fo.kleinste.h2]  Die kleinste ist {min}.
+[fo.anzahl.h2]  Es sind {k} Zahlen.
+[fo.kleinste.ok]  Richtig. {min} lässt immer den Rest {r}.
+[fo.anzahl.ok]  Richtig. Es sind {k} Zahlen – alle Vielfachen von {l} plus {r}.
+[fo.zy.p]  142 857 · {k} = {p}. Was fällt dir auf?
+[fo.zy.a]  Es kommen dieselben Ziffern vor, nur im Kreis verschoben.
+[fo.zy.b]  Das Ergebnis ist immer gerade.
+[fo.zy.c]  Das Ergebnis endet immer auf 7.
+[fo.zy.h1]  Vergleiche die Ziffern von 142 857 und {p}.
+[fo.zy.h2]  Die Ziffern 1, 4, 2, 8, 5, 7 wandern im Kreis. Und 142 857 · 7 = 999 999.
+[fo.zyklus.ok]  Richtig. Die Ziffern wandern im Kreis – und 142 857 · 7 = 999 999.
+[re.zug]  Kind {p}: Wähle einen Divisor. Dein Rest sind deine Punkte.
+[re.ergebnis]  Kind {p}: {n} : {d} = {q} Rest {r}. {r} Punkte.
+[re.score]  Runde {round} von 5 · Kind 1: {a} Punkte · Kind 2: {b} Punkte
+[re.weiter]  Weiter
+[re.neu]  Neues Spiel
+[res.verteilen.3]  Stark! Du verteilst Stellenwerte sicher.
+[res.begleitet.3]  Stark! Schritt für Schritt richtig.
+[res.selbst.3]  Stark! Du dividierst sicher schriftlich.
+[res.stellen.3]  Stark! Du weißt vorher, wie groß das Ergebnis wird.
+[res.nullen.3]  Stark! Keine Null vergessen.
+[res.probe.3]  Stark! Rest und Probe stimmen.
+[res.zehner.3]  Stark! Durch Zehnerzahlen geht es leicht.
+[res.detektiv.3]  Stark! Du findest jeden Fehler.
+[res.forscher.3]  Stark! Du denkst wie ein Teiler-Fuchs.
+
+Gemeinsame Texte aller Apps (core/texts.json)
+---------------------------------------------
+[np.ok]  OK
+[np.del]  Löschen
+[np.display]  Deine Eingabe
+[top.back]  Zurück
+[top.speak]  Vorlesen
+[top.help]  Hilfe
+[top.sound.on]  Ton ist an. Tippe für Ton aus.
+[top.sound.off]  Ton ist aus. Tippe für Ton an.
+[top.full]  Ganzer Bildschirm
+[top.link]  Link und QR-Code zu einer Übung
+[top.more]  Mehr dazu
+[more.text]  Diese Apps passen dazu:
+[dlg.close]  Schließen
+[info.title]  Bildnachweis
+[top.gear]  Für Lehrkräfte
+[top.gear.tip]  Für Lehrkräfte: 3 Sekunden gedrückt halten.
+[top.profile]  Du bist {name}. Tippe, um zu wechseln.
+[top.stars]  {n} Sterne gesammelt
+[prof.title]  Wer bist du?
+[prof.guest]  Gast
+[prof.lp.title]  Wie möchtest du üben?
+[prof.lp.F]  Kleine Schritte
+[prof.lp.S]  Standard
+[prof.lp.Fuchs]  Forscher
+[prof.help]  Tippe auf dein Tier.
+[prof.empty]  Für Lehrkräfte: Das Zahnrad oben rechts 3 Sekunden gedrückt halten, um Kinder anzulegen.
+[home.hello]  Hallo {name}! Was möchtest du üben?
+[home.hello · vorgelesen]  Hallo {name}! Tippe auf ein Bild. Ich sage dir, was es ist. Tippe noch einmal, dann geht es los.
+[home.hello.guest]  Hallo! Was möchtest du üben?
+[home.hello.guest · vorgelesen]  Hallo! Tippe auf ein Bild. Ich sage dir, was es ist. Tippe noch einmal, dann geht es los.
+[home.modes]  Übungen
+[home.level]  Stufe
+[home.level.more]  Mehr Stufen
+[home.go]  Los
+[home.help]  Wähle eine Übung und eine Stufe. Tippe dann auf Los.
+[home.none]  Für dich ist gerade keine Übung freigegeben. Frage deine Lehrerin oder deinen Lehrer.
+[home.partner]  zu zweit
+[home.timed]  mit Zeit
+[home.done]  kannst du schon
+[help.none]  Hier gibt es gerade keine Hilfe.
+[round.progress]  Aufgabe {i} von {n}
+[round.next]  Weiter
+[round.understood]  Verstanden
+[round.ok]  Richtig!
+[round.ok]  Genau.
+[round.ok]  Das stimmt.
+[round.again]  Schau noch einmal genau hin.
+[round.again · vorgelesen]  Schau noch einmal genau hin. Versuche es noch einmal.
+[round.hint]  Schau dir die Hilfe an. Versuche es noch einmal.
+[round.solution]  So geht es. Schau dir den Weg an.
+[round.repeat]  Diese Aufgaben üben wir noch einmal.
+[round.example]  So geht es:
+[round.example.go]  Jetzt du
+[easier.ask]  Das ist gerade schwer. Sollen wir eine Stufe leichter üben?
+[easier.yes]  Ja, leichter
+[easier.material]  Das ist gerade schwer. Sollen wir mit Material üben?
+[easier.material.yes]  Ja, mit Material
+[easier.no]  Nein, weiter
+[result.title]  Runde geschafft
+[result.stars]  {n} von 3 Sternen
+[result.count]  {correct} von {total} Aufgaben ohne Hilfe richtig.
+[result.3]  Stark! Das kannst du sicher.
+[result.2]  Gut gemacht. Das meiste klappt schon.
+[result.1]  Du hast geübt. Mit der Hilfe klappt es.
+[result.0]  Das war schwer. Wir üben es in Ruhe noch einmal.
+[result.again]  Noch eine Runde
+[result.other]  Andere Übung
+[result.up]  Du bist hier sicher. Möchtest du Stufe {n} probieren?
+[result.up.yes]  Stufe {n} probieren
+[result.down]  Sollen wir eine Stufe leichter üben?
+[result.down.yes]  Leichter üben
+[tool.none]  Diese App hat kein eigenes Werkzeug.
+[input.done]  Fertig
+[cover.label]  Das Material ist zugedeckt.
+[cover.text]  Augen zu
+[tf.label]  Plättchenfeld. Mit den Pfeiltasten bewegen, mit der Leertaste legen oder wenden.
+[tf.live]  {total} Plättchen, {red} {c1}, {blue} {c2}.
+[tf.live1]  1 Plättchen, {red} {c1}, {blue} {c2}.
+[tf.live.x]  {x} durchgestrichen.
+[tf.rule.row]  Fülle zuerst die obere Reihe.
+[tf.rule.frame]  Fülle zuerst das erste Zehnerfeld.
+[ab.label]  Rechenrahmen. Mit den Pfeiltasten nach oben und unten eine Stange wählen, nach links und rechts Kugeln schieben.
+[ab.live]  {total} Kugeln eingestellt. Je Stange: {rows}.
+[nl.label]  Zahlenstrahl. Mit den Pfeiltasten bewegen, mit der Leertaste setzen.
+[nl.live]  Gesetzt: {marks}. Sprünge: {jumps}.
+[pv.h]  Hunderter
+[pv.z]  Zehner
+[pv.e]  Einer
+[pv.t]  Tausender
+[pv.zt]  Zehntausender
+[pv.ht]  Hunderttausender
+[pv.m]  Millionen
+[pv.add]  {name} dazulegen
+[pv.remove]  {name} wegnehmen
+[pv.bundle]  Bündeln
+[pv.unbundle]  Wechseln
+[pv.bundle.aria]  10 {from} zu 1 {to} bündeln
+[pv.unbundle.aria]  1 {from} in 10 {to} wechseln
+[pv.table]  Stellentafel
+[pv.live]  {text}. Das ist {n}.
+[nh.floor]  Stockwerk: {a} und {b}
+[nh.empty]  leer
+[nh.up]  Stockwerk {a} und {b} nach oben
+[nh.down]  Stockwerk {a} und {b} nach unten
+[nh.live]  Zahlenhaus {n}. Stockwerke: {floors}.
+[sb.hidden]  verdeckt
+[sb.live.closed]  Box mit {n} Plättchen. Noch nicht geschüttelt.
+[sb.live]  Box mit {n} Plättchen. Links: {left}. Rechts: {right}.
+[hc.blank]  leeres Feld, Zeile {r}, Spalte {c}
+[hc.colored]  markiert
+[hc.prev]  eine Seite zurück
+[hc.next]  eine Seite weiter
+[hc.live]  Tafel von {a} bis {b}. {n} Felder markiert.
+[ol.start]  Startzahl
+[ol.size.plus]  Sprung {i} nach rechts: wie weit?
+[ol.size.minus]  Sprung {i} nach links: wie weit?
+[ol.to]  Zielzahl nach Sprung {i}
+[ol.live.empty]  Rechenstrich ohne Startzahl.
+[ol.live]  Rechenstrich: {text}.
+[gr.box.teller]  Teller
+[gr.box.tuete]  Tüten
+[gr.box.kiste]  Kisten
+[gr.item.apfel]  Äpfel
+[gr.item.ei]  Eier
+[gr.item.perle]  Perlen
+[gr.item.bonbon]  Bonbons
+[gr.box.aria]  Gruppe {i}: {n} {item}
+[gr.take]  aus Gruppe {i} eins wegnehmen
+[gr.put]  in Gruppe {i} eins dazulegen
+[gr.pool]  Vorrat
+[gr.pool.aria]  Vorrat: {n} {item}
+[gr.count]  {box}
+[gr.each]  in jeder Gruppe
+[gr.less]  eins weniger
+[gr.more]  eins mehr
+[gr.live]  {k} Gruppen: {list}. Zusammen {total}.
+[df.aria]  Punktefeld mit Malwinkel: {r} Reihen mit je {c}. Das sind {p}.
+[df.aria.split]  Punktefeld mit Malwinkel: {r} Reihen mit je {c}, zerlegt in {a} und {b}. Zusammen {p}.
+[mt.cell]  {r} mal {c}
+[mt.live]  Einmaleins-Tafel. {n} Felder gewählt.
+[pt.cell]  {r} plus {c}
+[pt.live]  1+1-Tafel. {n} Felder gewählt.
+[sc.aria]  Rechenschema
+[sc.cell.num]  Ziffer, Spalte {col}
+[sc.cell.res]  Ergebnis, Spalte {col}
+[sc.cell.carry]  Übertrag, Spalte {col}
+[sc.cell.ex]  Wechselzahl, Spalte {col}
+[sc.col.dec]  Nachkommastelle {n}
+[mo.purse]  Geldbörse
+[mo.tray]  Theke mit {n} Geldstücken
+[mo.addit]  {v} hinlegen
+[mo.takeit]  {v} wegnehmen
+[mo.swapit]  {v} tauschen
+[mo.swap]  Tauschen
+[mo.bundle]  Bündeln
+[mo.clear]  Alles zurück
+[mo.live]  {n} Geldstücke liegen auf der Theke.
+[ck.aria]  Uhr, es ist {time}
+[ck.aria.raw]  Uhr mit Zeigern
+[ck.h.minus]  Stunde zurück
+[ck.h.plus]  Stunde vor
+[ck.m.minus]  Minuten zurück
+[ck.m.plus]  Minuten vor
+[cu.aria]  Würfelgebäude aus {n} Würfeln
+[cu.add]  Bauen
+[cu.take]  Wegnehmen
+[cu.clear]  Alles weg
+[cu.turn]  Drehen
+[cu.cell]  Feld Reihe {r}, Platz {c}: {h} Würfel
+[pf.aria]  Hunderterfeld: {n} Punkte markiert, {a} rot und {b} blau.
+[pf.aria.sheet]  Hunderterfeld mit Abdeckblatt: zu sehen sind {r} Zeilen mit je {c} Punkten, zusammen {p}.
+[nt.pips]  {n} Augen
+[nt.scene.ok]  Gefalteter Würfel
+[nt.scene.no]  Gefaltete Figur: Zwei Flächen liegen übereinander
+[nt.die]  Spielwürfel: oben {u}, vorn {s}, rechts {e}
+[nt.aria]  Karoraster mit {n} Quadraten
+[nt.cell.on]  Reihe {r}, Platz {c}: Quadrat
+[nt.cell.off]  Reihe {r}, Platz {c}: leer
+[nt.full]  Mehr als {n} Quadrate gehen nicht.
+[gb.unit]  Kästchen
+[gb.peg]  Nagel Reihe {r}, Platz {c}
+[gb.aria]  Geobrett mit {n} mal {n} Nägeln, {f} Figuren
+[gb.color]  Farbe des Gummis
+[gb.color.0]  Rot
+[gb.color.1]  Blau
+[gb.color.2]  Grün
+[gb.color.3]  Lila
+[gb.undo]  Zurück
+[gb.clear]  Alles weg
+[gb.del]  Gummi weg
+[gb.pick]  Gummi wählen
+[mg.aria]  Kästchengitter {c} mal {r}, {n} Kästchen gefärbt
+[mg.cell.on]  Reihe {r}, Platz {c}: {f}
+[mg.cell.off]  Reihe {r}, Platz {c}: leer
+[mg.color]  Farbe
+[mg.color.1]  Blau
+[mg.color.2]  Orange
+[mg.color.3]  Grün
+[mg.clear]  Alles weg
+[setup.wait]  Diese App muss erst eingestellt werden. Bitte hole deine Lehrerin oder deinen Lehrer.
+[setup.open]  Für Lehrkräfte: App einstellen
+[tw.tower]  Turm {i}
+[tw.aria]  {name}: {n} Würfel
+[tw.add]  {name}: einen Würfel aufstecken
+[tw.take]  {name}: einen Würfel wegnehmen
+[rl.aria]  Lineal und Gegenstand. Am Ende des Gegenstands steht {r}.
+[rl.aria.draw]  Lineal und gezeichnete Strecke: {r}.
+[rl.notreal]  Am Bildschirm sind die Zentimeter nicht echt.
+[rl.ruler.l10]  Lineal 1 cm nach links
+[rl.ruler.l1]  Lineal 1 mm nach links
+[rl.ruler.r1]  Lineal 1 mm nach rechts
+[rl.ruler.r10]  Lineal 1 cm nach rechts
+[rl.end.l10]  Strecke 1 cm kürzer
+[rl.end.l1]  Strecke 1 mm kürzer
+[rl.end.r1]  Strecke 1 mm länger
+[rl.end.r10]  Strecke 1 cm länger
+[bl.pieces]  Gewichtsstücke
+[bl.add]  {v} auf die Waage legen
+[bl.undo]  Zurück
+[bl.clear]  Alles weg
+[bl.hold]  festgehalten
+[bl.aria.hold]  Balkenwaage, sie wird festgehalten.
+[bl.aria.eq]  Die Waage ist im Gleichgewicht.
+[bl.aria.left]  Die linke Schale ist unten.
+[bl.aria.right]  Die rechte Schale ist unten.
+[tl.aria]  Legebrett. {n} Plättchen liegen auf dem Brett.
+[tl.rot]  Drehen
+[tl.flip]  Wenden
+[tl.home]  Zurücklegen
+[tl.clear]  Alles weg
+[gp.aria]  Gitterplan
+[gp.block]  Hindernis
+[gp.fig]  Figur
+[gp.goal]  Ziel
+[ch.tally]  Strichliste: {n} Striche, {b} Fünferbündel und {r} einzelne
+[ch.less]  {c}: Säule niedriger
+[ch.more]  {c}: Säule höher
+[cn.wheel]  Glücksrad mit {n} Feldern
+[cn.sector]  Feld {i}: {c}
+[cn.jar]  Glas mit {n} Kugeln
+[cn.coin]  Münze
+[cn.faces]  Würfel mit den Seiten {f}
+[cb.clear]  Leeren
+[cb.build]  Bauplatz: {k} von {n} Teilen gewählt
+[cb.coll]  Sammlung mit {n} Möglichkeiten
+[cb.count]  Gefunden: {n}
+[cb.new]  Neu!
+[cb.dup]  Hast du schon.
+[cb.dup.order]  Hast du schon. Hier ist die Reihenfolge egal.
+[cb.table]  Tabelle
+[cb.tree]  Baum
+
+Titel im Manifest
+-----------------
+[title]  Schriftliche Division
+[subtitle]  Verteilen und umtauschen: das Normalverfahren mit Rest, Nullen im Ergebnis und Probe
+[modus verteilen]  Verteilen mit Material
+[modus begleitet]  Begleitet rechnen
+[modus selbst]  Selbst rechnen
+[modus stellen]  Stellenzahl vorhersagen
+[modus nullen]  Nullen im Ergebnis
+[modus probe]  Mit Rest und Probe
+[modus zehner]  Durch Zehnerzahlen
+[modus detektiv]  Fehlerdetektiv
+[modus rennen]  Rest-Rennen
+[modus forscher]  Teiler-Fuchs
+[stufe 1]  HZE : E ohne Rest, ohne Null
+[stufe 2]  Mit Rest
+[stufe 3]  Nullen im Ergebnis
+[stufe 4]  Bis 10 000
+[stufe 5]  Bis 1 000 000
+[stufe 6]  Durch Zehnerzahlen
