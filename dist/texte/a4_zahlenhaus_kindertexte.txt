@@ -96,6 +96,10 @@ App-Texte (apps/a4_zahlenhaus/texts.json)
 [res.forscher.3]  Stark geforscht! Du weißt, wie viele Zerlegungen eine Zahl hat.
 [sc.h2.tauschneu]  {b} | {a} steht im Haus, aber {a} | {b} noch nicht. Links sind {a}, rechts sind {b}.
 [sc.ok.tauschneu]  Richtig. {a} | {b} ist neu. {b} | {a} ist die Tauschzerlegung dazu.
+[sc.h1.b]  Zähle die {w} links. Zähle die {w} rechts.
+[vs.p.rechts.b]  In der Box sind {n} {w}. Links sind {g}. Wie viele sind rechts?
+[vs.p.links.b]  In der Box sind {n} {w}. Rechts sind {g}. Wie viele sind links?
+[vs.h1.b]  Du siehst {g} {w}. Zähle mit den Fingern weiter bis {n}.
 
 Gemeinsame Texte aller Apps (core/texts.json)
 ---------------------------------------------
@@ -364,3 +368,4 @@ Titel im Manifest
 [stufe 3]  Zehnerfreunde
 [stufe 4]  Bis 20 mit der 10
 [stufe 5]  Zwanzigerfreunde
+[stufe 6]  Hauszahlen 2 bis 5 mit Bildern
