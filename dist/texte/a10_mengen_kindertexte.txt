@@ -1,0 +1,420 @@
+Kindertexte der App a10_mengen – bitte gegenlesen (Rechtschreibung, kurze Sätze, Du-Form, Fachwörter wie in den Heften).
+Platzhalter in {Klammern} werden von der App ersetzt.
+
+App-Texte (apps/a10_mengen/texts.json)
+--------------------------------------
+[sym.apfel]  Äpfel
+[sym.apfel.1]  Apfel
+[sym.birne]  Birnen
+[sym.birne.1]  Birne
+[sym.banane]  Bananen
+[sym.banane.1]  Banane
+[sym.trauben]  Trauben
+[sym.trauben.1]  Traube
+[sym.ball]  Bälle
+[sym.ball.1]  Ball
+[sym.luftballon]  Luftballons
+[sym.luftballon.1]  Luftballon
+[sym.puppe]  Puppen
+[sym.puppe.1]  Puppe
+[sym.kuschelbaer]  Kuschelbären
+[sym.kuschelbaer.1]  Kuschelbär
+[sym.ente]  Enten
+[sym.ente.1]  Ente
+[sym.hase]  Hasen
+[sym.hase.1]  Hase
+[sym.hund]  Hunde
+[sym.hund.1]  Hund
+[sym.fisch]  Fische
+[sym.fisch.1]  Fisch
+[sym.schnecke]  Schnecken
+[sym.schnecke.1]  Schnecke
+[sym.pferd]  Pferde
+[sym.pferd.1]  Pferd
+[count.end]  Es sind {n}.
+[za.p]  Wie viele {x} sind es? Tippe jedes Bild an und zähle. Tippe dann die Zahl.
+[za.p · vorgelesen]  Wie viele {x} siehst du? Tippe jedes Bild einmal an und zähle mit. Tippe dann die Zahl.
+[za.h1]  Tippe jedes Bild genau einmal an. Die Punkte zeigen, was du schon gezählt hast. Jetzt stehen die Bilder in einer Reihe.
+[za.h1 · vorgelesen]  Tippe jedes Bild genau einmal an. Ein Punkt zeigt: Das hast du schon gezählt.
+[za.h2]  Zähle mit: {list}. Die letzte Zahl sagt, wie viele: Es sind {n}.
+[za.h2.0]  Hier ist kein Bild. Es sind 0.
+[za.ok]  Richtig. Es sind {n} {xn}.
+[za.ok.0]  Richtig. Kein Bild: Es sind 0.
+[za.twice]  Das hast du schon gezählt.
+[za.clear]  Punkte wegmachen
+[bl.p]  Wie viele siehst du? Tippe auf Los und schau ganz kurz hin. Tippe dann die Zahl.
+[bl.p · vorgelesen]  Tippe auf Los. Schau ganz kurz hin. Wie viele siehst du? Tippe die Zahl.
+[bl.start]  Los
+[bl.h1]  Schau noch einmal – diesmal etwas länger. Suche Fünfer und Paare.
+[bl.h2.dice]  Das Würfelbild zeigt {n}.
+[bl.h2.dice.2]  Zwei Würfel: {a} und {b}. Das sind {n}.
+[bl.h2.hands]  Eine Hand mit {a} Fingern: Das sind {n}.
+[bl.h2.hands.2]  Eine ganze Hand und {b} Finger: 5 und {b} sind {n}.
+[bl.h2.eggs]  Im Eierkarton liegen {n} Eier.
+[bl.h2.eggs.2]  Oben 5 Eier, unten {b}: Das sind {n}.
+[bl.h2.0]  Da ist nichts: 0.
+[bl.ok]  Richtig. Es sind {n}.
+[bl.how]  Wie hast du es gesehen?
+[bl.how.glance]  auf einen Blick
+[bl.how.counted]  gezählt
+[bl.how.thanks]  Danke!
+[gl.p]  Lege für jedes Bild einen Teller. Tippe dafür auf die Plätze unten.
+[gl.p · vorgelesen]  Lege genauso viele Teller, wie es {x} sind. Tippe dafür unten auf die Plätze.
+[gl.h1]  Jede Linie verbindet ein Bild und einen Teller. Ist etwas übrig?
+[gl.h2]  {n} {xn} – {n} Teller. Jetzt ist es gleich viel.
+[gl.ok]  Richtig. {n} {xn} und {n} Teller: gleich viele.
+[ve.p.mehr]  Wo sind mehr? Tippe auf die Seite.
+[ve.p.mehr · vorgelesen]  Wo sind mehr {x}? Tippe auf die Seite. Oder tippe auf gleich viele.
+[ve.p.weniger]  Wo sind weniger? Tippe auf die Seite.
+[ve.p.weniger · vorgelesen]  Wo sind weniger {x}? Tippe auf die Seite. Oder tippe auf gleich viele.
+[ve.h1]  Zähle beide Seiten.
+[ve.h1.trap]  Achtung: Große Bilder sind nicht mehr Bilder. Zähle beide Seiten.
+[ve.h2.same]  Links {a}, rechts {b}: gleich viele.
+[ve.h2.mehr.A]  Links {a}, rechts {b}. Links sind mehr.
+[ve.h2.mehr.B]  Links {a}, rechts {b}. Rechts sind mehr.
+[ve.h2.weniger.A]  Links {a}, rechts {b}. Links sind weniger.
+[ve.h2.weniger.B]  Links {a}, rechts {b}. Rechts sind weniger.
+[ve.ok.same]  Richtig. Beide Seiten haben {a}.
+[ve.ok.mehr]  Richtig. {w} ist mehr als {o}.
+[ve.ok.weniger]  Richtig. {w} ist weniger als {o}.
+[ve.left]  linke Seite
+[ve.right]  rechte Seite
+[ve.same]  gleich viele
+[bi.p]  Welche Bilder zeigen {n}? Tippe alle an.
+[bi.p · vorgelesen]  Welche Bilder zeigen {n}? Es gibt mehrere. Tippe alle an. Tippe dann auf fertig.
+[bi.group]  Bilder
+[bi.h1]  Zähle bei jedem Bild: Augen, Finger, Eier, Felder oder Dinge. Es passen mehrere Bilder.
+[bi.h2]  Diese {list} Bilder zeigen {n}.
+[bi.ok]  Richtig. Alle diese Bilder zeigen {n}.
+[er.p.dazu]  Male dazu, bis es {t} sind.
+[er.p.dazu · vorgelesen]  Tippe auf die leeren Plätze. Male dazu, bis es {t} {x} sind.
+[er.p.weg]  Streiche weg, bis es {t} sind.
+[er.p.weg · vorgelesen]  Tippe die Bilder an. Streiche weg, bis es {t} {x} sind.
+[er.h1.dazu]  Es sind schon {s}. Zähle weiter bis {t}.
+[er.h1.weg]  Es sind {s}. Streiche eins weg und zähle, wie viele übrig sind.
+[er.h2.dazu]  {s} und {d} dazu sind {t}.
+[er.h2.weg]  {s} und {d} weg sind {t}.
+[er.h2.0]  Alle wegstreichen: Dann sind es 0.
+[er.ok.dazu]  Richtig. Jetzt sind es {t} {xt}.
+[er.ok.weg]  Richtig. Jetzt sind es {t}.
+[in.p]  Schau genau zu. Sind es jetzt mehr, gleich viele oder weniger?
+[in.p · vorgelesen]  Schau genau zu. Sind es jetzt mehr, gleich viele oder weniger?
+[in.scene]  Bilder, die umgelegt werden
+[in.replay]  Nochmal ansehen
+[in.mehr]  mehr
+[in.gleich]  gleich viele
+[in.weniger]  weniger
+[in.h1]  Schau noch einmal zu: Kommt ein Bild dazu? Geht eins weg? Oder liegen sie nur anders?
+[in.h2.gleich]  Es sind immer noch {n}. Sie liegen nur anders.
+[in.h2.mehr]  Eins ist dazugekommen: Jetzt sind es {m}.
+[in.h2.weniger]  Eins ist weggegangen: Jetzt sind es {m}.
+[in.ok.gleich]  Richtig. Es sind immer noch {n} – nur anders gelegt.
+[in.ok.mehr]  Richtig. Eins ist dazugekommen: {m}.
+[in.ok.weniger]  Richtig. Eins ist weggegangen: {m}.
+[zo.show]  Kind {a}: Zeige eine Zahl mit den Fingern. Tippe die Finger an. Dann auf Fertig.
+[zo.show · vorgelesen]  Kind {a}: Zeige eine Zahl mit den Fingern. Dann tippe auf den Haken.
+[zo.guess]  Kind {b}: Wie viele Finger waren es? Tippe die Zahl.
+[zo.guess · vorgelesen]  Kind {b}: Wie viele Finger waren es? Tippe die Zahl.
+[zo.good]  Richtig: {n} Finger.
+[zo.bad]  Schaut noch einmal: Es sind {n} Finger, nicht {v}.
+[zo.end]  Richtig: {s} von {n}.
+[zo.done]  Fertig
+[zo.next]  Weiter
+[zo.new]  Neues Spiel
+[zo.score]  Richtig: {s} von {n}
+[de.r.p]  Ich bin mehr als {a} und weniger als {b}. {mid} Finde alle Zahlen, die passen.
+[de.r.p · vorgelesen]  Ich bin mehr als {a} und weniger als {b}. {mid} Wer bin ich? Finde alle Zahlen, die passen.
+[de.r.mid.ohne]  Mein Würfelbild hat keine Mitte.
+[de.r.mid.mit]  Mein Würfelbild hat eine Mitte.
+[de.r.group]  Zahlen von 0 bis 10
+[de.r.h1]  Prüfe jede Zahl: Ist sie mehr als {a}? Ist sie weniger als {b}?
+[de.r.h1.mid]  Prüfe jede Zahl: mehr als {a}? weniger als {b}? Schau dann auf das Würfelbild: Gibt es ein Auge in der Mitte?
+[de.r.h2]  Es passen: {list}.
+[de.r.ok]  Richtig. Es passen {list}.
+[de.h.p]  Zeige {n} mit zwei Händen – auf drei verschiedene Arten. Tippe nach jeder Art auf Merken.
+[de.h.p · vorgelesen]  Zeige {n} mit zwei Händen. Finde drei verschiedene Arten. Tippe nach jeder Art auf den Haken.
+[de.h.keep]  Merken
+[de.h.notn]  Das sind {c} Finger, nicht {n}.
+[de.h.twice]  Diese Art hast du schon.
+[de.h.kept]  Gemerkt. Das ist Art {k}.
+[de.h.h1]  Eine Hand zeigt 0 bis 5 Finger. Beginne mit einer ganzen Hand. Dann nimm an der einen Hand einen weg und gib der anderen einen dazu.
+[de.h.h2]  Zum Beispiel: {list}.
+[de.h.ok]  Richtig. Drei Arten für {n}.
+[res.zaehlen.3]  Du hast jedes Bild genau einmal gezählt.
+[res.blitz.3]  Du siehst Anzahlen schon auf einen Blick.
+[res.gleich.3]  Jedes Bild hat seinen Teller bekommen.
+[res.vergleich.3]  Du lässt dich von großen Bildern nicht täuschen.
+[res.bilder.3]  Du erkennst eine Zahl in vielen Bildern.
+[res.ergaenzen.3]  Dazu und weg – alles richtig.
+[res.invarianz.3]  Du weißt: Umlegen ändert die Anzahl nicht.
+[res.detektiv.3]  Starke Detektivarbeit!
+
+Gemeinsame Texte aller Apps (core/texts.json)
+---------------------------------------------
+[np.ok]  OK
+[np.del]  Löschen
+[np.display]  Deine Eingabe
+[top.back]  Zurück
+[top.speak]  Vorlesen
+[top.help]  Hilfe
+[top.sound.on]  Ton ist an. Tippe für Ton aus.
+[top.sound.off]  Ton ist aus. Tippe für Ton an.
+[top.full]  Ganzer Bildschirm
+[top.link]  Link und QR-Code zu einer Übung
+[top.more]  Mehr dazu
+[more.text]  Diese Apps passen dazu:
+[dlg.close]  Schließen
+[info.title]  Bildnachweis
+[top.gear]  Für Lehrkräfte
+[top.gear.tip]  Für Lehrkräfte: 3 Sekunden gedrückt halten.
+[top.profile]  Du bist {name}. Tippe, um zu wechseln.
+[top.stars]  {n} Sterne gesammelt
+[prof.title]  Wer bist du?
+[prof.guest]  Gast
+[prof.lp.title]  Wie möchtest du üben?
+[prof.lp.F]  Kleine Schritte
+[prof.lp.S]  Standard
+[prof.lp.Fuchs]  Forscher
+[prof.help]  Tippe auf dein Tier.
+[prof.empty]  Für Lehrkräfte: Das Zahnrad oben rechts 3 Sekunden gedrückt halten, um Kinder anzulegen.
+[home.hello]  Hallo {name}! Was möchtest du üben?
+[home.hello · vorgelesen]  Hallo {name}! Tippe auf ein Bild. Ich sage dir, was es ist. Tippe noch einmal, dann geht es los.
+[home.hello.guest]  Hallo! Was möchtest du üben?
+[home.hello.guest · vorgelesen]  Hallo! Tippe auf ein Bild. Ich sage dir, was es ist. Tippe noch einmal, dann geht es los.
+[home.modes]  Übungen
+[home.level]  Stufe
+[home.level.more]  Mehr Stufen
+[home.go]  Los
+[home.help]  Wähle eine Übung und eine Stufe. Tippe dann auf Los.
+[home.none]  Für dich ist gerade keine Übung freigegeben. Frage deine Lehrerin oder deinen Lehrer.
+[home.partner]  zu zweit
+[home.timed]  mit Zeit
+[home.done]  kannst du schon
+[help.none]  Hier gibt es gerade keine Hilfe.
+[round.progress]  Aufgabe {i} von {n}
+[round.next]  Weiter
+[round.understood]  Verstanden
+[round.ok]  Richtig!
+[round.ok]  Genau.
+[round.ok]  Das stimmt.
+[round.again]  Schau noch einmal genau hin.
+[round.again · vorgelesen]  Schau noch einmal genau hin. Versuche es noch einmal.
+[round.hint]  Schau dir die Hilfe an. Versuche es noch einmal.
+[round.solution]  So geht es. Schau dir den Weg an.
+[round.repeat]  Diese Aufgaben üben wir noch einmal.
+[round.example]  So geht es:
+[round.example.go]  Jetzt du
+[easier.ask]  Das ist gerade schwer. Sollen wir eine Stufe leichter üben?
+[easier.yes]  Ja, leichter
+[easier.material]  Das ist gerade schwer. Sollen wir mit Material üben?
+[easier.material.yes]  Ja, mit Material
+[easier.no]  Nein, weiter
+[result.title]  Runde geschafft
+[result.stars]  {n} von 3 Sternen
+[result.count]  {correct} von {total} Aufgaben ohne Hilfe richtig.
+[result.3]  Stark! Das kannst du sicher.
+[result.2]  Gut gemacht. Das meiste klappt schon.
+[result.1]  Du hast geübt. Mit der Hilfe klappt es.
+[result.0]  Das war schwer. Wir üben es in Ruhe noch einmal.
+[result.again]  Noch eine Runde
+[result.other]  Andere Übung
+[result.up]  Du bist hier sicher. Möchtest du Stufe {n} probieren?
+[result.up.yes]  Stufe {n} probieren
+[result.down]  Sollen wir eine Stufe leichter üben?
+[result.down.yes]  Leichter üben
+[tool.none]  Diese App hat kein eigenes Werkzeug.
+[input.done]  Fertig
+[cover.label]  Das Material ist zugedeckt.
+[cover.text]  Augen zu
+[tf.label]  Plättchenfeld. Mit den Pfeiltasten bewegen, mit der Leertaste legen oder wenden.
+[tf.live]  {total} Plättchen, {red} {c1}, {blue} {c2}.
+[tf.live1]  1 Plättchen, {red} {c1}, {blue} {c2}.
+[tf.live.x]  {x} durchgestrichen.
+[tf.rule.row]  Fülle zuerst die obere Reihe.
+[tf.rule.frame]  Fülle zuerst das erste Zehnerfeld.
+[ab.label]  Rechenrahmen. Mit den Pfeiltasten nach oben und unten eine Stange wählen, nach links und rechts Kugeln schieben.
+[ab.live]  {total} Kugeln eingestellt. Je Stange: {rows}.
+[nl.label]  Zahlenstrahl. Mit den Pfeiltasten bewegen, mit der Leertaste setzen.
+[nl.live]  Gesetzt: {marks}. Sprünge: {jumps}.
+[pv.h]  Hunderter
+[pv.z]  Zehner
+[pv.e]  Einer
+[pv.add]  {name} dazulegen
+[pv.remove]  {name} wegnehmen
+[pv.bundle]  Bündeln
+[pv.unbundle]  Wechseln
+[pv.bundle.aria]  10 {from} zu 1 {to} bündeln
+[pv.unbundle.aria]  1 {from} in 10 {to} wechseln
+[pv.table]  Stellentafel
+[pv.live]  {text}. Das ist {n}.
+[nh.floor]  Stockwerk: {a} und {b}
+[nh.empty]  leer
+[nh.up]  Stockwerk {a} und {b} nach oben
+[nh.down]  Stockwerk {a} und {b} nach unten
+[nh.live]  Zahlenhaus {n}. Stockwerke: {floors}.
+[sb.hidden]  verdeckt
+[sb.live.closed]  Box mit {n} Plättchen. Noch nicht geschüttelt.
+[sb.live]  Box mit {n} Plättchen. Links: {left}. Rechts: {right}.
+[hc.blank]  leeres Feld, Zeile {r}, Spalte {c}
+[hc.colored]  markiert
+[hc.prev]  eine Seite zurück
+[hc.next]  eine Seite weiter
+[hc.live]  Tafel von {a} bis {b}. {n} Felder markiert.
+[ol.start]  Startzahl
+[ol.size.plus]  Sprung {i} nach rechts: wie weit?
+[ol.size.minus]  Sprung {i} nach links: wie weit?
+[ol.to]  Zielzahl nach Sprung {i}
+[ol.live.empty]  Rechenstrich ohne Startzahl.
+[ol.live]  Rechenstrich: {text}.
+[gr.box.teller]  Teller
+[gr.box.tuete]  Tüten
+[gr.box.kiste]  Kisten
+[gr.item.apfel]  Äpfel
+[gr.item.ei]  Eier
+[gr.item.perle]  Perlen
+[gr.item.bonbon]  Bonbons
+[gr.box.aria]  Gruppe {i}: {n} {item}
+[gr.take]  aus Gruppe {i} eins wegnehmen
+[gr.put]  in Gruppe {i} eins dazulegen
+[gr.pool]  Vorrat
+[gr.pool.aria]  Vorrat: {n} {item}
+[gr.count]  {box}
+[gr.each]  in jeder Gruppe
+[gr.less]  eins weniger
+[gr.more]  eins mehr
+[gr.live]  {k} Gruppen: {list}. Zusammen {total}.
+[df.aria]  Punktefeld mit Malwinkel: {r} Reihen mit je {c}. Das sind {p}.
+[df.aria.split]  Punktefeld mit Malwinkel: {r} Reihen mit je {c}, zerlegt in {a} und {b}. Zusammen {p}.
+[mt.cell]  {r} mal {c}
+[mt.live]  Einmaleins-Tafel. {n} Felder gewählt.
+[pt.cell]  {r} plus {c}
+[pt.live]  1+1-Tafel. {n} Felder gewählt.
+[sc.aria]  Rechenschema
+[sc.cell.num]  Ziffer, Spalte {col}
+[sc.cell.res]  Ergebnis, Spalte {col}
+[sc.cell.carry]  Übertrag, Spalte {col}
+[sc.cell.ex]  Wechselzahl, Spalte {col}
+[sc.col.dec]  Nachkommastelle {n}
+[mo.purse]  Geldbörse
+[mo.tray]  Theke mit {n} Geldstücken
+[mo.addit]  {v} hinlegen
+[mo.takeit]  {v} wegnehmen
+[mo.swapit]  {v} tauschen
+[mo.swap]  Tauschen
+[mo.bundle]  Bündeln
+[mo.clear]  Alles zurück
+[mo.live]  {n} Geldstücke liegen auf der Theke.
+[ck.aria]  Uhr, es ist {time}
+[ck.aria.raw]  Uhr mit Zeigern
+[ck.h.minus]  Stunde zurück
+[ck.h.plus]  Stunde vor
+[ck.m.minus]  Minuten zurück
+[ck.m.plus]  Minuten vor
+[cu.aria]  Würfelgebäude aus {n} Würfeln
+[cu.add]  Bauen
+[cu.take]  Wegnehmen
+[cu.clear]  Alles weg
+[cu.turn]  Drehen
+[cu.cell]  Feld Reihe {r}, Platz {c}: {h} Würfel
+[pf.aria]  Hunderterfeld: {n} Punkte markiert, {a} rot und {b} blau.
+[pf.aria.sheet]  Hunderterfeld mit Abdeckblatt: zu sehen sind {r} Zeilen mit je {c} Punkten, zusammen {p}.
+[nt.pips]  {n} Augen
+[nt.scene.ok]  Gefalteter Würfel
+[nt.scene.no]  Gefaltete Figur: Zwei Flächen liegen übereinander
+[nt.die]  Spielwürfel: oben {u}, vorn {s}, rechts {e}
+[nt.aria]  Karoraster mit {n} Quadraten
+[nt.cell.on]  Reihe {r}, Platz {c}: Quadrat
+[nt.cell.off]  Reihe {r}, Platz {c}: leer
+[nt.full]  Mehr als {n} Quadrate gehen nicht.
+[gb.unit]  Kästchen
+[gb.peg]  Nagel Reihe {r}, Platz {c}
+[gb.aria]  Geobrett mit {n} mal {n} Nägeln, {f} Figuren
+[gb.color]  Farbe des Gummis
+[gb.color.0]  Rot
+[gb.color.1]  Blau
+[gb.color.2]  Grün
+[gb.color.3]  Lila
+[gb.undo]  Zurück
+[gb.clear]  Alles weg
+[gb.del]  Gummi weg
+[gb.pick]  Gummi wählen
+[mg.aria]  Kästchengitter {c} mal {r}, {n} Kästchen gefärbt
+[mg.cell.on]  Reihe {r}, Platz {c}: {f}
+[mg.cell.off]  Reihe {r}, Platz {c}: leer
+[mg.color]  Farbe
+[mg.color.1]  Blau
+[mg.color.2]  Orange
+[mg.color.3]  Grün
+[mg.clear]  Alles weg
+[setup.wait]  Diese App muss erst eingestellt werden. Bitte hole deine Lehrerin oder deinen Lehrer.
+[setup.open]  Für Lehrkräfte: App einstellen
+[tw.tower]  Turm {i}
+[tw.aria]  {name}: {n} Würfel
+[tw.add]  {name}: einen Würfel aufstecken
+[tw.take]  {name}: einen Würfel wegnehmen
+[rl.aria]  Lineal und Gegenstand. Am Ende des Gegenstands steht {r}.
+[rl.aria.draw]  Lineal und gezeichnete Strecke: {r}.
+[rl.notreal]  Am Bildschirm sind die Zentimeter nicht echt.
+[rl.ruler.l10]  Lineal 1 cm nach links
+[rl.ruler.l1]  Lineal 1 mm nach links
+[rl.ruler.r1]  Lineal 1 mm nach rechts
+[rl.ruler.r10]  Lineal 1 cm nach rechts
+[rl.end.l10]  Strecke 1 cm kürzer
+[rl.end.l1]  Strecke 1 mm kürzer
+[rl.end.r1]  Strecke 1 mm länger
+[rl.end.r10]  Strecke 1 cm länger
+[bl.pieces]  Gewichtsstücke
+[bl.add]  {v} auf die Waage legen
+[bl.undo]  Zurück
+[bl.clear]  Alles weg
+[bl.hold]  festgehalten
+[bl.aria.hold]  Balkenwaage, sie wird festgehalten.
+[bl.aria.eq]  Die Waage ist im Gleichgewicht.
+[bl.aria.left]  Die linke Schale ist unten.
+[bl.aria.right]  Die rechte Schale ist unten.
+[tl.aria]  Legebrett. {n} Plättchen liegen auf dem Brett.
+[tl.rot]  Drehen
+[tl.flip]  Wenden
+[tl.home]  Zurücklegen
+[tl.clear]  Alles weg
+[gp.aria]  Gitterplan
+[gp.block]  Hindernis
+[gp.fig]  Figur
+[gp.goal]  Ziel
+[ch.tally]  Strichliste: {n} Striche, {b} Fünferbündel und {r} einzelne
+[ch.less]  {c}: Säule niedriger
+[ch.more]  {c}: Säule höher
+[cn.wheel]  Glücksrad mit {n} Feldern
+[cn.sector]  Feld {i}: {c}
+[cn.jar]  Glas mit {n} Kugeln
+[cn.coin]  Münze
+[cn.faces]  Würfel mit den Seiten {f}
+[cb.clear]  Leeren
+[cb.build]  Bauplatz: {k} von {n} Teilen gewählt
+[cb.coll]  Sammlung mit {n} Möglichkeiten
+[cb.count]  Gefunden: {n}
+[cb.new]  Neu!
+[cb.dup]  Hast du schon.
+[cb.dup.order]  Hast du schon. Hier ist die Reihenfolge egal.
+[cb.table]  Tabelle
+[cb.tree]  Baum
+
+Titel im Manifest
+-----------------
+[title]  Zahlen bis 10: Mengen und Bilder
+[subtitle]  Zählen, auf einen Blick sehen, vergleichen – Würfel-, Finger- und Bildmengen
+[modus zaehlen]  Zählen im Bild
+[modus blitz]  Wie viele? Auf einen Blick
+[modus gleich]  Gleich viele
+[modus vergleich]  Mehr oder weniger?
+[modus bilder]  Eine Zahl – viele Bilder
+[modus ergaenzen]  Dazu und weg
+[modus invarianz]  Ändert sich die Anzahl?
+[modus zoo]  Zahlen-Zoo
+[modus detektiv]  Zahl-Detektive
+[stufe 1]  bis 3 (auf einen Blick)
+[stufe 2]  bis 5
+[stufe 3]  bis 6 (Würfelbilder)
+[stufe 4]  bis 10 geordnet
+[stufe 5]  bis 10 durcheinander
+[stufe 6]  mit der Null
