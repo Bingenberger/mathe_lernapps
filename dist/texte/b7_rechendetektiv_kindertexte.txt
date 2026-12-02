@@ -3,6 +3,31 @@ Platzhalter in {Klammern} werden von der App ersetzt.
 
 App-Texte (apps/b7_rechendetektiv/texts.json)
 ---------------------------------------------
+[re.p.sort]  {term} – wie rechnest du das am besten?
+[re.kopf]  im Kopf
+[re.halb]  halbschriftlich (Rechenstrich)
+[re.schr]  schriftlich
+[re.rech]  mit dem Rechner
+[re.h1.sort]  Sind die Zahlen glatt? Ist eine Zahl glatt? Sind beide groß und krumm? Ist es eine schwere Malaufgabe?
+[re.h2.kopf]  Die Zahlen sind glatt: Das geht im Kopf.
+[re.h2.halb]  Eine Zahl ist glatt: Am Rechenstrich geht das in wenigen Schritten.
+[re.h2.schr]  Beide Zahlen sind groß und krumm: Schriftlich rechnen ist sicher.
+[re.h2.rech]  Eine so große Malaufgabe rechnet man mit dem Rechner – und prüft mit dem Überschlag.
+[re.ok.sortieren]  Richtig: {how}.
+[re.p.pruefen]  {term}: Der Rechner zeigt {shown}. Kann das stimmen? Überschlage.
+[re.zeigt]  Der Rechner zeigt:
+[re.ja]  Ja, das kann stimmen.
+[re.nein]  Nein, da ist ein Tippfehler.
+[re.h1.pruefen]  Runde beide Zahlen auf ihre größte Stelle und rechne: {ra} {op} {rb}.
+[re.h2.ja]  {ra} {op} {rb} = {est}. {shown} liegt nahe dabei: Das kann stimmen.
+[re.h2.nein]  {ra} {op} {rb} = {est}. {shown} ist viel zu weit weg: Da wurde falsch getippt.
+[re.ok.ja]  Richtig. Der Überschlag {est} passt zu {shown}.
+[re.ok.nein]  Richtig. Der Überschlag {est} passt nicht zu {shown}. Richtig wäre {r}.
+[re.p.rechnen]  Rechne {term} mit dem Rechner. Prüfe mit dem Überschlag. Tippe das Ergebnis ein.
+[re.h1.rechnen]  Tippe die Aufgabe in den Rechner. Überschlag: {ra} {op} {rb} = {est}.
+[re.h2.rechnen]  {term} = {r}.
+[re.ok.rechnen]  Richtig. {term} = {r}. Der Überschlag {est} passt dazu.
+[res.rechner.3]  Stark! Du weißt, wann der Rechner hilft – und prüfst ihn.
 [file]  Detektivakte
 [line]  Zeile {i}
 [second]  Die zweite Zahl
@@ -358,8 +383,10 @@ Titel im Manifest
 [modus schnell]  Überschlags-Schnellcheck
 [modus ueberschlag]  Überschlag rechnen
 [modus fallen]  Fallen stellen
+[modus rechner]  Rechner oder Kopf?
 [modus forscher]  Fehler-Fuchs
 [stufe 1]  bis 100, in Schritten gerechnet
 [stufe 2]  bis 1000, in Schritten gerechnet
 [stufe 3]  schriftlich plus und minus
 [stufe 4]  Mal und Geteilt
+[stufe 5]  Klasse 4: Rechner oder Kopf?
