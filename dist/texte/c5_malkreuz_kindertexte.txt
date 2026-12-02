@@ -89,6 +89,10 @@ Gemeinsame Texte aller Apps (core/texts.json)
 [top.sound.off]  Ton ist aus. Tippe für Ton an.
 [top.full]  Ganzer Bildschirm
 [top.link]  Link und QR-Code zu einer Übung
+[top.more]  Mehr dazu
+[more.text]  Diese Apps passen dazu:
+[dlg.close]  Schließen
+[info.title]  Bildnachweis
 [top.gear]  Für Lehrkräfte
 [top.gear.tip]  Für Lehrkräfte: 3 Sekunden gedrückt halten.
 [top.profile]  Du bist {name}. Tippe, um zu wechseln.
@@ -102,9 +106,12 @@ Gemeinsame Texte aller Apps (core/texts.json)
 [prof.help]  Tippe auf dein Tier.
 [prof.empty]  Für Lehrkräfte: Das Zahnrad oben rechts 3 Sekunden gedrückt halten, um Kinder anzulegen.
 [home.hello]  Hallo {name}! Was möchtest du üben?
+[home.hello · vorgelesen]  Hallo {name}! Tippe auf ein Bild. Ich sage dir, was es ist. Tippe noch einmal, dann geht es los.
 [home.hello.guest]  Hallo! Was möchtest du üben?
+[home.hello.guest · vorgelesen]  Hallo! Tippe auf ein Bild. Ich sage dir, was es ist. Tippe noch einmal, dann geht es los.
 [home.modes]  Übungen
 [home.level]  Stufe
+[home.level.more]  Mehr Stufen
 [home.go]  Los
 [home.help]  Wähle eine Übung und eine Stufe. Tippe dann auf Los.
 [home.none]  Für dich ist gerade keine Übung freigegeben. Frage deine Lehrerin oder deinen Lehrer.
@@ -119,6 +126,7 @@ Gemeinsame Texte aller Apps (core/texts.json)
 [round.ok]  Genau.
 [round.ok]  Das stimmt.
 [round.again]  Schau noch einmal genau hin.
+[round.again · vorgelesen]  Schau noch einmal genau hin. Versuche es noch einmal.
 [round.hint]  Schau dir die Hilfe an. Versuche es noch einmal.
 [round.solution]  So geht es. Schau dir den Weg an.
 [round.repeat]  Diese Aufgaben üben wir noch einmal.

@@ -391,6 +391,31 @@ body.embed .top-title{ font-size:1rem; }
 .setup-options{ display:flex; flex-direction:column; gap:.6rem; margin:.6rem 0; }
 .setup-option{ min-height:3.2rem; text-align:left; }
 
+/* ---------- Erweiterung 1.1: Nichtleser-Modus (Q2), Mehr dazu (Q7), Bildnachweis (Q3), Stufen nach Klasse (Q5) ---------- */
+.btn.is-sym{ display:inline-flex; align-items:center; justify-content:center; }
+.btn.is-sym svg, .np-ok.is-sym svg{ width:2rem; height:2rem; }
+.mode-sym{ flex:none; display:grid; place-items:center; width:2.6rem; height:2.6rem; border-radius:.7rem; background:var(--accent-soft); color:var(--accent-d); }
+.mode-sym svg{ width:1.9rem; height:1.9rem; }
+.is-noread .mode-tile{ min-height:4rem; }
+.is-noread .mode-tile::before{ display:none; }
+.is-noread .mode-tile.is-sel{ box-shadow:0 0 0 .2rem var(--accent-d); }
+.level-more{ align-self:flex-start; }
+.info-btn{ align-self:flex-end; display:grid; place-items:center; width:48px; height:48px; border:0; border-radius:50%; background:transparent; color:var(--mute); }
+.info-btn svg{ width:1.6rem; height:1.6rem; }
+.related-list{ list-style:none; margin:0 0 .6rem; padding:0; display:flex; flex-direction:column; gap:.5rem; }
+.related-list li{ display:flex; flex-direction:column; gap:.1rem; padding:.55rem .8rem; border:.12rem solid var(--line); border-radius:.8rem; }
+.related-link{ font-weight:700; font-size:1.15rem; color:var(--accent-d); }
+.related-sub{ color:var(--mute); }
+.credits p{ margin:.3rem 0; }
+.t-voice ul{ margin:.3rem 0; padding-left:1.2rem; }
+.t-noread{ display:block; margin-top:.3rem; white-space:nowrap; }
+.rec-btn{ display:inline-flex; align-items:center; gap:.4rem; }
+.rec-btn svg{ width:1.6rem; height:1.6rem; }
+.rec-btn.is-rec{ background:#c0392b; border-color:#7d241b; color:#fff; animation:rec-pulse 1.2s infinite; }
+@keyframes rec-pulse{ 50%{ box-shadow:0 0 0 .4rem rgba(192,57,43,.25); } }
+@media (prefers-reduced-motion: reduce){ .rec-btn.is-rec{ animation:none; } }
+.t-rec-item audio{ height:2.2rem; }
+
 /* ===== core/components/cover.css ===== */
 /* Abdecktuch */
 .cover-host{ position:relative; }
@@ -567,6 +592,11 @@ var LA_DATA = {
    "tokenfield",
    "abacus",
    "numberline"
+  ],
+  "related": [
+   "a2",
+   "b2",
+   "a1"
   ],
   "modes": [
    {
@@ -764,12 +794,12 @@ var LA_DATA = {
     ],
     "hefte": {
      "standard": [
-      "K1-11 S. ?",
-      "K1-13 S. ?"
+      "K1.plus_mit_zehneruebergang S. ?",
+      "K1.minus_mit_zehneruebergang S. ?"
      ],
      "F": [
-      "K1-11F S. ?",
-      "K1-13F S. ?"
+      "K1.plus_mit_zehneruebergang S. ?",
+      "K1.minus_mit_zehneruebergang S. ?"
      ]
     }
    },
@@ -783,13 +813,13 @@ var LA_DATA = {
     ],
     "hefte": {
      "standard": [
-      "K1-11 S. ?",
-      "K1-13 S. ?",
-      "K2 „Rechnen mit Überschreiten“ S. ?"
+      "K1.plus_mit_zehneruebergang S. ?",
+      "K1.minus_mit_zehneruebergang S. ?",
+      "K2.rechnen_mit_ueberschreiten S. ?"
      ],
      "F": [
-      "K1-11F S. ?",
-      "K2F „Rechnen mit Überschreiten“ S. ?"
+      "K1.plus_mit_zehneruebergang S. ?",
+      "K2.rechnen_mit_ueberschreiten S. ?"
      ]
     }
    },
@@ -802,7 +832,7 @@ var LA_DATA = {
     ],
     "hefte": {
      "standard": [
-      "K2 „Rechnen mit Überschreiten“ S. ?"
+      "K2.rechnen_mit_ueberschreiten S. ?"
      ],
      "F": []
     }
@@ -815,12 +845,56 @@ var LA_DATA = {
     ],
     "hefte": {
      "standard": [
-      "K2 „Rechnen mit Überschreiten“ S. ?"
+      "K2.rechnen_mit_ueberschreiten S. ?"
      ],
      "F": []
     }
    }
   ]
+ },
+ "related": [
+  {
+   "id": "a2",
+   "file": "a2_rechenrahmen20.html",
+   "title": "Rechenrahmen bis 20",
+   "subtitle": "Zahlen mit einem Griff einstellen und am Rahmen rechnen"
+  },
+  {
+   "id": "b2",
+   "file": "b2_aufgabenwerkstatt.html",
+   "title": "Aufgaben-Werkstatt",
+   "subtitle": "Verdoppeln, Halbieren, Nachbar- und Analogieaufgaben, 1+1-Tafel"
+  },
+  {
+   "id": "a1",
+   "file": "a1_plaettchenfeld.html",
+   "title": "Plättchenfeld",
+   "subtitle": "Zahlen bis 20 legen und sehen"
+  }
+ ],
+ "symbole": {},
+ "hefte": {
+  "K1.plus_mit_zehneruebergang": {
+   "klasse": 1,
+   "heft": "23",
+   "alt": "11",
+   "titel": "Plus mit Zehnerübergang",
+   "bereich": "Rechnen bis 20 (Flex und Flo inklusiv B)"
+  },
+  "K1.minus_mit_zehneruebergang": {
+   "klasse": 1,
+   "heft": "25",
+   "alt": "13",
+   "titel": "Minus mit Zehnerübergang",
+   "bereich": "Rechnen bis 20 (Flex und Flo inklusiv B)"
+  },
+  "K2.rechnen_mit_ueberschreiten": {
+   "klasse": 2,
+   "heft": "8",
+   "alt": "8",
+   "titel": "Rechnen mit Überschreiten",
+   "bereich": "Zahlen bis 100 (Flex und Flo C)"
+  }
  },
  "texts": {
   "np.ok": "OK",
@@ -833,6 +907,10 @@ var LA_DATA = {
   "top.sound.off": "Ton ist aus. Tippe für Ton an.",
   "top.full": "Ganzer Bildschirm",
   "top.link": "Link und QR-Code zu einer Übung",
+  "top.more": "Mehr dazu",
+  "more.text": "Diese Apps passen dazu:",
+  "dlg.close": "Schließen",
+  "info.title": "Bildnachweis",
   "top.gear": "Für Lehrkräfte",
   "top.gear.tip": "Für Lehrkräfte: 3 Sekunden gedrückt halten.",
   "top.profile": "Du bist {name}. Tippe, um zu wechseln.",
@@ -845,10 +923,17 @@ var LA_DATA = {
   "prof.lp.Fuchs": "Forscher",
   "prof.help": "Tippe auf dein Tier.",
   "prof.empty": "Für Lehrkräfte: Das Zahnrad oben rechts 3 Sekunden gedrückt halten, um Kinder anzulegen.",
-  "home.hello": "Hallo {name}! Was möchtest du üben?",
-  "home.hello.guest": "Hallo! Was möchtest du üben?",
+  "home.hello": {
+   "text": "Hallo {name}! Was möchtest du üben?",
+   "spoken": "Hallo {name}! Tippe auf ein Bild. Ich sage dir, was es ist. Tippe noch einmal, dann geht es los."
+  },
+  "home.hello.guest": {
+   "text": "Hallo! Was möchtest du üben?",
+   "spoken": "Hallo! Tippe auf ein Bild. Ich sage dir, was es ist. Tippe noch einmal, dann geht es los."
+  },
   "home.modes": "Übungen",
   "home.level": "Stufe",
+  "home.level.more": "Mehr Stufen",
   "home.go": "Los",
   "home.help": "Wähle eine Übung und eine Stufe. Tippe dann auf Los.",
   "home.none": "Für dich ist gerade keine Übung freigegeben. Frage deine Lehrerin oder deinen Lehrer.",
@@ -864,7 +949,10 @@ var LA_DATA = {
    "Genau.",
    "Das stimmt."
   ],
-  "round.again": "Schau noch einmal genau hin.",
+  "round.again": {
+   "text": "Schau noch einmal genau hin.",
+   "spoken": "Schau noch einmal genau hin. Versuche es noch einmal."
+  },
   "round.hint": "Schau dir die Hilfe an. Versuche es noch einmal.",
   "round.solution": "So geht es. Schau dir den Weg an.",
   "round.repeat": "Diese Aufgaben üben wir noch einmal.",
@@ -1168,28 +1256,40 @@ var LA_DATA = {
    "fuchs": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-16 0 152 132\" role=\"img\" aria-label=\"Fuchs\"><g class=\"st st-neutral st-think\"><path d=\"M84 122q42-2 38-50q-12 26-40 30z\" fill=\"#e8711a\" stroke=\"#4a2409\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M122 73q-3 12-13 20q9 3 13-3q2-7 0-17z\" fill=\"#fff4e6\"/><\/g><g class=\"st st-ok\"><path d=\"M84 120q46-14 34-62q-8 30-38 44z\" fill=\"#e8711a\" stroke=\"#4a2409\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M118 59q0 12-9 22q9 2 12-5q1-8-3-17z\" fill=\"#fff4e6\"/><\/g><ellipse cx=\"46\" cy=\"125\" rx=\"10\" ry=\"5\" fill=\"#4a2409\"/><ellipse cx=\"74\" cy=\"125\" rx=\"10\" ry=\"5\" fill=\"#4a2409\"/><ellipse cx=\"60\" cy=\"100\" rx=\"27\" ry=\"26\" fill=\"#e8711a\" stroke=\"#4a2409\" stroke-width=\"2.5\"/><ellipse cx=\"60\" cy=\"106\" rx=\"15\" ry=\"18\" fill=\"#fff4e6\"/><path d=\"M20 8 28 48 52 30Z\" fill=\"#e8711a\" stroke=\"#4a2409\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M100 8 92 48 68 30Z\" fill=\"#e8711a\" stroke=\"#4a2409\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M25 18 30 40 43 31Z\" fill=\"#4a2409\"/><path d=\"M95 18 90 40 77 31Z\" fill=\"#4a2409\"/><path d=\"M12 44Q60 12 108 44Q102 72 60 94Q18 72 12 44Z\" fill=\"#e8711a\" stroke=\"#4a2409\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M19 51Q44 58 60 90Q76 58 101 51Q92 77 60 92Q28 77 19 51Z\" fill=\"#fff4e6\"/><g class=\"st st-neutral\"><circle cx=\"42\" cy=\"50\" r=\"5.6\" fill=\"#23272a\"/><circle cx=\"78\" cy=\"50\" r=\"5.6\" fill=\"#23272a\"/><circle cx=\"43.8\" cy=\"48\" r=\"1.8\" fill=\"#fff\"/><circle cx=\"79.8\" cy=\"48\" r=\"1.8\" fill=\"#fff\"/><\/g><g class=\"st st-ok\" fill=\"none\" stroke=\"#23272a\" stroke-width=\"3.4\" stroke-linecap=\"round\"><path d=\"M35 52q7-9 14 0\"/><path d=\"M71 52q7-9 14 0\"/><\/g><g class=\"st st-think\"><circle cx=\"44\" cy=\"46\" r=\"5.6\" fill=\"#23272a\"/><circle cx=\"80\" cy=\"46\" r=\"5.6\" fill=\"#23272a\"/><circle cx=\"45.8\" cy=\"44\" r=\"1.8\" fill=\"#fff\"/><circle cx=\"81.8\" cy=\"44\" r=\"1.8\" fill=\"#fff\"/><path d=\"M70 37l16-4\" stroke=\"#4a2409\" stroke-width=\"2.6\" stroke-linecap=\"round\"/><\/g><g class=\"st st-point\"><circle cx=\"45\" cy=\"49\" r=\"5.6\" fill=\"#23272a\"/><circle cx=\"81\" cy=\"49\" r=\"5.6\" fill=\"#23272a\"/><circle cx=\"46.8\" cy=\"47\" r=\"1.8\" fill=\"#fff\"/><circle cx=\"82.8\" cy=\"47\" r=\"1.8\" fill=\"#fff\"/><\/g><ellipse cx=\"60\" cy=\"87\" rx=\"5\" ry=\"3.6\" fill=\"#23272a\"/><g class=\"st st-point\"><path d=\"M80 96 128 70q5 7-1 13L82 112z\" fill=\"#e8711a\" stroke=\"#4a2409\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><\/g><g class=\"st st-think\"><path d=\"M82 112q12-14-10-22q-5 5 0 9q7 3 3 11z\" fill=\"#e8711a\" stroke=\"#4a2409\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><\/g><\/svg>"
   },
   "icons": {
+   "again": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4.500 12a7.500 7.500 0 1 0 2.200-5.300\"/><path d=\"M4 4v4.500h4.500\"/><\/svg>",
    "back": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14.5 5 7.5 12l7 7\"/><\/svg>",
+   "bolt": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M13 2.500 5 13.500h6l-1 8 8-11h-6z\"/><\/svg>",
+   "calc": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"5\" y=\"2.500\" width=\"14\" height=\"19\" rx=\"2\"/><path d=\"M8 6.500h8M8.500 11h.01M12 11h.01M15.500 11h.01M8.500 14.500h.01M12 14.500h.01M15.500 14.500h.01M8.500 18h.01M12 18h3.500\"/><\/svg>",
    "check": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4.5 12.500l5 5 10-11\"/><\/svg>",
    "close": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5.5 5.500l13 13M18.5 5.500l-13 13\"/><\/svg>",
+   "cloud": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 18.500h10a4 4 0 0 0 .500-8 5.500 5.500 0 0 0-10.600-1A4.500 4.500 0 0 0 7 18.500z\"/><\/svg>",
    "delete": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 5H9l-6 7 6 7h12zM12.5 9.500l5 5M17.5 9.500l-5 5\"/><\/svg>",
+   "eye": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><\/svg>",
+   "fox": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 4l4 5h8l4-5-1 8-7 8-7-8z\"/><circle cx=\"9.500\" cy=\"12\" r=\".8\" fill=\"currentColor\"/><circle cx=\"14.500\" cy=\"12\" r=\".8\" fill=\"currentColor\"/><path d=\"M11 16h2\"/><\/svg>",
    "fullscreen": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5\"/><\/svg>",
    "gear": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M18.9 9.9L21.5 10.4L21.5 13.6L18.9 14.1L18.4 15.4L19.8 17.5L17.5 19.8L15.4 18.4L14.1 18.9L13.6 21.5L10.4 21.5L9.9 18.9L8.6 18.4L6.5 19.8L4.2 17.5L5.6 15.4L5.1 14.1L2.5 13.6L2.5 10.4L5.1 9.9L5.6 8.6L4.2 6.5L6.5 4.2L8.6 5.6L9.9 5.1L10.4 2.5L13.6 2.5L14.1 5.1L15.4 5.6L17.5 4.2L19.8 6.5L18.4 8.6Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><\/svg>",
+   "hand": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 13V6.500a1.500 1.500 0 0 1 3 0V12M11 11V4.500a1.500 1.500 0 0 1 3 0V11M14 11V6a1.500 1.500 0 0 1 3 0v7.500c0 4-2.500 7-6.500 7-3 0-4.500-1.500-6-4l-1.800-3a1.400 1.400 0 0 1 2.300-1.600L8 14\"/><\/svg>",
    "help": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9.5\"/><path d=\"M9 9.5a3 3 0 1 1 4.6 2.5c-1 .7-1.6 1.2-1.6 2.5\"/><circle cx=\"12\" cy=\"17.6\" r=\".6\" fill=\"currentColor\"/><\/svg>",
    "home": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3.5 11.5 12 4l8.5 7.5\"/><path d=\"M6 10v10h12V10\"/><\/svg>",
+   "info": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 11v5.500M12 7.500h.01\"/><\/svg>",
    "lock": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"5\" y=\"10.5\" width=\"14\" height=\"10\" rx=\"2\"/><path d=\"M8 10.500V7.500a4 4 0 0 1 8 0v3\"/><\/svg>",
+   "mic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21M8.500 21h7\"/><\/svg>",
+   "more": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3.500\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.500\"/><rect x=\"13.500\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.500\"/><rect x=\"3.500\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.500\"/><path d=\"M17 14.500v6M14 17.500h6\"/><\/svg>",
    "partner": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"3.2\"/><circle cx=\"17\" cy=\"9\" r=\"2.6\"/><path d=\"M2.5 19c.6-3.6 2.7-5.4 5.5-5.4s4.9 1.8 5.5 5.400M15 14c3.100-.4 5.4 1.3 6 4.6\"/><\/svg>",
+   "play": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 5.5v13l10.500-6.500z\" fill=\"currentColor\"/><\/svg>",
    "qr": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"3.5\" width=\"6.5\" height=\"6.5\" rx=\"1\"/><rect x=\"14\" y=\"3.5\" width=\"6.5\" height=\"6.5\" rx=\"1\"/><rect x=\"3.5\" y=\"14\" width=\"6.5\" height=\"6.5\" rx=\"1\"/><path d=\"M14 14h2.5v2.5H14zM18 18h2.5v2.5H18zM14 20.5h1M20.5 14v1\"/><\/svg>",
    "sound-off": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 18V6l10-2v12\"/><circle cx=\"6.5\" cy=\"18\" r=\"2.5\" fill=\"currentColor\"/><circle cx=\"16.5\" cy=\"16\" r=\"2.5\" fill=\"currentColor\"/><path d=\"M3 3l18 18\" stroke-width=\"2.6\"/><\/svg>",
    "sound-on": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 18V6l10-2v12\"/><circle cx=\"6.5\" cy=\"18\" r=\"2.5\" fill=\"currentColor\"/><circle cx=\"16.5\" cy=\"16\" r=\"2.5\" fill=\"currentColor\"/><\/svg>",
    "speaker": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 9v6h4l5 4V5L8 9z\" fill=\"currentColor\"/><path d=\"M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12\"/><\/svg>",
    "star-empty": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3L2.8 9.5l6.4-.8z\"/><\/svg>",
    "star": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3L2.8 9.5l6.4-.8z\" fill=\"currentColor\"/><\/svg>",
+   "stop": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"6.500\" y=\"6.500\" width=\"11\" height=\"11\" rx=\"1.500\" fill=\"currentColor\"/><\/svg>",
    "timer": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"13.5\" r=\"7.5\"/><path d=\"M12 9.500v4l2.5 2M9.5 2.800h5\"/><\/svg>"
   }
  },
  "build": {
   "version": "1.0",
-  "date": "2026-11-30",
+  "date": "2026-12-02",
   "scorm": false,
   "web": "https://bingenberger.github.io/mathe_lernapps/"
  }
@@ -1209,8 +1309,33 @@ var LA_DATA = {
   LA.t = function (key, vars, idx) {
     let s = (LA.data.texts || {})[key];
     if (s == null) return key;
+    if (s && typeof s === 'object' && !Array.isArray(s)) s = s.text;          // Q2: { text, spoken }
     if (Array.isArray(s)) s = s[(idx || 0) % s.length];
     return String(s).replace(/\{(\w+)\}/g, (m, k) => (vars && vars[k] != null ? vars[k] : m));
+  };
+
+  /** Q2: Vorlese-Fassung eines Textes (Feld „spoken“ in texts.json, für Kinder, die noch nicht lesen), sonst der Text. */
+  LA.ts = function (key, vars, idx) {
+    const s = (LA.data.texts || {})[key];
+    if (s && typeof s === 'object' && !Array.isArray(s) && s.spoken != null) {
+      const v = Array.isArray(s.spoken) ? s.spoken[(idx || 0) % s.spoken.length] : s.spoken;
+      return String(v).replace(/\{(\w+)\}/g, (m, k) => (vars && vars[k] != null ? vars[k] : m));
+    }
+    return LA.t(key, vars, idx);
+  };
+  /** Q2: Knopf zeigt im Nichtleser-Modus ein Symbol statt des Wortes (▶ Los, ✓ Fertig, ↺ Nochmal …); das Wort bleibt als Beschriftung für Vorlesehilfen. */
+  LA.symLabel = function (btn, label, icon) {
+    const noread = LA.shell && LA.shell.manifest ? LA.shell.noread : !!(g.document && document.body && document.body.classList.contains('noread'));
+    if (noread && icon && LA.icon(icon)) { btn.innerHTML = LA.icon(icon) + '<span class="sr-only">' + LA.esc(label) + '</span>'; btn.classList.add('is-sym'); btn.setAttribute('aria-label', label); }
+    else { btn.textContent = label; btn.classList.remove('is-sym'); btn.removeAttribute('aria-label'); }
+    return btn;
+  };
+
+  /** Q3: Bild von symbole.urff.app (nur freigegebene, vom Build eingebettet). Fehlt es, null – die App zeichnet dann selbst. */
+  LA.symbol = function (id, alt) {
+    const e = (LA.data.symbole || {})[id];
+    if (!e) return null;
+    return LA.h('img', { class: 'sym-img', src: e.src, alt: alt != null ? alt : e.word, draggable: 'false' });
   };
 
   /** DOM-Element erzeugen: h('button', {class:'btn', onclick:fn, text:'OK'}, kind1, kind2) */
@@ -1242,6 +1367,24 @@ var LA_DATA = {
     if (text) b.append(LA.h('span', { text }));
     return b;
   };
+
+  /* Q1: Zahlen bis 1 000 000 wie in den Heften schreiben: ab fünf Stellen Dreiergruppen mit schmalem geschütztem
+     Leerzeichen (U+202F), vierstellige Zahlen ohne Abstand (4000, 40 000, 999 999). Komma-Zahlen: nur der ganze Teil. */
+  LA.NNBSP = '\u202F';
+  LA.fmt = function (n) {
+    if (n == null || n === '') return '';
+    let s = typeof n === 'number' ? (Number.isInteger(n) ? String(n) : String(n).replace('.', ',')) : String(n).replace(/[\s\u202F\u00A0]/g, '');
+    let sign = '';
+    if (/^[-−]/.test(s)) { sign = '−'; s = s.slice(1); }
+    const [int, dec] = s.split(',');
+    const g = /^\d{5,}$/.test(int) ? int.replace(/\B(?=(\d{3})+(?!\d))/g, LA.NNBSP) : int;
+    return sign + g + (dec != null ? ',' + dec : '');
+  };
+  /** Gruppierte Eingabe zurück in eine Zahl/Ziffernfolge („40 000“ → „40000“). */
+  LA.unfmt = s => String(s == null ? '' : s).replace(/[\s\u202F\u00A0]/g, '');
+  /** Stellenwert-Kürzel wie in den Heften, von rechts: E, Z, H, T, ZT, HT, M */
+  LA.PLACES = ['E', 'Z', 'H', 'T', 'ZT', 'HT', 'M'];
+  LA.PLACE_NAMES = ['Einer', 'Zehner', 'Hunderter', 'Tausender', 'Zehntausender', 'Hunderttausender', 'Million'];
 
   LA.clamp = (x, a, b) => Math.max(a, Math.min(b, x));
   LA.esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -1344,9 +1487,19 @@ var LA_DATA = {
     return s;
   }
 
+  /** Q1: große Zahl in natürlichen Gruppen mit kurzer Pause vorlesen: 743 209 → „siebenhundertdreiundvierzigtausend, zweihundertneun“. */
+  function sayNumber(n) {
+    n = Math.round(Number(n));
+    if (!(n >= 10000 && n < 1000000) || n % 1000 === 0) return zahlwort(n);
+    const t = Math.floor(n / 1000), r = n % 1000;
+    return below1000(t, true, true) + 'tausend, ' + below1000(r, false, false);
+  }
+
   /** Rechenzeichen und Lücken so umschreiben, dass die Sprachausgabe sie sinnvoll spricht. */
   function sayable(text) {
     return String(text)
+      .replace(/(\d)[\u202F\u00A0](?=\d{3}(?!\d))/g, '$1')            // gruppierte Zahlen (40 000) zusammenziehen
+      .replace(/(^|[^\d,])(\d{5,7})(?![\d,])/g, (m, a, n) => a + sayNumber(n))   // ab fünf Stellen: Zahlwort in Gruppen
       .replace(/_{2,}/g, ' Lücke ')
       .replace(/\s*[·×]\s*/g, ' mal ')
       .replace(/(\d)\s*:\s*(\d)/g, '$1 geteilt durch $2')
@@ -1361,7 +1514,7 @@ var LA_DATA = {
 
   const synth = g.speechSynthesis;
   const speech = {
-    zahlwort, sayable,
+    zahlwort, sayable, sayNumber,
     supported: !!(synth && g.SpeechSynthesisUtterance),
     available: false,       // true, sobald eine deutsche Stimme gefunden ist
     enabled: true,          // Einstellung der Lehrkraft
@@ -1528,6 +1681,9 @@ var LA_DATA = {
         roundF: 5, roundS: 8, roundFuchs: 6,
         speech: true, autoSpeakF: true, sound: false, numpadSide: 'right',
         timedModes: true, fConfirmLevelUp: false, modesOff: [],
+        noreadK1: true,          // Q2/X6: Profile der Klasse 1 automatisch im Nichtleser-Modus, bis die Lehrkraft es abschaltet
+        recordings: false,       // Q8/X6: Sprachaufnahmen für Begründungen (aus)
+        guestKlasse: null, guestNoread: null,
         app: Object.assign({}, m.settings || {})
       };
     },
@@ -1544,10 +1700,13 @@ var LA_DATA = {
     get settings() { return profiles.root.settings; },
     list() { return profiles.root.profiles; },
     get(id) { return id === 'gast' ? profiles.guest() : profiles.root.profiles.find(p => p.id === id) || null; },
-    guest() { return { id: 'gast', name: 'Gast', animal: 'gast', lp: profiles.root.guestLp, locked: [], guest: true }; },
+    guest() { const s = profiles.root.settings; return { id: 'gast', name: 'Gast', animal: 'gast', lp: profiles.root.guestLp, locked: [], guest: true, klasse: s.guestKlasse || null, noread: s.guestNoread }; },
+    /** Q2: Nichtleser-Modus – ausdrücklich gesetzt (true/false) oder automatisch für Klasse 1 (Einstellung noreadK1). */
+    noread(p) { if (!p) return false; if (p.noread === true || p.noread === false) return p.noread; return p.klasse === 1 && profiles.settings.noreadK1 !== false; },
+    cleanKlasse: k => { k = parseInt(k, 10); return k >= 1 && k <= 4 ? k : null; },
 
     cleanName: s => String(s || '').replace(/\s+/g, ' ').trim().slice(0, 20),
-    add({ name, animal, lp, id }) {
+    add({ name, animal, lp, id, klasse, noread }) {
       name = profiles.cleanName(name);
       if (!name) return null;
       const p = {
@@ -1555,18 +1714,28 @@ var LA_DATA = {
         name, animal: ANIMALS.some(a => a.id === animal) ? animal : ANIMALS[profiles.root.profiles.length % ANIMALS.length].id,
         lp: LP[lp] ? lp : 'S', locked: []
       };
+      const k = profiles.cleanKlasse(klasse);
+      if (k) p.klasse = k;
+      if (noread === true || noread === false) p.noread = noread;
       profiles.root.profiles.push(p);
       profiles.save();
       return p;
     },
     update(id, patch) {
-      if (id === 'gast') { if (patch.lp) profiles.root.guestLp = patch.lp; profiles.save(); return profiles.guest(); }
+      if (id === 'gast') {
+        if (patch.lp) profiles.root.guestLp = patch.lp;
+        if ('klasse' in patch) profiles.root.settings.guestKlasse = profiles.cleanKlasse(patch.klasse);
+        if ('noread' in patch) profiles.root.settings.guestNoread = patch.noread === true || patch.noread === false ? patch.noread : null;
+        profiles.save(); return profiles.guest();
+      }
       const p = profiles.get(id);
       if (!p) return null;
       if (patch.name != null) { const n = profiles.cleanName(patch.name); if (n) p.name = n; }
       if (patch.animal) p.animal = patch.animal;
       if (patch.lp && LP[patch.lp]) p.lp = patch.lp;
       if (patch.locked) p.locked = patch.locked;
+      if ('klasse' in patch) { const k = profiles.cleanKlasse(patch.klasse); if (k) p.klasse = k; else delete p.klasse; }
+      if ('noread' in patch) { if (patch.noread === true || patch.noread === false) p.noread = patch.noread; else delete p.noread; }
       profiles.save();
       return p;
     },
@@ -1605,8 +1774,11 @@ var LA_DATA = {
         const name = profiles.cleanName(p.name);
         if (!name) continue;
         let mine = profiles.root.profiles.find(q => q.id === p.id) || profiles.root.profiles.find(q => q.name === name);
-        if (!mine) { mine = profiles.add({ name, animal: p.animal, lp: p.lp, id: /^p[a-z0-9]+$/.test(p.id || '') ? p.id : null }); added++; }
-        else profiles.update(mine.id, { animal: p.animal, lp: p.lp });
+        const extra = {};
+        if (p.klasse != null) extra.klasse = p.klasse;
+        if (p.noread === true || p.noread === false) extra.noread = p.noread;
+        if (!mine) { mine = profiles.add(Object.assign({ name, animal: p.animal, lp: p.lp, id: /^p[a-z0-9]+$/.test(p.id || '') ? p.id : null }, extra)); added++; }
+        else profiles.update(mine.id, Object.assign({ animal: p.animal, lp: p.lp }, extra));
         if (sameApp && obj.data && obj.data[p.id] && mine) { LA.storage.save(mine.id, LA.storage.migrate(obj.data[p.id])); data++; }
       }
       if (sameApp && obj.settings) {
@@ -1725,7 +1897,7 @@ var LA_DATA = {
         const errs = log.errorStats(pdata, manifest).slice(0, 3).map(e => e.title + ' (' + e.n + '×)').join(', ');
         for (const c of log.competenceStats(pdata, manifest)) {
           lines.push([profile.name, profile.lp, c.title, c.n, c.ok0, c.pct, c.recentPct, CLASSES[c.cls].label, c.avgSec == null ? '' : String(c.avgSec).replace('.', ','), errs,
-            (c.hefte.standard || []).join(', '), (c.hefte.F || []).join(', ')]);
+            LA.hefte.list(c.hefte.standard).join(', '), LA.hefte.list(c.hefte.F, true).join(', ')]);
         }
       }
       return '﻿' + lines.map(l => l.map(cell).join(';')).join('\r\n') + '\r\n';
@@ -1903,11 +2075,29 @@ var LA_DATA = {
     Round, Leitner,
     stars: pct => (pct >= 0.9 ? 3 : pct >= 0.7 ? 2 : pct >= 0.4 ? 1 : 0),
 
-    /** Stufen eines Modus (Manifest: mode.levels = [IDs] schränkt ein, sonst alle). */
+    /** Stufen eines Modus (Manifest: mode.levels = [IDs] schränkt ein, sonst alle). Reihenfolge der Anzeige: Feld „order“
+        (neue Stufen können so vor alten stehen, ohne dass sich IDs ändern), sonst Reihenfolge im Manifest. */
     levels(manifest, modeId) {
       const mode = (manifest.modes || []).find(m => m.id === modeId) || {};
-      const all = manifest.levels || [];
+      const all = engine.orderedLevels(manifest);
       return mode.levels ? all.filter(l => mode.levels.includes(l.id)) : all;
+    },
+    orderedLevels(manifest) {
+      const all = manifest.levels || [];
+      if (!all.some(l => l.order != null)) return all;
+      return all.map((l, i) => [l.order != null ? l.order : i, i, l]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]);
+    },
+    /** Klassenstufe einer Stufe (Q5): Feld „klasse“, sonst aus dem Zahlenraum geschätzt (bis 20: 1, 100: 2, 1000: 3, darüber 4). */
+    levelKlasse(l) {
+      if (!l) return null;
+      if (l.klasse != null) return l.klasse;
+      if (l.zr == null || typeof l.zr !== 'number') return null;
+      return l.zr <= 20 ? 1 : l.zr <= 100 ? 2 : l.zr <= 1000 ? 3 : 4;
+    },
+    /** Q5: Stufen der eigenen Klasse und der Klasse darunter (ohne Klassenangabe: alle). */
+    levelsForKlasse(levels, klasse) {
+      if (!klasse) return levels;
+      return levels.filter(l => { const k = engine.levelKlasse(l); return k == null || (k <= klasse && k >= klasse - 1); });
     },
     /** Modi, die ein Kind sehen darf (Lernprofil, Einstellungen der Lehrkraft, keine Zeitspiele im F-Profil). */
     modesFor(manifest, lp, settings) {
@@ -2027,10 +2217,10 @@ var LA_DATA = {
       this.state(opts.state || 'neutral');
       this.bubble.dataset.kind = opts.kind || 'info';
       this.textEl.textContent = text;
-      this.actions.replaceChildren(...(opts.actions || []).map(a => LA.h('button', { type: 'button', class: 'btn ' + (a.primary ? 'btn-primary' : ''), text: a.label, onclick: a.onclick })));
+      this.actions.replaceChildren(...(opts.actions || []).map(a => LA.symLabel(LA.h('button', { type: 'button', class: 'btn ' + (a.primary ? 'btn-primary' : ''), onclick: a.onclick }), a.label, a.icon)));
       this.bubble.hidden = false;
       this.bubble.classList.remove('pop'); void this.bubble.offsetWidth; this.bubble.classList.add('pop');
-      if (opts.speak) LA.speech.speak(text);
+      if (opts.speak || (opts.speak !== false && LA.shell && LA.shell.noread)) LA.speech.speak(opts.spoken || text);      // Q2: Nichtleser hören jede Rückmeldung
     }
     quiet() { this.state('neutral'); this.bubble.hidden = true; this.textEl.textContent = ''; this.actions.replaceChildren(); }
   }
@@ -2067,6 +2257,7 @@ var LA_DATA = {
       if (this.o.comma) this.digits.push(key(',', '', () => this.type(','), 'Komma'));
       else this.keys.append(h('span', { class: 'np-gap' }));
       this.ok = key(this.o.okLabel, 'np-ok', () => this.submit());
+      LA.symLabel(this.ok, this.o.okLabel, 'check');
       this.el = h('div', { class: 'numpad' }, this.display, this.keys);
       container.append(this.el);
       this._key = e => this.onKey(e);
@@ -2103,14 +2294,14 @@ var LA_DATA = {
       if (this.o.onOk) this.o.onOk(this.value, this.text);
     }
     /** Eingabemodus: Ziffern aktiv, OK prüft. */
-    input() { this.mode = 'input'; this.ok.textContent = this.o.okLabel; this.render(); }
+    input() { this.mode = 'input'; LA.symLabel(this.ok, this.o.okLabel, 'check'); this.render(); }
     /** Bestätigungsmodus: nur die große Taste ist aktiv und trägt label („Weiter“, „Verstanden“). */
-    confirm(label, fn) { this.mode = 'confirm'; this.onConfirm = fn; this.ok.textContent = label; this.render(); this.ok.focus({ preventScroll: true }); }
+    confirm(label, fn, icon) { this.mode = 'confirm'; this.onConfirm = fn; LA.symLabel(this.ok, label, icon || 'play'); this.render(); this.ok.focus({ preventScroll: true }); }
     off() { this.mode = 'off'; this.render(); }
     /** Rückmeldefarbe der Anzeige: 'ok' (grün), 'again' (orange) oder '' */
     mark(kind) { this.display.classList.remove('fb-ok', 'fb-again'); if (kind) this.display.classList.add('fb-' + kind); }
     render() {
-      this.display.textContent = this.text;
+      this.display.textContent = LA.fmt ? LA.fmt(this.text) : this.text;      // ab fünf Stellen gruppiert (Q1)
       this.display.classList.toggle('np-empty', !this.text);
       const inp = this.mode === 'input';
       for (const b of this.digits) b.disabled = !inp;
@@ -2252,7 +2443,9 @@ var LA_DATA = {
       embed: flag('embed'),
       lock: flag('lock'),
       seed: q.get('seed') || null,
-      werkzeug: flag('werkzeug')
+      werkzeug: flag('werkzeug'),
+      nichtleser: flag('nichtleser'),                                 // Q2: Nichtleser-Modus für diese Sitzung (z. B. Einbettung in Heften der Klasse 1)
+      klasse: int('klasse', 1, 4)
     };
   }
 
@@ -2388,6 +2581,126 @@ var LA_DATA = {
   LA.scorm = scorm;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 
+/* ===== core/hefte.js ===== */
+/* hefte.js – Heftverweise (Q4). Manifeste nennen stabile Themen-IDs, z. B. „K1.zahlen_zerlegen S. 4“;
+   die aktuellen Heftnummern stehen in core/hefte.json (vom Build eingebettet: LA.data.hefte, nur die genutzten Themen).
+   Eine Umnummerierung der Hefte ist damit eine Änderung in hefte.json und ein Neubau. */
+(function (g) {
+  'use strict';
+  const LA = g.LA = g.LA || {};
+  const hefte = {
+    /** 'K1.zahlen_zerlegen S. 4' → 'K1-13 „Zahlen zerlegen und ergänzen“ S. 4'; f=true: F-Heft ('K1-13F …'). */
+    label(ref, f) {
+      const m = /^(\S+)(?:\s+(.*))?$/.exec(String(ref).trim());
+      const t = m && ((LA.data && LA.data.hefte) || {})[m[1]];
+      if (!t) return String(ref);                               // Klartext (alte Manifeste) unverändert
+      const page = m[2] && !/^S\.\s*\?$/.test(m[2]) ? ' ' + m[2] : '';
+      const nr = t.reihe === 'Fuchs' ? 'Fuchs K' + t.klasse + '-' + t.heft : 'K' + t.klasse + '-' + t.heft + (f ? 'F' : '');
+      return nr + ' „' + t.titel + '“' + page;
+    },
+    list(refs, f) { return (refs || []).map(r => hefte.label(r, f)); }
+  };
+  LA.hefte = hefte;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+/* ===== core/recorder.js ===== */
+/* recorder.js – Sprachaufnahme für Begründungen (Q8, KANN-Funktion).
+   Nur wenn die Lehrkraft es einschaltet (Einstellung „recordings“, Voreinstellung aus, X6).
+   Höchstens 30 Sekunden; die Aufnahme bleibt auf dem Gerät (IndexedDB), ist im Lehrkraftbereich anhörbar und löschbar
+   und wird NICHT exportiert und nicht über SCORM übertragen. */
+(function (g) {
+  'use strict';
+  const LA = g.LA = g.LA || {};
+  const DB = 'ggs-lernapps-aufnahmen', STORE = 'rec', MAX_MS = 30000;
+
+  function open() {
+    return new Promise((res, rej) => {
+      if (!g.indexedDB) return rej(new Error('kein IndexedDB'));
+      const r = g.indexedDB.open(DB, 1);
+      r.onupgradeneeded = () => { const s = r.result.createObjectStore(STORE, { keyPath: 'id' }); s.createIndex('app_pid', ['app', 'pid']); };
+      r.onsuccess = () => res(r.result);
+      r.onerror = () => rej(r.error);
+    });
+  }
+  const tx = (mode, fn) => open().then(db => new Promise((res, rej) => {
+    const t = db.transaction(STORE, mode), st = t.objectStore(STORE);
+    const out = fn(st);
+    t.oncomplete = () => { db.close(); res(out && 'result' in out ? out.result : out); };
+    t.onerror = () => { db.close(); rej(t.error); };
+  }));
+
+  const recorder = {
+    MAX_MS,
+    /** Technisch möglich (Mikrofon, MediaRecorder, IndexedDB)? */
+    get supported() { return !!(g.MediaRecorder && g.navigator && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && g.indexedDB); },
+    /** Für Kinder sichtbar: eingeschaltet und möglich; nie im SCORM-Paket mit Lernplattform-Verbindung nötig, aber dort ebenfalls lokal. */
+    get enabled() { return recorder.supported && !!(LA.profiles.root && LA.profiles.settings.recordings); },
+
+    save(rec) { return tx('readwrite', st => st.put(rec)); },
+    list(app, pid) {
+      return tx('readonly', st => st.index('app_pid').getAll([app, pid])).then(list => (list || []).sort((a, b) => a.t - b.t));
+    },
+    remove(id) { return tx('readwrite', st => st.delete(id)); },
+    removeAll(app, pid) { return recorder.list(app, pid).then(l => Promise.all(l.map(r => recorder.remove(r.id)))); },
+
+    /** Knopf „Erklären (aufnehmen)“: tippen = Aufnahme beginnt, nochmal tippen oder nach 30 s = Ende.
+        meta: { mode, task, q } – wozu die Erklärung gehört. onSaved(rec) nach dem Speichern. */
+    button(meta, onSaved) {
+      const h = LA.h;
+      const b = h('button', { type: 'button', class: 'btn rec-btn' });
+      const label = on => LA.symLabel(b, on ? 'Aufnahme beenden' : 'Erklären (aufnehmen)', on ? 'stop' : 'mic');
+      let mr = null, chunks = [], t0 = 0, timer = null, stream = null;
+      const stop = () => { if (mr && mr.state === 'recording') mr.stop(); };
+      label(false);
+      b.addEventListener('click', async () => {
+        if (mr && mr.state === 'recording') return stop();
+        try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+        catch (e) { LA.shell.toast('Das Mikrofon ist nicht erlaubt.'); return; }
+        chunks = []; mr = new MediaRecorder(stream); t0 = Date.now();
+        mr.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+        mr.onstop = () => {
+          clearTimeout(timer); b.classList.remove('is-rec'); label(false);
+          for (const tr of stream.getTracks()) tr.stop();
+          const s = LA.shell.session;
+          const rec = { id: 'r' + Date.now().toString(36), app: LA.data.manifest.id, pid: s ? s.profile.id : 'gast', t: Date.now(), ms: Date.now() - t0,
+            mode: meta && meta.mode, task: meta && meta.task, q: meta && meta.q, blob: new Blob(chunks, { type: mr.mimeType || 'audio/webm' }) };
+          recorder.save(rec).then(() => { LA.shell.toast('Deine Erklärung ist gespeichert.'); if (onSaved) onSaved(rec); }, () => LA.shell.toast('Die Aufnahme konnte nicht gespeichert werden.'));
+        };
+        mr.start();
+        b.classList.add('is-rec'); label(true);
+        timer = setTimeout(stop, MAX_MS);
+        if (LA.shell.cleanups) LA.shell.cleanups.push(stop);          // Aufgabe verlassen: Aufnahme endet
+      });
+      return b;
+    },
+
+    /** Abschnitt im Lehrkraftbereich (Auswertung): Aufnahmen eines Kindes anhören und löschen. */
+    teacherSection(box, pid) {
+      const h = LA.h;
+      if (!recorder.supported) return;
+      const sec = h('div', { class: 't-rec' }, h('h3', { text: 'Sprachaufnahmen (Begründungen)' }));
+      const body = h('div');
+      sec.append(h('p', { class: 't-mute', text: 'Die Aufnahmen bleiben auf diesem Gerät. Sie werden nicht exportiert und nicht an eine Lernplattform übertragen.' }), body);
+      box.append(sec);
+      const draw = () => recorder.list(LA.data.manifest.id, pid).then(list => {
+        body.replaceChildren();
+        if (!list.length) return body.append(h('p', { text: LA.profiles.settings.recordings ? 'Noch keine Aufnahmen.' : 'Keine Aufnahmen. (Sprachaufnahmen sind unter „Einstellungen“ ausgeschaltet.)' }));
+        for (const r of list) {
+          const url = URL.createObjectURL(r.blob);
+          const mo = (LA.data.manifest.modes.find(m => m.id === r.mode) || {}).title || r.mode || '';
+          body.append(h('div', { class: 't-row t-rec-item' },
+            h('span', { text: new Date(r.t).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' }) + ' · ' + mo + (r.q ? ' · ' + r.q : '') + ' · ' + Math.round(r.ms / 1000) + ' s' }),
+            h('audio', { controls: true, src: url, preload: 'none' }),
+            h('button', { type: 'button', class: 'btn btn-small', text: 'Löschen', onclick: () => recorder.remove(r.id).then(draw) })));
+        }
+        body.append(h('button', { type: 'button', class: 'btn btn-small', text: 'Alle Aufnahmen dieses Kindes löschen', onclick: () => recorder.removeAll(LA.data.manifest.id, pid).then(draw) }));
+      }, () => body.replaceChildren(h('p', { text: 'Aufnahmen können in diesem Browser nicht gelesen werden.' })));
+      draw();
+    }
+  };
+  LA.recorder = recorder;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
 /* ===== core/teacher.js ===== */
 /* teacher.js – Lehrkraftbereich (T10).
    Zugang: Zahnrad 3 Sekunden gedrückt halten → kleine Rechenaufgabe (Kindersicherung, kein Passwortschutz).
@@ -2472,6 +2785,18 @@ var LA_DATA = {
       s.value = value;
       return s;
     },
+    /** Q2: deutlicher Hinweis, wenn keine deutsche Vorlesestimme da ist (wichtig für Kinder, die noch nicht lesen). */
+    voiceWarning(box, important) {
+      if (LA.speech.available || !important) return;
+      box.append(h('div', { class: 't-warn t-voice', role: 'alert' },
+        h('strong', { text: 'Auf diesem Gerät ist keine deutsche Vorlesestimme installiert.' }),
+        h('p', { text: 'Kinder, die noch nicht lesen, brauchen die Vorlesestimme. So wird sie installiert:' }),
+        h('ul', {},
+          h('li', { text: 'iPad: Einstellungen → Bedienungshilfen → Gesprochene Inhalte → Stimmen → Deutsch, eine Stimme laden.' }),
+          h('li', { text: 'Android: Einstellungen → System → Sprache → Sprachausgabe → bevorzugte Engine → Sprachdaten installieren → Deutsch.' }),
+          h('li', { text: 'Windows: Einstellungen → Zeit und Sprache → Sprache → Deutsch → Optionen → Sprachausgabe hinzufügen.' })),
+        h('p', { class: 't-mute', text: 'Danach den Browser neu starten. Chrome und Edge bringen unter Windows meist schon eine Stimme mit.' })));
+    },
     confirm(title, text, yes, fn) {
       LA.shell.dialog({ title, text, cls: 'adult', actions: [{ label: 'Abbrechen', esc: true }, { label: yes, primary: true, onclick: fn }] });
     },
@@ -2481,7 +2806,15 @@ var LA_DATA = {
       const P = LA.profiles, m = LA.data.manifest, levels = m.levels || [];
       const lpOpts = Object.entries(P.LP);
       box.append(h('p', { class: 't-note', text: 'Nur Vorname oder Spitzname eintragen – keine Nachnamen. Das Lernprofil bestimmt, welche Inhalte ein Kind sieht.' }));
-      const table = h('table', { class: 't-table' }, h('thead', {}, h('tr', {}, ['Symbol', 'Name', 'Lernprofil', 'Freigegebene Stufen', ''].map(x => h('th', { text: x })))));
+      teacher.voiceWarning(box, P.list().concat([P.guest()]).some(p => P.noread(p)));
+      const kOpts = [['', '–'], ['1', '1'], ['2', '2'], ['3', '3'], ['4', '4']];
+      const klasseSel = (p, label) => teacher.select(kOpts, String(p.klasse || ''), v => { P.update(p.id, { klasse: v }); teacher.show('kinder'); }, label);
+      const noreadBox = (p, label) => {
+        const cb = h('input', { type: 'checkbox', 'aria-label': label, onchange: e => { P.update(p.id, { noread: e.target.checked }); } });
+        cb.checked = P.noread(p);
+        return h('label', { class: 't-check t-noread', title: 'Alles wird vorgelesen, Knöpfe zeigen Symbole.' }, cb, ' liest noch nicht');
+      };
+      const table = h('table', { class: 't-table' }, h('thead', {}, h('tr', {}, ['Symbol', 'Name', 'Lernprofil', 'Klasse', 'Freigegebene Stufen', ''].map(x => h('th', { text: x })))));
       const tb = h('tbody');
       for (const p of P.list()) {
         const pd = P.loadData(p.id);
@@ -2500,20 +2833,23 @@ var LA_DATA = {
           h('td', {}, animal, teacher.select(P.ANIMALS.map(a => [a.id, a.name]), p.animal, v => { P.update(p.id, { animal: v }); animal.innerHTML = P.animalSvg(v); }, 'Tiersymbol')),
           h('td', {}, h('input', { type: 'text', value: p.name, maxlength: 20, 'aria-label': 'Name', onchange: e => { P.update(p.id, { name: e.target.value }); e.target.value = p.name; } })),
           h('td', {}, teacher.select(lpOpts, p.lp, v => P.update(p.id, { lp: v }), 'Lernprofil')),
+          h('td', {}, klasseSel(p, 'Klasse'), noreadBox(p, 'Liest noch nicht')),
           h('td', {}, lv, ready),
           h('td', {}, h('button', { type: 'button', class: 'btn btn-small', text: 'Löschen', onclick: () =>
-            teacher.confirm('Kind löschen?', '„' + p.name + '“ und alle Ergebnisse dieses Kindes werden auf diesem Gerät gelöscht.', 'Löschen', () => { P.remove(p.id); teacher.show('kinder'); }) }))));
+            teacher.confirm('Kind löschen?', '„' + p.name + '“ und alle Ergebnisse dieses Kindes werden auf diesem Gerät gelöscht.', 'Löschen', () => { P.remove(p.id); if (LA.recorder.supported) LA.recorder.removeAll(m.id, p.id).catch(() => {}); teacher.show('kinder'); }) }))));
       }
       tb.append(h('tr', { class: 't-guest' }, h('td', { html: P.animalSvg('gast'), class: 't-animal' }), h('td', { text: 'Gast (ohne Namen)' }),
-        h('td', {}, teacher.select(lpOpts, P.root.guestLp, v => P.update('gast', { lp: v }), 'Lernprofil Gast')), h('td', { text: 'alle' }), h('td')));
+        h('td', {}, teacher.select(lpOpts, P.root.guestLp, v => P.update('gast', { lp: v }), 'Lernprofil Gast')),
+        h('td', {}, klasseSel(P.guest(), 'Klasse Gast'), noreadBox(P.guest(), 'Gast liest noch nicht')), h('td', { text: 'alle' }), h('td')));
       table.append(tb);
       box.append(h('div', { class: 't-scroll' }, table));
 
       const name = h('input', { type: 'text', maxlength: 20, placeholder: 'Vorname', 'aria-label': 'Name des neuen Kindes', class: 't-newname' });
-      let lp = 'S';
-      const add = () => { if (P.add({ name: name.value, lp })) teacher.show('kinder'); else name.focus(); };
+      let lp = 'S', klasse = '';
+      const add = () => { if (P.add({ name: name.value, lp, klasse })) teacher.show('kinder'); else name.focus(); };
       name.addEventListener('keydown', e => { if (e.key === 'Enter') add(); });
       box.append(h('div', { class: 't-row t-add' }, h('strong', { text: 'Neues Kind:' }), name, teacher.select(lpOpts, lp, v => { lp = v; }, 'Lernprofil des neuen Kindes'),
+        teacher.select(kOpts.map(([v, x]) => [v, v ? 'Klasse ' + x : 'Klasse –']), klasse, v => { klasse = v; }, 'Klasse des neuen Kindes'),
         h('button', { type: 'button', class: 'btn btn-primary', text: 'Kind anlegen', onclick: add })));
     },
 
@@ -2530,8 +2866,8 @@ var LA_DATA = {
       for (const c of LA.log.competenceStats(pd, m)) {
         const cl = LA.log.CLASSES[c.cls];
         const refs = [];
-        if ((c.hefte.standard || []).length) refs.push('Wiederholen: ' + c.hefte.standard.join(', '));
-        if ((c.hefte.F || []).length) refs.push('F-Heft ' + c.hefte.F.join(', '));
+        if ((c.hefte.standard || []).length) refs.push('Wiederholen: ' + LA.hefte.list(c.hefte.standard).join(', '));
+        if ((c.hefte.F || []).length) refs.push('F-Heft ' + LA.hefte.list(c.hefte.F, true).join(', '));
         box.append(h('div', { class: 't-comp' },
           h('div', { class: 't-comp-head' }, h('span', { class: 'amp amp-' + c.cls, text: cl.symbol }), h('strong', { text: c.title }), h('span', { class: 'amp-label amp-' + c.cls, text: cl.label })),
           h('p', { text: c.n ? 'Letzte ' + c.recentN + ' Aufgaben: ' + c.recentPct + ' % ohne Hilfe richtig · gesamt ' + c.ok0 + ' von ' + c.n + ' (' + c.pct + ' %) · ' + String(c.avgSec).replace('.', ',') + ' s je Aufgabe' : 'Noch keine Aufgaben bearbeitet.' }),
@@ -2547,11 +2883,12 @@ var LA_DATA = {
         h('thead', {}, h('tr', {}, ['Fehlertyp', 'Code', 'Anzahl', 'Beispiele (Aufgabe → Antwort)'].map(x => h('th', { text: x })))),
         h('tbody', {}, errs.map(e => h('tr', {}, h('td', { text: e.title }), h('td', {}, h('code', { text: e.code })), h('td', { text: String(e.n) }), h('td', { text: e.examples.join(' · ') })))))));
 
+      if (LA.recorder) LA.recorder.teacherSection(box, p.id);         // Q8: Sprachaufnahmen anhören und löschen
       // eigener Abschnitt der App (z. B. Stand der Leitner-Kartei)
       if (LA.app && LA.app.teacherView) { const sec = h('div', { class: 't-app' }); LA.app.teacherView(sec, pd, p); box.append(sec); }
 
       box.append(h('div', { class: 't-row' }, h('button', { type: 'button', class: 'btn btn-small', text: 'Ergebnisse dieses Kindes zurücksetzen', onclick: () =>
-        teacher.confirm('Ergebnisse zurücksetzen?', 'Alle Ergebnisse von „' + p.name + '“ in dieser App werden gelöscht. Das Profil bleibt.', 'Zurücksetzen', () => { P.resetData(p.id); teacher.show('auswertung'); }) })));
+        teacher.confirm('Ergebnisse zurücksetzen?', 'Alle Ergebnisse von „' + p.name + '“ in dieser App werden gelöscht. Das Profil bleibt.', 'Zurücksetzen', () => { P.resetData(p.id); if (LA.recorder.supported) LA.recorder.removeAll(m.id, p.id).catch(() => {}); teacher.show('auswertung'); }) })));
     },
 
     /* ---------- Klassenübersicht ---------- */
@@ -2577,8 +2914,11 @@ var LA_DATA = {
       box.append(h('h3', { text: 'Vorlesen und Ton' }),
         check('Vorlesen anbieten (Knopf mit Lautsprecher)', () => s.speech, v => { s.speech = v; }),
         check('Im F-Profil jede Aufgabe automatisch vorlesen', () => s.autoSpeakF, v => { s.autoSpeakF = v; }),
+        check('Kinder der Klasse 1 automatisch im Nichtleser-Modus (alles wird vorgelesen, Knöpfe mit Symbolen; je Kind im Reiter „Kinder“ änderbar)', () => s.noreadK1, v => { s.noreadK1 = v; }),
+        check('Sprachaufnahmen für Begründungen erlauben (bleiben auf diesem Gerät, werden nicht exportiert)', () => s.recordings, v => { s.recordings = v; }),
         check('Töne an (im Klassenraum besser aus; kein Ton bei falschen Antworten)', () => s.sound, v => { s.sound = v; }),
-        LA.speech.available ? null : h('p', { class: 't-mute', text: 'Auf diesem Gerät wurde keine deutsche Vorlesestimme gefunden. Die Vorlese-Knöpfe sind deshalb ausgeblendet.' }));
+        LA.speech.available ? null : h('p', { class: 't-mute', text: 'Die Vorlese-Knöpfe sind ausgeblendet, solange keine deutsche Stimme da ist.' }));
+      teacher.voiceWarning(box, true);
       box.append(h('h3', { text: 'Bedienung' }), h('div', { class: 't-row' }, h('span', { text: 'Ziffernblock:' }),
         teacher.select([['right', 'rechts'], ['left', 'links (für Linkshänder)']], s.numpadSide, v => { s.numpadSide = v; save(); }, 'Seite des Ziffernblocks')));
       box.append(h('h3', { text: 'Übungen und Stufen' }),
@@ -2634,6 +2974,8 @@ var LA_DATA = {
         h('button', { type: 'button', class: 'btn', text: 'Alles löschen (Profile, Ergebnisse, Einstellungen)', onclick: () =>
           teacher.confirm('Wirklich alles löschen?', 'Alle Profile, Ergebnisse und Einstellungen dieser App werden auf diesem Gerät gelöscht.', 'Alles löschen', () => {
             teacher.children().forEach(p => P.resetData(p.id)); LA.storage.remove('profiles'); P.load(); teacher.show('daten'); }) })));
+      const cr = LA.shell.creditsNode();
+      if (cr) box.append(h('h3', { text: 'Bildnachweis' }), cr);
       box.append(h('p', { class: 't-mute', text: 'Version: ' + (LA.data.build.version || '') + ' · gebaut am ' + (LA.data.build.date || '') + (LA.data.build.scorm ? ' · SCORM-Paket' + (LA.scorm.active ? ' (mit Lernplattform verbunden)' : ' (keine Lernplattform gefunden, Speicherung lokal)') : '') }));
     }
   };
@@ -3014,12 +3356,20 @@ var LA_DATA = {
 
     get fixedProfile() { return shell.params.embed || LA.scorm.active; },
     get lp() { return shell.session ? shell.session.lp : (shell.params.profil || 'S'); },
+    /** Q2: Kind kann noch nicht lesen → alles wird vorgelesen, Knöpfe zeigen Symbole. */
+    get noread() { return shell.session ? !!shell.session.noread : !!shell.params.nichtleser; },
+    get klasse() { return shell.session ? shell.session.klasse : shell.params.klasse; },
+    /** Aufgaben und Hilfen automatisch vorlesen: Nichtleser immer, F-Profil nach Einstellung. */
+    autoSpeak() { return shell.noread || (shell.lp === 'F' && LA.profiles.settings.autoSpeakF); },
+    makeSession(p) {
+      return { profile: p, lp: shell.params.profil || p.lp, pdata: LA.profiles.loadData(p.id), guestDefault: p.guest ? LA.profiles.root.guestLp : null,
+        noread: shell.params.nichtleser || LA.profiles.noread(p), klasse: shell.params.klasse || p.klasse || null };
+    },
     save() { const s = shell.session; if (s) LA.profiles.saveData(s.profile.id, s.pdata); },
 
     selectProfile(p) {
-      const pdata = LA.profiles.loadData(p.id);
-      shell.session = { profile: p, lp: shell.params.profil || p.lp, pdata, guestDefault: p.guest ? LA.profiles.root.guestLp : null };
-      if (LA.scorm.restore(pdata)) shell.save();
+      shell.session = shell.makeSession(p);
+      if (LA.scorm.restore(shell.session.pdata)) shell.save();
       if (!p.guest) { LA.profiles.root.last = p.id; LA.profiles.save(); }
       const modes = shell.modes();
       if (shell.missingSetting()) return shell.showSetup(shell.missingSetting());
@@ -3043,10 +3393,10 @@ var LA_DATA = {
       const ls = shell.levels(modeId), s = shell.session;
       if (!ls.length) return (LA.engine.levels(shell.manifest, modeId)[0] || { id: 1 }).id;
       const want = shell.params.stufe != null && !s.levelChosen ? shell.params.stufe : s.pdata.cur[modeId];
-      return (ls.find(l => l.id === want) || ls[0]).id;
+      return (ls.find(l => l.id === want) || LA.engine.levelsForKlasse(ls, s.klasse)[0] || ls[0]).id;     // Q5: ohne Stand die erste Stufe der eigenen Klasse
     },
     ctx(extra) {
-      return Object.assign({ lp: shell.lp, settings: LA.profiles.settings.app, t, speech: LA.speech, coach: shell.coach, stage: shell.stage,
+      return Object.assign({ lp: shell.lp, klasse: shell.klasse, noread: shell.noread, settings: LA.profiles.settings.app, t, speech: LA.speech, coach: shell.coach, stage: shell.stage,
         level: shell.round ? shell.round.level : null, rng: shell.round ? shell.round.rng : null, onLeave: fn => shell.cleanups.push(fn) }, extra);
     },
 
@@ -3055,6 +3405,7 @@ var LA_DATA = {
       opts = opts || {};
       const m = shell.manifest, s = shell.session, slim = shell.params.embed || shell.params.werkzeug;
       document.body.dataset.lp = shell.lp;
+      document.body.classList.toggle('noread', shell.noread);
       const left = h('div', { class: 'top-left' });
       if (opts.back) left.append(LA.iconBtn('back', t('top.back'), opts.back, 'top-btn'));
       left.append(h('h1', { class: 'top-title', text: m.title }));
@@ -3079,6 +3430,7 @@ var LA_DATA = {
       }, 'top-btn sound');
       snd.setAttribute('aria-pressed', String(LA.feedback.soundOn));
       right.append(snd);
+      if (!slim && !LA.data.build.scorm && (LA.data.related || []).length) right.append(LA.iconBtn('more', t('top.more'), () => shell.showRelated(), 'top-btn more'));
       if (!slim) right.append(LA.iconBtn('qr', t('top.link'), () => LA.link.open(), 'top-btn link'));
       if (!slim) {
         if (document.fullscreenEnabled) right.append(LA.iconBtn('fullscreen', t('top.full'), () => {
@@ -3097,6 +3449,29 @@ var LA_DATA = {
       el.textContent = text; el.hidden = false;
       clearTimeout(shell._toast);
       shell._toast = setTimeout(() => { el.hidden = true; }, 3200);
+    },
+
+    /** Q7: „Mehr dazu“ – passende Nachbar-Apps (Manifest „related“), Links relativ zum selben Ordner. */
+    showRelated() {
+      const list = h('ul', { class: 'related-list' }, (LA.data.related || []).map(r => h('li', {},
+        h('a', { class: 'related-link', href: r.file + (shell.lp !== 'S' ? '?profil=' + shell.lp : ''), text: r.title }), r.subtitle ? h('span', { class: 'related-sub', text: r.subtitle }) : null)));
+      shell.dialog({ title: t('top.more'), text: t('more.text'), body: list, cls: 'related-dlg', actions: [{ label: t('dlg.close'), primary: true, esc: true }] });
+      if (shell.noread) LA.speech.speak(t('more.text') + ' ' + (LA.data.related || []).map(r => r.title).join(', '));
+    },
+    /** Q3: Bildnachweis (ⓘ im Startbildschirm und im Lehrkraftbereich), wenn die App Bilder von symbole.urff.app nutzt. */
+    creditsNode() {
+      const sy = LA.data.symbole || {};
+      const ids = Object.keys(sy);
+      if (!ids.length) return null;
+      const a = (href, text) => h('a', { href, text, target: '_blank', rel: 'noopener' });
+      const changes = [...new Set(ids.flatMap(i => sy[i].changes || []))];
+      return h('div', { class: 'credits' },
+        h('p', {}, 'Bilder: ', a('https://symbole.urff.app', 'symbole.urff.app'), ' · ', a('https://creativecommons.org/licenses/by/4.0/deed.de', 'CC BY 4.0')),
+        changes.length ? h('p', { class: 't-mute', text: 'Änderungen: ' + changes.join(', ') + '.' }) : null,
+        h('p', { class: 't-mute', text: 'Verwendete Symbole: ' + ids.map(i => sy[i].word + (sy[i].attribution ? ' (' + sy[i].attribution + ')' : '')).join(', ') + '.' }));
+    },
+    showCredits() {
+      shell.dialog({ title: t('info.title'), body: shell.creditsNode(), cls: 'adult credits-dlg', actions: [{ label: t('dlg.close'), primary: true, esc: true }] });
     },
 
     /** Einfacher Dialog. actions: [{label, primary, onclick, esc}] – onclick liefert false, um offen zu bleiben. */
@@ -3200,18 +3575,25 @@ var LA_DATA = {
       shell.round = null;
       let sel = modes.find(m => m.id === s.pdata.lastMode) || modes[0];
       const hello = s.profile.guest ? t('home.hello.guest') : t('home.hello', { name: s.profile.name });
+      const helloSpoken = s.noread ? LA.ts(s.profile.guest ? 'home.hello.guest' : 'home.hello', { name: s.profile.name }) : hello;
+      let armed = null;                                         // Q2: erstes Tippen liest vor, zweites Tippen startet
       shell.currentText = () => hello;
       const coach = shell.coach = new LA.feedback.Coach(shell.lp);
       const tiles = h('div', { class: 'mode-list', role: 'radiogroup', 'aria-label': t('home.modes') });
       const levelBox = h('div', { class: 'level-pick' });
-      const go = h('button', { type: 'button', class: 'btn btn-primary btn-go', text: t('home.go'), onclick: () => sel && shell.startRound(sel.id, shell.levelFor(sel.id)) });
+      const go = LA.symLabel(h('button', { type: 'button', class: 'btn btn-primary btn-go', onclick: () => sel && shell.startRound(sel.id, shell.levelFor(sel.id)) }), t('home.go'), 'play');
+      let moreLevels = false;
 
       const draw = () => {
         shell.linkSel = sel ? { modeId: sel.id, level: shell.levelFor(sel.id) } : null;   // Vorauswahl für Link und QR-Code
         tiles.replaceChildren(...modes.map(m => {
           const offered = LA.engine.offered(shell.manifest, s.pdata, m.id, shell.levelFor(m.id));
           const b = h('button', { type: 'button', class: 'mode-tile' + (m === sel ? ' is-sel' : '') + (offered ? '' : ' is-done'), role: 'radio', 'aria-checked': String(m === sel),
-            onclick: () => { sel = m; draw(); } }, h('span', { class: 'mode-title', text: m.title }));
+            onclick: () => {
+              if (s.noread && armed === m) return shell.startRound(m.id, shell.levelFor(m.id));
+              sel = m; armed = m; draw();
+              if (s.noread) LA.speech.speak(m.spoken || m.title);
+            } }, s.noread ? h('span', { class: 'mode-sym', html: LA.icon(shell.modeIcon(m)) }) : null, h('span', { class: 'mode-title', text: m.title }));
           const meta = h('span', { class: 'mode-meta' });
           if (m.partner) meta.append(h('span', { class: 'tag', html: LA.icon('partner') + '<span>' + t('home.partner') + '</span>' }));
           if (m.timed) meta.append(h('span', { class: 'tag', html: LA.icon('timer') + '<span>' + t('home.timed') + '</span>' }));
@@ -3222,20 +3604,33 @@ var LA_DATA = {
         levelBox.replaceChildren();
         if (sel && !shell.params.lock) {
           const ls = shell.levels(sel.id), cur = shell.levelFor(sel.id);
+          // Q5: Stufen der eigenen Klasse und eine darunter; „Mehr Stufen“ zeigt alle (Förderung und Forderung)
+          const near = LA.engine.levelsForKlasse(ls, s.klasse);
+          const shown = moreLevels || near.length === ls.length || !near.length ? ls : ls.filter(l => near.includes(l) || l.id === cur);
           if (ls.length > 1) {
             levelBox.append(h('span', { class: 'level-label', id: 'lvl-label', text: t('home.level') }),
-              h('div', { class: 'level-row', role: 'radiogroup', 'aria-labelledby': 'lvl-label' }, ls.map((l, i) => h('button', {
+              h('div', { class: 'level-row', role: 'radiogroup', 'aria-labelledby': 'lvl-label' }, shown.map(l => h('button', {
                 type: 'button', class: 'level-btn' + (l.id === cur ? ' is-sel' : ''), role: 'radio', 'aria-checked': String(l.id === cur),
-                onclick: () => { s.pdata.cur[sel.id] = l.id; s.levelChosen = true; shell.save(); draw(); }
-              }, h('b', { text: String(i + 1) }), h('span', { text: l.title })))));
+                onclick: () => { s.pdata.cur[sel.id] = l.id; s.levelChosen = true; shell.save(); draw(); if (s.noread) LA.speech.speak(t('home.level') + ' ' + (ls.indexOf(l) + 1)); }
+              }, h('b', { text: String(ls.indexOf(l) + 1) }), h('span', { text: l.title })))),
+              ...(shown.length < ls.length ? [h('button', { type: 'button', class: 'btn btn-small level-more', text: t('home.level.more'), onclick: () => { moreLevels = true; draw(); } })] : []));
           }
         }
         go.disabled = !sel;
       };
       draw();
-      const node = h('section', { class: 'screen home' + (modes.length > 4 ? ' is-many' : '') }, coach.el, h('div', { class: 'home-pick' }, tiles, h('div', { class: 'home-foot' }, levelBox, go)));
+      const info = LA.data.symbole && Object.keys(LA.data.symbole).length ? LA.iconBtn('info', t('info.title'), () => shell.showCredits(), 'info-btn') : null;
+      const node = h('section', { class: 'screen home' + (modes.length > 4 ? ' is-many' : '') + (s.noread ? ' is-noread' : '') }, coach.el, h('div', { class: 'home-pick' }, tiles, h('div', { class: 'home-foot' }, levelBox, go)), info);
       shell.setScreen('home', node, shell.fixedProfile ? {} : { back: () => shell.showProfiles() });
-      coach.say(modes.length ? hello : t('home.none'), { speak: shell.lp === 'F' && LA.profiles.settings.autoSpeakF });
+      coach.say(modes.length ? hello : t('home.none'), { speak: shell.autoSpeak(), spoken: helloSpoken });
+    },
+
+    /** Bildsymbol einer Übung für Nichtleser: Feld „icon“ im Manifest, sonst nach Phase (Handeln, Bild, Vorstellung, Automatisieren). */
+    modeIcon(m) {
+      if (m.icon && LA.icon(m.icon)) return m.icon;
+      if ((m.profiles || []).length === 1 && m.profiles[0] === 'Fuchs') return 'fox';
+      if (m.partner) return 'partner';
+      return ({ 1: 'hand', 2: 'eye', 3: 'cloud', 4: 'bolt' })[m.phase] || 'play';
     },
 
     onHelp() {
@@ -3311,8 +3706,8 @@ var LA_DATA = {
       shell.mode.render(shell.stage, task, shell.ctx());
       const sol = (task.hints || []).find(x => x.stage === 2) || {};
       if (shell.mode.applyHint) shell.mode.applyHint(sol, task, shell.ctx());
-      shell.coach.say(sol.text || t('round.solution'), { state: 'point', kind: 'hint', speak: LA.profiles.settings.autoSpeakF,
-        actions: [{ label: t('round.example.go'), primary: true, onclick: () => shell.nextTask() }] });
+      shell.coach.say(sol.text || t('round.solution'), { state: 'point', kind: 'hint', speak: LA.profiles.settings.autoSpeakF || shell.noread, spoken: sol.spoken,
+        actions: [{ label: t('round.example.go'), primary: true, icon: 'play', onclick: () => shell.nextTask() }] });
       // Ziffernblock zeigt schon, wo die Zahl später getippt wird (noch nicht bedienbar)
       shell.entry.replaceChildren();
       shell.markEntry(task);
@@ -3352,7 +3747,7 @@ var LA_DATA = {
       if (task.rep && !wasRepeat) shell.coach.say(t('round.repeat'), { state: 'point' });
       shell.buildInput(task);
       shell.markEntry(task);
-      if (r.lp === 'F' && s.autoSpeakF) LA.speech.speak(task.say || task.prompt);
+      if (shell.autoSpeak()) LA.speech.speak(task.spoken || task.say || task.prompt);
     },
 
     buildInput(task) {
@@ -3382,11 +3777,11 @@ var LA_DATA = {
     markEntry(task) { const r = shell.main.querySelector('.round'); if (r) { r.classList.toggle('has-pad', task.answerType !== 'component'); r.classList.toggle('is-wide', !!task.wide); } },     // task.wide: breites Material, Eingabe darunter
 
     /** Nach der Rückmeldung: großer Knopf „Weiter“ bzw. „Verstanden“. */
-    confirm(label, fn) {
+    confirm(label, fn, icon) {
       if (shell.inp.lock) shell.inp.lock();
-      if (shell.numpad) return shell.numpad.confirm(label, fn);
+      if (shell.numpad) return shell.numpad.confirm(label, fn, icon);
       for (const b of shell.choiceBtns || []) b.disabled = true;
-      const b = h('button', { type: 'button', class: 'btn btn-primary btn-go', text: label, onclick: fn });
+      const b = LA.symLabel(h('button', { type: 'button', class: 'btn btn-primary btn-go', onclick: fn }), label, icon || 'play');
       shell.confirmBox.replaceChildren(b);
       b.focus({ preventScroll: true });
     },
@@ -3410,27 +3805,27 @@ var LA_DATA = {
         mark('ok');
         shell.stage.classList.add('fb-ok');
         const praise = res.check.praise || (mode.praise && mode.praise(task, ctx)) || t('round.ok', null, shell.round.stepIndex);
-        coach.say(praise, { state: 'ok', kind: 'ok' });
+        coach.say(praise, { state: 'ok', kind: 'ok', spoken: res.check.praiseSpoken });
         LA.feedback.tone();
         shell.confirm(t('round.next'), () => shell.afterTask());
         if (mode.afterOk) mode.afterOk(task, ctx, shell.round.last, res);
       } else if (res.result === 'again') {
         mark('again'); retry();
-        coach.say(t('round.again'), { state: 'think', kind: 'again' });
+        coach.say(t('round.again'), { state: 'think', kind: 'again', spoken: LA.ts('round.again') });
       } else if (res.result === 'hint1') {
         if (res.check) { mark('again'); retry(); }
         const hi = hint(1);
         shell.stage.classList.add('has-hint');
         if (mode.applyHint) mode.applyHint(hi, task, ctx);
-        coach.say(hi.text || t('round.hint'), { state: 'point', kind: 'hint', speak: shell.lp === 'F' && LA.profiles.settings.autoSpeakF });
+        coach.say(hi.text || t('round.hint'), { state: 'point', kind: 'hint', speak: shell.autoSpeak(), spoken: hi.spoken });
       } else if (res.result === 'solution') {
         shell.busy = true;
         const hi = hint(2);
         shell.stage.classList.add('has-hint', 'has-solution');
         if (mode.applyHint) mode.applyHint(hi, task, ctx);
         if (inp.solution) inp.solution(task);
-        coach.say(hi.text || t('round.solution'), { state: 'point', kind: 'hint', speak: shell.lp === 'F' && LA.profiles.settings.autoSpeakF });
-        shell.confirm(t('round.understood'), () => shell.afterTask());
+        coach.say(hi.text || t('round.solution'), { state: 'point', kind: 'hint', speak: shell.autoSpeak(), spoken: hi.spoken });
+        shell.confirm(t('round.understood'), () => shell.afterTask(), 'check');
       }
     },
 
@@ -3444,7 +3839,7 @@ var LA_DATA = {
         if ((fb && shell.app.modes[fb]) || lower != null) {
           const material = fb && shell.app.modes[fb];
           if (shell.numpad) shell.numpad.off();
-          shell.coach.say(t(material ? 'easier.material' : 'easier.ask'), { state: 'think', speak: r.lp === 'F', actions: [
+          shell.coach.say(t(material ? 'easier.material' : 'easier.ask'), { state: 'think', speak: r.lp === 'F' || shell.noread, actions: [
             { label: t(material ? 'easier.material.yes' : 'easier.yes'), primary: true, onclick: () => material ? shell.startRound(fb, r.level) : shell.startRound(r.modeId, lower) },
             { label: t('easier.no'), onclick: () => shell.nextTask() }] });
           return;
@@ -3482,13 +3877,13 @@ var LA_DATA = {
           h('button', { type: 'button', class: 'btn btn-primary', text: t('result.down.yes'), onclick: () => shell.startRound(r.modeId, adv.down) }));
       }
       const buttons = h('div', { class: 'result-actions' },
-        h('button', { type: 'button', class: 'btn ' + (advice.childNodes.length ? '' : 'btn-primary'), text: t('result.again'), onclick: () => shell.startRound(r.modeId, r.level) }),
-        locked ? null : h('button', { type: 'button', class: 'btn', text: t('result.other'), onclick: () => shell.showHome() }));
+        LA.symLabel(h('button', { type: 'button', class: 'btn ' + (advice.childNodes.length ? '' : 'btn-primary'), onclick: () => shell.startRound(r.modeId, r.level) }), t('result.again'), 'again'),
+        locked ? null : LA.symLabel(h('button', { type: 'button', class: 'btn', onclick: () => shell.showHome() }), t('result.other'), 'home'));
       const node = h('section', { class: 'screen result' },
         h('div', { class: 'result-card' }, h('h2', { text: t('result.title') }), stars, h('p', { class: 'result-count', text: count }), advice.childNodes.length ? advice : null, buttons),
         coach.el);
       shell.setScreen('result', node, locked && shell.fixedProfile ? {} : { back: () => shell.showHome() });
-      coach.say(text, { state: sum.stars >= 2 ? 'ok' : 'neutral', kind: 'info', speak: r.lp === 'F' && set.autoSpeakF });
+      coach.say(text, { state: sum.stars >= 2 ? 'ok' : 'neutral', kind: 'info', speak: shell.autoSpeak() });
       if (sum.stars >= 2) LA.feedback.tone();
     },
 
@@ -3516,7 +3911,7 @@ var LA_DATA = {
       shell.showProfiles();
     },
     selectProfileQuiet(p) {
-      shell.session = { profile: p, lp: shell.params.profil || p.lp, pdata: LA.profiles.loadData(p.id), guestDefault: p.guest ? LA.profiles.root.guestLp : null };
+      shell.session = shell.makeSession(p);
       shell.showHome();
     }
   };
