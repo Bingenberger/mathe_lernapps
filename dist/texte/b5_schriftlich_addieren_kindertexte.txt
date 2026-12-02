@@ -3,6 +3,16 @@ Platzhalter in {Klammern} werden von der App ersetzt.
 
 App-Texte (apps/b5_schriftlich_addieren/texts.json)
 ---------------------------------------------------
+[pb.p]  Stimmt {term} = {claim}? Mache die Probe mit der Tauschaufgabe: Rechne {swap}. Entscheide dann.
+[pb.ja]  Die Rechnung stimmt.
+[pb.nein]  Die Rechnung stimmt nicht.
+[pb.verdict]  Entscheide
+[pb.h1]  Bei der Tauschaufgabe kommt dasselbe Ergebnis heraus. Rechne {swap} und vergleiche mit {claim}.
+[pb.h2.ja]  {swap} = {sum}. Das ist dasselbe Ergebnis: Die Rechnung stimmt.
+[pb.h2.nein]  {swap} = {sum}, nicht {claim}: Die Rechnung stimmt nicht.
+[pb.ok.ja]  Richtig. {swap} = {sum}: Die Rechnung stimmt.
+[pb.ok.nein]  Richtig. {swap} = {sum}, nicht {claim}: Die Rechnung stimmt nicht.
+[res.probe.3]  Stark! Du prüfst Rechnungen mit der Probe.
 [task]  Rechne schriftlich: {term}
 [ma.p]  Rechne mit dem Material: {term}. Beginne bei den Einern.
 [ma.push]  Zusammenschieben
@@ -15,6 +25,9 @@ App-Texte (apps/b5_schriftlich_addieren/texts.json)
 [col.1]  Zehner
 [col.2]  Hunderter
 [col.3]  Tausender
+[col.4]  Zehntausender
+[col.5]  Hunderttausender
+[col.6]  Millionen
 [col1.0]  Einer
 [col1.1]  Zehner
 [col1.2]  Hunderter
@@ -350,6 +363,7 @@ Titel im Manifest
 [modus ueberschlag]  Überschlag zuerst
 [modus kleckse]  Ziffern-Kleckse
 [modus zielzahl]  Zielzahl-Spiel
+[modus probe]  Probe mit der Tauschaufgabe
 [modus forscher]  Ziffernforscher
 [stufe 1]  Ohne Übertrag
 [stufe 2]  Ein Übertrag
@@ -357,3 +371,6 @@ Titel im Manifest
 [stufe 4]  Drei Summanden
 [stufe 5]  Mit Komma (Geld)
 [stufe 6]  Unterschiedliche Stellenzahl
+[stufe 7]  Bis 10 000
+[stufe 8]  Bis 1 000 000
+[stufe 9]  Bis zu vier Summanden

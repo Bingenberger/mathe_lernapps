@@ -8,6 +8,9 @@ App-Texte (apps/b6_schriftlich_subtrahieren/texts.json)
 [col.1]  Zehner
 [col.2]  Hunderter
 [col.3]  Tausender
+[col.4]  Zehntausender
+[col.5]  Hunderttausender
+[col.6]  Millionen
 [ok]  Richtig. {term} = {diff}.
 [h2]  {term} = {diff}.
 [h1.dec]  Rechne Spalte für Spalte von rechts. Das Komma steht untereinander.
@@ -373,3 +376,5 @@ Titel im Manifest
 [stufe 3]  Zwei Spalten reichen nicht
 [stufe 4]  Nullen in der ersten Zahl
 [stufe 5]  Mit Komma (Geld)
+[stufe 6]  Bis 10 000
+[stufe 7]  Bis 1 000 000
