@@ -9765,19 +9765,24 @@ const DATA = {
    "subtitle": "Blitzrechnen mit Kartei, Umkehraufgaben, Tafel-Puzzle",
    "klassen": [
     2,
-    3
+    3,
+    4
    ],
    "area": "zahlen",
    "kid": "mal",
    "file": "c3_einmaleins.html",
    "present": true,
-   "size": 317890,
+   "size": 327000,
    "hefte": [
     "K2-25 „Einmaleins-Tafel“",
     "K3-11 „Einmaleins wiederholen“",
     "K2-25F „Einmaleins-Tafel“",
     "K3-12 „Dividieren wiederholen“",
-    "K3-12F „Dividieren wiederholen“"
+    "K3-12F „Dividieren wiederholen“",
+    "K4-11 „Wiederholung Multiplizieren“",
+    "K4-12 „Wiederholung Dividieren“",
+    "K4-13 „Mit Stufenzahlen multiplizieren und dividieren“",
+    "K4-13F „Mit Stufenzahlen multiplizieren und dividieren“"
    ],
    "lp": [
     "F",
@@ -9997,6 +10002,57 @@ const DATA = {
      ]
     },
     {
+     "id": "zehner",
+     "title": "Zehnereinmaleins-Blitz",
+     "profiles": [
+      "F",
+      "S",
+      "Fuchs"
+     ],
+     "free": false,
+     "partner": false,
+     "levels": [
+      {
+       "id": 7,
+       "title": "Zehnereinmaleins (7 · 80, 560 : 70)"
+      }
+     ]
+    },
+    {
+     "id": "stufen",
+     "title": "Stufenzahlen-Blitz",
+     "profiles": [
+      "F",
+      "S",
+      "Fuchs"
+     ],
+     "free": false,
+     "partner": false,
+     "levels": [
+      {
+       "id": 8,
+       "title": "Stufenzahlen (· 100, : 1000)"
+      }
+     ]
+    },
+    {
+     "id": "zehnertafel",
+     "title": "Zehner-Tafel",
+     "profiles": [
+      "F",
+      "S",
+      "Fuchs"
+     ],
+     "free": true,
+     "partner": false,
+     "levels": [
+      {
+       "id": 7,
+       "title": "Zehnereinmaleins (7 · 80, 560 : 70)"
+      }
+     ]
+    },
+    {
      "id": "forscher",
      "title": "Tafel-Muster",
      "profiles": [
@@ -10013,7 +10069,7 @@ const DATA = {
     }
    ],
    "scorm": "scorm/c3_einmaleins_scorm.zip",
-   "scormSize": 107786,
+   "scormSize": 109951,
    "shot": "vorschau/c3_einmaleins.jpg",
    "partner": true,
    "modes": [
@@ -10050,6 +10106,18 @@ const DATA = {
      "note": ""
     },
     {
+     "title": "Zehnereinmaleins-Blitz",
+     "note": ""
+    },
+    {
+     "title": "Stufenzahlen-Blitz",
+     "note": ""
+    },
+    {
+     "title": "Zehner-Tafel",
+     "note": "frei"
+    },
+    {
      "title": "Tafel-Muster",
      "note": "nur Fuchs"
     }
@@ -10063,7 +10131,9 @@ const DATA = {
      "3 Dazu die Reihen mit 4 und 8",
      "4 Dazu die Reihen mit 3 und 6",
      "5 Dazu die Reihen mit 9 und 7",
-     "6 Geteilt"
+     "6 Geteilt",
+     "7 Zehnereinmaleins (7 · 80, 560 : 70)",
+     "8 Stufenzahlen (· 100, : 1000)"
     ],
     "page": 77,
     "modes": [
@@ -10174,6 +10244,46 @@ const DATA = {
       "html": "<p>Welche Aufgaben haben das Ergebnis 24? Das Kind tippt alle passenden Felder in der leeren Tafel an. Das verbindet Einmaleins und Teiler.<\/p>",
       "img": "handbuch/bilder/c3_einmaleins_detektiv.jpg",
       "start": "c3_einmaleins.html?modus=detektiv"
+     },
+     {
+      "id": "zehner",
+      "title": "Zehnereinmaleins-Blitz",
+      "meta": [
+       "Phase 4",
+       "AB I",
+       "Stufe 7",
+       "alle Profile"
+      ],
+      "html": "<p>Zehnereinmaleins-Blitz (Klasse 4): 7 · 80, 40 · 30 und 560 : 70 werden auf das kleine Einmaleins zurückgeführt. Eine eigene Kartei sorgt dafür, dass unsichere Aufgaben öfter kommen – getrennt vom kleinen Einmaleins.<\/p>",
+      "img": "handbuch/bilder/c3_einmaleins_zehner.jpg",
+      "start": "c3_einmaleins.html?modus=zehner"
+     },
+     {
+      "id": "stufen",
+      "title": "Stufenzahlen-Blitz",
+      "meta": [
+       "Phase 4",
+       "AB I",
+       "Stufe 8",
+       "alle Profile"
+      ],
+      "html": "<p>Stufenzahlen-Blitz: mal und durch 10, 100 und 1000. Die Hilfe erinnert an die Stellentafel: Jede Ziffer rückt nach links oder rechts.<\/p>",
+      "img": "handbuch/bilder/c3_einmaleins_stufen.jpg",
+      "start": "c3_einmaleins.html?modus=stufen"
+     },
+     {
+      "id": "zehnertafel",
+      "title": "Zehner-Tafel",
+      "meta": [
+       "Phase 1",
+       "AB I",
+       "Stufe 7",
+       "alle Profile",
+       "Werkzeug"
+      ],
+      "html": "<p>Zehner-Tafel: Die Sammeltafel zeigt, welche Aufgaben des Zehnereinmaleins schon sicher sind.<\/p>",
+      "img": "handbuch/bilder/c3_einmaleins_zehnertafel.jpg",
+      "start": "c3_einmaleins.html?modus=zehnertafel"
      },
      {
       "id": "forscher",
@@ -10411,7 +10521,7 @@ const DATA = {
      "4 Mit Rest",
      "5 Zehnerzahlen"
     ],
-    "page": 80,
+    "page": 81,
     "modes": [
      {
       "id": "verteilen",
@@ -10739,7 +10849,7 @@ const DATA = {
      "5 Geteilt mit Rest",
      "6 Hunderter-Zehner-Einer geteilt durch Einer"
     ],
-    "page": 83,
+    "page": 84,
     "modes": [
      {
       "id": "rechteck",
@@ -11091,7 +11201,7 @@ const DATA = {
      "4 Vierer-Mauer bis 1000",
      "5 Mauern mit Minus-Regel (Unterschied)"
     ],
-    "page": 86,
+    "page": 87,
     "modes": [
      {
       "id": "hoch",
@@ -11395,7 +11505,7 @@ const DATA = {
      "3 Zahlen bis 100",
      "4 Zehner und Hunderter bis 1000"
     ],
-    "page": 89,
+    "page": 90,
     "modes": [
      {
       "id": "plaettchen",
@@ -11769,7 +11879,7 @@ const DATA = {
      "2 bis 100",
      "3 bis 1000"
     ],
-    "page": 92,
+    "page": 93,
     "modes": [
      {
       "id": "fortsetzen",
@@ -12108,7 +12218,7 @@ const DATA = {
      "1 Zahlen bis 20, zwei Ziffernkarten",
      "2 Zahlen bis 100, drei Ziffernkarten"
     ],
-    "page": 95,
+    "page": 96,
     "modes": [
      {
       "id": "fuellen",
@@ -12594,7 +12704,7 @@ const DATA = {
      "7 Euro bis 10 € mit Bildern",
      "8 Cent bis 10 ct mit Bildern"
     ],
-    "page": 98,
+    "page": 99,
     "modes": [
      {
       "id": "wieviel",
@@ -13061,7 +13171,7 @@ const DATA = {
      "7 Zeitspannen",
      "8 Sekunden"
     ],
-    "page": 102,
+    "page": 103,
     "modes": [
      {
       "id": "stellen",
@@ -13404,7 +13514,7 @@ const DATA = {
      "1 Wochentage und Monate",
      "2 Datum und Zeitspannen"
     ],
-    "page": 105,
+    "page": 106,
     "modes": [
      {
       "id": "ordnen",
@@ -13770,7 +13880,7 @@ const DATA = {
      "2 Zentimeter und Millimeter, Meter",
      "3 Meter und Kilometer"
     ],
-    "page": 108,
+    "page": 109,
     "modes": [
      {
       "id": "messen",
@@ -14083,7 +14193,7 @@ const DATA = {
      "1 Vergleichen und Gramm bis 100 g",
      "2 Gramm und Kilogramm"
     ],
-    "page": 111,
+    "page": 112,
     "modes": [
      {
       "id": "schwerer",
@@ -14451,7 +14561,7 @@ const DATA = {
      "4 Infotafeln und Tabellen",
      "5 Bis 1000 mit Größen"
     ],
-    "page": 114,
+    "page": 115,
     "modes": [
      {
       "id": "zuordnen",
@@ -14876,7 +14986,7 @@ const DATA = {
      "5 Drehen im Kopf",
      "6 Kugel, Würfel, Quader"
     ],
-    "page": 117,
+    "page": 118,
     "modes": [
      {
       "id": "frei",
@@ -15222,7 +15332,7 @@ const DATA = {
      "3 Spielwürfel: gegenüber zusammen 7",
      "4 Würfel kippen"
     ],
-    "page": 121,
+    "page": 122,
     "modes": [
      {
       "id": "istnetz",
@@ -15517,7 +15627,7 @@ const DATA = {
      "2 Figuren mit schrägen Seiten",
      "3 Drehen, Spiegeln, Flächen"
     ],
-    "page": 124,
+    "page": 125,
     "modes": [
      {
       "id": "frei",
@@ -15848,7 +15958,7 @@ const DATA = {
      "3 Schräge Achse, zwei Achsen, doppelt gefaltet",
      "4 Spiegelbilder mit Bildern, eine Falte"
     ],
-    "page": 127,
+    "page": 128,
     "modes": [
      {
       "id": "zauber",
@@ -16208,7 +16318,7 @@ const DATA = {
      "3 Tangram, Pentominos, Umfang",
      "4 Kreis, Dreieck, Viereck"
     ],
-    "page": 130,
+    "page": 131,
     "modes": [
      {
       "id": "umriss",
@@ -16603,7 +16713,7 @@ const DATA = {
      "3 Hindernisse und wachsende Muster",
      "4 Wahrnehmung: genau hinsehen"
     ],
-    "page": 133,
+    "page": 134,
     "modes": [
      {
       "id": "wo",
@@ -16945,7 +17055,7 @@ const DATA = {
      "2 Säulendiagramm mit 2er- und 5er-Schritten",
      "3 Skalen wählen, 10er-Schritte"
     ],
-    "page": 136,
+    "page": 137,
     "modes": [
      {
       "id": "zaehlen",
@@ -17259,7 +17369,7 @@ const DATA = {
      "2 Wahrscheinlicher, Glücksrad, Versuche",
      "3 Faire Spiele und Augensummen"
     ],
-    "page": 139,
+    "page": 140,
     "modes": [
      {
       "id": "sicher",
@@ -17550,7 +17660,7 @@ const DATA = {
      "2 Tabelle und Baum",
      "3 Reihenfolge und Rechnen"
     ],
-    "page": 142,
+    "page": 143,
     "modes": [
      {
       "id": "finde",
@@ -17638,12 +17748,12 @@ const DATA = {
   {
    "file": "pakete/mathe_lernapps_html.zip",
    "label": "Alle Apps als HTML-Dateien",
-   "size": 5217290
+   "size": 5219455
   },
   {
    "file": "pakete/mathe_lernapps_scorm.zip",
    "label": "Alle SCORM-Pakete",
-   "size": 5246998
+   "size": 5249163
   }
  ],
  "kidAreas": [
@@ -17732,12 +17842,12 @@ const DATA = {
    {
     "file": "handbuch/mathe_lernapps_lehrerhandbuch.pdf",
     "label": "PDF",
-    "size": 13930917
+    "size": 14032711
    },
    {
     "file": "handbuch/mathe_lernapps_lehrerhandbuch.docx",
     "label": "DOCX, bearbeitbar",
-    "size": 8639616
+    "size": 8706147
    }
   ]
  }

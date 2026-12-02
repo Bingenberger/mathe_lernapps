@@ -3,6 +3,20 @@ Platzhalter in {Klammern} werden von der App ersetzt.
 
 App-Texte (apps/c3_einmaleins/texts.json)
 -----------------------------------------
+[zb.q]  Wie viel ist das?
+[zb.h1.z]  Rechne erst {kern} = {k}. Ein Faktor ist zehnmal so groß, also ist auch das Ergebnis zehnmal so groß.
+[zb.h1.zz]  Rechne erst {kern} = {k}. Beide Faktoren sind zehnmal so groß: Das Ergebnis ist hundertmal so groß.
+[zb.h1.div]  {a} : {b} hat dasselbe Ergebnis wie {kern}.
+[zb.h1.mal]  Mal {f}: Jede Ziffer rückt {n} Stellen nach links.
+[zb.h1.durch]  Durch {f}: Jede Ziffer rückt {n} Stellen nach rechts.
+[zb.h2]  {a} {op} {b} = {p}.
+[zb.ok]  Richtig. {a} {op} {b} = {p}.
+[zb.res]  {k} von {all} Karten sind schon mindestens in Fach 2.
+[zt.p]  Deine Zehner-Tafel: Je kräftiger die Farbe, desto sicherer kannst du die Aufgabe.
+[zt.cell]  {r} · {z} = {p}.
+[zt.count]  Gefärbte Felder: {n}
+[res.zehner.3]  Stark! Das Zehnereinmaleins sitzt.
+[res.stufen.3]  Stark! Mal und durch Stufenzahlen kannst du sicher.
 [bl.p]  {r} · {c} = ?
 [bl.say]  {r} mal {c}
 [bl.ok]  Richtig. {r} · {c} = {p}.
@@ -348,6 +362,9 @@ Titel im Manifest
 [modus bingo]  Bingo
 [modus rennen]  Einmaleins-Rennen
 [modus detektiv]  Zahlen-Detektiv
+[modus zehner]  Zehnereinmaleins-Blitz
+[modus stufen]  Stufenzahlen-Blitz
+[modus zehnertafel]  Zehner-Tafel
 [modus forscher]  Tafel-Muster
 [stufe 1]  Reihen mit 2, 5 und 10
 [stufe 2]  Dazu die Quadrataufgaben
@@ -355,3 +372,5 @@ Titel im Manifest
 [stufe 4]  Dazu die Reihen mit 3 und 6
 [stufe 5]  Dazu die Reihen mit 9 und 7
 [stufe 6]  Geteilt
+[stufe 7]  Zehnereinmaleins (7 · 80, 560 : 70)
+[stufe 8]  Stufenzahlen (· 100, : 1000)
