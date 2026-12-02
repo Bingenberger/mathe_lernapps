@@ -21,6 +21,15 @@ App-Texte (apps/a7_hundertertafel/texts.json)
 [fu.h2]  Die {n} steht in der Zeile mit {z}, im Feld {c}.
 [fu.ok]  Richtig. Hier steht die {n}.
 [au.p]  Welche Zahl gehört in das Feld mit dem Fragezeichen?
+[au.p.step]  Welche Zahl gehört in das Feld mit dem Fragezeichen? Nach rechts: + {step}, nach unten: + {row}.
+[st.note]  → + {step} · ↓ + {row}
+[st.choose]  Startwert und Schrittweite
+[st.field]  Zahlenfeld von {a} bis {b} in Schritten von {step}.
+[st.step]  Schritt {s}
+[st.up]  eine Zeile zurück
+[st.down]  eine Zeile weiter
+[st.prev]  ein Feld zurück
+[st.next]  ein Feld weiter
 [au.h1]  Nach rechts wird es 1 mehr, nach unten 10 mehr. Gehe von der {k} aus.
 [au.h2]  Von {k} aus: {weg}. Im Feld steht {s}.
 [au.ok]  Richtig. Von {k} aus: {weg}. Das ist {s}.
@@ -50,6 +59,10 @@ App-Texte (apps/a7_hundertertafel/texts.json)
 [ra.einer.g]  Meine Zahl hat {e} Einer und ist größer als {x}.
 [ra.zw.g]  Meine Zahl liegt zwischen {x} und {y} und ist gerade.
 [ra.zw.u]  Meine Zahl liegt zwischen {x} und {y} und ist ungerade.
+[ra.stelle.k]  Die {stelle} meiner Zahl ist {e}. Sie ist kleiner als {x}.
+[ra.stelle.g]  Die {stelle} meiner Zahl ist {e}. Sie ist größer als {x}.
+[ra.zw.s]  Meine Zahl liegt zwischen {x} und {y}.
+[ra.h1.stelle]  Zahlen mit derselben {stelle} stehen in einer Spalte.
 [ra.qs]  Die Ziffernsumme meiner Zahl ist {q}. Sie ist kleiner als {x}.
 [ra.h1.zehner]  Zahlen mit gleich vielen Zehnern beginnen mit derselben Ziffer. Prüfe dann jede Zahl.
 [ra.h1.einer]  Zahlen mit {e} Einern stehen in einer Spalte.
@@ -205,6 +218,10 @@ Gemeinsame Texte aller Apps (core/texts.json)
 [pv.h]  Hunderter
 [pv.z]  Zehner
 [pv.e]  Einer
+[pv.t]  Tausender
+[pv.zt]  Zehntausender
+[pv.ht]  Hunderttausender
+[pv.m]  Millionen
 [pv.add]  {name} dazulegen
 [pv.remove]  {name} wegnehmen
 [pv.bundle]  Bündeln
@@ -368,7 +385,7 @@ Gemeinsame Texte aller Apps (core/texts.json)
 Titel im Manifest
 -----------------
 [title]  Hundertertafel
-[subtitle]  Hundertertafel, Ausschnitte, Pfeilwege, Tausenderbuch
+[subtitle]  Hundertertafel, Ausschnitte, Pfeilwege, Tausenderbuch, Zahlenfelder bis 1 000 000
 [modus erkunden]  Erkunden
 [modus fuellen]  Leere Tafel füllen
 [modus ausschnitt]  Ausschnitte
@@ -383,3 +400,7 @@ Titel im Manifest
 [stufe 3]  Leere Hundertertafel
 [stufe 4]  Ausschnitte
 [stufe 5]  Tausenderbuch
+[stufe 6]  Tausenderfeld (Schritt 10)
+[stufe 7]  Zahlenfeld Schritt 100 bis 10 000
+[stufe 8]  Zahlenfeld Schritt 1000 bis 100 000
+[stufe 9]  Zahlenfeld beliebig bis 1 000 000

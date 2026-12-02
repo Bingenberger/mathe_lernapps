@@ -358,3 +358,6 @@ Titel im Manifest
 [stufe 6]  Ergänzen (38 + _ = 75)
 [stufe 7]  Bis 1000
 [stufe 8]  Geschickt rechnen (47 + 29)
+[stufe 9]  Bis 10 000: über den Tausender (3750 + 480)
+[stufe 10]  Bis 100 000 (34 500 + 2 700)
+[stufe 11]  Bis 1 000 000: glatte Zahlen (340 000 + 70 000)

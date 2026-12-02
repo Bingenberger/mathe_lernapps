@@ -1,0 +1,396 @@
+Kindertexte der App a12_runden – bitte gegenlesen (Rechtschreibung, kurze Sätze, Du-Form, Fachwörter wie in den Heften).
+Platzhalter in {Klammern} werden von der App ersetzt.
+
+App-Texte (apps/a12_runden/texts.json)
+--------------------------------------
+[ku.p]  Runde {n} auf {stelle}. Zu welchem Nachbarn rollt die Kugel?
+[ku.lo]  nach links zu {lo}
+[ku.hi]  nach rechts zu {hi}
+[ku.h1]  Die Mitte zwischen {lo} und {hi} ist {mid}. Liegt die Kugel links oder rechts davon?
+[ku.h2]  {n} liegt näher an {r}. Die Kugel rollt zu {r}.
+[ku.h2.mitte]  {n} liegt genau in der Mitte. Dann rollt die Kugel nach rechts: Es wird aufgerundet zu {r}.
+[ku.ok]  Richtig. {n} liegt näher an {r}. Gerundet: {r}.
+[ku.ok.mitte]  Richtig. Genau in der Mitte wird aufgerundet: {r}.
+[ru.p]  Runde {n} auf {stelle}.
+[ru.h1]  Suche die Nachbarn {lo} und {hi}. Welcher ist näher? Schau auf die Ziffer rechts neben der Rundungsstelle: {ziffer}.
+[ru.h2]  {n} liegt näher an {r}. Alle Stellen rechts davon werden 0: {r}.
+[ru.ok]  Richtig. {n} ≈ {r}.
+[be.p]  Welche Zahlen werden auf {stelle} gerundet zu {r}? Nenne die kleinste und die größte.
+[be.bis]  bis
+[be.h1]  Schau auf die Mitten links und rechts von {r}: {mid1} und {mid2}. Genau in der Mitte wird aufgerundet.
+[be.h2]  Von {lo} bis {hi}. {mid2} gehört schon zum nächsten Nachbarn.
+[be.ok]  Richtig. Alle Zahlen von {lo} bis {hi} werden zu {r}.
+[de.p]  {name} sagt: {n} auf {stelle} gerundet ist {claim}. Stimmt das?
+[de.ja]  Ja, das stimmt.
+[de.nein]  Nein, das stimmt nicht.
+[de.h1]  Runde selbst: Suche die Nachbarn und entscheide, welcher näher ist.
+[de.h2.ok]  Richtig gerundet ist {r}. {name} hat recht.
+[de.h2.RUND_ABSCHNEIDEN]  {name} hat einfach abgeschnitten. Richtig ist {r}.
+[de.h2.RUND_NULLEN]  {name} hat die Stellen rechts nicht auf 0 gesetzt. Richtig ist {r}.
+[de.h2.RUND_KETTE]  {name} hat Schritt für Schritt gerundet. Man rundet aber nur einmal, direkt von {n}: {r}.
+[de.h2.RUND_STELLE]  {name} hat auf eine andere Stelle gerundet. Auf {stelle} gerundet ist es {r}.
+[de.h2.RUND_MITTE]  {n} liegt genau in der Mitte. Dann wird aufgerundet: {r}.
+[de.ok.ja]  Richtig. {n} auf {stelle} gerundet ist {r}.
+[de.ok.nein]  Richtig erkannt. Richtig gerundet ist {r}.
+[sa.p.wann]  Wann darf man runden? Tippe die passende Situation an.
+[sa.w.zeitung]  Die Zeitung berichtet, wie viele Zuschauer im Stadion waren.
+[sa.w.schaetzen]  Du schätzt, wie viele Kinder auf dem Schulfest sind.
+[sa.w.erzaehlen]  Du erzählst, wie viele Einwohner deine Stadt hat.
+[sa.w.kasse]  Du bezahlst an der Kasse.
+[sa.w.telefon]  Du schreibst eine Telefonnummer auf.
+[sa.w.pin]  Du tippst die Geheimzahl ein.
+[sa.w.hausnummer]  Du schreibst die Hausnummer auf einen Brief.
+[sa.w.bus]  Du bestellst genau so viele Sitzplätze im Bus, wie Kinder mitfahren.
+[sa.h1.wann]  Runden heißt: ungefähr. Wo reicht eine ungefähre Zahl?
+[sa.h2.wann]  Hier reicht eine ungefähre Zahl: {good}
+[sa.ok.wann]  Richtig. Hier reicht eine ungefähre Zahl. Beim Bezahlen oder bei Nummern braucht man die genaue Zahl.
+[sa.p.stadion]  Im Stadion waren {n} Zuschauer. Die Zeitung rundet auf {stelle}. Was steht in der Zeitung?
+[sa.p.stadt]  Die Stadt hat {n} Einwohner. Im Lexikon steht die Zahl auf {stelle} gerundet. Welche Zahl steht dort?
+[sa.p.weg]  Die Fahrt ist {n} km lang. Runde auf {stelle}: Wie weit ist es ungefähr?
+[sa.p.auto]  Das Auto kostet {n} €. Runde auf {stelle}: Wie viel kostet es ungefähr?
+[sa.p.besucher]  Im Museum waren in einem Monat {n} Besucher. Runde auf {stelle}.
+[sa.p.buch]  Das Buch hat {n} Seiten. Runde auf {stelle}: Wie viele Seiten sind es ungefähr?
+[sa.h1]  Suche die beiden Nachbarn auf {stelle}. Welcher ist näher?
+[sa.h2]  {n} ≈ {r}.
+[sa.ok]  Richtig. Ungefähr {r}.
+[ue.p]  Überschlage: {a} {op} {b}. Runde beide Zahlen auf {stelle}.
+[ue.h1]  Runde erst: {a} ≈ ?, {b} ≈ ?. Rechne dann mit den gerundeten Zahlen.
+[ue.h2]  {a} ≈ {ra}, {b} ≈ {rb}. {ra} {op} {rb} = {s}.
+[ue.ok]  Richtig. {ra} {op} {rb} = {s}. Das Ergebnis ist ungefähr {s}.
+[ga.p]  Wie viele sind es ungefähr? {item}
+[ga.etwa]  etwa {n}
+[ga.klasse]  Kinder in einer Schulklasse
+[ga.schule]  Kinder an einer Grundschule
+[ga.fest]  Menschen bei einem großen Schulfest
+[ga.dorf]  Einwohner in einem Dorf
+[ga.stadion]  Zuschauer in einem großen Fußballstadion
+[ga.grossstadt]  Einwohner einer Großstadt wie Köln
+[ga.buch]  Seiten in einem dicken Kinderbuch
+[ga.tag]  Sekunden an einem Tag
+[ga.haare]  Haare auf dem Kopf
+[ga.schritte]  Schritte an einem Tag
+[ga.herz]  Herzschläge an einem Tag
+[ga.h1.klasse]  Denk an deine Klasse.
+[ga.h1.schule]  Wie viele Klassen hat eine Grundschule? Etwa 25 Kinder in jeder.
+[ga.h1.fest]  Alle Kinder der Schule kommen, dazu Eltern und Geschwister.
+[ga.h1.dorf]  Ein Dorf ist viel größer als eine Schule, aber kleiner als eine Stadt.
+[ga.h1.stadion]  Ein großes Stadion ist voller als jede Stadt-Halle.
+[ga.h1.grossstadt]  Eine Großstadt hat viel mehr Einwohner, als in zehn große Stadien passen.
+[ga.h1.buch]  Ein dünnes Heft hat etwa 30 Seiten. Ein dickes Buch?
+[ga.h1.tag]  Eine Stunde hat 3600 Sekunden, ein Tag 24 Stunden.
+[ga.h1.haare]  Es sind sehr viele – viel mehr als Kinder an der Schule.
+[ga.h1.schritte]  Für 1 km braucht man ungefähr 1500 Schritte.
+[ga.h1.herz]  Das Herz schlägt etwa 70-mal in der Minute.
+[ga.h2]  Es sind etwa {n}.
+[ga.ok]  Richtig. Es sind etwa {n}.
+[fo.dp.p]  Eine Zahl wird auf {s1} gerundet zu {a} und auf {s2} gerundet zu {b}. Welche Zahlen können es sein? Nenne die kleinste und die größte.
+[fo.dp.h1]  Bestimme beide Bereiche: Welche Zahlen werden zu {a}? Welche zu {b}? Die Zahl muss in beiden liegen.
+[fo.dp.h2]  Es sind die Zahlen von {lo} bis {hi}.
+[fo.dp.ok]  Richtig. Von {lo} bis {hi} – dort überlappen sich die beiden Bereiche.
+[fo.sek.p]  Wie lange dauern {n} Sekunden ungefähr?
+[fo.sek.h1]  Eine Minute hat 60 Sekunden, eine Stunde 3600 Sekunden, ein Tag 86 400 Sekunden.
+[fo.sek.h2.min17]  1000 : 60 ist ungefähr 17. Es sind etwa 17 Minuten.
+[fo.sek.h2.tag1]  100 000 Sekunden sind etwas mehr als 86 400 Sekunden, also etwas mehr als 1 Tag.
+[fo.sek.h2.tag12]  1 000 000 : 86 400 ist ungefähr 11,5. Es sind etwa 11 bis 12 Tage.
+[fo.sek.ok]  Richtig. {n} Sekunden sind {ans}.
+[fo.s.min17]  etwa 17 Minuten
+[fo.s.tag1]  etwas mehr als 1 Tag
+[fo.s.tag12]  etwa 11 bis 12 Tage
+[fo.s.jahr1]  etwa 1 Jahr
+[du.turn]  Kind {p} ist dran: Lege mit allen Karten eine Zahl.
+[du.goal]  Die Zahl soll auf {stelle} gerundet {t} ergeben.
+[du.card]  Ziffer {d}
+[du.zero]  Eine Zahl beginnt nicht mit 0.
+[du.back]  Zurück
+[du.check]  Prüfen
+[du.next]  Nächste Runde
+[du.right]  Richtig, Kind {p}! {x} auf {stelle} gerundet ist {r}. Ein Punkt.
+[du.wrong]  Leider nicht: {x} auf {stelle} gerundet ist {r}, nicht {t}.
+[du.score]  Punkte: Kind 1: {a} · Kind 2: {b}
+[why.RUND_KETTE]  Achtung: Man rundet nur einmal und schaut direkt auf die Ziffer rechts neben der Rundungsstelle. Schrittweise Runden ({kette}) führt zu einem falschen Ergebnis.
+[why.RUND_ABSCHNEIDEN]  Abschneiden ist nicht Runden: Prüfe, welcher Nachbar näher ist.
+[why.RUND_NULLEN]  Beim Runden werden alle Stellen rechts von der Rundungsstelle zu 0.
+[why.RUND_MITTE]  Genau in der Mitte wird aufgerundet.
+[why.RUND_STELLE]  Schau genau, auf welche Stelle gerundet werden soll.
+[res.kugel.3]  Stark! Du findest sicher den näheren Nachbarn.
+[res.runde.3]  Stark! Du rundest sicher.
+[res.bereich.3]  Stark! Du kennst die Grenzen der Rundungsbereiche.
+[res.detektiv.3]  Stark! Du findest jeden Rundungsfehler.
+[res.sache.3]  Stark! Du weißt, wann Runden sinnvoll ist.
+[res.ueberschlag.3]  Stark! Du überschlägst schnell und sicher.
+[res.galerie.3]  Stark! Du hast eine gute Vorstellung von großen Zahlen.
+[res.forscher.3]  Stark! Du denkst wie ein Runden-Fuchs.
+
+Gemeinsame Texte aller Apps (core/texts.json)
+---------------------------------------------
+[np.ok]  OK
+[np.del]  Löschen
+[np.display]  Deine Eingabe
+[top.back]  Zurück
+[top.speak]  Vorlesen
+[top.help]  Hilfe
+[top.sound.on]  Ton ist an. Tippe für Ton aus.
+[top.sound.off]  Ton ist aus. Tippe für Ton an.
+[top.full]  Ganzer Bildschirm
+[top.link]  Link und QR-Code zu einer Übung
+[top.more]  Mehr dazu
+[more.text]  Diese Apps passen dazu:
+[dlg.close]  Schließen
+[info.title]  Bildnachweis
+[top.gear]  Für Lehrkräfte
+[top.gear.tip]  Für Lehrkräfte: 3 Sekunden gedrückt halten.
+[top.profile]  Du bist {name}. Tippe, um zu wechseln.
+[top.stars]  {n} Sterne gesammelt
+[prof.title]  Wer bist du?
+[prof.guest]  Gast
+[prof.lp.title]  Wie möchtest du üben?
+[prof.lp.F]  Kleine Schritte
+[prof.lp.S]  Standard
+[prof.lp.Fuchs]  Forscher
+[prof.help]  Tippe auf dein Tier.
+[prof.empty]  Für Lehrkräfte: Das Zahnrad oben rechts 3 Sekunden gedrückt halten, um Kinder anzulegen.
+[home.hello]  Hallo {name}! Was möchtest du üben?
+[home.hello · vorgelesen]  Hallo {name}! Tippe auf ein Bild. Ich sage dir, was es ist. Tippe noch einmal, dann geht es los.
+[home.hello.guest]  Hallo! Was möchtest du üben?
+[home.hello.guest · vorgelesen]  Hallo! Tippe auf ein Bild. Ich sage dir, was es ist. Tippe noch einmal, dann geht es los.
+[home.modes]  Übungen
+[home.level]  Stufe
+[home.level.more]  Mehr Stufen
+[home.go]  Los
+[home.help]  Wähle eine Übung und eine Stufe. Tippe dann auf Los.
+[home.none]  Für dich ist gerade keine Übung freigegeben. Frage deine Lehrerin oder deinen Lehrer.
+[home.partner]  zu zweit
+[home.timed]  mit Zeit
+[home.done]  kannst du schon
+[help.none]  Hier gibt es gerade keine Hilfe.
+[round.progress]  Aufgabe {i} von {n}
+[round.next]  Weiter
+[round.understood]  Verstanden
+[round.ok]  Richtig!
+[round.ok]  Genau.
+[round.ok]  Das stimmt.
+[round.again]  Schau noch einmal genau hin.
+[round.again · vorgelesen]  Schau noch einmal genau hin. Versuche es noch einmal.
+[round.hint]  Schau dir die Hilfe an. Versuche es noch einmal.
+[round.solution]  So geht es. Schau dir den Weg an.
+[round.repeat]  Diese Aufgaben üben wir noch einmal.
+[round.example]  So geht es:
+[round.example.go]  Jetzt du
+[easier.ask]  Das ist gerade schwer. Sollen wir eine Stufe leichter üben?
+[easier.yes]  Ja, leichter
+[easier.material]  Das ist gerade schwer. Sollen wir mit Material üben?
+[easier.material.yes]  Ja, mit Material
+[easier.no]  Nein, weiter
+[result.title]  Runde geschafft
+[result.stars]  {n} von 3 Sternen
+[result.count]  {correct} von {total} Aufgaben ohne Hilfe richtig.
+[result.3]  Stark! Das kannst du sicher.
+[result.2]  Gut gemacht. Das meiste klappt schon.
+[result.1]  Du hast geübt. Mit der Hilfe klappt es.
+[result.0]  Das war schwer. Wir üben es in Ruhe noch einmal.
+[result.again]  Noch eine Runde
+[result.other]  Andere Übung
+[result.up]  Du bist hier sicher. Möchtest du Stufe {n} probieren?
+[result.up.yes]  Stufe {n} probieren
+[result.down]  Sollen wir eine Stufe leichter üben?
+[result.down.yes]  Leichter üben
+[tool.none]  Diese App hat kein eigenes Werkzeug.
+[input.done]  Fertig
+[cover.label]  Das Material ist zugedeckt.
+[cover.text]  Augen zu
+[tf.label]  Plättchenfeld. Mit den Pfeiltasten bewegen, mit der Leertaste legen oder wenden.
+[tf.live]  {total} Plättchen, {red} {c1}, {blue} {c2}.
+[tf.live1]  1 Plättchen, {red} {c1}, {blue} {c2}.
+[tf.live.x]  {x} durchgestrichen.
+[tf.rule.row]  Fülle zuerst die obere Reihe.
+[tf.rule.frame]  Fülle zuerst das erste Zehnerfeld.
+[ab.label]  Rechenrahmen. Mit den Pfeiltasten nach oben und unten eine Stange wählen, nach links und rechts Kugeln schieben.
+[ab.live]  {total} Kugeln eingestellt. Je Stange: {rows}.
+[nl.label]  Zahlenstrahl. Mit den Pfeiltasten bewegen, mit der Leertaste setzen.
+[nl.live]  Gesetzt: {marks}. Sprünge: {jumps}.
+[pv.h]  Hunderter
+[pv.z]  Zehner
+[pv.e]  Einer
+[pv.t]  Tausender
+[pv.zt]  Zehntausender
+[pv.ht]  Hunderttausender
+[pv.m]  Millionen
+[pv.add]  {name} dazulegen
+[pv.remove]  {name} wegnehmen
+[pv.bundle]  Bündeln
+[pv.unbundle]  Wechseln
+[pv.bundle.aria]  10 {from} zu 1 {to} bündeln
+[pv.unbundle.aria]  1 {from} in 10 {to} wechseln
+[pv.table]  Stellentafel
+[pv.live]  {text}. Das ist {n}.
+[nh.floor]  Stockwerk: {a} und {b}
+[nh.empty]  leer
+[nh.up]  Stockwerk {a} und {b} nach oben
+[nh.down]  Stockwerk {a} und {b} nach unten
+[nh.live]  Zahlenhaus {n}. Stockwerke: {floors}.
+[sb.hidden]  verdeckt
+[sb.live.closed]  Box mit {n} Plättchen. Noch nicht geschüttelt.
+[sb.live]  Box mit {n} Plättchen. Links: {left}. Rechts: {right}.
+[hc.blank]  leeres Feld, Zeile {r}, Spalte {c}
+[hc.colored]  markiert
+[hc.prev]  eine Seite zurück
+[hc.next]  eine Seite weiter
+[hc.live]  Tafel von {a} bis {b}. {n} Felder markiert.
+[ol.start]  Startzahl
+[ol.size.plus]  Sprung {i} nach rechts: wie weit?
+[ol.size.minus]  Sprung {i} nach links: wie weit?
+[ol.to]  Zielzahl nach Sprung {i}
+[ol.live.empty]  Rechenstrich ohne Startzahl.
+[ol.live]  Rechenstrich: {text}.
+[gr.box.teller]  Teller
+[gr.box.tuete]  Tüten
+[gr.box.kiste]  Kisten
+[gr.item.apfel]  Äpfel
+[gr.item.ei]  Eier
+[gr.item.perle]  Perlen
+[gr.item.bonbon]  Bonbons
+[gr.box.aria]  Gruppe {i}: {n} {item}
+[gr.take]  aus Gruppe {i} eins wegnehmen
+[gr.put]  in Gruppe {i} eins dazulegen
+[gr.pool]  Vorrat
+[gr.pool.aria]  Vorrat: {n} {item}
+[gr.count]  {box}
+[gr.each]  in jeder Gruppe
+[gr.less]  eins weniger
+[gr.more]  eins mehr
+[gr.live]  {k} Gruppen: {list}. Zusammen {total}.
+[df.aria]  Punktefeld mit Malwinkel: {r} Reihen mit je {c}. Das sind {p}.
+[df.aria.split]  Punktefeld mit Malwinkel: {r} Reihen mit je {c}, zerlegt in {a} und {b}. Zusammen {p}.
+[mt.cell]  {r} mal {c}
+[mt.live]  Einmaleins-Tafel. {n} Felder gewählt.
+[pt.cell]  {r} plus {c}
+[pt.live]  1+1-Tafel. {n} Felder gewählt.
+[sc.aria]  Rechenschema
+[sc.cell.num]  Ziffer, Spalte {col}
+[sc.cell.res]  Ergebnis, Spalte {col}
+[sc.cell.carry]  Übertrag, Spalte {col}
+[sc.cell.ex]  Wechselzahl, Spalte {col}
+[sc.col.dec]  Nachkommastelle {n}
+[mo.purse]  Geldbörse
+[mo.tray]  Theke mit {n} Geldstücken
+[mo.addit]  {v} hinlegen
+[mo.takeit]  {v} wegnehmen
+[mo.swapit]  {v} tauschen
+[mo.swap]  Tauschen
+[mo.bundle]  Bündeln
+[mo.clear]  Alles zurück
+[mo.live]  {n} Geldstücke liegen auf der Theke.
+[ck.aria]  Uhr, es ist {time}
+[ck.aria.raw]  Uhr mit Zeigern
+[ck.h.minus]  Stunde zurück
+[ck.h.plus]  Stunde vor
+[ck.m.minus]  Minuten zurück
+[ck.m.plus]  Minuten vor
+[cu.aria]  Würfelgebäude aus {n} Würfeln
+[cu.add]  Bauen
+[cu.take]  Wegnehmen
+[cu.clear]  Alles weg
+[cu.turn]  Drehen
+[cu.cell]  Feld Reihe {r}, Platz {c}: {h} Würfel
+[pf.aria]  Hunderterfeld: {n} Punkte markiert, {a} rot und {b} blau.
+[pf.aria.sheet]  Hunderterfeld mit Abdeckblatt: zu sehen sind {r} Zeilen mit je {c} Punkten, zusammen {p}.
+[nt.pips]  {n} Augen
+[nt.scene.ok]  Gefalteter Würfel
+[nt.scene.no]  Gefaltete Figur: Zwei Flächen liegen übereinander
+[nt.die]  Spielwürfel: oben {u}, vorn {s}, rechts {e}
+[nt.aria]  Karoraster mit {n} Quadraten
+[nt.cell.on]  Reihe {r}, Platz {c}: Quadrat
+[nt.cell.off]  Reihe {r}, Platz {c}: leer
+[nt.full]  Mehr als {n} Quadrate gehen nicht.
+[gb.unit]  Kästchen
+[gb.peg]  Nagel Reihe {r}, Platz {c}
+[gb.aria]  Geobrett mit {n} mal {n} Nägeln, {f} Figuren
+[gb.color]  Farbe des Gummis
+[gb.color.0]  Rot
+[gb.color.1]  Blau
+[gb.color.2]  Grün
+[gb.color.3]  Lila
+[gb.undo]  Zurück
+[gb.clear]  Alles weg
+[gb.del]  Gummi weg
+[gb.pick]  Gummi wählen
+[mg.aria]  Kästchengitter {c} mal {r}, {n} Kästchen gefärbt
+[mg.cell.on]  Reihe {r}, Platz {c}: {f}
+[mg.cell.off]  Reihe {r}, Platz {c}: leer
+[mg.color]  Farbe
+[mg.color.1]  Blau
+[mg.color.2]  Orange
+[mg.color.3]  Grün
+[mg.clear]  Alles weg
+[setup.wait]  Diese App muss erst eingestellt werden. Bitte hole deine Lehrerin oder deinen Lehrer.
+[setup.open]  Für Lehrkräfte: App einstellen
+[tw.tower]  Turm {i}
+[tw.aria]  {name}: {n} Würfel
+[tw.add]  {name}: einen Würfel aufstecken
+[tw.take]  {name}: einen Würfel wegnehmen
+[rl.aria]  Lineal und Gegenstand. Am Ende des Gegenstands steht {r}.
+[rl.aria.draw]  Lineal und gezeichnete Strecke: {r}.
+[rl.notreal]  Am Bildschirm sind die Zentimeter nicht echt.
+[rl.ruler.l10]  Lineal 1 cm nach links
+[rl.ruler.l1]  Lineal 1 mm nach links
+[rl.ruler.r1]  Lineal 1 mm nach rechts
+[rl.ruler.r10]  Lineal 1 cm nach rechts
+[rl.end.l10]  Strecke 1 cm kürzer
+[rl.end.l1]  Strecke 1 mm kürzer
+[rl.end.r1]  Strecke 1 mm länger
+[rl.end.r10]  Strecke 1 cm länger
+[bl.pieces]  Gewichtsstücke
+[bl.add]  {v} auf die Waage legen
+[bl.undo]  Zurück
+[bl.clear]  Alles weg
+[bl.hold]  festgehalten
+[bl.aria.hold]  Balkenwaage, sie wird festgehalten.
+[bl.aria.eq]  Die Waage ist im Gleichgewicht.
+[bl.aria.left]  Die linke Schale ist unten.
+[bl.aria.right]  Die rechte Schale ist unten.
+[tl.aria]  Legebrett. {n} Plättchen liegen auf dem Brett.
+[tl.rot]  Drehen
+[tl.flip]  Wenden
+[tl.home]  Zurücklegen
+[tl.clear]  Alles weg
+[gp.aria]  Gitterplan
+[gp.block]  Hindernis
+[gp.fig]  Figur
+[gp.goal]  Ziel
+[ch.tally]  Strichliste: {n} Striche, {b} Fünferbündel und {r} einzelne
+[ch.less]  {c}: Säule niedriger
+[ch.more]  {c}: Säule höher
+[cn.wheel]  Glücksrad mit {n} Feldern
+[cn.sector]  Feld {i}: {c}
+[cn.jar]  Glas mit {n} Kugeln
+[cn.coin]  Münze
+[cn.faces]  Würfel mit den Seiten {f}
+[cb.clear]  Leeren
+[cb.build]  Bauplatz: {k} von {n} Teilen gewählt
+[cb.coll]  Sammlung mit {n} Möglichkeiten
+[cb.count]  Gefunden: {n}
+[cb.new]  Neu!
+[cb.dup]  Hast du schon.
+[cb.dup.order]  Hast du schon. Hier ist die Reihenfolge egal.
+[cb.table]  Tabelle
+[cb.tree]  Baum
+
+Titel im Manifest
+-----------------
+[title]  Große Zahlen und Runden
+[subtitle]  Runden am Zahlenstrahl, Rundungsbereiche, Überschlag und Größenvorstellung bis zur Million
+[modus kugel]  Rollende Kugel
+[modus runde]  Runde auf …
+[modus bereich]  Welche Zahlen werden zu …?
+[modus detektiv]  Richtig gerundet?
+[modus sache]  Runden im Alltag
+[modus ueberschlag]  Überschlag-Schnellrunde
+[modus galerie]  Millionen-Galerie
+[modus duell]  Rundungs-Duell
+[modus forscher]  Runden-Fuchs
+[stufe 1]  Auf Zehner bis 1000
+[stufe 2]  Auf Hunderter bis 10 000
+[stufe 3]  Auf Tausender bis 100 000
+[stufe 4]  Beliebige Stelle bis 1 000 000
+[stufe 5]  Bereiche
+[stufe 6]  Sachsituationen

@@ -172,6 +172,10 @@ Gemeinsame Texte aller Apps (core/texts.json)
 [pv.h]  Hunderter
 [pv.z]  Zehner
 [pv.e]  Einer
+[pv.t]  Tausender
+[pv.zt]  Zehntausender
+[pv.ht]  Hunderttausender
+[pv.m]  Millionen
 [pv.add]  {name} dazulegen
 [pv.remove]  {name} wegnehmen
 [pv.bundle]  Bündeln
