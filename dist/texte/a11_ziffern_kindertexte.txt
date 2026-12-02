@@ -1,0 +1,358 @@
+Kindertexte der App a11_ziffern – bitte gegenlesen (Rechtschreibung, kurze Sätze, Du-Form, Fachwörter wie in den Heften).
+Platzhalter in {Klammern} werden von der App ersetzt.
+
+App-Texte (apps/a11_ziffern/texts.json)
+---------------------------------------
+[tool.undo]  Zurück
+[tool.clear]  Wegwischen
+[rest]  Hier darf die Hand liegen.
+[vers.0]  Oben anfangen, rundherum – zurück zum Start.
+[vers.1]  Kleiner Strich hinauf, dann ganz gerade runter.
+[vers.1.strich]  Ganz gerade von oben nach unten.
+[vers.2]  Ein Bogen nach rechts, schräg hinunter, unten nach rechts.
+[vers.3]  Ein Bauch, noch ein Bauch.
+[vers.4]  Schräg runter, nach rechts – dann den langen Strich runter.
+[vers.4.geschlossen]  Schräg runter, nach rechts – dann von oben ganz gerade runter.
+[vers.5]  Runter, dicker Bauch – zum Schluss den Hut drauf.
+[vers.6]  Rutsche runter und einmal rund.
+[vers.7]  Nach rechts und dann schräg runter.
+[vers.7.mit]  Nach rechts, dann schräg runter – zum Schluss ein Strich durch die Mitte.
+[vers.8]  Wie eine Schlange runter – und wieder hinauf zum Start.
+[vers.9]  Erst ein Kreis, dann gerade runter.
+[ze.pick]  Ziffern
+[sp.p]  Fahre die {n} nach. Fang beim grünen Punkt an.
+[sp.p · vorgelesen]  Fahre die {n} mit dem Finger nach. Fang beim grünen Punkt an. Tippe dann auf den Haken.
+[sp.h1]  Schau auf den grünen Punkt und die Pfeile. Dort geht es los, und so herum.
+[sp.h2]  Schau zu, wie die {n} geschrieben wird. Fahre sie danach nach.
+[sp.ok]  Richtig. Schön nachgefahren: die {n}.
+[mirror.ok]  Richtig, eine {n}! Schau noch einmal auf die Vorlage: Die {n} zeigt in die andere Richtung.
+[mirror.ok · vorgelesen]  Richtig, eine {n}. Schau noch einmal auf die Vorlage: Die {n} zeigt in die andere Richtung.
+[how.p]  Wie viele?
+[how.ok]  Richtig: {n}.
+[how.no]  Zähle noch einmal.
+[sc.p]  Schreibe die {n} in die Lineatur.
+[sc.p · vorgelesen]  Schreibe die {n}. Tippe dann auf den Haken.
+[sc.h1]  Der grüne Punkt zeigt, wo du anfängst. Die Pfeile zeigen die Richtung.
+[sc.h2]  Schau zu, wie die {n} geschrieben wird. Schreibe sie dann noch einmal.
+[sc.ok]  Richtig. Das ist eine {n}.
+[me.p.schreib]  Wie viele sind es? Schreibe die Zahl.
+[me.p.schreib · vorgelesen]  Wie viele sind es? Schreibe die Zahl. Tippe dann auf den Haken.
+[me.p.wahl]  Welches Bild zeigt {n}? Tippe es an.
+[me.p.wahl · vorgelesen]  Welches Bild zeigt {n}? Tippe es an. Tippe dann auf den Haken.
+[me.opts]  Bilder
+[me.h1.dice]  Zähle die Augen. Fünf siehst du auf einen Blick.
+[me.h1.hands]  Zähle die Finger. Eine ganze Hand sind fünf.
+[me.h1.eggs]  Zähle die Eier. Eine volle Reihe sind fünf.
+[me.h2.schreib]  Es sind {n}. Schau zu, wie die {n} geschrieben wird.
+[me.h2.wahl]  Dieses Bild zeigt {n}.
+[me.ok]  Richtig. Es sind {n}.
+[di.p]  Hör zu und schreibe die Zahl, die du hörst.
+[di.say]  Schreibe die {nw}.
+[di.listen]  Nochmal hören
+[di.h1]  Hör noch einmal genau hin.
+[di.h2]  Gesucht war die {n}. Schau zu und schreibe sie dann.
+[di.ok]  Richtig. Du hast die {n} geschrieben.
+[fa.write]  Kind {a}: Schreibe eine Ziffer. Dann tippe auf Fertig.
+[fa.write · vorgelesen]  Kind {a}: Schreibe eine Ziffer. Dann tippe auf den Haken.
+[fa.guess]  Kind {b}: Welche Ziffer ist das? Tippe sie rechts an.
+[fa.unclear]  Die Eule kann die Ziffer nicht lesen. Schreibe sie noch einmal.
+[fa.good]  Richtig: eine {d}.
+[fa.diff]  Kind B hat {d} getippt, die Eule liest eine {r}. Schaut gemeinsam hin.
+[fa.end]  Gefangen: {s} von {n}.
+[fa.done]  Fertig
+[fa.next]  Weiter
+[fa.new]  Neues Spiel
+[fa.score]  Gefangen: {s} von {n}
+[fa.keys]  Ziffern zum Antippen
+[ra.group]  Ziffern 0 bis 9
+[ra.einstrich.p]  Welche Ziffern kann man mit einem einzigen Strich schreiben? Tippe alle an.
+[ra.einstrich.h1]  Fahre jede Ziffer in Gedanken nach: Musst du den Stift absetzen?
+[ra.einstrich.h2]  Mit einem Strich: {list}. Für {two} braucht man zwei Striche.
+[ra.einstrich.ok]  Richtig. {list} schreibt man mit einem Strich.
+[ra.forms]  So schreibt ihr: 1 {one}, 4 {four}, 7 {seven}.
+[form.one.aufstrich]  mit Aufstrich
+[form.one.strich]  als Strich
+[form.four.offen]  offen
+[form.four.geschlossen]  geschlossen
+[form.seven.ohne]  ohne Querstrich
+[form.seven.mit]  mit Querstrich
+[ra.spiegel.p]  Welche Ziffern sehen im Spiegel genauso aus? Tippe alle an.
+[ra.spiegel.tool]  Spiegeln
+[ra.spiegel.h1]  Tippe auf „Spiegeln“: Welche Ziffern bleiben gleich?
+[ra.spiegel.h2]  Im Spiegel gleich: {list}.
+[ra.spiegel.ok]  Richtig. {list} sehen im Spiegel genauso aus.
+[ra.mehr.p]  Aus der {a} wird mit einem Strich mehr eine andere Ziffer. Welche?
+[ra.mehr.h1]  Schau auf den orangen Strich: Welche Ziffer siehst du jetzt?
+[ra.mehr.h2]  Aus der {a} wird eine {b}.
+[ra.mehr.ok]  Richtig. Aus der {a} wird mit einem Strich mehr eine {b}.
+[res.spuren.3]  Startpunkt und Richtung stimmen.
+[res.schreiben.3]  Alle Ziffern gut lesbar geschrieben.
+[res.menge.3]  Ziffer und Menge passen zusammen.
+[res.diktat.3]  Gut zugehört und richtig geschrieben.
+[res.raetsel.3]  Starke Rätselarbeit!
+
+Gemeinsame Texte aller Apps (core/texts.json)
+---------------------------------------------
+[np.ok]  OK
+[np.del]  Löschen
+[np.display]  Deine Eingabe
+[top.back]  Zurück
+[top.speak]  Vorlesen
+[top.help]  Hilfe
+[top.sound.on]  Ton ist an. Tippe für Ton aus.
+[top.sound.off]  Ton ist aus. Tippe für Ton an.
+[top.full]  Ganzer Bildschirm
+[top.link]  Link und QR-Code zu einer Übung
+[top.more]  Mehr dazu
+[more.text]  Diese Apps passen dazu:
+[dlg.close]  Schließen
+[info.title]  Bildnachweis
+[top.gear]  Für Lehrkräfte
+[top.gear.tip]  Für Lehrkräfte: 3 Sekunden gedrückt halten.
+[top.profile]  Du bist {name}. Tippe, um zu wechseln.
+[top.stars]  {n} Sterne gesammelt
+[prof.title]  Wer bist du?
+[prof.guest]  Gast
+[prof.lp.title]  Wie möchtest du üben?
+[prof.lp.F]  Kleine Schritte
+[prof.lp.S]  Standard
+[prof.lp.Fuchs]  Forscher
+[prof.help]  Tippe auf dein Tier.
+[prof.empty]  Für Lehrkräfte: Das Zahnrad oben rechts 3 Sekunden gedrückt halten, um Kinder anzulegen.
+[home.hello]  Hallo {name}! Was möchtest du üben?
+[home.hello · vorgelesen]  Hallo {name}! Tippe auf ein Bild. Ich sage dir, was es ist. Tippe noch einmal, dann geht es los.
+[home.hello.guest]  Hallo! Was möchtest du üben?
+[home.hello.guest · vorgelesen]  Hallo! Tippe auf ein Bild. Ich sage dir, was es ist. Tippe noch einmal, dann geht es los.
+[home.modes]  Übungen
+[home.level]  Stufe
+[home.level.more]  Mehr Stufen
+[home.go]  Los
+[home.help]  Wähle eine Übung und eine Stufe. Tippe dann auf Los.
+[home.none]  Für dich ist gerade keine Übung freigegeben. Frage deine Lehrerin oder deinen Lehrer.
+[home.partner]  zu zweit
+[home.timed]  mit Zeit
+[home.done]  kannst du schon
+[help.none]  Hier gibt es gerade keine Hilfe.
+[round.progress]  Aufgabe {i} von {n}
+[round.next]  Weiter
+[round.understood]  Verstanden
+[round.ok]  Richtig!
+[round.ok]  Genau.
+[round.ok]  Das stimmt.
+[round.again]  Schau noch einmal genau hin.
+[round.again · vorgelesen]  Schau noch einmal genau hin. Versuche es noch einmal.
+[round.hint]  Schau dir die Hilfe an. Versuche es noch einmal.
+[round.solution]  So geht es. Schau dir den Weg an.
+[round.repeat]  Diese Aufgaben üben wir noch einmal.
+[round.example]  So geht es:
+[round.example.go]  Jetzt du
+[easier.ask]  Das ist gerade schwer. Sollen wir eine Stufe leichter üben?
+[easier.yes]  Ja, leichter
+[easier.material]  Das ist gerade schwer. Sollen wir mit Material üben?
+[easier.material.yes]  Ja, mit Material
+[easier.no]  Nein, weiter
+[result.title]  Runde geschafft
+[result.stars]  {n} von 3 Sternen
+[result.count]  {correct} von {total} Aufgaben ohne Hilfe richtig.
+[result.3]  Stark! Das kannst du sicher.
+[result.2]  Gut gemacht. Das meiste klappt schon.
+[result.1]  Du hast geübt. Mit der Hilfe klappt es.
+[result.0]  Das war schwer. Wir üben es in Ruhe noch einmal.
+[result.again]  Noch eine Runde
+[result.other]  Andere Übung
+[result.up]  Du bist hier sicher. Möchtest du Stufe {n} probieren?
+[result.up.yes]  Stufe {n} probieren
+[result.down]  Sollen wir eine Stufe leichter üben?
+[result.down.yes]  Leichter üben
+[tool.none]  Diese App hat kein eigenes Werkzeug.
+[input.done]  Fertig
+[cover.label]  Das Material ist zugedeckt.
+[cover.text]  Augen zu
+[tf.label]  Plättchenfeld. Mit den Pfeiltasten bewegen, mit der Leertaste legen oder wenden.
+[tf.live]  {total} Plättchen, {red} {c1}, {blue} {c2}.
+[tf.live1]  1 Plättchen, {red} {c1}, {blue} {c2}.
+[tf.live.x]  {x} durchgestrichen.
+[tf.rule.row]  Fülle zuerst die obere Reihe.
+[tf.rule.frame]  Fülle zuerst das erste Zehnerfeld.
+[ab.label]  Rechenrahmen. Mit den Pfeiltasten nach oben und unten eine Stange wählen, nach links und rechts Kugeln schieben.
+[ab.live]  {total} Kugeln eingestellt. Je Stange: {rows}.
+[nl.label]  Zahlenstrahl. Mit den Pfeiltasten bewegen, mit der Leertaste setzen.
+[nl.live]  Gesetzt: {marks}. Sprünge: {jumps}.
+[pv.h]  Hunderter
+[pv.z]  Zehner
+[pv.e]  Einer
+[pv.add]  {name} dazulegen
+[pv.remove]  {name} wegnehmen
+[pv.bundle]  Bündeln
+[pv.unbundle]  Wechseln
+[pv.bundle.aria]  10 {from} zu 1 {to} bündeln
+[pv.unbundle.aria]  1 {from} in 10 {to} wechseln
+[pv.table]  Stellentafel
+[pv.live]  {text}. Das ist {n}.
+[nh.floor]  Stockwerk: {a} und {b}
+[nh.empty]  leer
+[nh.up]  Stockwerk {a} und {b} nach oben
+[nh.down]  Stockwerk {a} und {b} nach unten
+[nh.live]  Zahlenhaus {n}. Stockwerke: {floors}.
+[sb.hidden]  verdeckt
+[sb.live.closed]  Box mit {n} Plättchen. Noch nicht geschüttelt.
+[sb.live]  Box mit {n} Plättchen. Links: {left}. Rechts: {right}.
+[hc.blank]  leeres Feld, Zeile {r}, Spalte {c}
+[hc.colored]  markiert
+[hc.prev]  eine Seite zurück
+[hc.next]  eine Seite weiter
+[hc.live]  Tafel von {a} bis {b}. {n} Felder markiert.
+[ol.start]  Startzahl
+[ol.size.plus]  Sprung {i} nach rechts: wie weit?
+[ol.size.minus]  Sprung {i} nach links: wie weit?
+[ol.to]  Zielzahl nach Sprung {i}
+[ol.live.empty]  Rechenstrich ohne Startzahl.
+[ol.live]  Rechenstrich: {text}.
+[gr.box.teller]  Teller
+[gr.box.tuete]  Tüten
+[gr.box.kiste]  Kisten
+[gr.item.apfel]  Äpfel
+[gr.item.ei]  Eier
+[gr.item.perle]  Perlen
+[gr.item.bonbon]  Bonbons
+[gr.box.aria]  Gruppe {i}: {n} {item}
+[gr.take]  aus Gruppe {i} eins wegnehmen
+[gr.put]  in Gruppe {i} eins dazulegen
+[gr.pool]  Vorrat
+[gr.pool.aria]  Vorrat: {n} {item}
+[gr.count]  {box}
+[gr.each]  in jeder Gruppe
+[gr.less]  eins weniger
+[gr.more]  eins mehr
+[gr.live]  {k} Gruppen: {list}. Zusammen {total}.
+[df.aria]  Punktefeld mit Malwinkel: {r} Reihen mit je {c}. Das sind {p}.
+[df.aria.split]  Punktefeld mit Malwinkel: {r} Reihen mit je {c}, zerlegt in {a} und {b}. Zusammen {p}.
+[mt.cell]  {r} mal {c}
+[mt.live]  Einmaleins-Tafel. {n} Felder gewählt.
+[pt.cell]  {r} plus {c}
+[pt.live]  1+1-Tafel. {n} Felder gewählt.
+[sc.aria]  Rechenschema
+[sc.cell.num]  Ziffer, Spalte {col}
+[sc.cell.res]  Ergebnis, Spalte {col}
+[sc.cell.carry]  Übertrag, Spalte {col}
+[sc.cell.ex]  Wechselzahl, Spalte {col}
+[sc.col.dec]  Nachkommastelle {n}
+[mo.purse]  Geldbörse
+[mo.tray]  Theke mit {n} Geldstücken
+[mo.addit]  {v} hinlegen
+[mo.takeit]  {v} wegnehmen
+[mo.swapit]  {v} tauschen
+[mo.swap]  Tauschen
+[mo.bundle]  Bündeln
+[mo.clear]  Alles zurück
+[mo.live]  {n} Geldstücke liegen auf der Theke.
+[ck.aria]  Uhr, es ist {time}
+[ck.aria.raw]  Uhr mit Zeigern
+[ck.h.minus]  Stunde zurück
+[ck.h.plus]  Stunde vor
+[ck.m.minus]  Minuten zurück
+[ck.m.plus]  Minuten vor
+[cu.aria]  Würfelgebäude aus {n} Würfeln
+[cu.add]  Bauen
+[cu.take]  Wegnehmen
+[cu.clear]  Alles weg
+[cu.turn]  Drehen
+[cu.cell]  Feld Reihe {r}, Platz {c}: {h} Würfel
+[pf.aria]  Hunderterfeld: {n} Punkte markiert, {a} rot und {b} blau.
+[pf.aria.sheet]  Hunderterfeld mit Abdeckblatt: zu sehen sind {r} Zeilen mit je {c} Punkten, zusammen {p}.
+[nt.pips]  {n} Augen
+[nt.scene.ok]  Gefalteter Würfel
+[nt.scene.no]  Gefaltete Figur: Zwei Flächen liegen übereinander
+[nt.die]  Spielwürfel: oben {u}, vorn {s}, rechts {e}
+[nt.aria]  Karoraster mit {n} Quadraten
+[nt.cell.on]  Reihe {r}, Platz {c}: Quadrat
+[nt.cell.off]  Reihe {r}, Platz {c}: leer
+[nt.full]  Mehr als {n} Quadrate gehen nicht.
+[gb.unit]  Kästchen
+[gb.peg]  Nagel Reihe {r}, Platz {c}
+[gb.aria]  Geobrett mit {n} mal {n} Nägeln, {f} Figuren
+[gb.color]  Farbe des Gummis
+[gb.color.0]  Rot
+[gb.color.1]  Blau
+[gb.color.2]  Grün
+[gb.color.3]  Lila
+[gb.undo]  Zurück
+[gb.clear]  Alles weg
+[gb.del]  Gummi weg
+[gb.pick]  Gummi wählen
+[mg.aria]  Kästchengitter {c} mal {r}, {n} Kästchen gefärbt
+[mg.cell.on]  Reihe {r}, Platz {c}: {f}
+[mg.cell.off]  Reihe {r}, Platz {c}: leer
+[mg.color]  Farbe
+[mg.color.1]  Blau
+[mg.color.2]  Orange
+[mg.color.3]  Grün
+[mg.clear]  Alles weg
+[setup.wait]  Diese App muss erst eingestellt werden. Bitte hole deine Lehrerin oder deinen Lehrer.
+[setup.open]  Für Lehrkräfte: App einstellen
+[tw.tower]  Turm {i}
+[tw.aria]  {name}: {n} Würfel
+[tw.add]  {name}: einen Würfel aufstecken
+[tw.take]  {name}: einen Würfel wegnehmen
+[rl.aria]  Lineal und Gegenstand. Am Ende des Gegenstands steht {r}.
+[rl.aria.draw]  Lineal und gezeichnete Strecke: {r}.
+[rl.notreal]  Am Bildschirm sind die Zentimeter nicht echt.
+[rl.ruler.l10]  Lineal 1 cm nach links
+[rl.ruler.l1]  Lineal 1 mm nach links
+[rl.ruler.r1]  Lineal 1 mm nach rechts
+[rl.ruler.r10]  Lineal 1 cm nach rechts
+[rl.end.l10]  Strecke 1 cm kürzer
+[rl.end.l1]  Strecke 1 mm kürzer
+[rl.end.r1]  Strecke 1 mm länger
+[rl.end.r10]  Strecke 1 cm länger
+[bl.pieces]  Gewichtsstücke
+[bl.add]  {v} auf die Waage legen
+[bl.undo]  Zurück
+[bl.clear]  Alles weg
+[bl.hold]  festgehalten
+[bl.aria.hold]  Balkenwaage, sie wird festgehalten.
+[bl.aria.eq]  Die Waage ist im Gleichgewicht.
+[bl.aria.left]  Die linke Schale ist unten.
+[bl.aria.right]  Die rechte Schale ist unten.
+[tl.aria]  Legebrett. {n} Plättchen liegen auf dem Brett.
+[tl.rot]  Drehen
+[tl.flip]  Wenden
+[tl.home]  Zurücklegen
+[tl.clear]  Alles weg
+[gp.aria]  Gitterplan
+[gp.block]  Hindernis
+[gp.fig]  Figur
+[gp.goal]  Ziel
+[ch.tally]  Strichliste: {n} Striche, {b} Fünferbündel und {r} einzelne
+[ch.less]  {c}: Säule niedriger
+[ch.more]  {c}: Säule höher
+[cn.wheel]  Glücksrad mit {n} Feldern
+[cn.sector]  Feld {i}: {c}
+[cn.jar]  Glas mit {n} Kugeln
+[cn.coin]  Münze
+[cn.faces]  Würfel mit den Seiten {f}
+[cb.clear]  Leeren
+[cb.build]  Bauplatz: {k} von {n} Teilen gewählt
+[cb.coll]  Sammlung mit {n} Möglichkeiten
+[cb.count]  Gefunden: {n}
+[cb.new]  Neu!
+[cb.dup]  Hast du schon.
+[cb.dup.order]  Hast du schon. Hier ist die Reihenfolge egal.
+[cb.table]  Tabelle
+[cb.tree]  Baum
+
+Titel im Manifest
+-----------------
+[title]  Ziffern-Schreibkurs
+[subtitle]  Ziffern 0 bis 10 nachspuren, schreiben und mit Mengen verbinden
+[modus zeigen]  Zeig mir die Ziffer
+[modus spuren]  Nachspuren
+[modus schreiben]  Schreiben in der Lineatur
+[modus menge]  Ziffer und Menge
+[modus diktat]  Ziffern-Diktat
+[modus fangen]  Ziffern-Fangen
+[modus raetsel]  Ziffern-Rätsel
+[stufe 1]  Ziffern 1 bis 5
+[stufe 2]  Ziffern 6 bis 9
+[stufe 3]  0 und 10
+[stufe 4]  alle gemischt
