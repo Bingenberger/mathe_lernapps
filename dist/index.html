@@ -337,7 +337,7 @@ details li small{ color:var(--mute); }
 <footer class="foot">
   <div class="wrap">
     <p>Die Apps speichern Lernstände nur im Browser des Geräts. Sie laden nichts aus dem Internet nach und laufen nach dem Herunterladen auch per Doppelklick.</p>
-    <p>Startet ein Herunterladen-Knopf die Datei nur im Browser, hilft ein Rechtsklick auf den Knopf und „Ziel speichern unter“. Stand: 02.12.2026, Version 1.0.</p>
+    <p>Startet ein Herunterladen-Knopf die Datei nur im Browser, hilft ein Rechtsklick auf den Knopf und „Ziel speichern unter“. Stand: 03.12.2026, Version 1.0.</p>
     <p>Alle Apps sind gemeinfrei (CC0 1.0): frei nutzen, verändern und weitergeben, ohne Nachfrage. Die eingebettete Schrift beruht auf Andika New Basic von SIL International und steht unter der SIL Open Font License 1.1.</p>
   </div>
 </footer>
@@ -3518,7 +3518,7 @@ const DATA = {
    "kid": "zahl",
    "file": "a5_zahlenstrahl.html",
    "present": true,
-   "size": 361595,
+   "size": 361623,
    "hefte": [
     "K1-14 „Zahlenreihe bis 10“",
     "K1-17 „Zahlenreihe bis 20“",
@@ -3884,7 +3884,7 @@ const DATA = {
     }
    ],
    "scorm": "scorm/a5_zahlenstrahl_scorm.zip",
-   "scormSize": 119219,
+   "scormSize": 119225,
    "shot": "vorschau/a5_zahlenstrahl.jpg",
    "partner": true,
    "modes": [
@@ -4126,7 +4126,7 @@ const DATA = {
    "kid": "zahl",
    "file": "a6_hunderterfeld.html",
    "present": true,
-   "size": 300879,
+   "size": 300907,
    "hefte": [
     "K2-3 „Zahlen bis 100“",
     "K2-3F „Zahlen bis 100“",
@@ -4250,7 +4250,7 @@ const DATA = {
     }
    ],
    "scorm": "scorm/a6_hunderterfeld_scorm.zip",
-   "scormSize": 103663,
+   "scormSize": 103678,
    "shot": "vorschau/a6_hunderterfeld.jpg",
    "partner": false,
    "modes": [
@@ -4843,7 +4843,7 @@ const DATA = {
    "kid": "zahl",
    "file": "a8_stellenwert.html",
    "present": true,
-   "size": 340800,
+   "size": 340828,
    "hefte": [
     "K1-15 „Zehner und Einer“",
     "K2-2 „Zehnerzahlen und Bündeln“",
@@ -5145,7 +5145,7 @@ const DATA = {
     }
    ],
    "scorm": "scorm/a8_stellenwert_scorm.zip",
-   "scormSize": 113295,
+   "scormSize": 113304,
    "shot": "vorschau/a8_stellenwert.jpg",
    "partner": true,
    "modes": [
@@ -5349,7 +5349,7 @@ const DATA = {
    "kid": "zahl",
    "file": "a9_vergleichen.html",
    "present": true,
-   "size": 387701,
+   "size": 387729,
    "hefte": [
     "K1-14 „Zahlenreihe bis 10“",
     "K1-27 „Tabellen, Tafeln, Ungleichungen“",
@@ -5548,7 +5548,7 @@ const DATA = {
     }
    ],
    "scorm": "scorm/a9_vergleichen_scorm.zip",
-   "scormSize": 145058,
+   "scormSize": 145065,
    "shot": "vorschau/a9_vergleichen.jpg",
    "partner": true,
    "modes": [
@@ -17753,6 +17753,396 @@ const DATA = {
    }
   },
   {
+   "code": "F7",
+   "title": "Geodreieck-Werkstatt",
+   "subtitle": "Strecke, Gerade, senkrecht und parallel – mit dem virtuellen Geodreieck zeichnen",
+   "klassen": [
+    3,
+    4
+   ],
+   "area": "raum",
+   "kid": "geo",
+   "file": "f7_geodreieck.html",
+   "present": true,
+   "size": 319005,
+   "hefte": [
+    "K4-21 „Strecken, Geraden, Winkel“",
+    "K3-23 „Pläne und Flächen“",
+    "K4-21F „Strecken, Geraden, Winkel“",
+    "K4-24 „Symmetrie und Drehen“",
+    "Fuchs K4-5 „Raum-Füchse“"
+   ],
+   "lp": [
+    "F",
+    "S",
+    "Fuchs"
+   ],
+   "link": [
+    {
+     "id": "tour",
+     "title": "Geodreieck kennenlernen",
+     "profiles": [
+      "F",
+      "S",
+      "Fuchs"
+     ],
+     "free": true,
+     "partner": false,
+     "levels": [
+      {
+       "id": 1,
+       "title": "Strecken"
+      }
+     ]
+    },
+    {
+     "id": "strecke",
+     "title": "Strecke zeichnen",
+     "profiles": [
+      "F",
+      "S",
+      "Fuchs"
+     ],
+     "free": false,
+     "partner": false,
+     "levels": [
+      {
+       "id": 1,
+       "title": "Strecken"
+      }
+     ]
+    },
+    {
+     "id": "begriff",
+     "title": "Strecke, Gerade, Halbgerade?",
+     "profiles": [
+      "F",
+      "S",
+      "Fuchs"
+     ],
+     "free": false,
+     "partner": false,
+     "levels": [
+      {
+       "id": 1,
+       "title": "Strecken"
+      }
+     ]
+    },
+    {
+     "id": "senkrecht",
+     "title": "Senkrecht zeichnen",
+     "profiles": [
+      "F",
+      "S",
+      "Fuchs"
+     ],
+     "free": false,
+     "partner": false,
+     "levels": [
+      {
+       "id": 2,
+       "title": "Senkrecht"
+      }
+     ]
+    },
+    {
+     "id": "parallel",
+     "title": "Parallel zeichnen",
+     "profiles": [
+      "F",
+      "S",
+      "Fuchs"
+     ],
+     "free": false,
+     "partner": false,
+     "levels": [
+      {
+       "id": 3,
+       "title": "Parallel"
+      }
+     ]
+    },
+    {
+     "id": "erkennen",
+     "title": "Senkrecht oder parallel?",
+     "profiles": [
+      "F",
+      "S",
+      "Fuchs"
+     ],
+     "free": false,
+     "partner": false,
+     "levels": [
+      {
+       "id": 2,
+       "title": "Senkrecht"
+      },
+      {
+       "id": 3,
+       "title": "Parallel"
+      }
+     ]
+    },
+    {
+     "id": "viereck",
+     "title": "Rechteck und Quadrat",
+     "profiles": [
+      "F",
+      "S",
+      "Fuchs"
+     ],
+     "free": false,
+     "partner": false,
+     "levels": [
+      {
+       "id": 4,
+       "title": "Vierecke"
+      }
+     ]
+    },
+    {
+     "id": "muster",
+     "title": "Muster fortsetzen",
+     "profiles": [
+      "F",
+      "S",
+      "Fuchs"
+     ],
+     "free": false,
+     "partner": false,
+     "levels": [
+      {
+       "id": 5,
+       "title": "Muster"
+      }
+     ]
+    },
+    {
+     "id": "diktat",
+     "title": "Zeichen-Diktat",
+     "profiles": [
+      "F",
+      "S",
+      "Fuchs"
+     ],
+     "free": true,
+     "partner": true,
+     "levels": [
+      {
+       "id": 2,
+       "title": "Senkrecht"
+      }
+     ]
+    },
+    {
+     "id": "forscher",
+     "title": "Geraden-Forscher",
+     "profiles": [
+      "Fuchs"
+     ],
+     "free": false,
+     "partner": false,
+     "levels": [
+      {
+       "id": 3,
+       "title": "Parallel"
+      }
+     ]
+    }
+   ],
+   "scorm": "scorm/f7_geodreieck_scorm.zip",
+   "scormSize": 108044,
+   "shot": "vorschau/f7_geodreieck.jpg",
+   "partner": true,
+   "modes": [
+    {
+     "title": "Geodreieck kennenlernen",
+     "note": "frei"
+    },
+    {
+     "title": "Strecke zeichnen",
+     "note": ""
+    },
+    {
+     "title": "Strecke, Gerade, Halbgerade?",
+     "note": ""
+    },
+    {
+     "title": "Senkrecht zeichnen",
+     "note": ""
+    },
+    {
+     "title": "Parallel zeichnen",
+     "note": ""
+    },
+    {
+     "title": "Senkrecht oder parallel?",
+     "note": ""
+    },
+    {
+     "title": "Rechteck und Quadrat",
+     "note": ""
+    },
+    {
+     "title": "Muster fortsetzen",
+     "note": ""
+    },
+    {
+     "title": "Zeichen-Diktat",
+     "note": "Partnerspiel"
+    },
+    {
+     "title": "Geraden-Forscher",
+     "note": "nur Fuchs"
+    }
+   ],
+   "hb": {
+    "kern": "<p>Die Kinder lernen die Grundbegriffe Strecke, Gerade und Halbgerade, die Lagebeziehungen senkrecht und parallel und den Umgang mit dem Geodreieck: Gemessen wird von der 0 in der Mitte aus, die rote Mittellinie hilft beim Senkrechtzeichnen, die feinen Parallelen-Linien beim Parallelzeichnen. Die App bereitet auf das echte Werkzeug vor und ersetzt es nicht.<\/p>",
+    "unterricht": "<p>Zuerst die Tour „Geodreieck kennenlernen“ gemeinsam an der Tafel, dann Strecken zeichnen. Danach jeweils am echten Geodreieck im Heft nacharbeiten. Ohne Kalibrierung zeigt die App „Bildschirm-cm“; die Lehrkraft kann im Lehrkraftbereich auf echte Zentimeter einstellen (Karte anlegen). Toleranzen (± 1 mm, ± 2°) und das Einrasten lassen sich dort ändern.<\/p>",
+    "stufen": [
+     "1 Strecken",
+     "2 Senkrecht",
+     "3 Parallel",
+     "4 Vierecke",
+     "5 Muster"
+    ],
+    "page": 143,
+    "modes": [
+     {
+      "id": "tour",
+      "title": "Geodreieck kennenlernen",
+      "meta": [
+       "Phase 1",
+       "Stufe 1",
+       "alle Profile",
+       "Werkzeug"
+      ],
+      "html": "<p>Geführte Tour: Nullpunkt, Skala, Mittellinie, Parallelen-Linien, Verschieben und Drehen, Bleistift an der Kante.<\/p>",
+      "img": "handbuch/bilder/f7_geodreieck_tour.jpg",
+      "start": "f7_geodreieck.html?modus=tour"
+     },
+     {
+      "id": "strecke",
+      "title": "Strecke zeichnen",
+      "meta": [
+       "Phase 1",
+       "AB I",
+       "Stufe 1",
+       "alle Profile"
+      ],
+      "html": "<p>Strecke einer vorgegebenen Länge an der Kante zeichnen; geprüft wird auf ± 1 mm. Wer vom Rand statt von der 0 misst, bekommt einen eigenen Hinweis.<\/p>",
+      "img": "handbuch/bilder/f7_geodreieck_strecke.jpg",
+      "start": "f7_geodreieck.html?modus=strecke"
+     },
+     {
+      "id": "begriff",
+      "title": "Strecke, Gerade, Halbgerade?",
+      "meta": [
+       "Phase 2",
+       "AB I",
+       "Stufe 1",
+       "alle Profile"
+      ],
+      "html": "<p>Strecke, Gerade oder Halbgerade erkennen: Endpunkte oder Pfeile.<\/p>",
+      "img": "handbuch/bilder/f7_geodreieck_begriff.jpg",
+      "start": "f7_geodreieck.html?modus=begriff"
+     },
+     {
+      "id": "senkrecht",
+      "title": "Senkrecht zeichnen",
+      "meta": [
+       "Phase 1",
+       "AB I",
+       "Stufe 2",
+       "alle Profile"
+      ],
+      "html": "<p>Senkrechte zu g durch P (P auf oder neben g): Mittellinie auf g, Kante durch P.<\/p>",
+      "img": "handbuch/bilder/f7_geodreieck_senkrecht.jpg",
+      "start": "f7_geodreieck.html?modus=senkrecht"
+     },
+     {
+      "id": "parallel",
+      "title": "Parallel zeichnen",
+      "meta": [
+       "Phase 1",
+       "AB I",
+       "Stufe 3",
+       "alle Profile"
+      ],
+      "html": "<p>Parallele zu g durch P oder im Abstand 1, 2 oder 3 cm: eine Parallelen-Linie auf g legen.<\/p>",
+      "img": "handbuch/bilder/f7_geodreieck_parallel.jpg",
+      "start": "f7_geodreieck.html?modus=parallel"
+     },
+     {
+      "id": "erkennen",
+      "title": "Senkrecht oder parallel?",
+      "meta": [
+       "Phase 2",
+       "AB I",
+       "Stufen 2, 3",
+       "alle Profile"
+      ],
+      "html": "<p>Sind zwei Strecken senkrecht, parallel oder weder noch? Mit dem Geodreieck prüfen.<\/p>",
+      "img": "handbuch/bilder/f7_geodreieck_erkennen.jpg",
+      "start": "f7_geodreieck.html?modus=erkennen"
+     },
+     {
+      "id": "viereck",
+      "title": "Rechteck und Quadrat",
+      "meta": [
+       "Phase 1",
+       "AB II",
+       "Stufe 4",
+       "alle Profile"
+      ],
+      "html": "<p>Rechteck oder Quadrat nach Maßangaben: geschlossen, rechte Winkel, richtige Seitenlängen.<\/p>",
+      "img": "handbuch/bilder/f7_geodreieck_viereck.jpg",
+      "start": "f7_geodreieck.html?modus=viereck"
+     },
+     {
+      "id": "muster",
+      "title": "Muster fortsetzen",
+      "meta": [
+       "Phase 1",
+       "AB II",
+       "Stufe 5",
+       "alle Profile"
+      ],
+      "html": "<p>Bandmuster (Mäander, Zickzack, Zinnen, Leiter) auf Karopapier fortsetzen.<\/p>",
+      "img": "handbuch/bilder/f7_geodreieck_muster.jpg",
+      "start": "f7_geodreieck.html?modus=muster"
+     },
+     {
+      "id": "diktat",
+      "title": "Zeichen-Diktat",
+      "meta": [
+       "Phase 3",
+       "AB II",
+       "Stufe 2",
+       "alle Profile",
+       "zu zweit"
+      ],
+      "html": "<p>Zu zweit: Kind A sieht die Vorlage und diktiert, Kind B zeichnet; die App vergleicht mit der verdeckten Vorlage.<\/p>",
+      "img": "handbuch/bilder/f7_geodreieck_diktat.jpg",
+      "start": "f7_geodreieck.html?modus=diktat"
+     },
+     {
+      "id": "forscher",
+      "title": "Geraden-Forscher",
+      "meta": [
+       "AB III",
+       "Stufe 3",
+       "nur Forscher"
+      ],
+      "html": "<p>Für Füchse: höchstens wie viele Schnittpunkte haben n Geraden? Was gilt für zwei Senkrechte zur selben Geraden?<\/p>",
+      "img": "handbuch/bilder/f7_geodreieck_forscher.jpg",
+      "start": "f7_geodreieck.html?modus=forscher&profil=Fuchs"
+     }
+    ]
+   }
+  },
+  {
    "code": "G1",
    "title": "Strichliste und Diagramm",
    "subtitle": "Zählen, Strichliste, Tabelle, Kästchen- und Säulendiagramm",
@@ -17959,7 +18349,7 @@ const DATA = {
      "2 Säulendiagramm mit 2er- und 5er-Schritten",
      "3 Skalen wählen, 10er-Schritte"
     ],
-    "page": 143,
+    "page": 147,
     "modes": [
      {
       "id": "zaehlen",
@@ -18273,7 +18663,7 @@ const DATA = {
      "2 Wahrscheinlicher, Glücksrad, Versuche",
      "3 Faire Spiele und Augensummen"
     ],
-    "page": 146,
+    "page": 150,
     "modes": [
      {
       "id": "sicher",
@@ -18564,7 +18954,7 @@ const DATA = {
      "2 Tabelle und Baum",
      "3 Reihenfolge und Rechnen"
     ],
-    "page": 149,
+    "page": 153,
     "modes": [
      {
       "id": "finde",
@@ -18652,12 +19042,12 @@ const DATA = {
   {
    "file": "pakete/mathe_lernapps_html.zip",
    "label": "Alle Apps als HTML-Dateien",
-   "size": 5424500
+   "size": 5532025
   },
   {
    "file": "pakete/mathe_lernapps_scorm.zip",
    "label": "Alle SCORM-Pakete",
-   "size": 5455564
+   "size": 5563767
   }
  ],
  "kidAreas": [
@@ -18746,12 +19136,12 @@ const DATA = {
    {
     "file": "handbuch/mathe_lernapps_lehrerhandbuch.pdf",
     "label": "PDF",
-    "size": 14718317
+    "size": 15116829
    },
    {
     "file": "handbuch/mathe_lernapps_lehrerhandbuch.docx",
     "label": "DOCX, bearbeitbar",
-    "size": 9131797
+    "size": 9382559
    }
   ]
  }
