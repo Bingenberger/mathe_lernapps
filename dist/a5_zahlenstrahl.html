@@ -468,6 +468,49 @@ body.embed .top-title{ font-size:1rem; }
 .nl-card.is-active{ border-color:var(--accent-d); background:var(--accent-soft); box-shadow:0 0 0 .16rem var(--star); }
 @keyframes tf-pulse{ 50%{ stroke-width:9; stroke-opacity:.55; } }
 .sr-only{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.nl-card.is-pic{ display:inline-flex; align-items:center; justify-content:center; padding:.3rem .45rem; }
+.nl-card.is-pic svg{ display:block; height:2.9rem; width:auto; }
+
+/* ===== core/components/zahlbilder.css ===== */
+/* zahlbilder.css – Würfelbild, Fingerbild, Eierkarton, Rechenstreifen, Bildmengen */
+.zb{ display:block; width:100%; height:auto; overflow:visible; }
+.zb-die{ fill:#fff; stroke:#2a3033; stroke-width:4; }
+.zb-pip{ fill:#2a3033; }
+.zb-palm{ fill:#f6d3b5; stroke:#8a5a3b; stroke-width:2.5; }
+.zb-f{ fill:#f6d3b5; stroke:#8a5a3b; stroke-width:2.5; }
+.zb-finger:not(.is-up) .zb-f{ fill:#d9a882; }
+.zb-finger.is-up .zb-f{ fill:#ffc999; }
+.zb-handbox.is-edit .zb-finger{ cursor:pointer; }
+.zb-handbox.is-edit .zb-finger:focus-visible .zb-f{ stroke:var(--focus, #1b63c9); stroke-width:4; }
+.zb-handbox{ width:min(100%, 22rem); margin:0 auto; touch-action:manipulation; }
+.zb-box{ fill:#d9c3a0; stroke:#8a6b3d; stroke-width:3; }
+.zb-cup{ fill:#c4a97e; }
+.zb-egg{ fill:#fffaf0; stroke:#b8a17a; stroke-width:2; }
+.zb-cell{ fill:#fff; stroke:#2a3033; stroke-width:2; }
+.zb-cell.is-a{ fill:#d8433b; }
+.zb-cell.is-b{ fill:#2f62a3; }
+.zb-mid{ stroke:#2a3033; stroke-width:4; }
+.zb-card{ fill:#fff; stroke:#2a3033; stroke-width:4; }
+.zb-num{ font-size:62px; font-weight:700; fill:#2a3033; font-family:inherit; }
+
+.zb-scene{ touch-action:manipulation; }
+.zb-item{ transition:transform .9s ease-in-out; }
+.zb-item[role="button"]{ cursor:pointer; }
+.zb-item:focus, .zb-finger:focus, .a10-plate:focus{ outline:none; }
+.zb-item:focus-visible .zb-hit{ stroke:var(--focus, #1b63c9); stroke-width:.8; }
+.zb-dot{ fill:#d8433b; stroke:#8e221c; stroke-width:.6; }
+.zb-shine{ fill:#fff; opacity:.6; }
+.zb-mark .zb-trace, .zb-mark .zb-cross{ display:none; }
+.zb-item.is-counted .zb-trace{ display:inline; fill:#2a3033; stroke:#fff; stroke-width:.6; }
+.zb-item.is-crossed .zb-cross{ display:inline; stroke:#2a3033; stroke-width:1.6; stroke-linecap:round; }
+.zb-item.is-crossed image, .zb-item.is-crossed .zb-dot{ opacity:.45; }
+.zb-item.is-hl .zb-hit{ fill:#ffe58a; }
+.zb-item.is-twice{ animation:zb-shake .35s; }
+.zb-item.is-gone{ opacity:0; transition:transform .9s ease-in-out, opacity .6s; }
+.zb-item.is-new{ animation:zb-in .7s ease-out; }
+@keyframes zb-shake{ 25%{ translate:-1.2px 0; } 75%{ translate:1.2px 0; } }
+@keyframes zb-in{ from{ opacity:0; } to{ opacity:1; } }
+@media (prefers-reduced-motion:reduce){ .zb-item{ transition:none; } .zb-item.is-twice, .zb-item.is-new{ animation:none; } }
 
 /* ===== apps/a5_zahlenstrahl/app.css ===== */
 /* A5 Zahlenstrahl */
@@ -511,16 +554,18 @@ var LA_DATA = {
   "id": "a5",
   "file": "a5_zahlenstrahl.html",
   "title": "Zahlenstrahl",
-  "subtitle": "Zahlenreihe bis 20, Zahlenstrahl bis 100 und 1000",
+  "subtitle": "Zahlenreihe bis 20, Zahlenstrahl bis 100, 1000 und 1 000 000",
   "klassen": [
    1,
    2,
-   3
+   3,
+   4
   ],
   "leitidee": "Zahlen und Operationen",
   "components": [
    "cover",
-   "numberline"
+   "numberline",
+   "zahlbilder"
   ],
   "related": [
    "a7",
@@ -552,7 +597,11 @@ var LA_DATA = {
      3,
      4,
      5,
-     6
+     6,
+     8,
+     9,
+     10,
+     11
     ],
     "profiles": [
      "F",
@@ -566,12 +615,17 @@ var LA_DATA = {
     "phase": 1,
     "ab": "I",
     "levels": [
+     12,
      1,
      2,
      3,
      4,
      5,
-     6
+     6,
+     8,
+     9,
+     10,
+     11
     ],
     "profiles": [
      "F",
@@ -601,6 +655,7 @@ var LA_DATA = {
     "phase": 1,
     "ab": "I",
     "levels": [
+     12,
      2,
      3,
      5
@@ -692,6 +747,22 @@ var LA_DATA = {
     ]
    },
    {
+    "id": "nachbarng",
+    "title": "Nachbarzahlen groß",
+    "phase": 2,
+    "ab": "I",
+    "levels": [
+     8,
+     9,
+     10
+    ],
+    "profiles": [
+     "F",
+     "S",
+     "Fuchs"
+    ]
+   },
+   {
     "id": "forscher",
     "title": "Strahl-Detektiv",
     "ab": "II-III",
@@ -738,6 +809,33 @@ var LA_DATA = {
     "id": 7,
     "title": "Leerer Strahl: schätzen",
     "zr": 1000
+   },
+   {
+    "id": 8,
+    "title": "Strahl bis 10 000",
+    "zr": 10000
+   },
+   {
+    "id": 9,
+    "title": "Strahl bis 100 000",
+    "zr": 100000
+   },
+   {
+    "id": 10,
+    "title": "Strahl bis 1 000 000",
+    "zr": 1000000
+   },
+   {
+    "id": 11,
+    "title": "Ausschnitte ohne Nullpunkt (Schritte 1 bis 10 000)",
+    "zr": 1000000
+   },
+   {
+    "id": 12,
+    "title": "Zahlenreihe bis 10 mit Bildkarten",
+    "zr": 10,
+    "order": -1,
+    "vorlesen": true
    }
   ],
   "settings": {
@@ -752,7 +850,9 @@ var LA_DATA = {
    "NACHBAR_RICHTUNG": "Vorgänger und Nachfolger vertauscht bzw. falsche Richtung",
    "SKALA": "Skalenwert falsch gedeutet (z. B. jeder Strich = 1 statt 10)",
    "Z±1": "um einen Strich oder um eins daneben",
-   "GROESSER_KLEINER": "größer und kleiner verwechselt, Reihenfolge falsch"
+   "GROESSER_KLEINER": "größer und kleiner verwechselt, Reihenfolge falsch",
+   "SKALA_GROSS": "Schrittweite bei großen Zahlen falsch gedeutet",
+   "STELLE_FEHLT": "Null-Stelle beim Ablesen vergessen (40 500 → 4500)"
   },
   "competences": [
    {
@@ -767,11 +867,14 @@ var LA_DATA = {
       "K1.zahlenreihe S. ?",
       "K1.vergleichen S. ?",
       "K2.zahlenstrahl_und_ordnen S. ?",
-      "K3.hundertertafel_zahlenstrahl_vergleichen S. ?"
+      "K3.hundertertafel_zahlenstrahl_vergleichen S. ?",
+      "K4.zahlenstrahl_und_vergleichen S. ?",
+      "K4.zahlen_bis_1_000_000 S. ?"
      ],
      "F": [
       "K1.vergleichen S. ?",
-      "K2.zahlenstrahl_und_ordnen S. ?"
+      "K2.zahlenstrahl_und_ordnen S. ?",
+      "K4.zahlenstrahl_und_vergleichen S. ?"
      ]
     }
    },
@@ -780,17 +883,20 @@ var LA_DATA = {
     "title": "Nachbarzahlen, Nachbarzehner, Nachbarhunderter; Zahlen ordnen",
     "modes": [
      "nachbarn",
-     "ordnen"
+     "ordnen",
+     "nachbarng"
     ],
     "hefte": {
      "standard": [
       "K1.vergleichen S. ?",
       "K2.zahlenstrahl_und_ordnen S. ?",
-      "K3.nachbarzahlen S. ?"
+      "K3.nachbarzahlen S. ?",
+      "K4.zahlen_bis_1_000_000 S. ?"
      ],
      "F": [
       "K1.vergleichen S. ?",
-      "K3.nachbarzahlen S. ?"
+      "K3.nachbarzahlen S. ?",
+      "K4.zahlen_bis_1_000_000 S. ?"
      ]
     }
    },
@@ -937,6 +1043,18 @@ var LA_DATA = {
    "heft": "10",
    "titel": "Sachrechnen und Zahlenrätsel",
    "bereich": "Add./Sub. bis 1000 (Flex und Flo E)"
+  },
+  "K4.zahlenstrahl_und_vergleichen": {
+   "klasse": 4,
+   "heft": "4",
+   "titel": "Zahlenstrahl und Vergleichen",
+   "bereich": "Add./Sub. bis 1 000 000 (Flex und Flo inklusiv F)"
+  },
+  "K4.zahlen_bis_1_000_000": {
+   "klasse": 4,
+   "heft": "8",
+   "titel": "Zahlen bis 1 000 000",
+   "bereich": "Add./Sub. bis 1 000 000 (Flex und Flo inklusiv F)"
   }
  },
  "texts": {
@@ -1036,6 +1154,10 @@ var LA_DATA = {
   "pv.h": "Hunderter",
   "pv.z": "Zehner",
   "pv.e": "Einer",
+  "pv.t": "Tausender",
+  "pv.zt": "Zehntausender",
+  "pv.ht": "Hunderttausender",
+  "pv.m": "Millionen",
   "pv.add": "{name} dazulegen",
   "pv.remove": "{name} wegnehmen",
   "pv.bundle": "Bündeln",
@@ -1205,6 +1327,18 @@ var LA_DATA = {
   "range.20": "Zahlenreihe bis 20",
   "range.100": "Strahl bis 100",
   "range.1000": "Strahl bis 1000",
+  "range.10000": "bis 10 000",
+  "range.1000000": "bis 1 000 000",
+  "ng.p.tausender": "Zwischen welchen Tausenderzahlen liegt {n}?",
+  "ng.p.zehntausender": "Zwischen welchen Zehntausenderzahlen liegt {n}?",
+  "ng.p.hunderttausender": "Zwischen welchen Hunderttausenderzahlen liegt {n}?",
+  "ng.h1.tausender": "Schau auf die Tausenderstelle. Die Nachbartausender enden auf 000.",
+  "ng.h1.zehntausender": "Schau auf die Zehntausenderstelle. Die Nachbarzehntausender enden auf 0000.",
+  "ng.h1.hunderttausender": "Schau auf die Hunderttausenderstelle. Die Nachbarhunderttausender enden auf 00000.",
+  "ng.ok.tausender": "Richtig. {lo} und {hi} sind die Nachbartausender von {n}.",
+  "ng.ok.zehntausender": "Richtig. {lo} und {hi} sind die Nachbarzehntausender von {n}.",
+  "ng.ok.hunderttausender": "Richtig. {lo} und {hi} sind die Nachbarhunderttausender von {n}.",
+  "res.nachbarng.3": "Stark! Du findest Nachbarn auch bei großen Zahlen.",
   "free.hint": "Ziehe von einer Zahl zur anderen. So zeichnest du einen Sprung. Tippe auf einen Bogen, um ihn zu löschen.",
   "ab.p": "Welche Zahl steht am Pfeil?",
   "ab.h1.row": "Schau auf die farbigen Kästchen. Zähle von {base} weiter.",
@@ -1306,7 +1440,13 @@ var LA_DATA = {
   "res.springen.3": "Stark! Du rechnest mit Sprüngen.",
   "res.schaetzen.3": "Du hast geschätzt. Mit der Mitte als Hilfe wirst du immer genauer.",
   "res.raetsel.3": "Stark! Du löst Zahlenrätsel Schritt für Schritt.",
-  "res.forscher.3": "Stark geforscht! Du findest die Schritte am Strahl heraus."
+  "res.forscher.3": "Stark geforscht! Du findest die Schritte am Strahl heraus.",
+  "pic.card": "Bildkarte mit {n} Augen",
+  "se.p.b": "Lege die Bildkarte an die passende Zahl.",
+  "se.h1.b": "Zähle die Augen auf der Karte. Suche dann die Zahl.",
+  "se.h2.b": "Es sind {n} Augen. Die Karte gehört an die {n}.",
+  "or.p.b": "Lege alle Bildkarten an die passende Zahl.",
+  "or.h1.b": "Zähle bei jeder Karte die Augen. Die kleinste Zahl liegt links."
  },
  "assets": {
   "mascots": {
@@ -2190,6 +2330,13 @@ var LA_DATA = {
       return out;
     },
 
+    /** Modusfreigabe (W-A9): mode.freigabe = [{ level, nach: [Modus-IDs] }] – die Stufe wird erst angeboten, wenn sie in allen
+        genannten Modi sicher ist (z. B. Relationszeichen erst, wenn „mehr/weniger/gleich viele“ als Wörter sitzen). */
+    released(manifest, pdata, modeId, level) {
+      const mode = (manifest.modes || []).find(m => m.id === modeId);
+      const rule = mode && (mode.freigabe || []).find(r => r.level === level);
+      return !rule || (!!pdata && rule.nach.every(id => engine.secure(pdata, id, level)));
+    },
     /** Ist eine Stufe in einem Modus sicher (letzte 10 Aufgaben, ≥ 8 ohne Hilfe)? */
     secure(pdata, modeId, level) {
       const last = LA.log.lastOf(pdata, modeId, level, 10);
@@ -3451,8 +3598,9 @@ var LA_DATA = {
       return ms;
     },
     levels(modeId) {
-      const locked = shell.session.profile.locked || [];
-      return LA.engine.levels(shell.manifest, modeId).filter(l => !locked.includes(l.id));
+      const locked = shell.session.profile.locked || [], P = shell.params;
+      return LA.engine.levels(shell.manifest, modeId).filter(l => !locked.includes(l.id) &&
+        (LA.engine.released(shell.manifest, shell.session.pdata, modeId, l.id) || (P.modus === modeId && P.stufe === l.id)));      // Modusfreigabe; ein Link der Lehrkraft gilt immer
     },
     levelFor(modeId) {
       const ls = shell.levels(modeId), s = shell.session;
@@ -4076,7 +4224,7 @@ var LA_DATA = {
       this.handlers = {};
       this.view = (this.o.view || [this.o.min, this.o.max]).slice();
       this.marks = {};            // id → Wert (gesetzte Kärtchen)
-      this.cards = [];            // [{id, label}] für das Werkzeug 'cards'/'pick'
+      this.cards = [];            // [{id, label, pic?, picAspect?}] für das Werkzeug 'cards'/'pick'; pic = SVG-Text einer Bildkarte (W-A5), picAspect = Breite/Höhe
       this.active = null;
       this.jumps = [];
       this.pointerMark = null;    // Pfeil „Welche Zahl?“
@@ -4126,11 +4274,20 @@ var LA_DATA = {
     }
     labelled(v, kind) {
       const L = this.o.labels, [a, b] = this.view;
+      if (this.extraLabels && this.labW && !this.row && (kind === 'major' || kind === 'mid')) {      // Hilfe bei großen Zahlen: so viel beschriften, wie Platz ist
+        const px = (W - 2 * PAD) / ((b - a) / this.unit);
+        return kind === 'mid' ? 5 * px >= this.labW : this.labEvery <= 1 || Math.round(v / (10 * this.unit)) % this.labEvery === 0;
+      }
       if (this.extraLabels && (this.row || kind === 'major' || kind === 'mid')) return true;      // Hilfe: Zwischenstriche beschriften (Zahlenreihe: alle Zahlen)
       if (L === 'none') return false;
       if (Array.isArray(L)) return L.includes(v);
       if (L === 'ends') return v === this.o.min || v === this.o.max;
-      if (this.o.zoom && kind !== 'major') { const px = (W - 2 * PAD) / ((b - a) / this.unit); return kind === 'mid' ? px >= 17 : px >= 46; }     // gezoomt: feinere Beschriftung, wenn Platz ist
+      if (this.o.zoom && kind !== 'major') {                 // gezoomt: feinere Beschriftung, wenn Platz ist
+        const px = (W - 2 * PAD) / ((b - a) / this.unit);
+        if (this.labW) return kind === 'mid' ? 5 * px >= this.labW : px >= this.labW;      // große Zahlen (W-A5): Platz nach Beschriftungsbreite
+        return kind === 'mid' ? px >= 17 : px >= 46;
+      }
+      if (this.labEvery > 1 && kind === 'major') return Math.round(v / (10 * this.unit)) % this.labEvery === 0;       // große Zahlen: nur jede 2. bzw. 5. Hauptmarke
       return kind === 'major';
     }
 
@@ -4145,16 +4302,23 @@ var LA_DATA = {
           if (this.labelled(v, v % 10 === 0 ? 'major' : v % 5 === 0 ? 'mid' : 'minor') || this.o.labels === 'major') s += `<text class="nl-num nl-rownum" x="${this.x(v)}" y="${YL + 9}" style="font-size:${Math.min(30, w * 0.62)}px">${v}</text>`;
         }
       } else {
+        // W-A5: ab fünfstelligen Zahlen wird nach der Breite der Beschriftung ausgedünnt, damit sich nichts überlappt (Abnahme)
+        this.labW = this.labEvery = 0;
+        if (Math.max(Math.abs(a), Math.abs(b)) >= 10000) {
+          this.labW = LA.fmt(Math.round(b)).length * 17 + 14;
+          const majorPx = (W - 2 * PAD) / ((b - a) / (10 * u));
+          this.labEvery = [1, 2, 5, 10].find(k => majorPx * k >= this.labW) || 10;
+        }
         s += `<line class="nl-axis" x1="${PAD - 26}" x2="${W - PAD + 18}" y1="${YL}" y2="${YL}"/><path class="nl-arrow" d="M${W - PAD + 30} ${YL}l-16 -9v18z"/>`;
         const tight = (W - 2 * PAD) / ((b - a) / u) * 5 < 64 && !this.o.plainTicks;
         if (this.o.ticks) for (const t of (this.o.plainTicks ? NumberLine.plainTicks(this.o.min, b, this.o.unit) : NumberLine.ticks(a, b, u))) {
           const len = t.kind === 'major' ? 24 : t.kind === 'mid' ? 16 : 9, x = this.x(t.v);
           s += `<line class="nl-tick nl-${t.kind}" x1="${x}" x2="${x}" y1="${YL - len}" y2="${YL + len}"/>`;
           // eng stehende Zwischenbeschriftung (z. B. Fünfziger am Strahl bis 1000) steht über dem Strahl, damit sich nichts überlappt
-          if (this.labelled(t.v, t.kind)) s += `<text class="nl-num${t.kind === 'major' ? '' : ' nl-small'}" x="${x}" y="${t.kind !== 'major' && tight ? YL - 30 : YL + 52}">${t.v}</text>`;
+          if (this.labelled(t.v, t.kind)) s += `<text class="nl-num${t.kind === 'major' ? '' : ' nl-small'}" x="${x}" y="${t.kind !== 'major' && tight ? YL - 30 : YL + 52}">${LA.fmt(t.v)}</text>`;
         } else for (const v of (Array.isArray(this.o.labels) ? this.o.labels : [this.o.min, this.o.max])) {
           const x = this.x(v);
-          s += `<line class="nl-tick nl-major" x1="${x}" x2="${x}" y1="${YL - 24}" y2="${YL + 24}"/><text class="nl-num" x="${x}" y="${YL + 52}">${v}</text>`;
+          s += `<line class="nl-tick nl-major" x1="${x}" x2="${x}" y1="${YL - 24}" y2="${YL + 24}"/><text class="nl-num" x="${x}" y="${YL + 52}">${LA.fmt(v)}</text>`;
         }
       }
       // Sprungbögen: größerer Sprung = breiterer und höherer Bogen
@@ -4165,7 +4329,13 @@ var LA_DATA = {
       });
       // gesetzte Kärtchen und Marken
       for (const id of Object.keys(this.marks)) {
-        const c = this.cards.find(k => k.id === id) || { label: '' }, x = this.x(this.marks[id]), y = YL - (this.row ? 46 : 30), lab = String(c.label), w = Math.max(44, 18 + lab.length * 17);
+        const c = this.cards.find(k => k.id === id) || { label: '' }, x = this.x(this.marks[id]), y = YL - (this.row ? 46 : 30), lab = typeof c.label === 'number' ? LA.fmt(c.label) : String(c.label), w = Math.max(44, 18 + lab.length * 17);
+        if (c.pic) {                                         // Bildkarte: Bild statt Zahl auf der Fahne
+          const ph = 54, pw = ph * (c.picAspect || 1), bw = pw + 10;
+          s += `<g class="nl-flag is-pic${this.active === id ? ' is-active' : ''}${c.cls ? ' ' + c.cls : ''}" data-id="${id}"><line x1="${x}" x2="${x}" y1="${y}" y2="${YL - (this.row ? 30 : 0)}"/><rect x="${x - bw / 2}" y="${y - ph - 10}" width="${bw}" height="${ph + 10}" rx="8"/>` +
+            c.pic.replace('<svg ', `<svg x="${x - pw / 2}" y="${y - ph - 5}" width="${pw}" height="${ph}" `) + '</g>';
+          continue;
+        }
         s += `<g class="nl-flag${this.active === id ? ' is-active' : ''}${c.cls ? ' ' + c.cls : ''}" data-id="${id}"><line x1="${x}" x2="${x}" y1="${y}" y2="${YL - (this.row ? 30 : 0)}"/><rect x="${x - w / 2}" y="${y - 40}" width="${w}" height="40" rx="8"/><text x="${x}" y="${y - 11}">${lab}</text></g>`;
       }
       if (this.pointerMark != null) { const x = this.x(this.pointerMark); s += `<g class="nl-pointer"><path d="M${x} ${YL - (this.row ? 36 : 28)}l-13 -26h26z"/><text x="${x}" y="${YL - (this.row ? 70 : 62)}">?</text></g>`; }
@@ -4183,7 +4353,7 @@ var LA_DATA = {
     renderTray() {
       const open = this.cards.filter(c => !(c.id in this.marks));
       this.tray.replaceChildren(...open.map(c => {
-        const b = LA.h('button', { type: 'button', class: 'nl-card' + (this.active === c.id ? ' is-active' : ''), text: String(c.label), 'data-id': c.id, 'aria-pressed': String(this.active === c.id) });
+        const b = LA.h('button', { type: 'button', class: 'nl-card' + (c.pic ? ' is-pic' : '') + (this.active === c.id ? ' is-active' : ''), text: c.pic ? null : String(c.label), html: c.pic || null, 'aria-label': c.pic ? c.picLabel || String(c.label) : null, 'data-id': c.id, 'aria-pressed': String(this.active === c.id) });
         // Ziehen aus der Ablage: Bewegung und Loslassen werden am Fenster verfolgt (die Ablage wird beim Setzen neu aufgebaut)
         b.addEventListener('pointerdown', e => {
           if (!this.o.interactive || this.dragCard) return;
@@ -4300,7 +4470,9 @@ var LA_DATA = {
       this.view = [a, a + span];
       if (!this.raf) this.raf = requestAnimationFrame(() => { this.raf = 0; this.render(); this.emit('view', this.view.slice()); });
     }
-    zoomBy(factor, center) { const [a, b] = this.view, c = center == null ? (a + b) / 2 : center, span = (b - a) / factor; this.setView(c - (c - a) / (b - a) * span, c - (c - a) / (b - a) * span + span); }
+    /** Zoomen um einen festen Punkt (Finger-Mittelpunkt, Mauszeiger): erst die Breite begrenzen, dann um den Punkt legen, damit er stehen bleibt */
+    zoomBy(factor, center) { const [a, b] = this.view, c = center == null ? (a + b) / 2 : center, span = this.spanClamp((b - a) / factor), k = (c - a) / (b - a); this.setView(c - k * span, c - k * span + span); }
+    spanClamp(span) { const { min, max } = this.o; return LA.clamp(span, Math.min(max - min, this.o.minSpan || 10), max - min); }
 
     /** Welcher Bogen liegt unter dem Punkt? (oberhalb des Strahls, nahe an der Bogenlinie oder ihrer Beschriftung) – sonst -1 */
     jumpAt(p) {
@@ -4349,7 +4521,7 @@ var LA_DATA = {
       if (Math.abs(p.x - gs.x0) > 6) gs.moved = true;
       if (this.pinch && this.pointers.size >= 2) {
         const [p1, p2] = [...this.pointers.values()], d = Math.abs((p1.cxNow != null ? p1.cxNow : p1.cx) - (p2.cxNow != null ? p2.cxNow : p2.cx)) || 1;
-        const [a, b] = this.pinch.view, span = (b - a) * this.pinch.d / d, c = this.pinch.c;
+        const [a, b] = this.pinch.view, span = this.spanClamp((b - a) * this.pinch.d / d), c = this.pinch.c;
         return this.setView(c - (c - a) / (b - a) * span, c - (c - a) / (b - a) * span + span);
       }
       if (gs.kind === 'place') this.setMark(this.active, this.snapAt(p), true);
@@ -4389,11 +4561,199 @@ var LA_DATA = {
   NumberLine.GEOM = { W, PAD, YL, H };
   LA.NumberLine = NumberLine;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
+
+/* ===== core/components/zahlbilder.js ===== */
+/* zahlbilder.js – Zahldarstellungen bis 10 (A10; wiederverwendbar für B8 und W-A1).
+   Alle Bilder sind SVG und skalieren mit dem Platz.
+
+   LA.Zahlbild.dice(n)        Würfelbild 0–6; 7–10 als Zehner-Würfelbild: zwei Würfel 5 + (n − 5), wie im Heft
+   LA.Zahlbild.hands(n)       Fingerbild mit zwei Händen (Kraft der Fünf: erst die linke Hand voll, dann rechts)
+   LA.Zahlbild.eggs(n)        Eierkarton 2 × 5
+   LA.Zahlbild.strip(n)       Rechenstreifen mit 10 Feldern, Farbwechsel nach 5
+   LA.Zahlbild.digit(n)       Zahlkarte
+   LA.Zahlbild.make(kind, n)  eine der Darstellungen nach Namen ('dice'|'hands'|'eggs'|'strip'|'digit')
+   new LA.Hands(container, { value: [l, r], edit: true, onChange: ([l, r]) => … })
+                              Fingerbild zum Antippen: jeder Finger hebt oder senkt sich; getValue() → [links, rechts]
+   LA.Zahlbild.scene(items, opts)
+                              Bildmenge als SVG: items = [{ x, y, s }] in einem Feld 100 × opts.h; opts.src = Bildadresse
+                              (Symbol von symbole.urff.app) oder null (dann eigener schlichter Kreis); opts.tap(i, el) macht Bilder antippbar
+   LA.Zahlbild.layout(n, kind, rng, opts)
+                              Positionen für eine Bildmenge: 'row' (Fünfergruppen), 'dice' (Würfelbild-Anordnung), 'scatter' (verstreut, ohne Überlappung)
+   Die Positions- und Prüffunktionen laufen ohne DOM (Node-Tests). */
+(function (g) {
+  'use strict';
+  const LA = g.LA = g.LA || {};
+  const NS = 'http://www.w3.org/2000/svg';
+  const KINDS = ['dice', 'hands', 'eggs', 'strip', 'digit'];
+
+  /* Augen auf dem Würfel (3 × 3-Raster) */
+  const P = { tl: [27, 27], tr: [73, 27], ml: [27, 50], c: [50, 50], mr: [73, 50], bl: [27, 73], br: [73, 73] };
+  const PIPS = { 0: [], 1: ['c'], 2: ['tl', 'br'], 3: ['tl', 'c', 'br'], 4: ['tl', 'tr', 'bl', 'br'], 5: ['tl', 'tr', 'c', 'bl', 'br'], 6: ['tl', 'tr', 'ml', 'mr', 'bl', 'br'] };
+  /** Würfel, aus denen ein Würfelbild besteht: bis 6 einer, darüber 5 und der Rest */
+  const diceParts = n => (n <= 6 ? [n] : [5, n - 5]);
+  /** Hat das Würfelbild eine Mitte (Auge in der Mitte)? Bis 6 die ungeraden Zahlen; 7–10 immer, denn die Fünf hat eine Mitte */
+  const hasMiddle = n => diceParts(n).some(k => PIPS[k].includes('c'));
+  /** Finger je Hand: erst die linke Hand voll */
+  const handParts = n => [Math.min(5, n), Math.max(0, n - 5)];
+
+  function svgEl(viewBox, cls, label) {
+    const s = document.createElementNS(NS, 'svg');
+    s.setAttribute('viewBox', viewBox); s.setAttribute('class', 'zb ' + cls);
+    if (label) { s.setAttribute('role', 'img'); s.setAttribute('aria-label', label); } else s.setAttribute('aria-hidden', 'true');
+    return s;
+  }
+  function dieSvg(k, x) { return `<g transform="translate(${x},0)"><rect class="zb-die" x="4" y="4" width="92" height="92" rx="16"/>` + PIPS[k].map(p => `<circle class="zb-pip" cx="${P[p][0]}" cy="${P[p][1]}" r="9"/>`).join('') + '</g>'; }
+  function dice(n) {
+    const parts = diceParts(n), s = svgEl(`0 0 ${parts.length * 110 - 10} 100`, 'zb-dice', 'Würfelbild ' + n);
+    s.innerHTML = parts.map((k, i) => dieSvg(k, i * 110)).join('');
+    return s;
+  }
+
+  /* Hand: Handfläche und fünf Finger (Daumen seitlich). up = Anzahl gehobener Finger (vom Daumen an) oder Liste je Finger */
+  const FINGERS = [{ x: 6, y: 50, w: 15, h: 34, r: -38 }, { x: 22, y: 12, w: 14, h: 46 }, { x: 38, y: 6, w: 14, h: 52 }, { x: 54, y: 10, w: 14, h: 48 }, { x: 70, y: 20, w: 13, h: 40 }];
+  function handSvg(up, x, mirror, edit, side) {
+    const on = Array.isArray(up) ? up : [0, 1, 2, 3, 4].map(i => i < up);
+    const t = mirror ? `translate(${x + 90},0) scale(-1,1)` : `translate(${x},0)`;
+    const f = FINGERS.map((d, i) => {
+      const hh = on[i] ? d.h : d.h * 0.2, yy = on[i] ? d.y : d.y + d.h - hh;          // eingeklappt: nur der Knöchel
+      const rot = d.r ? ` transform="rotate(${d.r} ${d.x + d.w / 2} ${d.y + d.h})"` : '';
+      return `<g class="zb-finger${on[i] ? ' is-up' : ''}" data-side="${side}" data-f="${i}"${edit ? ` role="button" tabindex="0" aria-pressed="${!!on[i]}" aria-label="${side === 0 ? 'linke' : 'rechte'} Hand, Finger ${i + 1}"` : ''}${rot}>` +
+        `<rect class="zb-hit" x="${d.x - 3}" y="${d.y - 4}" width="${d.w + 6}" height="${d.h + 8}" fill="transparent"/>` +
+        `<rect class="zb-f" x="${d.x}" y="${yy}" width="${d.w}" height="${hh + 8}" rx="${d.w / 2}"/></g>`;
+    }).join('');
+    return `<g transform="${t}"><rect class="zb-palm" x="18" y="52" width="68" height="52" rx="18"/>${f}</g>`;
+  }
+  function hands(n, opts) {
+    const [l, r] = Array.isArray(n) ? n : handParts(n), o = opts || {};
+    const s = svgEl('0 0 222 108', 'zb-hands', o.edit ? null : 'Fingerbild ' + (l + r));
+    // Handrücken, wie das Kind die eigenen Hände sieht: Daumen innen
+    s.innerHTML = handSvg(Array.isArray(o.fingers) ? o.fingers[0] : l, 0, true, o.edit, 0) + handSvg(Array.isArray(o.fingers) ? o.fingers[1] : r, 128, false, o.edit, 1);
+    return s;
+  }
+  function eggs(n) {
+    const s = svgEl('0 0 250 104', 'zb-eggs', 'Eierkarton mit ' + n + (n === 1 ? ' Ei' : ' Eiern'));
+    let out = '<rect class="zb-box" x="2" y="2" width="246" height="100" rx="10"/>';
+    for (let i = 0; i < 10; i++) {
+      const cx = 27 + (i % 5) * 49, cy = 28 + Math.floor(i / 5) * 48;
+      out += `<circle class="zb-cup" cx="${cx}" cy="${cy}" r="20"/>` + (i < n ? `<ellipse class="zb-egg" cx="${cx}" cy="${cy}" rx="14" ry="18"/>` : '');
+    }
+    s.innerHTML = out;
+    return s;
+  }
+  function strip(n) {
+    const s = svgEl('0 0 304 34', 'zb-strip', 'Rechenstreifen mit ' + n + ' Feldern');
+    let out = '';
+    for (let i = 0; i < 10; i++) out += `<rect class="zb-cell${i < n ? (i < 5 ? ' is-a' : ' is-b') : ''}" x="${2 + i * 30}" y="2" width="30" height="30"/>`;
+    s.innerHTML = out + '<line class="zb-mid" x1="152" y1="0" x2="152" y2="34"/>';
+    return s;
+  }
+  function digit(n) {
+    const s = svgEl('0 0 100 100', 'zb-digit', 'Zahl ' + n);
+    s.innerHTML = `<rect class="zb-card" x="4" y="4" width="92" height="92" rx="12"/><text x="50" y="72" text-anchor="middle" class="zb-num">${n}</text>`;
+    return s;
+  }
+  const make = (kind, n) => ({ dice, hands, eggs, strip, digit })[kind](n);
+
+  /* ---------- Bildmengen ---------- */
+  /** Positionen [{x, y, s}] im Feld 100 × H; s = Bildgröße */
+  function layout(n, kind, rng, opts) {
+    const o = Object.assign({ h: 60, size: 15, jitter: 0 }, opts), out = [];
+    if (kind === 'row') {                                           // Fünfergruppen, bei mehr als 5 zwei Reihen
+      const perRow = n > 5 ? 5 : n, rows = Math.ceil(n / 5) || 1, s = Math.min(o.size, 96 / (perRow * 1.25 || 1), o.h / (rows * 1.3)), gapX = s * 1.25, top = (o.h - rows * s * 1.3) / 2;
+      for (let i = 0; i < n; i++) { const r = Math.floor(i / 5), c = i % 5; out.push({ x: 50 - (perRow * gapX) / 2 + c * gapX + gapX / 2, y: top + r * s * 1.3 + s / 2, s }); }
+      return out;
+    }
+    if (kind === 'dice') {                                          // wie Würfelaugen, 7–10 auf zwei Würfelflächen
+      const parts = diceParts(n), s = o.size, w = parts.length === 1 ? 50 : 46;
+      parts.forEach((k, j) => { const cx = parts.length === 1 ? 50 : 26 + j * 48; for (const p of PIPS[k]) out.push({ x: cx + (P[p][0] - 50) * w / 100 * 1.15, y: o.h / 2 + (P[p][1] - 50) * o.h / 100 * 1.15, s }); });
+      return out;
+    }
+    // verstreut: zufällige Plätze mit Mindestabstand; gelingt es nicht, neu beginnen (höchstens 30-mal), sonst Fünferreihen
+    for (let attempt = 0; attempt < 30; attempt++) {
+      out.length = 0;
+      for (let tries = 0; out.length < n && tries < 600; tries++) {
+        const s = o.sizes ? o.sizes[out.length] : o.size;
+        const p = { x: s / 2 + 2 + rng.next() * (100 - s - 4), y: s / 2 + 2 + rng.next() * (o.h - s - 4), s };
+        if (out.every(q => Math.hypot(q.x - p.x, q.y - p.y) > (q.s + p.s) / 2 + 1.5)) out.push(p);
+      }
+      if (out.length === n) return out.map(p => ({ x: Math.round(p.x * 10) / 10, y: Math.round(p.y * 10) / 10, s: p.s }));
+    }
+    return layout(n, 'row', rng, o);
+  }
+  /** Bildmenge als SVG. opts: { h, src, label, tap(i, g), cls } */
+  function scene(items, opts) {
+    const o = Object.assign({ h: 60 }, opts), s = svgEl('0 0 100 ' + o.h, 'zb-scene ' + (o.cls || ''), o.tap ? null : o.label || items.length + ' Bilder');
+    const els = items.map((it, i) => {
+      const gEl = document.createElementNS(NS, 'g');
+      gEl.setAttribute('class', 'zb-item');
+      gEl.setAttribute('data-i', String(i));
+      gEl.style.transform = `translate(${it.x}px, ${it.y}px)`;
+      const inner = o.src
+        ? `<image href="${o.src}" x="${-it.s / 2}" y="${-it.s / 2}" width="${it.s}" height="${it.s}" preserveAspectRatio="xMidYMid meet"/>`
+        : `<circle class="zb-dot" r="${it.s * 0.42}"/><circle class="zb-shine" cx="${-it.s * 0.14}" cy="${-it.s * 0.14}" r="${it.s * 0.1}"/>`;
+      gEl.innerHTML = `<rect class="zb-hit" x="${-it.s / 2}" y="${-it.s / 2}" width="${it.s}" height="${it.s}" fill="transparent"/>` + inner +
+        `<g class="zb-mark"><circle class="zb-trace" cx="${it.s * 0.36}" cy="${-it.s * 0.36}" r="${Math.max(2.2, it.s * 0.13)}"/><path class="zb-cross" d="M${-it.s * 0.4} ${-it.s * 0.4}L${it.s * 0.4} ${it.s * 0.4}M${it.s * 0.4} ${-it.s * 0.4}L${-it.s * 0.4} ${it.s * 0.4}"/></g>`;
+      if (o.tap) {
+        gEl.setAttribute('role', 'button'); gEl.setAttribute('tabindex', '0');
+        if (o.itemLabel) gEl.setAttribute('aria-label', o.itemLabel(i));
+        const go = e => { e.preventDefault(); o.tap(i, gEl); };
+        gEl.addEventListener('click', go);
+        gEl.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') go(e); });
+      }
+      s.append(gEl);
+      return gEl;
+    });
+    s.items = els;
+    /** Bilder an neue Plätze bewegen (mit Übergang, CSS) */
+    s.moveTo = pos => pos.forEach((p, i) => { if (els[i]) els[i].style.transform = `translate(${p.x}px, ${p.y}px)`; });
+    return s;
+  }
+
+  /* ---------- Fingerbild zum Antippen ---------- */
+  class Hands {
+    constructor(container, opts) {
+      this.o = Object.assign({ value: [0, 0], edit: true }, opts);
+      this.f = [0, 1].map(s => [0, 1, 2, 3, 4].map(i => i < this.o.value[s]));
+      this.el = document.createElement('div');
+      this.el.className = 'zb-handbox' + (this.o.edit ? ' is-edit' : '');
+      container.append(this.el);
+      this.render();
+      Hands.last = this;
+    }
+    render() {
+      this.el.replaceChildren(hands([0, 0], { edit: this.o.edit && !this.locked, fingers: this.f }));
+      this.el.setAttribute('aria-label', 'Fingerbild: ' + this.count() + ' Finger');
+      if (!this.o.edit || this.locked) return;
+      for (const fg of this.el.querySelectorAll('.zb-finger')) {
+        const go = e => { e.preventDefault(); this.toggle(+fg.dataset.side, +fg.dataset.f); };
+        fg.addEventListener('click', go);
+        fg.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') go(e); });
+      }
+    }
+    toggle(side, i) {
+      if (this.locked) return;
+      this.f[side][i] = !this.f[side][i];
+      this.render();
+      const fg = this.el.querySelector(`.zb-finger[data-side="${side}"][data-f="${i}"]`);
+      if (fg) fg.focus();
+      if (this.o.onChange) this.o.onChange(this.getValue());
+    }
+    getValue() { return this.f.map(h => h.filter(Boolean).length); }
+    count() { return this.getValue().reduce((a, b) => a + b, 0); }
+    setValue([l, r]) { this.f = [l, r].map(n => [0, 1, 2, 3, 4].map(i => i < n)); this.render(); }
+    lock(on) { this.locked = on !== false; this.render(); }
+    destroy() { this.el.remove(); }
+  }
+
+  LA.Zahlbild = { KINDS, dice, hands, eggs, strip, digit, make, scene, layout, diceParts, handParts, hasMiddle, PIPS };
+  LA.Hands = Hands;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
 </script>
 <script>
 /* ===== apps/a5_zahlenstrahl/app.js ===== */
 /* A5 Zahlenstrahl (Zahlenreihe bis 20, Strahl bis 100 und 1000, Ausschnitte) – App-Karte A5 in LERNAPPS.md.
-   Übungsformen: frei · ablesen · setzen · nachbarn · ordnen · schritte · springen · schaetzen · versteck · raetsel · forscher */
+   Übungsformen: frei · ablesen · setzen · nachbarn · ordnen · schritte · springen · schaetzen · versteck · raetsel · forscher
+   W-A5 (Klasse 1): Stufe 12 „Zahlenreihe bis 10 mit Bildkarten“ (Spezifikation: s0) (vor Stufe 1) – Würfelbilder an die passende Zahl legen; wird vorgelesen. */
 (function (g) {
   'use strict';
   const LA = g.LA, NL = LA.NumberLine;
@@ -4402,19 +4762,34 @@ var LA_DATA = {
   const res = (ok, errorCode, extra) => Object.assign(ok ? { ok: true } : (errorCode ? { ok: false, errorCode } : { ok: false }), extra);
   const hint = (stage, key, vars, action) => ({ stage, text: T(key, vars), action: action || {} });
   const resultText = modeId => sum => (sum.stars === 3 ? T('res.' + modeId + '.3') : null);
+  const isPic = level => level === 12;
+  /** W-A5 Klasse 4: Stufe 8 bis 10 000 · 9 bis 100 000 · 10 bis 1 000 000 · 11 Ausschnitte ohne Nullpunkt (Schritt 1 bis 10 000) */
+  const BIG = level => level >= 8 && level <= 11;
+  const F = n => LA.fmt(n);
+  /** Bildkarte: Würfelbild der Zahl (7–10 als zwei Würfel 5 + Rest) */
+  const picCard = (id, n) => ({ id, label: n, pic: LA.Zahlbild.dice(n).outerHTML, picAspect: n > 6 ? 2.1 : 1, picLabel: T('pic.card', { n }) });
 
   /* ---------- Strahl je Stufe ---------- */
   /** Einstellungen des Strahls: unit = Strichabstand, labelStep = Abstand der beschrifteten Zahlen (für Hilfen und Fehlertypen) */
   function lineCfg(level, lo, hideRowNumbers) {
+    if (level === 12) return { mode: 'row', min: 0, max: 10, unit: 1, labelStep: 5, labels: 'major' };            // Bildkarten: alle Zahlen stehen da
     if (level === 1) return { mode: 'row', min: 0, max: 10, unit: 1, labelStep: 5, labels: hideRowNumbers ? [0, 5, 10] : 'major' };
     if (level === 2) return { mode: 'row', min: 0, max: 20, unit: 1, labelStep: 5, labels: hideRowNumbers ? [0, 5, 10, 15, 20] : 'major' };
     if (level === 3) return { mode: 'line', min: 0, max: 100, unit: 1, labelStep: 10, labels: 'major' };
     if (level === 4) return { mode: 'line', min: 0, max: 100, unit: 1, labelStep: 50, labels: [0, 50, 100] };
     if (level === 5) return { mode: 'line', min: 0, max: 1000, unit: 10, labelStep: 100, labels: 'major' };
+    if (level >= 8 && level <= 10) { const max = 10 ** (level - 4), u = max / 100; return { mode: 'line', min: 0, max, unit: u, labelStep: 10 * u, labels: 'major' }; }
+    if (level === 11) { const step = hideRowNumbers || 1; return { mode: 'line', min: lo, max: lo + 20 * step, unit: step, labelStep: 10 * step, labels: 'major' }; }
     return { mode: 'line', min: lo, max: lo + 20, unit: 1, labelStep: 10, labels: 'major' };                 // Stufe 6: Ausschnitt
   }
   /** Zahl, die am Strahl nicht beschriftet ist (für Ablesen und Setzen) */
   function hiddenNumber(level, rng) {
+    if (BIG(level)) {                                       // große Zahlen: n auf einem Strich, aber nicht beschriftet
+      const step = level === 11 ? rng.pick([1, 10, 100, 1000, 10000]) : null, lo = level === 11 ? 10 * step * rng.int(1, Math.floor((1000000 - 20 * step) / (10 * step))) : 0, c = lineCfg(level, lo, step);
+      let n; do { n = c.min + c.unit * rng.int(1, (c.max - c.min) / c.unit - 1); } while (n % c.labelStep === 0);
+      const base = Math.floor(n / c.labelStep) * c.labelStep;
+      return { n, lo, cfg: c, base, rest: n - base, step };
+    }
     const lo = level === 6 ? 10 * rng.int(10, 97) : 0, c = lineCfg(level, lo, true);
     let n;
     do { n = c.min + c.unit * rng.int(1, (c.max - c.min) / c.unit - 1); } while (n % c.labelStep === 0 || (level === 3 && n % 10 === 0));
@@ -4424,6 +4799,15 @@ var LA_DATA = {
   function skala(n, a, c) { const base = Math.floor(n / c.labelStep) * c.labelStep, d = n - base; return a !== n && d !== 0 && ((d % 10 === 0 && a === base + d / 10) || a === base + d * 10); }
   const tickOff = (n, a, u) => Math.abs(a - n) === u;
   const lineError = (n, a, c) => (skala(n, a, c) ? 'SKALA' : tickOff(n, a, c.unit) ? 'Z±1' : undefined);
+  /** große Zahlen: Null-Stelle vergessen (40 500 → 4500) · Schrittweite falsch · ein Strich daneben */
+  function bigError(n, a, c) {
+    if (a === n || a == null || !isFinite(a)) return undefined;
+    const sn = String(n), sa = String(a);
+    if (a * 10 === n || (sa.length === sn.length - 1 && [...sn].some((ch, i) => ch === '0' && sn.slice(0, i) + sn.slice(i + 1) === sa))) return 'STELLE_FEHLT';
+    if (skala(n, a, c)) return 'SKALA_GROSS';
+    return tickOff(n, a, c.unit) ? 'Z±1' : undefined;
+  }
+  const errOf = (level, n, a, c) => (BIG(level) ? bigError(n, a, c) : lineError(n, a, c));
   /** Sprünge von base zu n in großen und kleinen Schritten (für die Hilfe „Figur springt den Weg“) */
   function hopsTo(base, n, u) { const out = []; let p = base; for (const s of [10 * u, 5 * u, u]) while (n - p >= s) { out.push([p, p + s]); p += s; } return out; }
 
@@ -4447,11 +4831,11 @@ var LA_DATA = {
      ===================================================================================================== */
   const ablesen = {
     generate(level, lp, rng) {
-      const d = hiddenNumber(level, rng), row = d.cfg.mode === 'row', vars = { n: d.n, base: d.base, rest: d.rest };
-      return { key: 'ab' + level + '-' + d.n, prompt: T('ab.p'), data: Object.assign(d, { level, vars }), answerType: 'number', solution: d.n, maxLen: d.cfg.max >= 1000 ? 4 : 3,
+      const d = hiddenNumber(level, rng), row = d.cfg.mode === 'row', vars = { n: F(d.n), base: F(d.base), rest: F(d.rest) };
+      return { key: 'ab' + level + '-' + d.n, prompt: T('ab.p'), data: Object.assign(d, { level, vars }), answerType: 'number', solution: d.n, maxLen: BIG(level) ? 7 : d.cfg.max >= 1000 ? 4 : 3,
         hints: [hint(1, row ? 'ab.h1.row' : 'ab.h1', vars, { labels: true }), hint(2, d.rest ? 'ab.h2' : 'ab.h2.on', vars, { hops: true })], meta: { ab: 'I', competence: 'lage' } };
     },
-    check(task, a) { a = Number(a); const d = task.data; return a === d.n ? res(true) : res(false, lineError(d.n, a, d.cfg)); },
+    check(task, a) { a = Number(LA.unfmt(a)); const d = task.data; return a === d.n ? res(true) : res(false, errOf(d.level, d.n, a, d.cfg)); },
     solve: task => task.solution,
     label: task => 'Ablesen: ' + task.data.n,
     praise: task => T(task.data.rest ? 'ab.ok' : 'ab.ok.on', task.data.vars),
@@ -4470,16 +4854,31 @@ var LA_DATA = {
      ===================================================================================================== */
   const setzen = {
     generate(level, lp, rng) {
-      const d = hiddenNumber(level, rng), row = d.cfg.mode === 'row', vars = { n: d.n, base: d.base, rest: d.rest };
+      if (isPic(level)) {
+        const n = rng.int(1, 10), vars = { n, base: 0, rest: n };
+        return { key: 'se' + level + '-' + n, prompt: T('se.p.b', vars), data: { n, lo: 0, base: 0, rest: n, cfg: lineCfg(level), level, vars, pic: true }, answerType: 'component', solution: n, wide: true,
+          hints: [hint(1, 'se.h1.b', vars, {}), hint(2, 'se.h2.b', vars, { hops: true })], meta: { ab: 'I', competence: 'lage' } };
+      }
+      const d = hiddenNumber(level, rng), row = d.cfg.mode === 'row', vars = { n: F(d.n), base: F(d.base), rest: F(d.rest) };
+      if (BIG(level) && level !== 11) Object.assign(d.cfg, { zoom: true, minSpan: d.cfg.unit * 10 });      // Zoom über vier Zehnerpotenzen; der Finger-Mittelpunkt bleibt fest
       return { key: 'se' + level + '-' + d.n, prompt: T('se.p', vars), data: Object.assign(d, { level, vars }), answerType: 'component', solution: d.n, wide: true,
         hints: [hint(1, row ? 'se.h1.row' : 'se.h1', vars, { labels: true }), hint(2, 'se.h2', vars, { hops: true })], meta: { ab: 'I', competence: 'lage' } };
     },
-    check(task, ans) { const d = task.data; if (ans.pos == null) return res(false); return ans.pos === d.n ? res(true) : res(false, lineError(d.n, ans.pos, d.cfg)); },
+    check(task, ans) {
+      const d = task.data;
+      if (ans.pos == null) return res(false);
+      if (BIG(d.level)) return Math.abs(ans.pos - d.n) <= d.cfg.unit / 2 ? res(true) : res(false, bigError(d.n, ans.pos, d.cfg));      // Toleranz: halbe Schrittweite des Strahls (auch gezoomt)
+      return ans.pos === d.n ? res(true) : res(false, lineError(d.n, ans.pos, d.cfg));
+    },
     brief: ans => (ans.pos == null ? '–' : ans.pos),
     solve: task => ({ pos: task.data.n }),
     label: task => 'Setzen: ' + task.data.n,
     praise: task => T('se.ok', task.data.vars),
-    render(stage, task, ctx) { const f = mount(stage, ctx, Object.assign({}, task.data.cfg, { tool: 'pick' })); f.setCards([{ id: 'c', label: task.data.n }]); },
+    render(stage, task, ctx) {
+      const f = mount(stage, ctx, Object.assign({}, task.data.cfg, { tool: 'pick' }));
+      f.setCards([task.data.pic ? picCard('c', task.data.n) : { id: 'c', label: task.data.n }]);
+      if (task.data.cfg.zoom) cur.zone.append(h('button', { type: 'button', class: 'btn', text: T('tb.zoomin'), onclick: () => f.zoomBy(2, f.marks.c) }), h('button', { type: 'button', class: 'btn', text: T('tb.zoomout'), onclick: () => f.zoomBy(0.5, f.marks.c) }), h('button', { type: 'button', class: 'btn', text: T('tb.all'), onclick: () => f.setView(f.o.min, f.o.max) }));
+    },
     input: (entry, task, submit) => doneInput(entry, submit, () => ({ pos: cur.f.marks.c != null ? cur.f.marks.c : null })),
     applyHint(hi, task) {
       const f = cur.f, d = task.data, a = hi.action || {};
@@ -4526,16 +4925,52 @@ var LA_DATA = {
   };
 
   /* =====================================================================================================
+     12  Nachbarzahlen groß (W-A5, AB I): Nachbartausender, Nachbarzehntausender, Nachbarhunderttausender (Vorbereitung A12)
+     ===================================================================================================== */
+  const NG = { tausender: 1000, zehntausender: 10000, hunderttausender: 100000 };
+  const nachbarng = {
+    generate(level, lp, rng) {
+      const kinds = level === 8 ? ['tausender'] : level === 9 ? ['tausender', 'zehntausender'] : ['tausender', 'zehntausender', 'hunderttausender'], kind = rng.pick(kinds), step = NG[kind], max = 10 ** (level - 4);
+      let n; do { n = rng.int(step + 1, max - 1); if (rng.chance(0.4)) n -= n % (step / 10); } while (n % step === 0);
+      const lo = n - n % step, hi = lo + step, vars = { n: F(n), lo: F(lo), hi: F(hi) };
+      return { key: 'ng' + kind[0] + '-' + n, kind, prompt: T('ng.p.' + kind, vars), data: { n, lo, hi, step, level, vars, cfg: lineCfg(level) }, answerType: 'slots', solution: [[lo, hi]], wide: true,
+        hints: [hint(1, 'ng.h1.' + kind, vars, { point: true }), hint(2, 'nb.h2', vars, { flags: true })], meta: { ab: 'I', competence: 'nachbarn' } };
+    },
+    check(task, rows) {
+      const d = task.data, [lo, hi] = rows[0];
+      if (lo === d.lo && hi === d.hi) return res(true);
+      if (lo === d.hi && hi === d.lo) return res(false, 'NACHBAR_RICHTUNG');
+      if (lo * 10 === d.lo || hi * 10 === d.hi) return res(false, 'STELLE_FEHLT');
+      if (hi - lo !== d.step && lo < d.n && hi > d.n && [1, 10, 100, 1000, 10000, 100000].includes(hi - lo) && lo % (hi - lo) === 0) return res(false, 'SKALA_GROSS');      // Nachbarn mit der falschen Schrittweite
+      if (lo > d.n || hi < d.n) return res(false, 'GROESSER_KLEINER');
+      return res(false);
+    },
+    brief: rows => rows[0].join('/'),
+    solve: task => task.solution,
+    label: task => ({ tausender: 'Nachbartausender von ', zehntausender: 'Nachbarzehntausender von ', hunderttausender: 'Nachbarhunderttausender von ' }[task.kind]) + task.data.n,
+    praise: task => T('ng.ok.' + task.kind, task.data.vars),
+    render(stage, task, ctx) { const f = mount(stage, ctx, task.data.cfg); f.cards = [{ id: 'n', label: task.data.n, cls: 'is-target' }]; f.marks = { n: task.data.n }; f.active = null; f.render(); },
+    input: (entry, task, submit) => slotInput(entry, task, submit, [['_', '<', F(task.data.n), '<', '_']], 7),
+    applyHint(hi, task) {
+      const f = cur.f, d = task.data, a = hi.action || {};
+      if (a.point) f.highlight(d.n);
+      if (a.flags) { f.cards.push({ id: 'lo', label: d.lo, cls: 'is-ok' }, { id: 'hi', label: d.hi, cls: 'is-ok' }); f.marks.lo = d.lo; f.marks.hi = d.hi; f.highlight(''); }
+    },
+    example: (level, lp, rng) => nachbarng.generate(level, lp, rng),
+    resultText: resultText('nachbarng')
+  };
+
+  /* =====================================================================================================
      4  Ordnen (P1, AB I): 5 Zahlkärtchen in Reihenfolge auf den Strahl
      ===================================================================================================== */
   const ordnen = {
     generate(level, lp, rng) {
-      const c = lineCfg(level, 0, true), u = c.unit, gap = level === 2 ? 2 : level === 3 ? 7 : 70;
+      const c = lineCfg(level, 0, true), u = c.unit, gap = level === 2 || level === 12 ? 2 : level === 3 ? 7 : 70, pic = isPic(level), k = pic ? (lp === 'F' ? 3 : 4) : 5;
       let vals;
-      do { vals = Array.from({ length: 5 }, () => u * rng.int(0, c.max / u)); vals.sort((x, y) => x - y); } while (vals.some((v, i) => i > 0 && v - vals[i - 1] < gap) || vals.some(v => v % c.labelStep === 0 && level !== 2));
+      do { vals = Array.from({ length: k }, () => u * rng.int(pic ? 1 : 0, c.max / u)); vals.sort((x, y) => x - y); } while (vals.some((v, i) => i > 0 && v - vals[i - 1] < gap) || vals.some(v => v % c.labelStep === 0 && level !== 2 && !pic));
       const sorted = vals.slice(), order = rng.shuffle(vals), vars = { list: sorted.join(', ') };
-      return { key: 'or' + sorted.join('-'), prompt: T('or.p'), data: { vals: order, sorted, level, cfg: c, vars }, answerType: 'component', solution: sorted, wide: true,
-        hints: [hint(1, 'or.h1', vars, { labels: true }), hint(2, 'or.h2', vars, { place: true })], meta: { ab: 'I', competence: 'nachbarn' } };
+      return { key: 'or' + (pic ? 'b' : '') + sorted.join('-'), prompt: T(pic ? 'or.p.b' : 'or.p'), data: { vals: order, sorted, level, cfg: c, vars, pic }, answerType: 'component', solution: sorted, wide: true,
+        hints: [hint(1, pic ? 'or.h1.b' : 'or.h1', vars, { labels: !pic }), hint(2, 'or.h2', vars, { place: true })], meta: { ab: 'I', competence: 'nachbarn' } };
     },
     check(task, ans) {
       const d = task.data, pos = d.vals.map((v, i) => ans.marks['c' + i]);
@@ -4550,7 +4985,7 @@ var LA_DATA = {
     solve: task => ({ marks: Object.fromEntries(task.data.vals.map((v, i) => ['c' + i, v])) }),
     label: task => 'Ordnen: ' + task.data.vals.join(', '),
     praise: task => T('or.ok', task.data.vars),
-    render(stage, task, ctx) { const f = mount(stage, ctx, Object.assign({}, task.data.cfg, { tool: 'cards' })); f.setCards(task.data.vals.map((v, i) => ({ id: 'c' + i, label: v }))); },
+    render(stage, task, ctx) { const f = mount(stage, ctx, Object.assign({}, task.data.cfg, { tool: 'cards' })); f.setCards(task.data.vals.map((v, i) => (task.data.pic ? picCard('c' + i, v) : { id: 'c' + i, label: v }))); },
     input: (entry, task, submit) => doneInput(entry, submit, () => ({ marks: Object.assign({}, cur.f.marks) })),
     applyHint(hi, task) {
       const f = cur.f, d = task.data, a = hi.action || {};
@@ -4803,7 +5238,7 @@ var LA_DATA = {
     const build = () => {
       if (f) f.destroy();
       holder.replaceChildren();
-      const opts = range === '20' ? { mode: 'row', min: 0, max: 20 } : { mode: 'line', min: 0, max: +range, zoom: true, minSpan: range === '1000' ? 20 : 10 };
+      const opts = range === '20' ? { mode: 'row', min: 0, max: 20 } : { mode: 'line', min: 0, max: +range, zoom: true, minSpan: range === '1000' ? 20 : +range >= 10000 ? +range / 10000 : 10 };      // große Strahlen: Zoom über vier Zehnerpotenzen
       f = new NL(holder, Object.assign({ figure: ctx.settings.figur !== false ? figName(ctx.lp) : null, tool: mode }, opts));
       f.on('gesture', gs => { if (gs.kind === 'jump') { const j = f.jumps[f.jumps.length - 1]; f.setFigure(j.to); } });
       const sel = (b, on) => { b.classList.toggle('is-sel', on); b.setAttribute('aria-pressed', String(on)); };
@@ -4818,7 +5253,7 @@ var LA_DATA = {
       for (const b of top.children) { const on = b.dataset.range === range; b.classList.toggle('is-sel', on); b.setAttribute('aria-checked', String(on)); }
       LA.app.freeLine = f;
     };
-    for (const r of ['20', '100', '1000']) top.append(h('button', { type: 'button', class: 'btn', role: 'radio', 'data-range': r, text: T('range.' + r), onclick: () => { range = r; build(); } }));
+    for (const r of ['20', '100', '1000', '10000', '1000000']) top.append(h('button', { type: 'button', class: 'btn', role: 'radio', 'data-range': r, text: T('range.' + r), onclick: () => { range = r; build(); } }));
     box.append(top, holder, bar, note);
     ctx.onLeave(() => f && f.destroy());
     build();
@@ -4880,7 +5315,8 @@ var LA_DATA = {
   LA.app = {
     lineCfg, hiddenNumber, skala, hopsTo, jumpData, fits,      // für Tests
     tool,
-    modes: { frei: { free: tool }, ablesen, setzen, nachbarn, ordnen, schritte, springen, schaetzen, versteck: { free: versteck }, raetsel, forscher }
+    bigError, BIG,
+    modes: { nachbarng, frei: { free: tool }, ablesen, setzen, nachbarn, ordnen, schritte, springen, schaetzen, versteck: { free: versteck }, raetsel, forscher }
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 </script>

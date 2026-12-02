@@ -518,6 +518,13 @@ button.f1-cell{ cursor:pointer; }
   .f1-sq{ width:1.8rem; height:1.8rem; }
   .f1-freeleft .cu{ --cu-w:19rem; }
 }
+/* W-F1 Stufe 0: Körper erkennen */
+.f1-thing{ display:grid; place-items:center; width:6.4rem; height:6.4rem; }
+.f1-thing.f1-big{ width:9rem; height:9rem; padding:.3rem; border:.14rem solid var(--line); border-radius:.8rem; background:#fff; }
+.f1-thing svg, .f1-thing .sym-img{ width:100%; height:100%; object-fit:contain; }
+.f1-ko{ display:flex; flex-direction:column; align-items:center; gap:.1rem; }
+.f1-ko .f1-solid{ width:4.6rem; height:4.6rem; }
+.f1-kolabel{ font-weight:700; font-size:1.2rem; }
 </style>
 </head>
 <body data-lp="S">
@@ -539,6 +546,11 @@ var LA_DATA = {
   "components": [
    "cover",
    "cubes"
+  ],
+  "symbole": [
+   "ball",
+   "kugel",
+   "wuerfel"
   ],
   "related": [
    "f2",
@@ -682,6 +694,21 @@ var LA_DATA = {
     ]
    },
    {
+    "id": "koerper",
+    "title": "Körper erkennen",
+    "spoken": "Körper erkennen. Kugel, Würfel und Quader.",
+    "phase": 1,
+    "ab": "I",
+    "levels": [
+     6
+    ],
+    "profiles": [
+     "F",
+     "S",
+     "Fuchs"
+    ]
+   },
+   {
     "id": "forscher",
     "title": "Raum-Fuchs",
     "ab": "III",
@@ -718,6 +745,13 @@ var LA_DATA = {
     "id": 5,
     "title": "Drehen im Kopf",
     "zr": 40
+   },
+   {
+    "id": 6,
+    "title": "Kugel, Würfel, Quader",
+    "zr": 10,
+    "order": -1,
+    "vorlesen": true
    }
   ],
   "settings": {},
@@ -809,6 +843,21 @@ var LA_DATA = {
      ],
      "F": []
     }
+   },
+   {
+    "id": "koerper",
+    "title": "Körper erkennen: Kugel, Würfel, Quader",
+    "modes": [
+     "koerper"
+    ],
+    "hefte": {
+     "standard": [
+      "K1.koerper_und_bauen_a S. ?"
+     ],
+     "F": [
+      "K1.koerper_und_bauen_a S. ?"
+     ]
+    }
    }
   ]
  },
@@ -832,8 +881,41 @@ var LA_DATA = {
    "subtitle": "Umrisse auslegen, Flächen vergleichen, Tangram und Pentominos"
   }
  ],
- "symbole": {},
+ "symbole": {
+  "ball": {
+   "word": "Ball",
+   "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSIgd2lkdGg9IjM4NCIgaGVpZ2h0PSIzODQiIHZpZXdCb3g9IjAgMCAzODQgMzg0Ij4KPHBhdGggZD0iTTU0LDIzOGMtNS43LTIuOC03LjUtMzctNy40LTQ0LjJDNDcuMSwyNS4xLDI3MS44LTE5LDMzMSwxNDRjNS4yLDE0LjMsNi4yLDM1LjksNS45LDUxLjFDMzM0LjEsMzE4LjQsMTkzLjIsMzg4LjcsOTcuNiwzMDZDNzYuOSwyODguMSw1OS41LDI2NS40LDU0LDIzOFoiIGZpbGw9IiMwOTEzMjIiIC8+CjxwYXRoIGQ9Ik0xNDIsNjZjMC0uNywwLTEuMywwLTJjMjkuMi0xMS41LDU5LjctMTQuMSw5MC01YzAsLjcsMCwxLjMsMCwyYzIxLjEsMS44LDc2LDQyLjcsNzYsNjVjLjcsMCwxLjMsMCwyLDBjNCw5LjMsNy4xLDE3LjgsOCwyOGMtNjAuNSwyOS4xLTE0OS44LDI4LjItMjE0LjQsMTQuMUM5MC40LDE2NS4yLDc4LDE1Ni43LDY1LDE1NGMuMy0yLjMsLjctNC42LDEtN2MuNywwLDEuMywwLDIsMGMxLjctOS44LDIzLjYtNTMsMzMtNTNjMC02LjUsMzMuNS0yOCw0MS0yOFoiIGZpbGw9IiNGQTFDMUIiIC8+CjxwYXRoIGQ9Ik02MywyMjNjNy45LDIsMTUuMSw1LjksMjMsOGMwLC43LDAsMS4zLDAsMmMxMy4yLDIuMiwyNS43LDUuNiwzOSw3YzAsLjcsMCwxLjMsMCwyYzM1LjUtLjksNzMsNy44LDEwOC42LDIuN2MxNi40LTIuMywzNS42LTUsNTItOS44QzI5NS4zLDIzMiwzMTAuNCwyMjMsMzIwLDIyM2MtMTQuNyw3My40LTg2LjYsMTE5LjQtMTU5LjMsMTAyLjNjLTIxLjEtNS0zOS4zLTEzLjQtNTQuOS0yOC43QzEwMS4zLDI5Mi4yLDg0LDI3NS41LDg0LDI3MGMtNSwwLTE3LjMtMzItMTgtMzhjLS43LDAtMS4zLDAtMiwwYy0uMy0zLS43LTUuOS0xLTlaIiBmaWxsPSIjRkExQjFCIiAvPgo8cGF0aCBkPSJNMjMyLDIzMWMwLC43LDAsMS4zLDAsMmMtNTMuNSw0LTEwNS41LDEuNS0xNTYtMTcuN2MtMy42LTEuNC0xNS4yLTQuMi0xNy04LjNjLTMuMi03LjQsLjMtMzMuOCwyLTQyYzQuOSwxLjEsOS4zLDMuNCwxNCw1YzAsLjcsMCwxLjMsMCwyYzEwLDEuNCwxOCw1LjEsMjcuNiw3LjVjMTMuNiwzLjQsMjguMyw1LjQsNDIuMiw3LjFjMjguNiwzLjcsNzAuNSw1LjMsOTkuNCwuNGMyMS42LTMuNiw0Mi41LTEwLjQsNjMuOC0xNWMwLS43LDAtMS4zLDAtMmMyLjYtLjMsNS4zLS43LDgtMWMwLS43LDAtMS4zLDAtMmMxLjItLjIsMS4yLS4yLDctMWMxLDguMiwzLjksMzUuNCwwLDQyYy02LjQsMTEtNzcuMywyMy43LTkxLDIzWiIgZmlsbD0iIzBDNzJDQyIgLz4KPHBhdGggZD0iTTMyOCwxNDVjLTctMTAuNS0xMC0yNC40LTE3LTM1LjdjLTMwLjItNDguMS03My40LTY0LTEyOC02NS4zYzAtLjMsMC0uNywwLTFjNTYuNy0zLjIsMTA2LjcsMjEuNywxMzUuMiw3MS43YzQuMyw3LjYsMTIuNSwyMS43LDkuOCwzMC4zWk00OCwyMTZDMzYuMSwxNTMuNyw3Mi4zLDg2LjMsMTI3LjksNTcuN0MxMzkuMyw1MS44LDE1Mi44LDQ1LjEsMTY2LDQ2Yy01LjcsNS43LTI0LjEsOC44LTMyLjMsMTIuN2MtMjQuOCwxMS41LTQ2LjEsMjkuOC02MC4zLDUzLjJjLTExLjIsMTguNS0xOS43LDM5LjctMjIsNjEuMmMtMS4yLDEwLjgsMi4yLDM0LjUtMy40LDQyLjlabTI4NS0yYy4zLTIwLjIsLjQtMzkuNS0zLjMtNTkuNWMtLjQtMi4xLTEuMy0zLjksLjMtNS41YzEwLjEsNS4xLDguNCw1NSw0LDY1Yy0uMywwLS43LDAtMSwwWk01MCwyMTRjNC40LDguMSw1LjUsMTguNyw4LjYsMjcuNGM4LjYsMjUuMSwyNi44LDU4LjMsNTEuNCw3MC42YzAsLjcsMCwxLjMsMCwyYzkuMSwzLjMsMTcuMiw5LjQsMjYuMiwxMy4yYzI0LDEwLjQsNDQuMSwxMS40LDY5LjgsMTEuOGMuMy0xLC43LTIsMS0zYzYsMCwxMiwwLDE4LDBjLTQuNSw2LjgtMjQuMyw2LjQtMzIuMSw2LjRjLTUxLDAtOTkuNy0yOC4yLTEyNS45LTcxLjljLTQuMS02LjgtNy43LTE0LTEwLjItMjEuNmMtMS0yLjgtMS40LTguNi0yLjgtMTAuOWMtMy41LTUuOS03LjgtMTYuNC00LTI0Wk0yMjYsMzM3YzEuNy01LjIsOS41LTUuNSwxNC41LTcuMmMxNC41LTUuMSwyNi41LTEyLjksMzguNS0yMi4yYzIxLjgtMTYuNywzNy4yLTQwLjgsNDYuMS02Ni42YzIuNy03LjksMy4zLTE3LjcsNi45LTI1Yy4zLDAsLjcsMCwxLDBjMy42LDQ1LjEtNjAuOCwxMjEtMTA3LDEyMVoiIGZpbGw9IiMwMDA2MTUiIC8+CjxwYXRoIGQ9Ik0yNTMsMTczYzAsLjcsMCwxLjMsMCwyYy0yOC45LDQuOC02Mi4yLDIuMi05MiwyYzAtLjMsMC0uNywwLTFjMTkuOS0uMiw0MCwwLDU5LjktMS4xYzEyLjQtLjcsMjQuOC0zLjIsMzcuMS0yLjljMCwuMywwLC43LDAsMWMtMS42LDAtMy4zLDAtNSwwWiIgZmlsbD0iIzVCMTUyMiIgLz4KPHBhdGggZD0iTTc1LDE3MWMtMS0uMi0xLS4yLTYtMWMtLjMsLjctLjcsMS4zLTEsMmMtMS42LS4zLTMuMy0uNy01LTFjLTMuNSwxMS4yLTIuNywyNC4zLTMsMzZjLS4zLDAtLjcsMC0xLDBjLS4yLTE0LS45LTI4LjIsMi00MmM1LjEsMS4yLDkuNywzLjEsMTQsNloiIGZpbGw9IiMwNDU2OUQiIC8+CjxwYXRoIGQ9Ik0zMDYsMjI5YzMuMS0zLjEsOS43LTYsMTQtNmMtMS40LDcuNC0zLDE1LTYsMjJjLS4zLDAtLjcsMC0xLDBjMC0yLDAtNCwwLTZjLjcsMCwxLjMsMCwyLDBjLS44LTQtMS02LjEsMC0xMGMtMywwLTUuOSwwLTksMFoiIGZpbGw9IiNEQjIxMjEiIC8+CjxwYXRoIGQ9Ik0yMjEsMzI1Yy0xMi44LDYuNC0yOS4xLDQuMi00Myw0YzAtLjMsMC0uNywwLTFjNi40LS4yLDE4LjQsLjgsMjQtMmMtLjMtLjctLjctMS4zLTEtMmMzLDAsNS45LDAsOSwwYzAsLjcsMCwxLjMsMCwyYzMuNy0uMyw3LjMtLjcsMTEtMVoiIGZpbGw9IiNDQTE2MTgiIC8+CjxwYXRoIGQ9Ik0xMTcsMTgyYy05LjksLjYtMTkuNi0zLjEtMjktNmMwLS4zLDAtLjcsMC0xYzcuNCwuOCwyNC40LC4xLDI5LDdaIiBmaWxsPSIjMDIxRDM5IiAvPgo8cGF0aCBkPSJNMjA2LDQwYzIsMSwyLDEsMiwxWiIgZmlsbD0iI0VCRjBGNCIgLz4KPC9zdmc+",
+   "changes": [],
+   "attribution": "symbole.urff.app",
+   "mirror": null
+  },
+  "kugel": {
+   "word": "Kugel",
+   "src": "data:image/png;base64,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",
+   "changes": [
+    "aus SVG als PNG gezeichnet",
+    "verkleinert (128 px)",
+    "Farben reduziert"
+   ],
+   "attribution": "symbole.urff.app",
+   "mirror": null
+  },
+  "wuerfel": {
+   "word": "Würfel",
+   "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZlcnNpb249IjEuMSIgd2lkdGg9IjM4NCIgaGVpZ2h0PSIzODQiIHZpZXdCb3g9IjAgMCAzODQgMzg0Ij4KPHBhdGggZD0iTTM0Miw3NWMyLjcsMTIsMy4xLDE3MSwuMSwxNzcuN2MtMi40LDUuNC0xMTIsODguOS0xMTguNSw5MC4zYy0xMy4zLDIuNi04MS45LTE0LTk5LjgtMTcuNEMxMTAuOSwzMjMsNDguOCwzMTUuMSw0MywzMDdjLTMuMy00LjYtMS40LTY0LjEtMS40LTczLjhjMC0xNS4xLTMuNi05Ni4zLDEuMi0xMDMuOWM2LjQtMTAuMSw0MC4xLTI5LjIsNTEuNS0zNi45YzE3LjUtMTEuNiw1OC44LTQ0LjcsNzYuNy00OS4yYzE2LjUtNC4yLDk1LjIsMTQuMSwxMTYuOSwxOGMxMi45LDIuMyw0Ni40LDMuOSw1NC4xLDEzLjhaIiBmaWxsPSIjMDMxMDIzIiAvPgo8cGF0aCBkPSJNMjEzLDMyNWMtMi4yLS4yLTIuMi0uMi0xMy0xYzAtLjcsMC0xLjMsMC0yYy00NS4yLTMuNi05Ni0xNy0xNDEtMjZjMC01MC43LDAtMTAxLjMsMC0xNTJjMzcuOCwyLjIsNzYsMTAuNSwxMTMuMywxN2MxMi40LDIuMiwyOS42LDIuNSw0MC43LDhjMCw1MiwwLDEwNCwwLDE1NloiIGZpbGw9IiMwMDgxRkIiIC8+CjxwYXRoIGQ9Ik0zMjMsOTZjMC0uNywwLTEuMywwLTJjMSwwLDIsMCwzLDBjLjYsMzgsMSw3NiwxLjMsMTE0Yy4xLDEwLjYsMy4xLDI3LjItLjcsMzcuMWMtMS4zLDMuNS04MSw2My43LTg3LjYsNjUuOWMwLDQuMS01LjMsNi05LDZjLS4yLTE4LjQtNC45LTE0NC45LTEuNS0xNTFjNC44LTguOCw0NS4yLTM0LjYsNTYtNDIuNkMyOTAuOSwxMTguNiwzMTYuNyw5NiwzMjMsOTZaIiBmaWxsPSIjMDA2QUU0IiAvPgo8cGF0aCBkPSJNNzMsMTI4YzEwLjktMTEuMiw4OS45LTY3LjQsMTAyLjItNjkuNmMxMi4xLTIuMSwyNS4zLDMuNywzNy4xLDUuN0MyNDQuNyw2OS41LDI3OSw3My40LDMxMSw4MmMtMi40LDcuMi0yNi4xLDIxLjgtMzMuMiwyNy4xYy04LjcsNi40LTUwLjksNDEtNTYuOCw0Mi45Yy02LjMsMi0xMzctMTkuNi0xNDgtMjRaIiBmaWxsPSIjMjk5Q0ZBIiAvPgo8cGF0aCBkPSJNNDQsMzA0Yy0uNy0uMy0xLjMtLjctMi0xYy0uMy00NC42LS40LTg5LjEtLjYtMTMzLjdjMC05LjMtMi44LTMyLjEsMS0zOS4zYzUuMS05LjgsMjQuNi0xOC4xLDMzLjYtMjVjLjIsLjUsLjIsLjUsMSwzYy0zLjEsMi4xLTcuMiw2LTExLDZjMCwuNywwLDEuMywwLDJjLTEuMywuMy0yLjYsLjctNCwxYzAsMy42LTguNiw2LjgtMTIsOGMwLDQuMy01LjUsNi01LjYsMTJDNDMsMTkyLjUsNDQsMjQ4LjQsNDQsMzA0WiIgZmlsbD0iIzAwMDMwRCIgLz4KPHBhdGggZD0iTTk4LDMxOGMxNy4yLDEuNyw2OS4zLDkuMSw4MiwxNmMtMy4yLDMuMi03MC0xMS4yLTgwLTEzYzAtLjcsMC0xLjMsMC0yYy0uNy0uMy0xLjMtLjctMi0xWiIgZmlsbD0iIzAxMDUxMiIgLz4KPHBhdGggZD0iTTI1Niw1OGM3LTMuNSw2OC40LDguOCw3OS4zLDExLjZjMy41LC45LDQuNywxLjgsNC43LDUuNGMtLjcsMC0xLjMsMC0yLDBjMC0uNywwLTEuMywwLTJjLTEyLjEtLjYtNzMuNy0xMC4xLTgyLTE1WiIgZmlsbD0iIzAxMDUxNiIgLz4KPHBhdGggZD0iTTE5NSw0N2MtNy41LC4zLTE1LjktMy0yMi43LTEuN0MxNjYuNCw0Ni40LDE2MS4xLDUzLDE1Niw1M2MwLDQuMi04LjEsOC0xMiw4YzAsMi43LTE4LjgsMTUtMjIsMTVjMi41LTcuNiw0MC4xLTMwLjEsNDguNS0zMi40YzYuOC0xLjksMTMuNy0xLDIwLjUsLjRjMCwuNywwLDEuMywwLDJjMS4zLC4zLDIuNiwuNyw0LDFaIiBmaWxsPSIjMDAwNTE2IiAvPgo8cGF0aCBkPSJNMzIzLDk0YzEsMCwyLDAsMywwYzAsNTAuNywwLDEwMS4zLDAsMTUyYy0uNywuMy0xLjMsLjctMiwxYy0yLjMtNy44LC4zLTI2LjMsLjMtMzUuN2MuMi0zOC44LC41LTc3LjUsLjctMTE2LjNjLS43LS4zLTEuMy0uNy0yLTFaIiBmaWxsPSIjMDE1N0I2IiAvPgo8cGF0aCBkPSJNMTgxLDMzNGMxNiwuOSwzMC42LDUuNyw0Nyw1Yy0yLjcsOC00Mi40LDEuMS00Ny01WiIgZmlsbD0iIzAxMDUxMiIgLz4KPHBhdGggZD0iTTc4LDEwNmMxLjctNC44LDM3LjctMzAsNDMtMzBjMCwzLjctMTkuMywxNi0yMywxNmMwLDQuMy0xMiw5LjUtMTYsMTFjMCwuNywwLDEuMywwLDJjLTEuMywuMy0yLjYsLjctNCwxWk0yNzAsMzA4YzEuNC0zLjUsNC03LDgtN2MwLTMuMyw0LjYtNiw4LTZjMC0uNywwLTEuMywwLTJjMS4zLS4zLDIuNi0uNyw0LTFjMC0zLjQsNi41LTgsMTAtOGMwLTMuNSw3LjUtOCwxMS04Yy0xLjgsNC44LTM2LjcsMzItNDEsMzJaIiBmaWxsPSIjMDAwNTE1IiAvPgo8cGF0aCBkPSJNMjU2LDU4Yy0xMy40LC42LTI4LjUtNC4xLTQyLTZjMC0xLDAtMiwwLTNjMTAuOCwuNywzMy43LDEuOSw0Miw5Wk0yMzAsMzM5YzAtNC40LDE0LjMtMTUuMywxOS0xNmMwLS43LDAtMS4zLDAtMmMxLjMtLjMsMi42LS43LDQtMWMwLTMuMyw0LjYtNiw4LTZjMC0uNywwLTEuMywwLTJjMi0xLDItMSw0LTFjLTMuOCw4LjgtMjYuNCwyMy0zNSwyOFoiIGZpbGw9IiMwMDA1MTQiIC8+CjxwYXRoIGQ9Ik0yMzcsMTYxYy0xLjksMi44LTMuNSw3LTcsN2MwLDIwLDAsNDAsMCw2MGMtLjMsMC0uNywwLTEsMGMtLjMtMTUuNC0zLjktNDguMy0uNC02MS43YzEtMy42LDUtNyw4LjQtNS4zWiIgZmlsbD0iIzAxNUNDOSIgLz4KPHBhdGggZD0iTTY2LDMxMmMxMC43LS40LDIwLjcsMy43LDMxLDVjLS4zLC43LS43LDEuMy0xLDJjLTcuNywuMy0yNC44LTEtMzAtN1oiIGZpbGw9IiMwMDA1MTEiIC8+CjxwYXRoIGQ9Ik0zMTMsMjc0Yy43LS4zLDEuMy0uNywyLTFjMC0zLjUsOC41LTksMTItOWMwLTMuMywyLjktNSw2LTVjMC0zLjEsMi41LTMuNiw1LTVjLjMsMSwuNywyLDEsM2MtNyw1LjUtMTcsMTUuOS0yNiwxN1oiIGZpbGw9IiMwMDA0MTIiIC8+Cjwvc3ZnPg==",
+   "changes": [],
+   "attribution": "symbole.urff.app",
+   "mirror": null
+  }
+ },
  "hefte": {
+  "K1.koerper_und_bauen_a": {
+   "klasse": 1,
+   "heft": "29",
+   "alt": "38",
+   "titel": "Körper und Bauen",
+   "bereich": "Geometrie (Flex und Flo inklusiv A)"
+  },
   "K1.koerper_und_bauen": {
    "klasse": 1,
    "heft": "33",
@@ -979,6 +1061,10 @@ var LA_DATA = {
   "pv.h": "Hunderter",
   "pv.z": "Zehner",
   "pv.e": "Einer",
+  "pv.t": "Tausender",
+  "pv.zt": "Zehntausender",
+  "pv.ht": "Hunderttausender",
+  "pv.m": "Millionen",
   "pv.add": "{name} dazulegen",
   "pv.remove": "{name} wegnehmen",
   "pv.bundle": "Bündeln",
@@ -1138,6 +1224,27 @@ var LA_DATA = {
   "cb.dup.order": "Hast du schon. Hier ist die Reihenfolge egal.",
   "cb.table": "Tabelle",
   "cb.tree": "Baum",
+  "ko.p.finde.kugel": "Tippe die Kugel an.",
+  "ko.p.finde.wuerfel": "Tippe den Würfel an.",
+  "ko.p.finde.quader": "Tippe den Quader an.",
+  "ko.p.welcher": "Welcher Körper ist das? Tippe ihn unten an.",
+  "ko.p.rollt": "Was rollt? Tippe es an.",
+  "ko.art.kugel": "die Kugel",
+  "ko.art.wuerfel": "der Würfel",
+  "ko.art.quader": "der Quader",
+  "ko.name.kugel": "Kugel",
+  "ko.name.wuerfel": "Würfel",
+  "ko.name.quader": "Quader",
+  "ko.card": "Bild {i}",
+  "ko.h1.kugel": "Eine Kugel ist überall rund. Sie hat keine Ecken.",
+  "ko.h1.wuerfel": "Ein Würfel hat Ecken. Alle seine Flächen sind gleich große Quadrate.",
+  "ko.h1.quader": "Ein Quader hat Ecken wie eine Schachtel. Er ist länger als hoch oder höher als breit.",
+  "ko.h1.rollt": "Was rund ist, kann rollen. Was Ecken und Kanten hat, bleibt liegen.",
+  "ko.h2": "Schau: Hier ist {art}.",
+  "ko.h2.rollt": "Die Kugel rollt, denn sie ist überall rund.",
+  "ko.ok": "Richtig. Das ist {art}.",
+  "ko.ok.rollt": "Richtig. Die Kugel rollt. Würfel und Quader haben Ecken und bleiben liegen.",
+  "res.koerper.3": "Stark! Du erkennst Kugel, Würfel und Quader.",
   "plan": "Bauplan",
   "plan.front": "vorn",
   "plan.cell": "Feld Reihe {r}, Platz {c}: {h}",
@@ -2113,6 +2220,13 @@ var LA_DATA = {
       return out;
     },
 
+    /** Modusfreigabe (W-A9): mode.freigabe = [{ level, nach: [Modus-IDs] }] – die Stufe wird erst angeboten, wenn sie in allen
+        genannten Modi sicher ist (z. B. Relationszeichen erst, wenn „mehr/weniger/gleich viele“ als Wörter sitzen). */
+    released(manifest, pdata, modeId, level) {
+      const mode = (manifest.modes || []).find(m => m.id === modeId);
+      const rule = mode && (mode.freigabe || []).find(r => r.level === level);
+      return !rule || (!!pdata && rule.nach.every(id => engine.secure(pdata, id, level)));
+    },
     /** Ist eine Stufe in einem Modus sicher (letzte 10 Aufgaben, ≥ 8 ohne Hilfe)? */
     secure(pdata, modeId, level) {
       const last = LA.log.lastOf(pdata, modeId, level, 10);
@@ -3374,8 +3488,9 @@ var LA_DATA = {
       return ms;
     },
     levels(modeId) {
-      const locked = shell.session.profile.locked || [];
-      return LA.engine.levels(shell.manifest, modeId).filter(l => !locked.includes(l.id));
+      const locked = shell.session.profile.locked || [], P = shell.params;
+      return LA.engine.levels(shell.manifest, modeId).filter(l => !locked.includes(l.id) &&
+        (LA.engine.released(shell.manifest, shell.session.pdata, modeId, l.id) || (P.modus === modeId && P.stufe === l.id)));      // Modusfreigabe; ein Link der Lehrkraft gilt immer
     },
     levelFor(modeId) {
       const ls = shell.levels(modeId), s = shell.session;
@@ -4518,7 +4633,80 @@ var LA_DATA = {
     resultText: resultText('forscher')
   };
 
-  LA.app = { modes: { frei: { free: frei }, nachbauen, wieviele, planschreiben, nachplan, welcherplan, ansichten, mitn, diktat: { free: diktat }, forscher }, building, changed, viewOf, viewMin, viewMax, countBuildings, trim, eqH };
+  /* =====================================================================================================
+     11  Körper erkennen (W-F1, Stufe 0, Kl. 1): Kugel, Würfel, Quader · Alltagsgegenstände · „Was rollt?“
+     ===================================================================================================== */
+  const KT = ['kugel', 'wuerfel', 'quader'];
+  /** Gegenstände: gezeichnete Körper (d) oder freigegebene Bilder (sym, Q3) */
+  const THINGS = [
+    { id: 'kugelrot', type: 'kugel', d: 'kugel', c: '#e0453a' }, { id: 'kugelblau', type: 'kugel', d: 'kugel', c: '#3d7fd8' },
+    { id: 'ball', type: 'kugel', sym: 'ball' }, { id: 'kugelgelb', type: 'kugel', sym: 'kugel' },
+    { id: 'wuerfelgruen', type: 'wuerfel', d: 'wuerfel', c: '#43a35a' }, { id: 'wuerfelorange', type: 'wuerfel', d: 'wuerfel', c: '#ee8f2f' },
+    { id: 'spielwuerfel', type: 'wuerfel', d: 'spielwuerfel', c: '#f6f3ea' }, { id: 'wuerfelbild', type: 'wuerfel', sym: 'wuerfel' },
+    { id: 'quaderlila', type: 'quader', d: 'quader', c: '#8e62c4' }, { id: 'quaderstehend', type: 'quader', d: 'quaderhoch', c: '#e0453a' },
+    { id: 'karton', type: 'quader', d: 'karton', c: '#c99a5b' }, { id: 'baustein', type: 'quader', d: 'quader', c: '#3d7fd8' }
+  ];
+  const thing = id => THINGS.find(x => x.id === id);
+  /** Körper schräg von vorn gezeichnet (Kavalierperspektive, Licht von links oben) */
+  function solidSvg(kind, color) {
+    const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', '0 0 100 100'); svg.setAttribute('class', 'f1-solid'); svg.setAttribute('aria-hidden', 'true');
+    const el = (tag, at) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); svg.append(e); return e; };
+    const shade = (c, f) => { const n = parseInt(c.slice(1), 16), ch = i => Math.max(0, Math.min(255, Math.round(((n >> i) & 255) * f))); return '#' + ((1 << 24) + (ch(16) << 16) + (ch(8) << 8) + ch(0)).toString(16).slice(1); };
+    if (kind === 'kugel') {                                // Kugel: Grundfarbe, dunkler Rand unten rechts, Glanzlicht oben links (ohne Verlauf)
+      el('ellipse', { cx: 50, cy: 90, rx: 26, ry: 5, fill: 'rgba(0,0,0,.15)' });
+      el('circle', { cx: 50, cy: 52, r: 36, fill: shade(color, 0.7) });
+      el('circle', { cx: 46, cy: 48, r: 31, fill: color });
+      el('ellipse', { cx: 37, cy: 36, rx: 10, ry: 7, fill: 'rgba(255,255,255,.55)', transform: 'rotate(-30 37 36)' });
+      el('circle', { cx: 50, cy: 52, r: 36, fill: 'none', stroke: '#22262a', 'stroke-width': 2.2 });
+      return svg;
+    }
+    const [w, hh, dd] = { wuerfel: [50, 50, 26], spielwuerfel: [50, 50, 26], quader: [70, 34, 24], quaderhoch: [36, 64, 22], karton: [66, 40, 28] }[kind];
+    const x0 = (100 - w - dd * 0.8) / 2, y0 = 100 - hh - (100 - hh - dd * 0.8) / 2, ox = dd * 0.8, oy = -dd * 0.8, P = pts => pts.map(q => q.join(',')).join(' ');
+    const st = { stroke: '#22262a', 'stroke-width': 2.2, 'stroke-linejoin': 'round' };
+    el('ellipse', { cx: x0 + w / 2 + ox / 2, cy: y0 + hh + 3, rx: w / 2 + 6, ry: 4, fill: 'rgba(0,0,0,.12)' });
+    el('polygon', Object.assign({ points: P([[x0, y0], [x0 + ox, y0 + oy], [x0 + w + ox, y0 + oy], [x0 + w, y0]]), fill: shade(color, 1.25) }, st));
+    el('polygon', Object.assign({ points: P([[x0 + w, y0], [x0 + w + ox, y0 + oy], [x0 + w + ox, y0 + hh + oy], [x0 + w, y0 + hh]]), fill: shade(color, 0.72) }, st));
+    el('rect', Object.assign({ x: x0, y: y0, width: w, height: hh, fill: color }, st));
+    if (kind === 'spielwuerfel') for (const [a, b] of [[0.25, 0.25], [0.75, 0.25], [0.5, 0.5], [0.25, 0.75], [0.75, 0.75]]) el('circle', { cx: x0 + a * w, cy: y0 + b * hh, r: 4.4, fill: '#22262a' });
+    if (kind === 'karton') el('line', { x1: x0, y1: y0 + 9, x2: x0 + w, y2: y0 + 9, stroke: '#22262a', 'stroke-width': 1.8 });
+    return svg;
+  }
+  /** Bild eines Gegenstands (Bild Q3, sonst gezeichnet) */
+  function thingEl(t) { return (t.sym && LA.symbol(t.sym, '')) || solidSvg(t.d || t.type, t.c || '#3d7fd8'); }
+  const koerper = {
+    generate(level, lp, rng, forceKind) {
+      const kind = forceKind || rng.pick(['finde', 'welcher', 'rollt']), meta = { ab: 'I', competence: 'koerper' };
+      const one = type => rng.pick(THINGS.filter(x => x.type === type && (kind !== 'welcher' || x.sym || x.d !== type)));      // „Welcher Körper?“: Gegenstand, nicht schon der Musterkörper
+      if (kind === 'welcher') {
+        const type = rng.pick(KT), it = one(type), order = rng.shuffle(KT.slice()), v = { art: T('ko.art.' + type) };
+        return { key: 'kw' + it.id + order.join(''), kind, prompt: T('ko.p.welcher'), data: { items: [it.id], order, type, vars: v }, answerType: 'component', solution: type,
+          hints: [hint(1, 'ko.h1.' + type, v, {}), hint(2, 'ko.h2', v, { show: true })], meta };
+      }
+      const order = rng.shuffle(KT.slice()), items = order.map(one), type = kind === 'rollt' ? 'kugel' : rng.pick(KT), v = { art: T('ko.art.' + type) };
+      return { key: 'k' + kind[0] + type + items.map(x => x.id).join(''), kind, prompt: T(kind === 'rollt' ? 'ko.p.rollt' : 'ko.p.finde.' + type), data: { items: items.map(x => x.id), order, type, vars: v }, answerType: 'component', solution: type,
+        hints: [hint(1, kind === 'rollt' ? 'ko.h1.rollt' : 'ko.h1.' + type, v, {}), hint(2, kind === 'rollt' ? 'ko.h2.rollt' : 'ko.h2', v, { show: true })], meta };
+    },
+    check: (task, ans) => res(ans === task.solution),
+    brief: ans => (ans == null ? 'nichts gewählt' : T('ko.art.' + ans)),
+    solve: task => task.solution,
+    label: task => ({ finde: 'Finde: ', welcher: 'Welcher Körper: ', rollt: 'Was rollt: ' }[task.kind]) + T('ko.art.' + task.data.type),
+    praise: task => T(task.kind === 'rollt' ? 'ko.ok.rollt' : 'ko.ok', task.data.vars),
+    variant: (task, rng, lp) => koerper.generate(task.level, lp, rng, task.kind),
+    render(stage, task, ctx) {
+      const d = task.data;
+      mount(stage, ctx);
+      if (task.kind === 'welcher') {
+        cur.wrap.append(h('div', { class: 'f1-thing f1-big' }, thingEl(thing(d.items[0]))));
+        cur.wrap.append(pickCards(d.order.map(k => h('span', { class: 'f1-ko' }, solidSvg(k, '#9aa3ab'), h('span', { class: 'f1-kolabel', text: T('ko.name.' + k) }))), 'ko.card'));
+      } else cur.wrap.append(pickCards(d.items.map(id => h('span', { class: 'f1-thing' }, thingEl(thing(id)))), 'ko.card'));
+    },
+    input: (entry, task, submit) => doneInput(entry, submit, () => (cur.pick == null ? null : task.data.order[cur.pick])),
+    applyHint(hi, task) { if ((hi.action || {}).show) { cur.pick = task.data.order.indexOf(task.solution); cur.locked = true; cur.draw(); } },
+    resultText: resultText('koerper')
+  };
+
+  LA.app = { modes: { frei: { free: frei }, nachbauen, wieviele, planschreiben, nachplan, welcherplan, ansichten, mitn, diktat: { free: diktat }, forscher, koerper }, THINGS, KT, building, changed, viewOf, viewMin, viewMax, countBuildings, trim, eqH };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 </script>
 <script>

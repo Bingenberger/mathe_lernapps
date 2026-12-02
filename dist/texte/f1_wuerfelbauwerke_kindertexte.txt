@@ -3,6 +3,27 @@ Platzhalter in {Klammern} werden von der App ersetzt.
 
 App-Texte (apps/f1_wuerfelbauwerke/texts.json)
 ----------------------------------------------
+[ko.p.finde.kugel]  Tippe die Kugel an.
+[ko.p.finde.wuerfel]  Tippe den Würfel an.
+[ko.p.finde.quader]  Tippe den Quader an.
+[ko.p.welcher]  Welcher Körper ist das? Tippe ihn unten an.
+[ko.p.rollt]  Was rollt? Tippe es an.
+[ko.art.kugel]  die Kugel
+[ko.art.wuerfel]  der Würfel
+[ko.art.quader]  der Quader
+[ko.name.kugel]  Kugel
+[ko.name.wuerfel]  Würfel
+[ko.name.quader]  Quader
+[ko.card]  Bild {i}
+[ko.h1.kugel]  Eine Kugel ist überall rund. Sie hat keine Ecken.
+[ko.h1.wuerfel]  Ein Würfel hat Ecken. Alle seine Flächen sind gleich große Quadrate.
+[ko.h1.quader]  Ein Quader hat Ecken wie eine Schachtel. Er ist länger als hoch oder höher als breit.
+[ko.h1.rollt]  Was rund ist, kann rollen. Was Ecken und Kanten hat, bleibt liegen.
+[ko.h2]  Schau: Hier ist {art}.
+[ko.h2.rollt]  Die Kugel rollt, denn sie ist überall rund.
+[ko.ok]  Richtig. Das ist {art}.
+[ko.ok.rollt]  Richtig. Die Kugel rollt. Würfel und Quader haben Ecken und bleiben liegen.
+[res.koerper.3]  Stark! Du erkennst Kugel, Würfel und Quader.
 [plan]  Bauplan
 [plan.front]  vorn
 [plan.cell]  Feld Reihe {r}, Platz {c}: {h}
@@ -186,6 +207,10 @@ Gemeinsame Texte aller Apps (core/texts.json)
 [pv.h]  Hunderter
 [pv.z]  Zehner
 [pv.e]  Einer
+[pv.t]  Tausender
+[pv.zt]  Zehntausender
+[pv.ht]  Hunderttausender
+[pv.m]  Millionen
 [pv.add]  {name} dazulegen
 [pv.remove]  {name} wegnehmen
 [pv.bundle]  Bündeln
@@ -359,9 +384,11 @@ Titel im Manifest
 [modus ansichten]  Ansichten
 [modus mitn]  Mit n Würfeln
 [modus diktat]  Bau-Diktat
+[modus koerper]  Körper erkennen
 [modus forscher]  Raum-Fuchs
 [stufe 1]  Eine Reihe, nichts verdeckt
 [stufe 2]  Zwei Reihen
 [stufe 3]  Baupläne
 [stufe 4]  Ansichten
 [stufe 5]  Drehen im Kopf
+[stufe 6]  Kugel, Würfel, Quader

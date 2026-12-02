@@ -125,6 +125,23 @@ App-Texte (apps/a9_vergleichen/texts.json)
 [res.ordnung.3]  Stark! Du weißt, wer wo steht.
 [res.ordnen.3]  Stark! Du ordnest Zahlen der Größe nach.
 [res.forscher.3]  Stark geforscht! Du kennst dich mit geraden und ungeraden Zahlen aus.
+[mp.label]  Oben {a} {wa}, unten {b} {wb}
+[mp.p.mehr]  Wo sind mehr?
+[mp.p.weniger]  Wo sind weniger?
+[mp.mehr]  Mehr {w}
+[mp.weniger]  Weniger {w}
+[mp.gleich]  Gleich viele
+[mp.h1]  Lege in Gedanken immer ein Bild oben und ein Bild unten zusammen. Wo bleibt etwas übrig?
+[mp.h2]  Es sind {a} {wa} und {b} {wb}.
+[mp.ok]  Richtig. {a} {wa} und {b} {wb}: Es sind {k} {x}.
+[mp.ok.gleich]  Richtig. {a} {wa} und {b} {wb}: Es sind gleich viele.
+[zu.p]  Verbinde immer ein Bild oben mit einem Bild unten. Tippe dann auf Fertig.
+[zu.h1]  Tippe ein Bild oben an und dann ein Bild unten. So entsteht eine Linie.
+[zu.h2]  Es gibt {k} Linien. Dann bleiben {r} {w} übrig.
+[zu.h2.gleich]  Es gibt {k} Linien. Kein Bild bleibt übrig: gleich viele.
+[zu.ok]  Richtig. {r} {w} bleiben übrig. Es sind mehr {w}.
+[zu.ok.gleich]  Richtig. Kein Bild bleibt übrig. Es sind gleich viele.
+[res.zuordnen.3]  Stark! Du findest mit Linien heraus, wo mehr sind.
 
 Gemeinsame Texte aller Apps (core/texts.json)
 ---------------------------------------------
@@ -216,6 +233,10 @@ Gemeinsame Texte aller Apps (core/texts.json)
 [pv.h]  Hunderter
 [pv.z]  Zehner
 [pv.e]  Einer
+[pv.t]  Tausender
+[pv.zt]  Zehntausender
+[pv.ht]  Hunderttausender
+[pv.m]  Millionen
 [pv.add]  {name} dazulegen
 [pv.remove]  {name} wegnehmen
 [pv.bundle]  Bündeln
@@ -387,6 +408,8 @@ Titel im Manifest
 [modus ordnung]  Wer steht wo?
 [modus ordnen]  Zahlen ordnen
 [modus duell]  Turm-Duell
+[modus zuordnen]  Linien ziehen
 [modus forscher]  Zahlen-Fuchs
 [stufe 1]  bis 10
 [stufe 2]  bis 20
+[stufe 3]  bis 6 mit Bildern

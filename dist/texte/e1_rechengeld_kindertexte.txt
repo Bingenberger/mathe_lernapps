@@ -35,6 +35,13 @@ App-Texte (apps/e1_rechengeld/texts.json)
 [ek.h1]  Rechne erst die Preise zusammen.
 [ek.h2]  Zusammen {sum}. Zum Beispiel so: {pieces}.
 [ek.ok]  Richtig. Zusammen {sum}.
+[mu.p]  Ist das Euro oder Cent?
+[mu.euro]  Euro
+[mu.cent]  Cent
+[mu.coin]  eine Münze
+[mu.h1]  Die Farbe hilft hier nicht. Schau auf die Schrift neben der Zahl.
+[mu.h2]  Auf der Münze steht {lab}. Das ist {name}.
+[mu.ok]  Richtig. Das ist {name}.
 [rg.p]  {item} kostet {price}. Du bezahlst mit {paid}. Lege das Rückgeld hin.
 [rg.hat]  hat
 [rg.kauft]  kauft für
@@ -102,6 +109,7 @@ App-Texte (apps/e1_rechengeld/texts.json)
 [fo.alle.h2]  Es gibt {n} Möglichkeiten: {list}.
 [fo.alle.ok]  Richtig. Es gibt {n} Möglichkeiten: {list}.
 [res.wieviel.3]  Stark! Du zählst Geld sicher.
+[res.muenze.3]  Stark! Du schaust genau auf die Münzen.
 [res.lege.3]  Stark! Du legst Beträge geschickt.
 [res.tauschen.3]  Stark! Du tauschst und bündelst sicher.
 [res.reicht.3]  Stark! Du weißt, ob das Geld reicht.
@@ -374,9 +382,12 @@ Titel im Manifest
 [modus komma]  Komma-Werkstatt
 [modus kaufladen]  Kaufladen
 [modus schaetzen]  Preise schätzen
+[modus muenze]  Euro oder Cent?
 [modus forscher]  Geld-Forscher
 [stufe 1]  Euro bis 20
 [stufe 2]  Cent bis 100
 [stufe 3]  Euro und Cent bis 100 €
 [stufe 4]  Kommaschreibweise
 [stufe 5]  Rechnen mit Kommazahlen
+[stufe 7]  Euro bis 10 € mit Bildern
+[stufe 8]  Cent bis 10 ct mit Bildern

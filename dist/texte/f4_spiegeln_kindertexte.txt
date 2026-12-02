@@ -3,6 +3,13 @@ Platzhalter in {Klammern} werden von der App ersetzt.
 
 App-Texte (apps/f4_spiegeln/texts.json)
 ---------------------------------------
+[bs.p]  Welches Bild ist das Spiegelbild? Tippe es an.
+[bs.bild]  Bild
+[bs.spiegel]  Spiegel
+[bs.h1]  Im Spiegel schaut das Bild in die andere Richtung. Oben bleibt oben.
+[bs.h2]  Hier ist das Spiegelbild: {w} schaut in die andere Richtung.
+[bs.ok]  Richtig. Im Spiegel schaut {w} in die andere Richtung.
+[res.bildspiegel.3]  Stark! Du erkennst Spiegelbilder.
 [fig1]  Figur 1
 [fig2]  Figur 2
 [folded]  Gefaltetes Papier
@@ -367,7 +374,9 @@ Titel im Manifest
 [modus gespiegelt]  Gespiegelt oder gedreht?
 [modus faltschnitt]  Faltschnitt
 [modus duell]  Spiegel-Duell
+[modus bildspiegel]  Spiegelbilder
 [modus forscher]  Spiegel-Fuchs
 [stufe 1]  Senkrechte Achse
 [stufe 2]  Waagerechte Achse, zwei Farben, ein Faltschnitt
 [stufe 3]  Schräge Achse, zwei Achsen, doppelt gefaltet
+[stufe 4]  Spiegelbilder mit Bildern, eine Falte

@@ -13,6 +13,18 @@ App-Texte (apps/a5_zahlenstrahl/texts.json)
 [range.20]  Zahlenreihe bis 20
 [range.100]  Strahl bis 100
 [range.1000]  Strahl bis 1000
+[range.10000]  bis 10 000
+[range.1000000]  bis 1 000 000
+[ng.p.tausender]  Zwischen welchen Tausenderzahlen liegt {n}?
+[ng.p.zehntausender]  Zwischen welchen Zehntausenderzahlen liegt {n}?
+[ng.p.hunderttausender]  Zwischen welchen Hunderttausenderzahlen liegt {n}?
+[ng.h1.tausender]  Schau auf die Tausenderstelle. Die Nachbartausender enden auf 000.
+[ng.h1.zehntausender]  Schau auf die Zehntausenderstelle. Die Nachbarzehntausender enden auf 0000.
+[ng.h1.hunderttausender]  Schau auf die Hunderttausenderstelle. Die Nachbarhunderttausender enden auf 00000.
+[ng.ok.tausender]  Richtig. {lo} und {hi} sind die Nachbartausender von {n}.
+[ng.ok.zehntausender]  Richtig. {lo} und {hi} sind die Nachbarzehntausender von {n}.
+[ng.ok.hunderttausender]  Richtig. {lo} und {hi} sind die Nachbarhunderttausender von {n}.
+[res.nachbarng.3]  Stark! Du findest Nachbarn auch bei großen Zahlen.
 [free.hint]  Ziehe von einer Zahl zur anderen. So zeichnest du einen Sprung. Tippe auf einen Bogen, um ihn zu löschen.
 [ab.p]  Welche Zahl steht am Pfeil?
 [ab.h1.row]  Schau auf die farbigen Kästchen. Zähle von {base} weiter.
@@ -115,6 +127,12 @@ App-Texte (apps/a5_zahlenstrahl/texts.json)
 [res.schaetzen.3]  Du hast geschätzt. Mit der Mitte als Hilfe wirst du immer genauer.
 [res.raetsel.3]  Stark! Du löst Zahlenrätsel Schritt für Schritt.
 [res.forscher.3]  Stark geforscht! Du findest die Schritte am Strahl heraus.
+[pic.card]  Bildkarte mit {n} Augen
+[se.p.b]  Lege die Bildkarte an die passende Zahl.
+[se.h1.b]  Zähle die Augen auf der Karte. Suche dann die Zahl.
+[se.h2.b]  Es sind {n} Augen. Die Karte gehört an die {n}.
+[or.p.b]  Lege alle Bildkarten an die passende Zahl.
+[or.h1.b]  Zähle bei jeder Karte die Augen. Die kleinste Zahl liegt links.
 
 Gemeinsame Texte aller Apps (core/texts.json)
 ---------------------------------------------
@@ -206,6 +224,10 @@ Gemeinsame Texte aller Apps (core/texts.json)
 [pv.h]  Hunderter
 [pv.z]  Zehner
 [pv.e]  Einer
+[pv.t]  Tausender
+[pv.zt]  Zehntausender
+[pv.ht]  Hunderttausender
+[pv.m]  Millionen
 [pv.add]  {name} dazulegen
 [pv.remove]  {name} wegnehmen
 [pv.bundle]  Bündeln
@@ -369,7 +391,7 @@ Gemeinsame Texte aller Apps (core/texts.json)
 Titel im Manifest
 -----------------
 [title]  Zahlenstrahl
-[subtitle]  Zahlenreihe bis 20, Zahlenstrahl bis 100 und 1000
+[subtitle]  Zahlenreihe bis 20, Zahlenstrahl bis 100, 1000 und 1 000 000
 [modus frei]  Zahlenstrahl erkunden
 [modus ablesen]  Zahl ablesen
 [modus setzen]  Zahl setzen
@@ -380,6 +402,7 @@ Titel im Manifest
 [modus schaetzen]  Schätzstrahl
 [modus versteck]  Zahlen-Versteck
 [modus raetsel]  Welche Zahl ist gemeint?
+[modus nachbarng]  Nachbarzahlen groß
 [modus forscher]  Strahl-Detektiv
 [stufe 1]  Zahlenreihe bis 10
 [stufe 2]  Zahlenreihe bis 20
@@ -388,3 +411,8 @@ Titel im Manifest
 [stufe 5]  Strahl bis 1000
 [stufe 6]  Ausschnitte
 [stufe 7]  Leerer Strahl: schätzen
+[stufe 8]  Strahl bis 10 000
+[stufe 9]  Strahl bis 100 000
+[stufe 10]  Strahl bis 1 000 000
+[stufe 11]  Ausschnitte ohne Nullpunkt (Schritte 1 bis 10 000)
+[stufe 12]  Zahlenreihe bis 10 mit Bildkarten
