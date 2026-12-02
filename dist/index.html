@@ -10637,13 +10637,14 @@ const DATA = {
    "title": "Malkreuz",
    "subtitle": "Halbschriftlich multiplizieren und dividieren: zerlegen, Teilaufgaben rechnen, zusammensetzen",
    "klassen": [
-    3
+    3,
+    4
    ],
    "area": "zahlen",
    "kid": "mal",
    "file": "c5_malkreuz.html",
    "present": true,
-   "size": 297420,
+   "size": 305151,
    "hefte": [
     "K3-16 „Halbschriftlich multiplizieren“",
     "K3-17 „Halbschriftlich dividieren“",
@@ -10695,6 +10696,14 @@ const DATA = {
       {
        "id": 3,
        "title": "Einer mal Hunderter-Zehner-Einer"
+      },
+      {
+       "id": 7,
+       "title": "Zehner-Einer mal Zehner-Einer (Malkreuz 2 × 2)"
+      },
+      {
+       "id": 8,
+       "title": "Einer mal Tausender bis 10 000"
       }
      ]
     },
@@ -10733,6 +10742,10 @@ const DATA = {
       {
        "id": 6,
        "title": "Hunderter-Zehner-Einer geteilt durch Einer"
+      },
+      {
+       "id": 9,
+       "title": "Tausender geteilt durch Einer bis 10 000"
       }
      ]
     },
@@ -10758,6 +10771,10 @@ const DATA = {
       {
        "id": 6,
        "title": "Hunderter-Zehner-Einer geteilt durch Einer"
+      },
+      {
+       "id": 9,
+       "title": "Tausender geteilt durch Einer bis 10 000"
       }
      ]
     },
@@ -10800,6 +10817,23 @@ const DATA = {
      ]
     },
     {
+     "id": "bruecke",
+     "title": "Malkreuz → schriftlich",
+     "profiles": [
+      "F",
+      "S",
+      "Fuchs"
+     ],
+     "free": false,
+     "partner": false,
+     "levels": [
+      {
+       "id": 7,
+       "title": "Zehner-Einer mal Zehner-Einer (Malkreuz 2 × 2)"
+      }
+     ]
+    },
+    {
      "id": "forscher",
      "title": "Zerlege-Forscher",
      "profiles": [
@@ -10816,7 +10850,7 @@ const DATA = {
     }
    ],
    "scorm": "scorm/c5_malkreuz_scorm.zip",
-   "scormSize": 101583,
+   "scormSize": 103140,
    "shot": "vorschau/c5_malkreuz.jpg",
    "partner": true,
    "modes": [
@@ -10849,6 +10883,10 @@ const DATA = {
      "note": "Partnerspiel"
     },
     {
+     "title": "Malkreuz → schriftlich",
+     "note": ""
+    },
+    {
      "title": "Zerlege-Forscher",
      "note": "nur Fuchs"
     }
@@ -10862,7 +10900,10 @@ const DATA = {
      "3 Einer mal Hunderter-Zehner-Einer",
      "4 Zehner-Einer geteilt durch Einer, ohne Rest",
      "5 Geteilt mit Rest",
-     "6 Hunderter-Zehner-Einer geteilt durch Einer"
+     "6 Hunderter-Zehner-Einer geteilt durch Einer",
+     "7 Zehner-Einer mal Zehner-Einer (Malkreuz 2 × 2)",
+     "8 Einer mal Tausender bis 10 000",
+     "9 Tausender geteilt durch Einer bis 10 000"
     ],
     "page": 84,
     "modes": [
@@ -10885,7 +10926,7 @@ const DATA = {
       "meta": [
        "Phase 2",
        "AB I",
-       "Stufen 2, 3",
+       "Stufen 2, 3, 7, 8",
        "alle Profile"
       ],
       "html": "<p>Teilprodukte und Summe werden ins Malkreuz eingetragen: 8 · 15 = 8 · 10 + 8 · 5. Das Malkreuz ist eine übersichtliche Notation für die halbschriftliche Multiplikation.<\/p>",
@@ -10911,7 +10952,7 @@ const DATA = {
       "meta": [
        "Phase 2",
        "AB II",
-       "Stufen 4, 6",
+       "Stufen 4, 6, 9",
        "alle Profile"
       ],
       "html": "<p>Geschickt zerlegen beim Teilen: 34 = _ + _, dann 34 : 2 = _ + _ = _. Der Notizzettel zeigt passende Einmaleinsaufgaben. Die Kinder lernen, Zerlegungen zu wählen, die sich leicht teilen lassen.<\/p>",
@@ -10924,7 +10965,7 @@ const DATA = {
       "meta": [
        "Phase 4",
        "AB I",
-       "Stufen 4–6",
+       "Stufen 4–6, 9",
        "alle Profile"
       ],
       "html": "<p>Geteiltaufgaben werden mit dem Notizzettel gelöst, in Stufe 5 mit Rest. Der Notizzettel ist eine Stütze, die das Kind selbst anlegen lernt.<\/p>",
@@ -10957,6 +10998,19 @@ const DATA = {
       "html": "<p>Ein Partnerspiel: Beide Kinder zerlegen dieselbe Zahl in Vielfache des Teilers. Wer braucht weniger Schritte? Große Teile sind geschickter, das erleben die Kinder im Spiel.<\/p>",
       "img": "handbuch/bilder/c5_malkreuz_wettstreit.jpg",
       "start": "c5_malkreuz.html?modus=wettstreit"
+     },
+     {
+      "id": "bruecke",
+      "title": "Malkreuz → schriftlich",
+      "meta": [
+       "Phase 3",
+       "AB II",
+       "Stufe 7",
+       "alle Profile"
+      ],
+      "html": "<p>Malkreuz → schriftlich (Klasse 4): Neben dem fertigen Malkreuz 2 × 2 steht das schriftliche Verfahren. Gleiche Teilprodukte haben dieselbe Farbe: Die Spalte „20“ im Malkreuz ergibt dieselbe Zahl wie die erste Zeile im schriftlichen Rechnen. So wird das schriftliche Verfahren (App C6) verständlich.<\/p>",
+      "img": "handbuch/bilder/c5_malkreuz_bruecke.jpg",
+      "start": "c5_malkreuz.html?modus=bruecke"
      },
      {
       "id": "forscher",
@@ -17763,12 +17817,12 @@ const DATA = {
   {
    "file": "pakete/mathe_lernapps_html.zip",
    "label": "Alle Apps als HTML-Dateien",
-   "size": 5221003
+   "size": 5222561
   },
   {
    "file": "pakete/mathe_lernapps_scorm.zip",
    "label": "Alle SCORM-Pakete",
-   "size": 5250712
+   "size": 5252269
   }
  ],
  "kidAreas": [
@@ -17857,12 +17911,12 @@ const DATA = {
    {
     "file": "handbuch/mathe_lernapps_lehrerhandbuch.pdf",
     "label": "PDF",
-    "size": 14034976
+    "size": 14079228
    },
    {
     "file": "handbuch/mathe_lernapps_lehrerhandbuch.docx",
     "label": "DOCX, bearbeitbar",
-    "size": 8706755
+    "size": 8738954
    }
   ]
  }
