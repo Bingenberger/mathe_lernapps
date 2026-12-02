@@ -16051,11 +16051,13 @@ const DATA = {
    "kid": "geo",
    "file": "f2_wuerfelnetze.html",
    "present": true,
-   "size": 319661,
+   "size": 336664,
    "hefte": [
     "K2-39 „Würfelnetze, Baupläne, Winkelsteine“",
     "K3-21 „Körper und Würfelnetze“",
-    "K3-7 „Schriftlich addieren“"
+    "Fuchs K4-5 „Raum-Füchse“",
+    "K4-20 „Körper und räumliches Denken“",
+    "K4-20F „Körper und räumliches Denken“"
    ],
    "lp": [
     "F",
@@ -16191,10 +16193,59 @@ const DATA = {
        "title": "Würfel kippen"
       }
      ]
+    },
+    {
+     "id": "quader",
+     "title": "Quadernetze",
+     "profiles": [
+      "F",
+      "S",
+      "Fuchs"
+     ],
+     "free": false,
+     "partner": false,
+     "levels": [
+      {
+       "id": 5,
+       "title": "Quadernetze"
+      }
+     ]
+    },
+    {
+     "id": "kippen",
+     "title": "Wo ist der Stern?",
+     "profiles": [
+      "F",
+      "S",
+      "Fuchs"
+     ],
+     "free": false,
+     "partner": false,
+     "levels": [
+      {
+       "id": 4,
+       "title": "Würfel kippen"
+      }
+     ]
+    },
+    {
+     "id": "hexominos",
+     "title": "Hexomino-Galerie",
+     "profiles": [
+      "Fuchs"
+     ],
+     "free": true,
+     "partner": false,
+     "levels": [
+      {
+       "id": 4,
+       "title": "Würfel kippen"
+      }
+     ]
     }
    ],
    "scorm": "scorm/f2_wuerfelnetze_scorm.zip",
-   "scormSize": 108300,
+   "scormSize": 112828,
    "shot": "vorschau/f2_wuerfelnetze.jpg",
    "partner": true,
    "modes": [
@@ -16225,6 +16276,18 @@ const DATA = {
     {
      "title": "Netz-Fuchs",
      "note": "nur Fuchs"
+    },
+    {
+     "title": "Quadernetze",
+     "note": ""
+    },
+    {
+     "title": "Wo ist der Stern?",
+     "note": ""
+    },
+    {
+     "title": "Hexomino-Galerie",
+     "note": "frei, nur Fuchs"
     }
    ],
    "hb": {
@@ -16234,7 +16297,8 @@ const DATA = {
      "1 Netze mit einer Vierer-Reihe",
      "2 Alle Würfelnetze",
      "3 Spielwürfel: gegenüber zusammen 7",
-     "4 Würfel kippen"
+     "4 Würfel kippen",
+     "5 Quadernetze"
     ],
     "page": 135,
     "modes": [
@@ -16328,6 +16392,45 @@ const DATA = {
       "html": "<p>Netz-Fuchs: Welche Figuren zeigen dasselbe Netz, nur gedreht oder gespiegelt? Warum ist eine Figur kein Netz? Wie viele Netze haben eine Viererreihe? Welche Augensumme hat eine Würfelecke? Die Kinder finden alle Lösungen und begründen.<\/p>",
       "img": "handbuch/bilder/f2_wuerfelnetze_forscher.jpg",
       "start": "f2_wuerfelnetze.html?modus=forscher&profil=Fuchs"
+     },
+     {
+      "id": "quader",
+      "title": "Quadernetze",
+      "meta": [
+       "Phase 2",
+       "AB II",
+       "Stufe 5",
+       "alle Profile"
+      ],
+      "html": "<p>Quadernetze (Kl. 4): Passt das Netz zum Quader? Gleiche Flächen kommen paarweise vor, beim Falten müssen gleich lange Kanten aufeinandertreffen, Deckel und Boden hängen auf verschiedenen Seiten.<\/p>",
+      "img": "handbuch/bilder/f2_wuerfelnetze_quader.jpg",
+      "start": "f2_wuerfelnetze.html?modus=quader"
+     },
+     {
+      "id": "kippen",
+      "title": "Wo ist der Stern?",
+      "meta": [
+       "Phase 3",
+       "AB III",
+       "Stufe 4",
+       "alle Profile"
+      ],
+      "html": "<p>Ein Würfel mit Stern wird über ein Wegraster gekippt: Wo ist der Stern am Ende? Gut mit einem echten Würfel und Klebepunkt nachzuprüfen.<\/p>",
+      "img": "handbuch/bilder/f2_wuerfelnetze_kippen.jpg",
+      "start": "f2_wuerfelnetze.html?modus=kippen"
+     },
+     {
+      "id": "hexominos",
+      "title": "Hexomino-Galerie",
+      "meta": [
+       "AB III",
+       "Stufe 4",
+       "nur Forscher",
+       "Werkzeug"
+      ],
+      "html": "<p>Für Füchse: Unter allen 35 Sechslingen die 11 Würfelnetze finden. Die App erkennt gedrehte und gespiegelte Lagen als gleich.<\/p>",
+      "img": "handbuch/bilder/f2_wuerfelnetze_hexominos.jpg",
+      "start": "f2_wuerfelnetze.html?modus=hexominos&profil=Fuchs"
      }
     ]
    }
@@ -16345,8 +16448,10 @@ const DATA = {
    "kid": "geo",
    "file": "f3_geobrett.html",
    "present": true,
-   "size": 317575,
+   "size": 323490,
    "hefte": [
+    "K4-23 „Flächeninhalt und Umfang“",
+    "K4-23F „Flächeninhalt und Umfang“",
     "K1-34 „Flächen, Auslegen, Muster“",
     "K2-40 „Flächen, Auslegen, Geobrett“",
     "K1-34F „Flächen, Auslegen, Muster“",
@@ -16487,10 +16592,27 @@ const DATA = {
        "title": "Drehen, Spiegeln, Flächen"
       }
      ]
+    },
+    {
+     "id": "gleichflaeche",
+     "title": "Gleiche Fläche – anderer Umfang",
+     "profiles": [
+      "F",
+      "S",
+      "Fuchs"
+     ],
+     "free": false,
+     "partner": false,
+     "levels": [
+      {
+       "id": 4,
+       "title": "Fläche und Umfang"
+      }
+     ]
     }
    ],
    "scorm": "scorm/f3_geobrett_scorm.zip",
-   "scormSize": 107989,
+   "scormSize": 109387,
    "shot": "vorschau/f3_geobrett.jpg",
    "partner": true,
    "modes": [
@@ -16521,6 +16643,10 @@ const DATA = {
     {
      "title": "Geobrett-Fuchs",
      "note": "nur Fuchs"
+    },
+    {
+     "title": "Gleiche Fläche – anderer Umfang",
+     "note": ""
     }
    ],
    "hb": {
@@ -16529,7 +16655,8 @@ const DATA = {
     "stufen": [
      "1 Figuren mit geraden Seiten",
      "2 Figuren mit schrägen Seiten",
-     "3 Drehen, Spiegeln, Flächen"
+     "3 Drehen, Spiegeln, Flächen",
+     "4 Fläche und Umfang"
     ],
     "page": 138,
     "modes": [
@@ -16624,6 +16751,19 @@ const DATA = {
       "html": "<p>Geobrett-Fuchs: Wie viele verschieden große Quadrate gibt es auf dem Brett, auch schräge? Wie viele verschiedene Dreiecke auf dem 3 × 3-Brett? Ist die Figur ein Quadrat? Welche Figuren sind gleich groß wie die blaue? Die Kinder finden alle Lösungen und begründen.<\/p>",
       "img": "handbuch/bilder/f3_geobrett_forscher.jpg",
       "start": "f3_geobrett.html?modus=forscher&profil=Fuchs"
+     },
+     {
+      "id": "gleichflaeche",
+      "title": "Gleiche Fläche – anderer Umfang",
+      "meta": [
+       "Phase 1",
+       "AB II",
+       "Stufe 4",
+       "alle Profile"
+      ],
+      "html": "<p>Fläche und Umfang (Kl. 4, Brücke zu F8): Zur Vorlage eine Figur mit gleicher Fläche, aber anderem Umfang spannen. Fläche und Umfang werden live angezeigt; bei schrägen Seiten ist der Umfang „nicht in ganzen Kästchen messbar“.<\/p>",
+      "img": "handbuch/bilder/f3_geobrett_gleichflaeche.jpg",
+      "start": "f3_geobrett.html?modus=gleichflaeche"
      }
     ]
    }
@@ -19800,12 +19940,12 @@ const DATA = {
   {
    "file": "pakete/mathe_lernapps_html.zip",
    "label": "Alle Apps als HTML-Dateien",
-   "size": 5742421
+   "size": 5748348
   },
   {
    "file": "pakete/mathe_lernapps_scorm.zip",
    "label": "Alle SCORM-Pakete",
-   "size": 5775527
+   "size": 5781453
   }
  ],
  "kidAreas": [
@@ -19894,12 +20034,12 @@ const DATA = {
    {
     "file": "handbuch/mathe_lernapps_lehrerhandbuch.pdf",
     "label": "PDF",
-    "size": 15774137
+    "size": 15910440
    },
    {
     "file": "handbuch/mathe_lernapps_lehrerhandbuch.docx",
     "label": "DOCX, bearbeitbar",
-    "size": 9779481
+    "size": 9873753
    }
   ]
  }
