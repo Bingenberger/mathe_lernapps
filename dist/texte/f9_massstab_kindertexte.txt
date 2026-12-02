@@ -1,0 +1,406 @@
+Kindertexte der App f9_massstab – bitte gegenlesen (Rechtschreibung, kurze Sätze, Du-Form, Fachwörter wie in den Heften).
+Platzhalter in {Klammern} werden von der App ersetzt.
+
+App-Texte (apps/f9_massstab/texts.json)
+---------------------------------------
+[grid.aria]  Gitter
+[grid.orig]  Gitter mit der Originalfigur
+[grid.bild]  Gitter zum Zeichnen: Gitterpunkte antippen
+[cap.orig]  Original
+[cap.bild]  Dein Bild
+[cap.mal2]  Bild (soll doppelt so groß sein)
+[tb.undo]  Zurück
+[tb.clear]  Neu anfangen
+[info.start]  Tippe die Ecken nacheinander an. Zum Schließen tippst du wieder auf die erste Ecke.
+[info.ecken]  {n} Ecken gesetzt
+[info.zu]  Die Figur ist geschlossen.
+[k.gross.2]  doppelt so groß
+[k.gross.3]  dreimal so groß
+[k.klein.2]  halb so groß
+[k.klein.3]  ein Drittel so groß
+[vergroessern.p]  Zeichne die Figur {kw}: Jede Länge mal {k}.
+[vergroessern.h1]  Zähle jede Länge im Original und nimm sie mal {k}. Das Original ist {w} breit und {hh} hoch.
+[vergroessern.h2]  So sieht die Figur {kw} aus: {w2} breit und {h2} hoch.
+[vergroessern.ok]  Richtig. Alle Längen sind {kw}.
+[verkleinern.p]  Zeichne die Figur {kw}: Jede Länge geteilt durch {k2}.
+[verkleinern.h1]  Zähle jede Länge im Original und teile sie. Das Original ist {w} breit und {hh} hoch.
+[verkleinern.h2]  So sieht die Figur {kw} aus: {w2} breit und {h2} hoch.
+[verkleinern.ok]  Richtig. Alle Längen sind {kw}.
+[de.p]  Die Figur sollte doppelt so groß gezeichnet werden. Stimmt die Vergrößerung?
+[de.ok]  Ja, sie stimmt.
+[de.NUR_EINE_RICHTUNG]  Nein, nur in eine Richtung vergrößert.
+[de.ADDIERT_STATT_MULT]  Nein, zu jeder Länge 2 addiert.
+[de.h1]  Vergleiche Breite und Höhe: Original {w} und {hh}, Bild {w2} und {h2}.
+[de.h2]  Doppelt so groß wäre {w} · 2 und {hh} · 2.
+[de.ok.ok]  Richtig. Breite und Höhe sind beide verdoppelt.
+[de.ok.NUR_EINE_RICHTUNG]  Richtig erkannt: Nur eine Richtung wurde verdoppelt.
+[de.ok.ADDIERT_STATT_MULT]  Richtig erkannt: Es wurde 2 addiert statt mal 2 gerechnet.
+[um.massstab]  Maßstab {m}
+[um.leiste]  1 cm auf dem Plan sind {v} {u} in Wirklichkeit.
+[um.p.wirklich]  Maßstab {m}: Auf dem Plan sind es {plan} cm. Wie viel {ru} sind das in Wirklichkeit?
+[um.p.plan]  Maßstab {m}: In Wirklichkeit sind es {real} {ru}. Wie viele cm sind das auf dem Plan?
+[um.h1.wirklich]  1 cm auf dem Plan sind {mm} cm in Wirklichkeit. Rechne mal {mm} und dann in {ru} um.
+[um.h1.plan]  Rechne {real} {ru} in cm um und teile dann durch {mm}.
+[um.h1.gross.wirklich]  Maßstab 2 : 1 heißt: Das Bild ist doppelt so groß wie in Wirklichkeit. Teile durch 2.
+[um.h1.gross.plan]  Maßstab 2 : 1 heißt: Das Bild ist doppelt so groß wie in Wirklichkeit. Rechne mal 2.
+[um.h2.wirklich]  {plan} cm auf dem Plan sind {sol} {u} in Wirklichkeit.
+[um.h2.plan]  {real} {ru} in Wirklichkeit sind {sol} cm auf dem Plan.
+[um.ok.wirklich]  Richtig. {plan} cm auf dem Plan sind {real} {ru}.
+[um.ok.plan]  Richtig. {real} {ru} sind auf dem Plan {plan} cm.
+[ort.schule]  Schule
+[ort.see]  See
+[ort.kirche]  Kirche
+[ort.bahnhof]  Bahnhof
+[ort.turm]  Turm
+[ort.muehle]  Mühle
+[ort.spielplatz]  Spielplatz
+[ort.baeckerei]  Bäckerei
+[me.p.gerade]  Wie weit ist es in Wirklichkeit {a} {b} (Luftlinie)?
+[me.p.weg]  Wie lang ist der Weg {a} {b} in Wirklichkeit?
+[me.tipp]  Ziehe eine Linie von Ort zu Ort, um zu messen.
+[me.lineal]  Lineal: {l}
+[me.faden]  Faden: {l}
+[me.massstab]  Maßstab {m}: 1 cm sind {per} m.
+[me.h1.gerade]  Miss mit dem Lineal: Ziehe eine Linie von Ort zu Ort. Jeder cm sind {per} m.
+[me.h1.weg]  Miss mit dem Faden jedes gerade Stück des Weges; die Längen werden zusammengezählt. Jeder cm sind {per} m.
+[me.h2]  Der Weg ist {cm} lang. In Wirklichkeit sind das {real} m.
+[me.ok]  Richtig. {cm} auf dem Plan sind {real} m in Wirklichkeit.
+[mo.bett]  Bett
+[mo.schrank]  Schrank
+[mo.tisch]  Tisch
+[mo.sofa]  Sofa
+[mo.regal]  Regal
+[mo.schreibtisch]  Schreibtisch
+[mo.p]  Ein {n} ist {l} cm lang und {b} cm breit. Welche Zeichnung passt in den Wohnungsplan mit dem Maßstab {m}?
+[mo.wahl]  Möbel {i}
+[mo.info]  Wohnungsplan, Maßstab {m}
+[mo.h1]  Teile Länge und Breite durch den Maßstab: Beide Seiten werden gleich verkleinert.
+[mo.h2]  Im Plan: {pl} cm lang und {pb} cm breit.
+[mo.ok]  Richtig. Das {n} ist im Plan {pl} cm lang und {pb} cm breit.
+[fo.flaeche.p]  Ein Quadrat wird {k}-mal so lang und {k}-mal so breit. Wie viel mal so groß ist seine Fläche?
+[fo.flaeche.bild]  Seiten {k}-mal so lang
+[fo.flaeche.h1]  Zähle, wie viele kleine Quadrate in das große passen.
+[fo.flaeche.h2]  {k} Reihen mit je {k} Quadraten: {k} · {k} = {a}.
+[fo.flaeche.ok]  Richtig. {k}-mal so lang und breit heißt {a}-mal so viel Fläche.
+[falt.1]  so hoch wie ein Tisch (1 m)
+[falt.10]  so hoch wie ein Haus (10 m)
+[falt.100]  100 m hoch
+[falt.157]  so hoch wie der Kölner Dom (157 m)
+[fo.falten.p]  Ein Blatt Papier ist 0,1 mm dick. Bei jedem Falten wird der Stapel doppelt so dick. Wie oft musst du mindestens falten, bis er {w} ist?
+[fo.falten.bild]  0,1 mm · 2 · 2 · 2 · …
+[fo.falten.h1]  Lege eine Tabelle an: 0,1 mm – 0,2 mm – 0,4 mm – 0,8 mm … Rechne in mm: {h} m sind {h} 000 mm.
+[fo.falten.h2]  Nach {n} Faltungen ist der Stapel zum ersten Mal mindestens {h} m dick.
+[fo.falten.ok]  Richtig. {n} Faltungen – Verdoppeln wächst sehr schnell!
+[sk.massstab]  1 Kästchen sind {m} m.
+[sk.aria]  Schatzkarte mit Startpunkt
+[sk.verstecken]  Kind A: Tippe auf das Feld, wo der Schatz versteckt wird. Kind B schaut weg!
+[sk.beschreiben]  Kind A: Beschreibe den Weg vom Start (grün) zum Schatz mit den Knöpfen.
+[sk.schritt]  {m} m nach {r}
+[sk.dir.N]  Norden
+[sk.dir.O]  Osten
+[sk.dir.S]  Süden
+[sk.dir.W]  Westen
+[sk.btn.N]  ↑ Norden
+[sk.btn.O]  → Osten
+[sk.btn.S]  ↓ Süden
+[sk.btn.W]  ← Westen
+[sk.fertig]  Weg fertig
+[sk.suchen]  Kind B: Lies den Weg und tippe auf das Feld mit dem Schatz.
+[sk.gefunden]  Schatz gefunden! Die Beschreibung war genau.
+[sk.daneben]  Leider daneben. Vergleicht den Weg gemeinsam.
+[sk.neu]  Neuer Schatz
+[res.vergroessern.3]  Stark! Du vergrößerst genau.
+[res.verkleinern.3]  Stark! Du verkleinerst genau.
+[res.detektiv.3]  Stark! Dir entgeht kein Fehler.
+[res.umrechnen.3]  Stark! Du rechnest Maßstäbe sicher um.
+[res.messen.3]  Stark! Du misst auf Plänen wie ein Profi.
+[res.moebel.3]  Stark! Deine Wohnung ist richtig eingerichtet.
+[res.forscher.3]  Stark! Du denkst wie ein Maßstab-Forscher.
+[ort.schule.von]  von der Schule
+[ort.schule.zu]  zur Schule
+[ort.see.von]  vom See
+[ort.see.zu]  zum See
+[ort.kirche.von]  von der Kirche
+[ort.kirche.zu]  zur Kirche
+[ort.bahnhof.von]  vom Bahnhof
+[ort.bahnhof.zu]  zum Bahnhof
+[ort.turm.von]  vom Turm
+[ort.turm.zu]  zum Turm
+[ort.muehle.von]  von der Mühle
+[ort.muehle.zu]  zur Mühle
+[ort.spielplatz.von]  vom Spielplatz
+[ort.spielplatz.zu]  zum Spielplatz
+[ort.baeckerei.von]  von der Bäckerei
+[ort.baeckerei.zu]  zur Bäckerei
+
+Gemeinsame Texte aller Apps (core/texts.json)
+---------------------------------------------
+[np.ok]  OK
+[np.del]  Löschen
+[np.display]  Deine Eingabe
+[top.back]  Zurück
+[top.speak]  Vorlesen
+[top.help]  Hilfe
+[top.sound.on]  Ton ist an. Tippe für Ton aus.
+[top.sound.off]  Ton ist aus. Tippe für Ton an.
+[top.full]  Ganzer Bildschirm
+[top.link]  Link und QR-Code zu einer Übung
+[top.more]  Mehr dazu
+[more.text]  Diese Apps passen dazu:
+[dlg.close]  Schließen
+[info.title]  Bildnachweis
+[top.gear]  Für Lehrkräfte
+[top.gear.tip]  Für Lehrkräfte: 3 Sekunden gedrückt halten.
+[top.profile]  Du bist {name}. Tippe, um zu wechseln.
+[top.stars]  {n} Sterne gesammelt
+[prof.title]  Wer bist du?
+[prof.guest]  Gast
+[prof.lp.title]  Wie möchtest du üben?
+[prof.lp.F]  Kleine Schritte
+[prof.lp.S]  Standard
+[prof.lp.Fuchs]  Forscher
+[prof.help]  Tippe auf dein Tier.
+[prof.empty]  Für Lehrkräfte: Das Zahnrad oben rechts 3 Sekunden gedrückt halten, um Kinder anzulegen.
+[home.hello]  Hallo {name}! Was möchtest du üben?
+[home.hello · vorgelesen]  Hallo {name}! Tippe auf ein Bild. Ich sage dir, was es ist. Tippe noch einmal, dann geht es los.
+[home.hello.guest]  Hallo! Was möchtest du üben?
+[home.hello.guest · vorgelesen]  Hallo! Tippe auf ein Bild. Ich sage dir, was es ist. Tippe noch einmal, dann geht es los.
+[home.modes]  Übungen
+[home.level]  Stufe
+[home.level.more]  Mehr Stufen
+[home.go]  Los
+[home.help]  Wähle eine Übung und eine Stufe. Tippe dann auf Los.
+[home.none]  Für dich ist gerade keine Übung freigegeben. Frage deine Lehrerin oder deinen Lehrer.
+[home.partner]  zu zweit
+[home.timed]  mit Zeit
+[home.done]  kannst du schon
+[help.none]  Hier gibt es gerade keine Hilfe.
+[round.progress]  Aufgabe {i} von {n}
+[round.next]  Weiter
+[round.understood]  Verstanden
+[round.ok]  Richtig!
+[round.ok]  Genau.
+[round.ok]  Das stimmt.
+[round.again]  Schau noch einmal genau hin.
+[round.again · vorgelesen]  Schau noch einmal genau hin. Versuche es noch einmal.
+[round.hint]  Schau dir die Hilfe an. Versuche es noch einmal.
+[round.solution]  So geht es. Schau dir den Weg an.
+[round.repeat]  Diese Aufgaben üben wir noch einmal.
+[round.example]  So geht es:
+[round.example.go]  Jetzt du
+[easier.ask]  Das ist gerade schwer. Sollen wir eine Stufe leichter üben?
+[easier.yes]  Ja, leichter
+[easier.material]  Das ist gerade schwer. Sollen wir mit Material üben?
+[easier.material.yes]  Ja, mit Material
+[easier.no]  Nein, weiter
+[result.title]  Runde geschafft
+[result.stars]  {n} von 3 Sternen
+[result.count]  {correct} von {total} Aufgaben ohne Hilfe richtig.
+[result.3]  Stark! Das kannst du sicher.
+[result.2]  Gut gemacht. Das meiste klappt schon.
+[result.1]  Du hast geübt. Mit der Hilfe klappt es.
+[result.0]  Das war schwer. Wir üben es in Ruhe noch einmal.
+[result.again]  Noch eine Runde
+[result.other]  Andere Übung
+[result.up]  Du bist hier sicher. Möchtest du Stufe {n} probieren?
+[result.up.yes]  Stufe {n} probieren
+[result.down]  Sollen wir eine Stufe leichter üben?
+[result.down.yes]  Leichter üben
+[tool.none]  Diese App hat kein eigenes Werkzeug.
+[input.done]  Fertig
+[cover.label]  Das Material ist zugedeckt.
+[cover.text]  Augen zu
+[tf.label]  Plättchenfeld. Mit den Pfeiltasten bewegen, mit der Leertaste legen oder wenden.
+[tf.live]  {total} Plättchen, {red} {c1}, {blue} {c2}.
+[tf.live1]  1 Plättchen, {red} {c1}, {blue} {c2}.
+[tf.live.x]  {x} durchgestrichen.
+[tf.rule.row]  Fülle zuerst die obere Reihe.
+[tf.rule.frame]  Fülle zuerst das erste Zehnerfeld.
+[ab.label]  Rechenrahmen. Mit den Pfeiltasten nach oben und unten eine Stange wählen, nach links und rechts Kugeln schieben.
+[ab.live]  {total} Kugeln eingestellt. Je Stange: {rows}.
+[nl.label]  Zahlenstrahl. Mit den Pfeiltasten bewegen, mit der Leertaste setzen.
+[nl.live]  Gesetzt: {marks}. Sprünge: {jumps}.
+[pv.h]  Hunderter
+[pv.z]  Zehner
+[pv.e]  Einer
+[pv.t]  Tausender
+[pv.zt]  Zehntausender
+[pv.ht]  Hunderttausender
+[pv.m]  Millionen
+[pv.add]  {name} dazulegen
+[pv.remove]  {name} wegnehmen
+[pv.bundle]  Bündeln
+[pv.unbundle]  Wechseln
+[pv.bundle.aria]  10 {from} zu 1 {to} bündeln
+[pv.unbundle.aria]  1 {from} in 10 {to} wechseln
+[pv.table]  Stellentafel
+[pv.live]  {text}. Das ist {n}.
+[nh.floor]  Stockwerk: {a} und {b}
+[nh.empty]  leer
+[nh.up]  Stockwerk {a} und {b} nach oben
+[nh.down]  Stockwerk {a} und {b} nach unten
+[nh.live]  Zahlenhaus {n}. Stockwerke: {floors}.
+[sb.hidden]  verdeckt
+[sb.live.closed]  Box mit {n} Plättchen. Noch nicht geschüttelt.
+[sb.live]  Box mit {n} Plättchen. Links: {left}. Rechts: {right}.
+[hc.blank]  leeres Feld, Zeile {r}, Spalte {c}
+[hc.colored]  markiert
+[hc.prev]  eine Seite zurück
+[hc.next]  eine Seite weiter
+[hc.live]  Tafel von {a} bis {b}. {n} Felder markiert.
+[ol.start]  Startzahl
+[ol.size.plus]  Sprung {i} nach rechts: wie weit?
+[ol.size.minus]  Sprung {i} nach links: wie weit?
+[ol.to]  Zielzahl nach Sprung {i}
+[ol.live.empty]  Rechenstrich ohne Startzahl.
+[ol.live]  Rechenstrich: {text}.
+[gr.box.teller]  Teller
+[gr.box.tuete]  Tüten
+[gr.box.kiste]  Kisten
+[gr.item.apfel]  Äpfel
+[gr.item.ei]  Eier
+[gr.item.perle]  Perlen
+[gr.item.bonbon]  Bonbons
+[gr.box.aria]  Gruppe {i}: {n} {item}
+[gr.take]  aus Gruppe {i} eins wegnehmen
+[gr.put]  in Gruppe {i} eins dazulegen
+[gr.pool]  Vorrat
+[gr.pool.aria]  Vorrat: {n} {item}
+[gr.count]  {box}
+[gr.each]  in jeder Gruppe
+[gr.less]  eins weniger
+[gr.more]  eins mehr
+[gr.live]  {k} Gruppen: {list}. Zusammen {total}.
+[df.aria]  Punktefeld mit Malwinkel: {r} Reihen mit je {c}. Das sind {p}.
+[df.aria.split]  Punktefeld mit Malwinkel: {r} Reihen mit je {c}, zerlegt in {a} und {b}. Zusammen {p}.
+[mt.cell]  {r} mal {c}
+[mt.live]  Einmaleins-Tafel. {n} Felder gewählt.
+[pt.cell]  {r} plus {c}
+[pt.live]  1+1-Tafel. {n} Felder gewählt.
+[sc.aria]  Rechenschema
+[sc.cell.num]  Ziffer, Spalte {col}
+[sc.cell.res]  Ergebnis, Spalte {col}
+[sc.cell.carry]  Übertrag, Spalte {col}
+[sc.cell.ex]  Wechselzahl, Spalte {col}
+[sc.col.dec]  Nachkommastelle {n}
+[mo.purse]  Geldbörse
+[mo.tray]  Theke mit {n} Geldstücken
+[mo.addit]  {v} hinlegen
+[mo.takeit]  {v} wegnehmen
+[mo.swapit]  {v} tauschen
+[mo.swap]  Tauschen
+[mo.bundle]  Bündeln
+[mo.clear]  Alles zurück
+[mo.live]  {n} Geldstücke liegen auf der Theke.
+[ck.aria]  Uhr, es ist {time}
+[ck.aria.raw]  Uhr mit Zeigern
+[ck.h.minus]  Stunde zurück
+[ck.h.plus]  Stunde vor
+[ck.m.minus]  Minuten zurück
+[ck.m.plus]  Minuten vor
+[cu.aria]  Würfelgebäude aus {n} Würfeln
+[cu.add]  Bauen
+[cu.take]  Wegnehmen
+[cu.clear]  Alles weg
+[cu.turn]  Drehen
+[cu.cell]  Feld Reihe {r}, Platz {c}: {h} Würfel
+[pf.aria]  Hunderterfeld: {n} Punkte markiert, {a} rot und {b} blau.
+[pf.aria.sheet]  Hunderterfeld mit Abdeckblatt: zu sehen sind {r} Zeilen mit je {c} Punkten, zusammen {p}.
+[nt.pips]  {n} Augen
+[nt.scene.ok]  Gefalteter Würfel
+[nt.scene.no]  Gefaltete Figur: Zwei Flächen liegen übereinander
+[nt.die]  Spielwürfel: oben {u}, vorn {s}, rechts {e}
+[nt.aria]  Karoraster mit {n} Quadraten
+[nt.cell.on]  Reihe {r}, Platz {c}: Quadrat
+[nt.cell.off]  Reihe {r}, Platz {c}: leer
+[nt.full]  Mehr als {n} Quadrate gehen nicht.
+[gb.unit]  Kästchen
+[gb.peg]  Nagel Reihe {r}, Platz {c}
+[gb.aria]  Geobrett mit {n} mal {n} Nägeln, {f} Figuren
+[gb.color]  Farbe des Gummis
+[gb.color.0]  Rot
+[gb.color.1]  Blau
+[gb.color.2]  Grün
+[gb.color.3]  Lila
+[gb.undo]  Zurück
+[gb.clear]  Alles weg
+[gb.del]  Gummi weg
+[gb.pick]  Gummi wählen
+[mg.aria]  Kästchengitter {c} mal {r}, {n} Kästchen gefärbt
+[mg.cell.on]  Reihe {r}, Platz {c}: {f}
+[mg.cell.off]  Reihe {r}, Platz {c}: leer
+[mg.color]  Farbe
+[mg.color.1]  Blau
+[mg.color.2]  Orange
+[mg.color.3]  Grün
+[mg.clear]  Alles weg
+[setup.wait]  Diese App muss erst eingestellt werden. Bitte hole deine Lehrerin oder deinen Lehrer.
+[setup.open]  Für Lehrkräfte: App einstellen
+[tw.tower]  Turm {i}
+[tw.aria]  {name}: {n} Würfel
+[tw.add]  {name}: einen Würfel aufstecken
+[tw.take]  {name}: einen Würfel wegnehmen
+[rl.aria]  Lineal und Gegenstand. Am Ende des Gegenstands steht {r}.
+[rl.aria.draw]  Lineal und gezeichnete Strecke: {r}.
+[rl.notreal]  Am Bildschirm sind die Zentimeter nicht echt.
+[rl.ruler.l10]  Lineal 1 cm nach links
+[rl.ruler.l1]  Lineal 1 mm nach links
+[rl.ruler.r1]  Lineal 1 mm nach rechts
+[rl.ruler.r10]  Lineal 1 cm nach rechts
+[rl.end.l10]  Strecke 1 cm kürzer
+[rl.end.l1]  Strecke 1 mm kürzer
+[rl.end.r1]  Strecke 1 mm länger
+[rl.end.r10]  Strecke 1 cm länger
+[bl.pieces]  Gewichtsstücke
+[bl.add]  {v} auf die Waage legen
+[bl.undo]  Zurück
+[bl.clear]  Alles weg
+[bl.hold]  festgehalten
+[bl.aria.hold]  Balkenwaage, sie wird festgehalten.
+[bl.aria.eq]  Die Waage ist im Gleichgewicht.
+[bl.aria.left]  Die linke Schale ist unten.
+[bl.aria.right]  Die rechte Schale ist unten.
+[tl.aria]  Legebrett. {n} Plättchen liegen auf dem Brett.
+[tl.rot]  Drehen
+[tl.flip]  Wenden
+[tl.home]  Zurücklegen
+[tl.clear]  Alles weg
+[gp.aria]  Gitterplan
+[gp.block]  Hindernis
+[gp.fig]  Figur
+[gp.goal]  Ziel
+[ch.tally]  Strichliste: {n} Striche, {b} Fünferbündel und {r} einzelne
+[ch.less]  {c}: Säule niedriger
+[ch.more]  {c}: Säule höher
+[cn.wheel]  Glücksrad mit {n} Feldern
+[cn.sector]  Feld {i}: {c}
+[cn.jar]  Glas mit {n} Kugeln
+[cn.coin]  Münze
+[cn.faces]  Würfel mit den Seiten {f}
+[cb.clear]  Leeren
+[cb.build]  Bauplatz: {k} von {n} Teilen gewählt
+[cb.coll]  Sammlung mit {n} Möglichkeiten
+[cb.count]  Gefunden: {n}
+[cb.new]  Neu!
+[cb.dup]  Hast du schon.
+[cb.dup.order]  Hast du schon. Hier ist die Reihenfolge egal.
+[cb.table]  Tabelle
+[cb.tree]  Baum
+
+Titel im Manifest
+-----------------
+[title]  Maßstab und Pläne
+[subtitle]  Vergrößern und verkleinern im Gitter, Maßstab umrechnen, auf Plänen messen
+[modus vergroessern]  Vergrößern im Gitter
+[modus verkleinern]  Verkleinern im Gitter
+[modus detektiv]  Stimmt die Vergrößerung?
+[modus umrechnen]  Maßstab umrechnen
+[modus messen]  Wie weit ist es wirklich?
+[modus moebel]  Möbel im Maßstab
+[modus schatzkarte]  Schatzkarte
+[modus forscher]  Maßstab-Forscher
+[stufe 1]  Vergrößern und verkleinern mit 2
+[stufe 2]  mit 3 und ½
+[stufe 3]  Maßstab 1 : 10 und 1 : 100
+[stufe 4]  1 : 1000 bis 1 : 100 000
+[stufe 5]  Pläne
