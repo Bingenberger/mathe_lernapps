@@ -123,6 +123,10 @@ body.no-speech .speak{ display:none; }
 .home.is-many .mode-tile{ min-height:2.9rem; padding:.3rem .7rem; }
 .home.is-many .mode-title{ font-size:1.05rem; }
 .home.is-many .mode-tile{ flex-wrap:wrap; gap:.1rem .6rem; }
+.home.is-lots .mode-list{ grid-template-columns:repeat(auto-fill,minmax(10.4rem,1fr)); gap:.45rem; }   /* mehr als 12 Übungen (z. B. A1 Fuchs nach W-A1): vier Spalten */
+.home.is-lots .mode-tile{ min-height:2.6rem; }
+.home.is-lots .mode-meta{ flex:0 0 auto; flex-wrap:nowrap; padding-left:0; margin-left:auto; gap:.25rem; }
+.home.is-lots .tag{ padding:.1rem .3rem; }   /* Wörter „zu zweit“/„mit Zeit“ dann nur für Vorlesehilfen (sr-only, shell.js) */
 .home.is-many .mode-title{ flex:1 1 60%; }
 .home.is-many .mode-meta{ flex:1 1 100%; padding-left:1.8rem; }
 .home.is-many .level-pick{ flex-direction:row; flex-wrap:wrap; align-items:center; gap:.4rem .7rem; }
@@ -449,6 +453,51 @@ body.embed .top-title{ font-size:1rem; }
 @keyframes tf-pulse{ 50%{ stroke-width:9; stroke-opacity:.55; } }
 .sr-only{ position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 
+/* Rechenstreifen (W-A1): Felder 1–5 und 6–10 unterschiedlich getönt */
+.tf-cell.is-a{ fill:#fbe3e1; }
+.tf-cell.is-b{ fill:#e1eaf6; }
+
+/* ===== core/components/zahlbilder.css ===== */
+/* zahlbilder.css – Würfelbild, Fingerbild, Eierkarton, Rechenstreifen, Bildmengen */
+.zb{ display:block; width:100%; height:auto; overflow:visible; }
+.zb-die{ fill:#fff; stroke:#2a3033; stroke-width:4; }
+.zb-pip{ fill:#2a3033; }
+.zb-palm{ fill:#f6d3b5; stroke:#8a5a3b; stroke-width:2.5; }
+.zb-f{ fill:#f6d3b5; stroke:#8a5a3b; stroke-width:2.5; }
+.zb-finger:not(.is-up) .zb-f{ fill:#d9a882; }
+.zb-finger.is-up .zb-f{ fill:#ffc999; }
+.zb-handbox.is-edit .zb-finger{ cursor:pointer; }
+.zb-handbox.is-edit .zb-finger:focus-visible .zb-f{ stroke:var(--focus, #1b63c9); stroke-width:4; }
+.zb-handbox{ width:min(100%, 22rem); margin:0 auto; touch-action:manipulation; }
+.zb-box{ fill:#d9c3a0; stroke:#8a6b3d; stroke-width:3; }
+.zb-cup{ fill:#c4a97e; }
+.zb-egg{ fill:#fffaf0; stroke:#b8a17a; stroke-width:2; }
+.zb-cell{ fill:#fff; stroke:#2a3033; stroke-width:2; }
+.zb-cell.is-a{ fill:#d8433b; }
+.zb-cell.is-b{ fill:#2f62a3; }
+.zb-mid{ stroke:#2a3033; stroke-width:4; }
+.zb-card{ fill:#fff; stroke:#2a3033; stroke-width:4; }
+.zb-num{ font-size:62px; font-weight:700; fill:#2a3033; font-family:inherit; }
+
+.zb-scene{ touch-action:manipulation; }
+.zb-item{ transition:transform .9s ease-in-out; }
+.zb-item[role="button"]{ cursor:pointer; }
+.zb-item:focus, .zb-finger:focus, .a10-plate:focus{ outline:none; }
+.zb-item:focus-visible .zb-hit{ stroke:var(--focus, #1b63c9); stroke-width:.8; }
+.zb-dot{ fill:#d8433b; stroke:#8e221c; stroke-width:.6; }
+.zb-shine{ fill:#fff; opacity:.6; }
+.zb-mark .zb-trace, .zb-mark .zb-cross{ display:none; }
+.zb-item.is-counted .zb-trace{ display:inline; fill:#2a3033; stroke:#fff; stroke-width:.6; }
+.zb-item.is-crossed .zb-cross{ display:inline; stroke:#2a3033; stroke-width:1.6; stroke-linecap:round; }
+.zb-item.is-crossed image, .zb-item.is-crossed .zb-dot{ opacity:.45; }
+.zb-item.is-hl .zb-hit{ fill:#ffe58a; }
+.zb-item.is-twice{ animation:zb-shake .35s; }
+.zb-item.is-gone{ opacity:0; transition:transform .9s ease-in-out, opacity .6s; }
+.zb-item.is-new{ animation:zb-in .7s ease-out; }
+@keyframes zb-shake{ 25%{ translate:-1.2px 0; } 75%{ translate:1.2px 0; } }
+@keyframes zb-in{ from{ opacity:0; } to{ opacity:1; } }
+@media (prefers-reduced-motion:reduce){ .zb-item{ transition:none; } .zb-item.is-twice, .zb-item.is-new{ animation:none; } }
+
 /* ===== apps/a1_plaettchenfeld/app.css ===== */
 /* A1 Plättchenfeld */
 .a1-field{ width:100%; display:flex; justify-content:center; padding:.35rem; border-radius:.8rem; border:.16rem solid transparent; }
@@ -513,6 +562,18 @@ body.embed .top-title{ font-size:1rem; }
   .mem-grid[data-n="8"],.mem-grid[data-n="16"]{ grid-template-columns:repeat(4,1fr); }
   .duel-msg{ min-width:5rem; }
 }
+
+/* W-A1: Eine Zahl – viele Bilder */
+.a1-bilder{ width:100%; display:flex; flex-direction:column; align-items:center; gap:.7rem; padding:.3rem; border-radius:.8rem; border:.16rem solid transparent; }
+.a1-bilder.fb-ok{ border-color:var(--ok); background:var(--okbg); }
+.a1-bilder.fb-again{ border-color:var(--hint); border-style:dashed; background:var(--hintbg); }
+.a1-bnum{ display:grid; place-items:center; min-width:4.4rem; height:4.4rem; border:.2rem solid var(--ink, #2a3033); border-radius:.8rem; background:#fff; font-size:2.8rem; font-weight:700; }
+.a1-bcards{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:.6rem; width:min(100%, 42rem); }
+.a1-bcards.is-four{ grid-template-columns:repeat(2, minmax(0, 1fr)); width:min(100%, 30rem); }
+.a1-bcard{ display:grid; place-items:center; min-height:6rem; padding:.5rem; border:.18rem solid var(--line, #d5dade); border-radius:.8rem; background:#fff; cursor:pointer; }
+.a1-bcard.is-sel{ border-color:var(--accent-d); background:var(--accent-soft); box-shadow:inset 0 0 0 .15rem var(--accent-d); }
+.a1-bcard .zb, .a1-bpic svg{ display:block; width:100%; max-height:5.4rem; }
+.a1-bpic{ display:block; width:100%; }
 </style>
 </head>
 <body data-lp="S">
@@ -531,7 +592,8 @@ var LA_DATA = {
   "leitidee": "Zahlen und Operationen",
   "components": [
    "cover",
-   "tokenfield"
+   "tokenfield",
+   "zahlbilder"
   ],
   "related": [
    "a2",
@@ -558,6 +620,8 @@ var LA_DATA = {
     "phase": 1,
     "ab": "I",
     "levels": [
+     8,
+     9,
      1,
      2,
      4
@@ -574,6 +638,7 @@ var LA_DATA = {
     "phase": 2,
     "ab": "I",
     "levels": [
+     9,
      1,
      2,
      3,
@@ -594,6 +659,7 @@ var LA_DATA = {
     "timed": true,
     "partner": false,
     "levels": [
+     9,
      1,
      2,
      4
@@ -672,6 +738,22 @@ var LA_DATA = {
     "levels": [
      2,
      4
+    ],
+    "profiles": [
+     "F",
+     "S",
+     "Fuchs"
+    ]
+   },
+   {
+    "id": "bilder",
+    "title": "Eine Zahl – viele Bilder",
+    "spoken": "Eine Zahl, viele Bilder. Finde alle Bilder zur Zahl.",
+    "phase": 2,
+    "ab": "II",
+    "levels": [
+     9,
+     2
     ],
     "profiles": [
      "F",
@@ -761,6 +843,18 @@ var LA_DATA = {
     "id": 7,
     "title": "Plus und Minus mit Zehnerübergang",
     "zr": 20
+   },
+   {
+    "id": 8,
+    "title": "Rechenstreifen bis 5",
+    "zr": 5,
+    "order": -2
+   },
+   {
+    "id": 9,
+    "title": "Rechenstreifen bis 10",
+    "zr": 10,
+    "order": -1
    }
   ],
   "settings": {
@@ -863,7 +957,8 @@ var LA_DATA = {
     "id": "darstellen20",
     "title": "Zahlen bis 20 strukturiert legen",
     "modes": [
-     "lege"
+     "lege",
+     "bilder"
     ],
     "hefte": {
      "standard": [
@@ -1410,7 +1505,20 @@ var LA_DATA = {
   "res.plusminus.3": "Stark! Du rechnest sicher am Feld.",
   "res.doppel.3": "Stark! Du kannst sicher verdoppeln.",
   "res.passt.3": "Stark! Du prüfst genau, ob Feld und Aufgabe passen.",
-  "res.forscher.3": "Stark geforscht! Du findest alle Möglichkeiten und kannst sie begründen."
+  "res.forscher.3": "Stark geforscht! Du findest alle Möglichkeiten und kannst sie begründen.",
+  "bilder.p": {
+   "text": "Welche Bilder zeigen {n}? Tippe alle an.",
+   "spoken": "Welche Bilder zeigen {n}? Es gibt mehrere. Tippe alle an. Tippe dann auf fertig."
+  },
+  "bilder.group": "Bilder",
+  "bilder.card.strip": "Rechenstreifen",
+  "bilder.card.ten": "Zehnerfeld",
+  "bilder.card.dice": "Würfelbild",
+  "bilder.card.hands": "Fingerbild",
+  "bilder.h1": "Zähle bei jedem Bild: Plättchen, Augen oder Finger. Fünf siehst du auf einen Blick.",
+  "bilder.h2": "Diese {k} Bilder zeigen {n}.",
+  "bilder.ok": "Richtig. Alle diese Bilder zeigen {n}.",
+  "res.bilder.3": "Du erkennst eine Zahl in vielen Bildern."
  },
  "assets": {
   "mascots": {
@@ -1439,8 +1547,10 @@ var LA_DATA = {
    "mic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21M8.500 21h7\"/><\/svg>",
    "more": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3.500\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.500\"/><rect x=\"13.500\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.500\"/><rect x=\"3.500\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.500\"/><path d=\"M17 14.500v6M14 17.500h6\"/><\/svg>",
    "partner": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"3.2\"/><circle cx=\"17\" cy=\"9\" r=\"2.6\"/><path d=\"M2.5 19c.6-3.6 2.7-5.4 5.5-5.4s4.9 1.8 5.5 5.400M15 14c3.100-.4 5.4 1.3 6 4.6\"/><\/svg>",
+   "pause": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><rect x=\"6\" y=\"5\" width=\"4.2\" height=\"14\" rx=\"1.2\"/><rect x=\"13.8\" y=\"5\" width=\"4.2\" height=\"14\" rx=\"1.2\"/><\/svg>",
    "play": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 5.5v13l10.500-6.500z\" fill=\"currentColor\"/><\/svg>",
    "qr": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"3.5\" width=\"6.5\" height=\"6.5\" rx=\"1\"/><rect x=\"14\" y=\"3.5\" width=\"6.5\" height=\"6.5\" rx=\"1\"/><rect x=\"3.5\" y=\"14\" width=\"6.5\" height=\"6.5\" rx=\"1\"/><path d=\"M14 14h2.5v2.5H14zM18 18h2.5v2.5H18zM14 20.5h1M20.5 14v1\"/><\/svg>",
+   "rewind": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M16 5.5v13L5 12z\"/><rect x=\"17.5\" y=\"5.5\" width=\"2.5\" height=\"13\" rx=\"1\"/><\/svg>",
    "sound-off": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 18V6l10-2v12\"/><circle cx=\"6.5\" cy=\"18\" r=\"2.5\" fill=\"currentColor\"/><circle cx=\"16.5\" cy=\"16\" r=\"2.5\" fill=\"currentColor\"/><path d=\"M3 3l18 18\" stroke-width=\"2.6\"/><\/svg>",
    "sound-on": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 18V6l10-2v12\"/><circle cx=\"6.5\" cy=\"18\" r=\"2.5\" fill=\"currentColor\"/><circle cx=\"16.5\" cy=\"16\" r=\"2.5\" fill=\"currentColor\"/><\/svg>",
    "speaker": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 9v6h4l5 4V5L8 9z\" fill=\"currentColor\"/><path d=\"M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12\"/><\/svg>",
@@ -3760,8 +3870,8 @@ var LA_DATA = {
               if (s.noread) LA.speech.speak(m.spoken || m.title);
             } }, s.noread ? h('span', { class: 'mode-sym', html: LA.icon(shell.modeIcon(m)) }) : null, h('span', { class: 'mode-title', text: m.title }));
           const meta = h('span', { class: 'mode-meta' });
-          if (m.partner) meta.append(h('span', { class: 'tag', html: LA.icon('partner') + '<span>' + t('home.partner') + '</span>' }));
-          if (m.timed) meta.append(h('span', { class: 'tag', html: LA.icon('timer') + '<span>' + t('home.timed') + '</span>' }));
+          if (m.partner) meta.append(h('span', { class: 'tag', html: LA.icon('partner') + '<span' + (modes.length > 12 ? ' class="sr-only"' : '') + '>' + t('home.partner') + '</span>', title: t('home.partner') }));
+          if (m.timed) meta.append(h('span', { class: 'tag', html: LA.icon('timer') + '<span' + (modes.length > 12 ? ' class="sr-only"' : '') + '>' + t('home.timed') + '</span>', title: t('home.timed') }));
           if (!offered) meta.append(h('span', { class: 'tag', html: LA.icon('check') + '<span>' + t('home.done') + '</span>' }));
           if (meta.childNodes.length) b.append(meta);
           return b;
@@ -3785,7 +3895,7 @@ var LA_DATA = {
       };
       draw();
       const info = LA.data.symbole && Object.keys(LA.data.symbole).length ? LA.iconBtn('info', t('info.title'), () => shell.showCredits(), 'info-btn') : null;
-      const node = h('section', { class: 'screen home' + (modes.length > 4 ? ' is-many' : '') + (s.noread ? ' is-noread' : '') }, coach.el, h('div', { class: 'home-pick' }, tiles, h('div', { class: 'home-foot' }, levelBox, go)), info);
+      const node = h('section', { class: 'screen home' + (modes.length > 4 ? ' is-many' : '') + (modes.length > 12 ? ' is-lots' : '') + (s.noread ? ' is-noread' : '') }, coach.el, h('div', { class: 'home-pick' }, tiles, h('div', { class: 'home-foot' }, levelBox, go)), info);
       shell.setScreen('home', node, shell.fixedProfile ? {} : { back: () => shell.showProfiles() });
       coach.say(modes.length ? hello : t('home.none'), { speak: shell.autoSpeak(), spoken: helloSpoken });
     },
@@ -4142,12 +4252,12 @@ var LA_DATA = {
   'use strict';
   const LA = g.LA = g.LA || {};
   const C = 64, PAD = 12, R = 24;
-  const GAP = { '5': 0, '10': 0, '20': 20, 'd10': 48 };
+  const GAP = { '5': 0, '10': 0, '20': 20, 'd10': 48, strip: 20, strip2: 20 };       // strip: Rechenstreifen 1 × 10, strip2: zwei Streifen (W-A1)
   const NS = 'http://www.w3.org/2000/svg';
 
   class TokenField {
     /* ---------- Rechnen ohne DOM (auch für Generatoren und Tests) ---------- */
-    static dims(field) { return { cols: field === '5' || field === '10' ? 5 : 10, rows: field === '5' ? 1 : 2, size: field === '5' ? 5 : field === '10' ? 10 : 20 }; }
+    static dims(field) { return { cols: field === '5' || field === '10' ? 5 : 10, rows: field === '5' || field === 'strip' ? 1 : 2, size: field === '5' ? 5 : field === '10' || field === 'strip' ? 10 : 20 }; }
     /** Füllreihenfolge: 'row' = erst die obere Reihe, 'frame' = erst das erste Zehnerfeld (2×5-Block). */
     static order(field, rule) {
       const { cols, rows } = TokenField.dims(field), out = [];
@@ -4192,7 +4302,7 @@ var LA_DATA = {
       else s += `<rect class="tf-frame" x="${PAD - 5}" y="${PAD - 5}" width="${G.w - 2 * PAD + 10}" height="${G.rows * C + 10}" rx="12"/>`;
       for (let i = 0; i < G.cols * G.rows; i++) {
         const cx = G.x(i % G.cols), cy = G.y(Math.floor(i / G.cols));
-        s += `<rect class="tf-cell" data-i="${i}" x="${cx + 3}" y="${cy + 3}" width="${C - 6}" height="${C - 6}" rx="9"/>`;
+        s += `<rect class="tf-cell${field === 'strip' || field === 'strip2' ? (i % 10 < 5 ? ' is-a' : ' is-b') : ''}" data-i="${i}" x="${cx + 3}" y="${cy + 3}" width="${C - 6}" height="${C - 6}" rx="9"/>`;      // Rechenstreifen: Farbwechsel nach 5
       }
       for (let i = 0; i < cells.length; i++) if (cells[i]) s += TokenField.tokenMarkup(G, i, cells[i], col, crossed[i]);
       return s;
@@ -4419,6 +4529,193 @@ var LA_DATA = {
   }
   LA.TokenField = TokenField;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
+
+/* ===== core/components/zahlbilder.js ===== */
+/* zahlbilder.js – Zahldarstellungen bis 10 (A10; wiederverwendbar für B8 und W-A1).
+   Alle Bilder sind SVG und skalieren mit dem Platz.
+
+   LA.Zahlbild.dice(n)        Würfelbild 0–6; 7–10 als Zehner-Würfelbild: zwei Würfel 5 + (n − 5), wie im Heft
+   LA.Zahlbild.hands(n)       Fingerbild mit zwei Händen (Kraft der Fünf: erst die linke Hand voll, dann rechts)
+   LA.Zahlbild.eggs(n)        Eierkarton 2 × 5
+   LA.Zahlbild.strip(n)       Rechenstreifen mit 10 Feldern, Farbwechsel nach 5
+   LA.Zahlbild.digit(n)       Zahlkarte
+   LA.Zahlbild.make(kind, n)  eine der Darstellungen nach Namen ('dice'|'hands'|'eggs'|'strip'|'digit')
+   new LA.Hands(container, { value: [l, r], edit: true, onChange: ([l, r]) => … })
+                              Fingerbild zum Antippen: jeder Finger hebt oder senkt sich; getValue() → [links, rechts]
+   LA.Zahlbild.scene(items, opts)
+                              Bildmenge als SVG: items = [{ x, y, s }] in einem Feld 100 × opts.h; opts.src = Bildadresse
+                              (Symbol von symbole.urff.app) oder null (dann eigener schlichter Kreis); opts.tap(i, el) macht Bilder antippbar
+   LA.Zahlbild.layout(n, kind, rng, opts)
+                              Positionen für eine Bildmenge: 'row' (Fünfergruppen), 'dice' (Würfelbild-Anordnung), 'scatter' (verstreut, ohne Überlappung)
+   Die Positions- und Prüffunktionen laufen ohne DOM (Node-Tests). */
+(function (g) {
+  'use strict';
+  const LA = g.LA = g.LA || {};
+  const NS = 'http://www.w3.org/2000/svg';
+  const KINDS = ['dice', 'hands', 'eggs', 'strip', 'digit'];
+
+  /* Augen auf dem Würfel (3 × 3-Raster) */
+  const P = { tl: [27, 27], tr: [73, 27], ml: [27, 50], c: [50, 50], mr: [73, 50], bl: [27, 73], br: [73, 73] };
+  const PIPS = { 0: [], 1: ['c'], 2: ['tl', 'br'], 3: ['tl', 'c', 'br'], 4: ['tl', 'tr', 'bl', 'br'], 5: ['tl', 'tr', 'c', 'bl', 'br'], 6: ['tl', 'tr', 'ml', 'mr', 'bl', 'br'] };
+  /** Würfel, aus denen ein Würfelbild besteht: bis 6 einer, darüber 5 und der Rest */
+  const diceParts = n => (n <= 6 ? [n] : [5, n - 5]);
+  /** Hat das Würfelbild eine Mitte (Auge in der Mitte)? Bis 6 die ungeraden Zahlen; 7–10 immer, denn die Fünf hat eine Mitte */
+  const hasMiddle = n => diceParts(n).some(k => PIPS[k].includes('c'));
+  /** Finger je Hand: erst die linke Hand voll */
+  const handParts = n => [Math.min(5, n), Math.max(0, n - 5)];
+
+  function svgEl(viewBox, cls, label) {
+    const s = document.createElementNS(NS, 'svg');
+    s.setAttribute('viewBox', viewBox); s.setAttribute('class', 'zb ' + cls);
+    if (label) { s.setAttribute('role', 'img'); s.setAttribute('aria-label', label); } else s.setAttribute('aria-hidden', 'true');
+    return s;
+  }
+  function dieSvg(k, x) { return `<g transform="translate(${x},0)"><rect class="zb-die" x="4" y="4" width="92" height="92" rx="16"/>` + PIPS[k].map(p => `<circle class="zb-pip" cx="${P[p][0]}" cy="${P[p][1]}" r="9"/>`).join('') + '</g>'; }
+  function dice(n) {
+    const parts = diceParts(n), s = svgEl(`0 0 ${parts.length * 110 - 10} 100`, 'zb-dice', 'Würfelbild ' + n);
+    s.innerHTML = parts.map((k, i) => dieSvg(k, i * 110)).join('');
+    return s;
+  }
+
+  /* Hand: Handfläche und fünf Finger (Daumen seitlich). up = Anzahl gehobener Finger (vom Daumen an) oder Liste je Finger */
+  const FINGERS = [{ x: 6, y: 50, w: 15, h: 34, r: -38 }, { x: 22, y: 12, w: 14, h: 46 }, { x: 38, y: 6, w: 14, h: 52 }, { x: 54, y: 10, w: 14, h: 48 }, { x: 70, y: 20, w: 13, h: 40 }];
+  function handSvg(up, x, mirror, edit, side) {
+    const on = Array.isArray(up) ? up : [0, 1, 2, 3, 4].map(i => i < up);
+    const t = mirror ? `translate(${x + 90},0) scale(-1,1)` : `translate(${x},0)`;
+    const f = FINGERS.map((d, i) => {
+      const hh = on[i] ? d.h : d.h * 0.2, yy = on[i] ? d.y : d.y + d.h - hh;          // eingeklappt: nur der Knöchel
+      const rot = d.r ? ` transform="rotate(${d.r} ${d.x + d.w / 2} ${d.y + d.h})"` : '';
+      return `<g class="zb-finger${on[i] ? ' is-up' : ''}" data-side="${side}" data-f="${i}"${edit ? ` role="button" tabindex="0" aria-pressed="${!!on[i]}" aria-label="${side === 0 ? 'linke' : 'rechte'} Hand, Finger ${i + 1}"` : ''}${rot}>` +
+        `<rect class="zb-hit" x="${d.x - 3}" y="${d.y - 4}" width="${d.w + 6}" height="${d.h + 8}" fill="transparent"/>` +
+        `<rect class="zb-f" x="${d.x}" y="${yy}" width="${d.w}" height="${hh + 8}" rx="${d.w / 2}"/></g>`;
+    }).join('');
+    return `<g transform="${t}"><rect class="zb-palm" x="18" y="52" width="68" height="52" rx="18"/>${f}</g>`;
+  }
+  function hands(n, opts) {
+    const [l, r] = Array.isArray(n) ? n : handParts(n), o = opts || {};
+    const s = svgEl('0 0 222 108', 'zb-hands', o.edit ? null : 'Fingerbild ' + (l + r));
+    // Handrücken, wie das Kind die eigenen Hände sieht: Daumen innen
+    s.innerHTML = handSvg(Array.isArray(o.fingers) ? o.fingers[0] : l, 0, true, o.edit, 0) + handSvg(Array.isArray(o.fingers) ? o.fingers[1] : r, 128, false, o.edit, 1);
+    return s;
+  }
+  function eggs(n) {
+    const s = svgEl('0 0 250 104', 'zb-eggs', 'Eierkarton mit ' + n + (n === 1 ? ' Ei' : ' Eiern'));
+    let out = '<rect class="zb-box" x="2" y="2" width="246" height="100" rx="10"/>';
+    for (let i = 0; i < 10; i++) {
+      const cx = 27 + (i % 5) * 49, cy = 28 + Math.floor(i / 5) * 48;
+      out += `<circle class="zb-cup" cx="${cx}" cy="${cy}" r="20"/>` + (i < n ? `<ellipse class="zb-egg" cx="${cx}" cy="${cy}" rx="14" ry="18"/>` : '');
+    }
+    s.innerHTML = out;
+    return s;
+  }
+  function strip(n) {
+    const s = svgEl('0 0 304 34', 'zb-strip', 'Rechenstreifen mit ' + n + ' Feldern');
+    let out = '';
+    for (let i = 0; i < 10; i++) out += `<rect class="zb-cell${i < n ? (i < 5 ? ' is-a' : ' is-b') : ''}" x="${2 + i * 30}" y="2" width="30" height="30"/>`;
+    s.innerHTML = out + '<line class="zb-mid" x1="152" y1="0" x2="152" y2="34"/>';
+    return s;
+  }
+  function digit(n) {
+    const s = svgEl('0 0 100 100', 'zb-digit', 'Zahl ' + n);
+    s.innerHTML = `<rect class="zb-card" x="4" y="4" width="92" height="92" rx="12"/><text x="50" y="72" text-anchor="middle" class="zb-num">${n}</text>`;
+    return s;
+  }
+  const make = (kind, n) => ({ dice, hands, eggs, strip, digit })[kind](n);
+
+  /* ---------- Bildmengen ---------- */
+  /** Positionen [{x, y, s}] im Feld 100 × H; s = Bildgröße */
+  function layout(n, kind, rng, opts) {
+    const o = Object.assign({ h: 60, size: 15, jitter: 0 }, opts), out = [];
+    if (kind === 'row') {                                           // Fünfergruppen, bei mehr als 5 zwei Reihen
+      const perRow = n > 5 ? 5 : n, rows = Math.ceil(n / 5) || 1, s = Math.min(o.size, 96 / (perRow * 1.25 || 1), o.h / (rows * 1.3)), gapX = s * 1.25, top = (o.h - rows * s * 1.3) / 2;
+      for (let i = 0; i < n; i++) { const r = Math.floor(i / 5), c = i % 5; out.push({ x: 50 - (perRow * gapX) / 2 + c * gapX + gapX / 2, y: top + r * s * 1.3 + s / 2, s }); }
+      return out;
+    }
+    if (kind === 'dice') {                                          // wie Würfelaugen, 7–10 auf zwei Würfelflächen
+      const parts = diceParts(n), s = o.size, w = parts.length === 1 ? 50 : 46;
+      parts.forEach((k, j) => { const cx = parts.length === 1 ? 50 : 26 + j * 48; for (const p of PIPS[k]) out.push({ x: cx + (P[p][0] - 50) * w / 100 * 1.15, y: o.h / 2 + (P[p][1] - 50) * o.h / 100 * 1.15, s }); });
+      return out;
+    }
+    // verstreut: zufällige Plätze mit Mindestabstand; gelingt es nicht, neu beginnen (höchstens 30-mal), sonst Fünferreihen
+    for (let attempt = 0; attempt < 30; attempt++) {
+      out.length = 0;
+      for (let tries = 0; out.length < n && tries < 600; tries++) {
+        const s = o.sizes ? o.sizes[out.length] : o.size;
+        const p = { x: s / 2 + 2 + rng.next() * (100 - s - 4), y: s / 2 + 2 + rng.next() * (o.h - s - 4), s };
+        if (out.every(q => Math.hypot(q.x - p.x, q.y - p.y) > (q.s + p.s) / 2 + 1.5)) out.push(p);
+      }
+      if (out.length === n) return out.map(p => ({ x: Math.round(p.x * 10) / 10, y: Math.round(p.y * 10) / 10, s: p.s }));
+    }
+    return layout(n, 'row', rng, o);
+  }
+  /** Bildmenge als SVG. opts: { h, src, label, tap(i, g), cls } */
+  function scene(items, opts) {
+    const o = Object.assign({ h: 60 }, opts), s = svgEl('0 0 100 ' + o.h, 'zb-scene ' + (o.cls || ''), o.tap ? null : o.label || items.length + ' Bilder');
+    const els = items.map((it, i) => {
+      const gEl = document.createElementNS(NS, 'g');
+      gEl.setAttribute('class', 'zb-item');
+      gEl.setAttribute('data-i', String(i));
+      gEl.style.transform = `translate(${it.x}px, ${it.y}px)`;
+      const inner = o.src
+        ? `<image href="${o.src}" x="${-it.s / 2}" y="${-it.s / 2}" width="${it.s}" height="${it.s}" preserveAspectRatio="xMidYMid meet"/>`
+        : `<circle class="zb-dot" r="${it.s * 0.42}"/><circle class="zb-shine" cx="${-it.s * 0.14}" cy="${-it.s * 0.14}" r="${it.s * 0.1}"/>`;
+      gEl.innerHTML = `<rect class="zb-hit" x="${-it.s / 2}" y="${-it.s / 2}" width="${it.s}" height="${it.s}" fill="transparent"/>` + inner +
+        `<g class="zb-mark"><circle class="zb-trace" cx="${it.s * 0.36}" cy="${-it.s * 0.36}" r="${Math.max(2.2, it.s * 0.13)}"/><path class="zb-cross" d="M${-it.s * 0.4} ${-it.s * 0.4}L${it.s * 0.4} ${it.s * 0.4}M${it.s * 0.4} ${-it.s * 0.4}L${-it.s * 0.4} ${it.s * 0.4}"/></g>`;
+      if (o.tap) {
+        gEl.setAttribute('role', 'button'); gEl.setAttribute('tabindex', '0');
+        if (o.itemLabel) gEl.setAttribute('aria-label', o.itemLabel(i));
+        const go = e => { e.preventDefault(); o.tap(i, gEl); };
+        gEl.addEventListener('click', go);
+        gEl.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') go(e); });
+      }
+      s.append(gEl);
+      return gEl;
+    });
+    s.items = els;
+    /** Bilder an neue Plätze bewegen (mit Übergang, CSS) */
+    s.moveTo = pos => pos.forEach((p, i) => { if (els[i]) els[i].style.transform = `translate(${p.x}px, ${p.y}px)`; });
+    return s;
+  }
+
+  /* ---------- Fingerbild zum Antippen ---------- */
+  class Hands {
+    constructor(container, opts) {
+      this.o = Object.assign({ value: [0, 0], edit: true }, opts);
+      this.f = [0, 1].map(s => [0, 1, 2, 3, 4].map(i => i < this.o.value[s]));
+      this.el = document.createElement('div');
+      this.el.className = 'zb-handbox' + (this.o.edit ? ' is-edit' : '');
+      container.append(this.el);
+      this.render();
+      Hands.last = this;
+    }
+    render() {
+      this.el.replaceChildren(hands([0, 0], { edit: this.o.edit && !this.locked, fingers: this.f }));
+      this.el.setAttribute('aria-label', 'Fingerbild: ' + this.count() + ' Finger');
+      if (!this.o.edit || this.locked) return;
+      for (const fg of this.el.querySelectorAll('.zb-finger')) {
+        const go = e => { e.preventDefault(); this.toggle(+fg.dataset.side, +fg.dataset.f); };
+        fg.addEventListener('click', go);
+        fg.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') go(e); });
+      }
+    }
+    toggle(side, i) {
+      if (this.locked) return;
+      this.f[side][i] = !this.f[side][i];
+      this.render();
+      const fg = this.el.querySelector(`.zb-finger[data-side="${side}"][data-f="${i}"]`);
+      if (fg) fg.focus();
+      if (this.o.onChange) this.o.onChange(this.getValue());
+    }
+    getValue() { return this.f.map(h => h.filter(Boolean).length); }
+    count() { return this.getValue().reduce((a, b) => a + b, 0); }
+    setValue([l, r]) { this.f = [l, r].map(n => [0, 1, 2, 3, 4].map(i => i < n)); this.render(); }
+    lock(on) { this.locked = on !== false; this.render(); }
+    destroy() { this.el.remove(); }
+  }
+
+  LA.Zahlbild = { KINDS, dice, hands, eggs, strip, digit, make, scene, layout, diceParts, handParts, hasMiddle, PIPS };
+  LA.Hands = Hands;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
 </script>
 <script>
 /* ===== apps/a1_plaettchenfeld/app.js ===== */
@@ -4434,7 +4731,8 @@ var LA_DATA = {
   /* ---------- Stufen, Farben, kleine Helfer ---------- */
   const LV = {
     1: { field: '5', max: 5, lay: 'struct' }, 2: { field: '10', max: 10, lay: 'struct' }, 3: { field: '10', max: 10, lay: 'random' },
-    4: { field: '20', max: 20, lay: 'struct' }, 5: { field: '20', max: 20, lay: 'random' }, 6: { field: '20', max: 20 }, 7: { field: '20', max: 20 }
+    4: { field: '20', max: 20, lay: 'struct' }, 5: { field: '20', max: 20, lay: 'random' }, 6: { field: '20', max: 20 }, 7: { field: '20', max: 20 },
+    8: { field: 'strip', max: 5, lay: 'struct' }, 9: { field: 'strip', max: 10, lay: 'struct' }          // W-A1: Rechenstreifen (in der Anzeige vor Stufe 1)
   };
   const PALETTES = {
     'rot-blau': { c: ['#d0312d', '#3f72af'], n: ['rot', 'blau'] },
@@ -5159,15 +5457,61 @@ var LA_DATA = {
     next();
   }
 
+  /* =====================================================================================================
+     13  Eine Zahl – viele Bilder (W-A1, AB I/II): Rechenstreifen, Zehnerfeld, Würfelbild und Fingerbild zuordnen
+         Streifen und Zehnerfeld zeigen dieselbe Farbaufteilung: die ersten fünf in Farbe 1, die übrigen in Farbe 2.
+     ===================================================================================================== */
+  const BILD = ['strip', 'ten', 'dice', 'hands'];
+  /** Plättchen für Streifen und Zehnerfeld: 1–5 Farbe 1, 6–10 Farbe 2 (gleiche Aufteilung in beiden Feldern) */
+  const splitCells = n => Array.from({ length: 10 }, (_, i) => (i < n ? (i < 5 ? 1 : 2) : 0));
+  const bilder = {
+    generate(level, lp, rng) {
+      const n = pick(rng, 1, 10), total = lp === 'F' ? 4 : 6, k = lp === 'F' ? 2 : rng.int(2, 3);
+      const good = rng.shuffle(BILD.slice()).slice(0, k).map(kind => ({ kind, n }));
+      const near2 = [n - 2, n - 1, n + 1, n + 2].filter(m => m >= 1 && m <= 10), bad = [];
+      while (bad.length < total - k) { const m = rng.pick(near2), kind = rng.pick(BILD); if (!bad.some(c => c.kind === kind && c.n === m)) bad.push({ kind, n: m }); }
+      const cards = rng.shuffle(good.concat(bad)), sol = cards.map((c, i) => (c.n === n ? i : -1)).filter(i => i >= 0), vars = { n, k: sol.length };
+      return { key: 'bi' + n + ':' + cards.map(c => c.kind[0] + c.n).join(''), prompt: T('bilder.p', vars), data: { n, cards, vars }, answerType: 'component', solution: sol,
+        hints: hints([T('bilder.h1', vars), {}], [T('bilder.h2', vars), { show: true }]), meta: { ab: 'II', competence: 'darstellen20' } };
+    },
+    check(task, ans) {
+      const s = task.solution, a = (ans || []).slice().sort((x, y) => x - y);
+      if (a.length === s.length && a.every((x, i) => x === s[i])) return res(true);
+      return res(false, a.some(i => !s.includes(i) && Math.abs(task.data.cards[i].n - task.data.n) === 1) ? 'Z±1' : undefined);
+    },
+    brief: (ans, task) => (ans.length ? ans.map(i => task.data.cards[i].n).join(', ') : 'nichts gewählt'),
+    solve: task => task.solution.slice(),
+    label: task => 'Bilder zur ' + task.data.n + ' finden',
+    praise: task => T('bilder.ok', task.data.vars),
+    render(stage, task, ctx) {
+      colorKey = ctx.settings.colors;
+      const d = task.data, pal = palette(colorKey);
+      cur = { sel: [], wrap: h('div', { class: 'a1-bilder' }) };
+      const pic = c => {
+        if (c.kind === 'strip' || c.kind === 'ten') { const box = h('span', { class: 'a1-bpic' }); box.innerHTML = TF.picture(c.kind === 'strip' ? 'strip' : '10', splitCells(c.n), { colors: pal.c }); return box; }
+        return LA.Zahlbild.make(c.kind, c.n);
+      };
+      const btns = d.cards.map((c, i) => { const b = h('button', { type: 'button', class: 'a1-bcard a1-b-' + c.kind, 'aria-pressed': 'false', 'aria-label': T('bilder.card.' + c.kind) + ' ' + (i + 1) }, pic(c)); b.addEventListener('click', () => { if (cur.locked) return; cur.sel = cur.sel.includes(i) ? cur.sel.filter(x => x !== i) : cur.sel.concat(i); draw(); }); return b; });
+      const draw = () => { btns.forEach((b, i) => { b.setAttribute('aria-pressed', String(cur.sel.includes(i))); b.classList.toggle('is-sel', cur.sel.includes(i)); }); LA.app.sel = cur.sel.slice(); };
+      cur.draw = draw;
+      cur.wrap.append(h('div', { class: 'a1-bnum', role: 'img', 'aria-label': 'Zahl ' + d.n, text: String(d.n) }), h('div', { class: 'a1-bcards' + (d.cards.length === 4 ? ' is-four' : ''), role: 'group', 'aria-label': T('bilder.group') }, btns));
+      stage.append(cur.wrap);
+      draw();
+    },
+    input: (entry, task, submit) => LA.inputs.done(entry, submit, () => cur.sel.slice().sort((a, b) => a - b), { markEl: cur.wrap, onLock: () => { cur.locked = true; } }),
+    applyHint(hi, task) { if ((hi.action || {}).show) { cur.sel = task.solution.slice(); cur.locked = true; cur.draw(); } },
+    resultText: resultText('bilder')
+  };
+
   LA.app = {
-    LV, PALETTES, parts, pmCross, flash,                    // für Tests
+    LV, PALETTES, parts, pmCross, flash, splitCells,         // für Tests
     tool,
     modes: {
       frei: { free: tool },
       lege, wieviele, blitz, zerlegen, freunde, plusminus, doppel, passt,
       memory: { free: memory },
       duell: { free: duell },
-      forscher
+      forscher, bilder
     }
   };
 })(typeof globalThis !== 'undefined' ? globalThis : this);

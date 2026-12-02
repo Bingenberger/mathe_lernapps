@@ -123,6 +123,10 @@ body.no-speech .speak{ display:none; }
 .home.is-many .mode-tile{ min-height:2.9rem; padding:.3rem .7rem; }
 .home.is-many .mode-title{ font-size:1.05rem; }
 .home.is-many .mode-tile{ flex-wrap:wrap; gap:.1rem .6rem; }
+.home.is-lots .mode-list{ grid-template-columns:repeat(auto-fill,minmax(10.4rem,1fr)); gap:.45rem; }   /* mehr als 12 Übungen (z. B. A1 Fuchs nach W-A1): vier Spalten */
+.home.is-lots .mode-tile{ min-height:2.6rem; }
+.home.is-lots .mode-meta{ flex:0 0 auto; flex-wrap:nowrap; padding-left:0; margin-left:auto; gap:.25rem; }
+.home.is-lots .tag{ padding:.1rem .3rem; }   /* Wörter „zu zweit“/„mit Zeit“ dann nur für Vorlesehilfen (sr-only, shell.js) */
 .home.is-many .mode-title{ flex:1 1 60%; }
 .home.is-many .mode-meta{ flex:1 1 100%; padding-left:1.8rem; }
 .home.is-many .level-pick{ flex-direction:row; flex-wrap:wrap; align-items:center; gap:.4rem .7rem; }
@@ -1303,8 +1307,10 @@ var LA_DATA = {
    "mic": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"9\" y=\"3\" width=\"6\" height=\"11\" rx=\"3\"/><path d=\"M5.500 11a6.500 6.500 0 0 0 13 0M12 17.500V21M8.500 21h7\"/><\/svg>",
    "more": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3.500\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.500\"/><rect x=\"13.500\" y=\"4\" width=\"7\" height=\"7\" rx=\"1.500\"/><rect x=\"3.500\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.500\"/><path d=\"M17 14.500v6M14 17.500h6\"/><\/svg>",
    "partner": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"8\" cy=\"8\" r=\"3.2\"/><circle cx=\"17\" cy=\"9\" r=\"2.6\"/><path d=\"M2.5 19c.6-3.6 2.7-5.4 5.5-5.4s4.9 1.8 5.5 5.400M15 14c3.100-.4 5.4 1.3 6 4.6\"/><\/svg>",
+   "pause": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><rect x=\"6\" y=\"5\" width=\"4.2\" height=\"14\" rx=\"1.2\"/><rect x=\"13.8\" y=\"5\" width=\"4.2\" height=\"14\" rx=\"1.2\"/><\/svg>",
    "play": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M8 5.5v13l10.500-6.500z\" fill=\"currentColor\"/><\/svg>",
    "qr": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"3.5\" width=\"6.5\" height=\"6.5\" rx=\"1\"/><rect x=\"14\" y=\"3.5\" width=\"6.5\" height=\"6.5\" rx=\"1\"/><rect x=\"3.5\" y=\"14\" width=\"6.5\" height=\"6.5\" rx=\"1\"/><path d=\"M14 14h2.5v2.5H14zM18 18h2.5v2.5H18zM14 20.5h1M20.5 14v1\"/><\/svg>",
+   "rewind": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M16 5.5v13L5 12z\"/><rect x=\"17.5\" y=\"5.5\" width=\"2.5\" height=\"13\" rx=\"1\"/><\/svg>",
    "sound-off": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 18V6l10-2v12\"/><circle cx=\"6.5\" cy=\"18\" r=\"2.5\" fill=\"currentColor\"/><circle cx=\"16.5\" cy=\"16\" r=\"2.5\" fill=\"currentColor\"/><path d=\"M3 3l18 18\" stroke-width=\"2.6\"/><\/svg>",
    "sound-on": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M9 18V6l10-2v12\"/><circle cx=\"6.5\" cy=\"18\" r=\"2.5\" fill=\"currentColor\"/><circle cx=\"16.5\" cy=\"16\" r=\"2.5\" fill=\"currentColor\"/><\/svg>",
    "speaker": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 9v6h4l5 4V5L8 9z\" fill=\"currentColor\"/><path d=\"M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12\"/><\/svg>",
@@ -3624,8 +3630,8 @@ var LA_DATA = {
               if (s.noread) LA.speech.speak(m.spoken || m.title);
             } }, s.noread ? h('span', { class: 'mode-sym', html: LA.icon(shell.modeIcon(m)) }) : null, h('span', { class: 'mode-title', text: m.title }));
           const meta = h('span', { class: 'mode-meta' });
-          if (m.partner) meta.append(h('span', { class: 'tag', html: LA.icon('partner') + '<span>' + t('home.partner') + '</span>' }));
-          if (m.timed) meta.append(h('span', { class: 'tag', html: LA.icon('timer') + '<span>' + t('home.timed') + '</span>' }));
+          if (m.partner) meta.append(h('span', { class: 'tag', html: LA.icon('partner') + '<span' + (modes.length > 12 ? ' class="sr-only"' : '') + '>' + t('home.partner') + '</span>', title: t('home.partner') }));
+          if (m.timed) meta.append(h('span', { class: 'tag', html: LA.icon('timer') + '<span' + (modes.length > 12 ? ' class="sr-only"' : '') + '>' + t('home.timed') + '</span>', title: t('home.timed') }));
           if (!offered) meta.append(h('span', { class: 'tag', html: LA.icon('check') + '<span>' + t('home.done') + '</span>' }));
           if (meta.childNodes.length) b.append(meta);
           return b;
@@ -3649,7 +3655,7 @@ var LA_DATA = {
       };
       draw();
       const info = LA.data.symbole && Object.keys(LA.data.symbole).length ? LA.iconBtn('info', t('info.title'), () => shell.showCredits(), 'info-btn') : null;
-      const node = h('section', { class: 'screen home' + (modes.length > 4 ? ' is-many' : '') + (s.noread ? ' is-noread' : '') }, coach.el, h('div', { class: 'home-pick' }, tiles, h('div', { class: 'home-foot' }, levelBox, go)), info);
+      const node = h('section', { class: 'screen home' + (modes.length > 4 ? ' is-many' : '') + (modes.length > 12 ? ' is-lots' : '') + (s.noread ? ' is-noread' : '') }, coach.el, h('div', { class: 'home-pick' }, tiles, h('div', { class: 'home-foot' }, levelBox, go)), info);
       shell.setScreen('home', node, shell.fixedProfile ? {} : { back: () => shell.showProfiles() });
       coach.say(modes.length ? hello : t('home.none'), { speak: shell.autoSpeak(), spoken: helloSpoken });
     },

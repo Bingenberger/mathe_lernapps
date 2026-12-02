@@ -151,6 +151,17 @@ App-Texte (apps/a1_plaettchenfeld/texts.json)
 [res.doppel.3]  Stark! Du kannst sicher verdoppeln.
 [res.passt.3]  Stark! Du prüfst genau, ob Feld und Aufgabe passen.
 [res.forscher.3]  Stark geforscht! Du findest alle Möglichkeiten und kannst sie begründen.
+[bilder.p]  Welche Bilder zeigen {n}? Tippe alle an.
+[bilder.p · vorgelesen]  Welche Bilder zeigen {n}? Es gibt mehrere. Tippe alle an. Tippe dann auf fertig.
+[bilder.group]  Bilder
+[bilder.card.strip]  Rechenstreifen
+[bilder.card.ten]  Zehnerfeld
+[bilder.card.dice]  Würfelbild
+[bilder.card.hands]  Fingerbild
+[bilder.h1]  Zähle bei jedem Bild: Plättchen, Augen oder Finger. Fünf siehst du auf einen Blick.
+[bilder.h2]  Diese {k} Bilder zeigen {n}.
+[bilder.ok]  Richtig. Alle diese Bilder zeigen {n}.
+[res.bilder.3]  Du erkennst eine Zahl in vielen Bildern.
 
 Gemeinsame Texte aller Apps (core/texts.json)
 ---------------------------------------------
@@ -415,6 +426,7 @@ Titel im Manifest
 [modus plusminus]  Plus und Minus legen
 [modus doppel]  Verdoppeln
 [modus passt]  Passt das?
+[modus bilder]  Eine Zahl – viele Bilder
 [modus memory]  Memory
 [modus duell]  Zahl-Duell
 [modus forscher]  Lege anders
@@ -425,3 +437,5 @@ Titel im Manifest
 [stufe 5]  Zwanzigerfeld, beliebige Lage
 [stufe 6]  Plus und Minus ohne Zehnerübergang
 [stufe 7]  Plus und Minus mit Zehnerübergang
+[stufe 8]  Rechenstreifen bis 5
+[stufe 9]  Rechenstreifen bis 10
