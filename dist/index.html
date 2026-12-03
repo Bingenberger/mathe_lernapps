@@ -13769,8 +13769,10 @@ const DATA = {
    "kid": "groessen",
    "file": "e2_lernuhr.html",
    "present": true,
-   "size": 317267,
+   "size": 331995,
    "hefte": [
+    "K4-28 „Zeit“",
+    "K4-28F „Zeit“",
     "K1-43 „Uhrzeiten“",
     "K2-44 „Uhr in 5-Minuten-Schritten“",
     "K2-50 „Uhr und Kalender“",
@@ -14014,10 +14016,61 @@ const DATA = {
        "title": "Zeitspannen"
       }
      ]
+    },
+    {
+     "id": "nacht",
+     "title": "Über Mitternacht und mehrere Tage",
+     "profiles": [
+      "F",
+      "S",
+      "Fuchs"
+     ],
+     "free": false,
+     "partner": false,
+     "levels": [
+      {
+       "id": 9,
+       "title": "Über Mitternacht, Umsteigen"
+      }
+     ]
+    },
+    {
+     "id": "umsteigen",
+     "title": "Fahrplan mit Umsteigen",
+     "profiles": [
+      "F",
+      "S",
+      "Fuchs"
+     ],
+     "free": false,
+     "partner": false,
+     "levels": [
+      {
+       "id": 9,
+       "title": "Über Mitternacht, Umsteigen"
+      }
+     ]
+    },
+    {
+     "id": "zeitumrechnen",
+     "title": "Zeiteinheiten umwandeln",
+     "profiles": [
+      "F",
+      "S",
+      "Fuchs"
+     ],
+     "free": false,
+     "partner": false,
+     "levels": [
+      {
+       "id": 10,
+       "title": "Sekunden, Minuten, Stunden, Tage"
+      }
+     ]
     }
    ],
    "scorm": "scorm/e2_lernuhr_scorm.zip",
-   "scormSize": 107309,
+   "scormSize": 110564,
    "shot": "vorschau/e2_lernuhr.jpg",
    "partner": true,
    "modes": [
@@ -14060,6 +14113,18 @@ const DATA = {
     {
      "title": "Uhren-Forscher",
      "note": "nur Fuchs"
+    },
+    {
+     "title": "Über Mitternacht und mehrere Tage",
+     "note": ""
+    },
+    {
+     "title": "Fahrplan mit Umsteigen",
+     "note": ""
+    },
+    {
+     "title": "Zeiteinheiten umwandeln",
+     "note": ""
     }
    ],
    "hb": {
@@ -14073,7 +14138,9 @@ const DATA = {
      "5 Minuten",
      "6 24 Stunden",
      "7 Zeitspannen",
-     "8 Sekunden"
+     "8 Sekunden",
+     "9 Über Mitternacht, Umsteigen",
+     "10 Sekunden, Minuten, Stunden, Tage"
     ],
     "page": 109,
     "modes": [
@@ -14206,6 +14273,45 @@ const DATA = {
       "html": "<p>Uhren-Forscher: Wann stehen die Zeiger übereinander (mit einer Uhr zum Ausprobieren)? Warum steht der kurze Zeiger um halb zwischen zwei Zahlen? Finde alle Uhrzeiten zu einer Zeigerstellung. Die Kinder vermuten, prüfen und begründen.<\/p>",
       "img": "handbuch/bilder/e2_lernuhr_forscher.jpg",
       "start": "e2_lernuhr.html?modus=forscher&profil=Fuchs"
+     },
+     {
+      "id": "nacht",
+      "title": "Über Mitternacht und mehrere Tage",
+      "meta": [
+       "Phase 2",
+       "AB II",
+       "Stufe 9",
+       "alle Profile"
+      ],
+      "html": "<p>Zeitspannen über Mitternacht und über mehrere Tage (Kl. 4): in Schritten bis Mitternacht, ganze Tage, ab Mitternacht. Der Zeitstrahl markiert den Tageswechsel.<\/p>",
+      "img": "handbuch/bilder/e2_lernuhr_nacht.jpg",
+      "start": "e2_lernuhr.html?modus=nacht"
+     },
+     {
+      "id": "umsteigen",
+      "title": "Fahrplan mit Umsteigen",
+      "meta": [
+       "Phase 2",
+       "AB II",
+       "Stufe 9",
+       "alle Profile"
+      ],
+      "html": "<p>Fahrplan mit Umsteigen: Ankunft an der Umsteigehaltestelle bestimmen und den nächsten Anschluss wählen.<\/p>",
+      "img": "handbuch/bilder/e2_lernuhr_umsteigen.jpg",
+      "start": "e2_lernuhr.html?modus=umsteigen"
+     },
+     {
+      "id": "zeitumrechnen",
+      "title": "Zeiteinheiten umwandeln",
+      "meta": [
+       "Phase 4",
+       "AB I",
+       "Stufe 10",
+       "alle Profile"
+      ],
+      "html": "<p>Sekunden, Minuten, Stunden und Tage umwandeln – mit 60 und 24, nicht mit 100.<\/p>",
+      "img": "handbuch/bilder/e2_lernuhr_zeitumrechnen.jpg",
+      "start": "e2_lernuhr.html?modus=zeitumrechnen"
      }
     ]
    }
@@ -14418,7 +14524,7 @@ const DATA = {
      "1 Wochentage und Monate",
      "2 Datum und Zeitspannen"
     ],
-    "page": 112,
+    "page": 113,
     "modes": [
      {
       "id": "ordnen",
@@ -14784,7 +14890,7 @@ const DATA = {
      "2 Zentimeter und Millimeter, Meter",
      "3 Meter und Kilometer"
     ],
-    "page": 115,
+    "page": 116,
     "modes": [
      {
       "id": "messen",
@@ -15097,7 +15203,7 @@ const DATA = {
      "1 Vergleichen und Gramm bis 100 g",
      "2 Gramm und Kilogramm"
     ],
-    "page": 118,
+    "page": 119,
     "modes": [
      {
       "id": "schwerer",
@@ -15465,7 +15571,7 @@ const DATA = {
      "4 Infotafeln und Tabellen",
      "5 Bis 1000 mit Größen"
     ],
-    "page": 121,
+    "page": 122,
     "modes": [
      {
       "id": "zuordnen",
@@ -15816,7 +15922,7 @@ const DATA = {
      "4 50er- und 10er-Schritte",
      "5 Umwandeln mit Komma"
     ],
-    "page": 124,
+    "page": 125,
     "modes": [
      {
       "id": "vergleich",
@@ -16229,7 +16335,7 @@ const DATA = {
      "5 Drehen im Kopf",
      "6 Kugel, Würfel, Quader"
     ],
-    "page": 134,
+    "page": 135,
     "modes": [
      {
       "id": "frei",
@@ -16639,7 +16745,7 @@ const DATA = {
      "4 Würfel kippen",
      "5 Quadernetze"
     ],
-    "page": 138,
+    "page": 139,
     "modes": [
      {
       "id": "istnetz",
@@ -16997,7 +17103,7 @@ const DATA = {
      "3 Drehen, Spiegeln, Flächen",
      "4 Fläche und Umfang"
     ],
-    "page": 141,
+    "page": 142,
     "modes": [
      {
       "id": "frei",
@@ -17407,7 +17513,7 @@ const DATA = {
      "4 Spiegelbilder mit Bildern, eine Falte",
      "5 Drehen und schräge Achsen"
     ],
-    "page": 144,
+    "page": 145,
     "modes": [
      {
       "id": "zauber",
@@ -17851,7 +17957,7 @@ const DATA = {
      "4 Kreis, Dreieck, Viereck",
      "5 Parkett und Zerschneiden"
     ],
-    "page": 148,
+    "page": 149,
     "modes": [
      {
       "id": "umriss",
@@ -18272,7 +18378,7 @@ const DATA = {
      "3 Hindernisse und wachsende Muster",
      "4 Wahrnehmung: genau hinsehen"
     ],
-    "page": 152,
+    "page": 153,
     "modes": [
      {
       "id": "wo",
@@ -18662,7 +18768,7 @@ const DATA = {
      "4 Vierecke",
      "5 Muster"
     ],
-    "page": 155,
+    "page": 156,
     "modes": [
      {
       "id": "tour",
@@ -19081,7 +19187,7 @@ const DATA = {
      "5 cm² und m²",
      "6 Fläche oder Umfang"
     ],
-    "page": 127,
+    "page": 128,
     "modes": [
      {
       "id": "auslegen",
@@ -19446,7 +19552,7 @@ const DATA = {
      "4 1 : 1000 bis 1 : 100 000",
      "5 Pläne"
     ],
-    "page": 131,
+    "page": 132,
     "modes": [
      {
       "id": "vergroessern",
@@ -19762,7 +19868,7 @@ const DATA = {
      "2 Säulendiagramm mit 2er- und 5er-Schritten",
      "3 Skalen wählen, 10er-Schritte"
     ],
-    "page": 159,
+    "page": 160,
     "modes": [
      {
       "id": "zaehlen",
@@ -20076,7 +20182,7 @@ const DATA = {
      "2 Wahrscheinlicher, Glücksrad, Versuche",
      "3 Faire Spiele und Augensummen"
     ],
-    "page": 162,
+    "page": 163,
     "modes": [
      {
       "id": "sicher",
@@ -20367,7 +20473,7 @@ const DATA = {
      "2 Tabelle und Baum",
      "3 Reihenfolge und Rechnen"
     ],
-    "page": 165,
+    "page": 166,
     "modes": [
      {
       "id": "finde",
@@ -20455,12 +20561,12 @@ const DATA = {
   {
    "file": "pakete/mathe_lernapps_html.zip",
    "label": "Alle Apps als HTML-Dateien",
-   "size": 5867852
+   "size": 5871107
   },
   {
    "file": "pakete/mathe_lernapps_scorm.zip",
    "label": "Alle SCORM-Pakete",
-   "size": 5901625
+   "size": 5904880
   }
  ],
  "kidAreas": [
@@ -20549,12 +20655,12 @@ const DATA = {
    {
     "file": "handbuch/mathe_lernapps_lehrerhandbuch.pdf",
     "label": "PDF",
-    "size": 16358448
+    "size": 16470454
    },
    {
     "file": "handbuch/mathe_lernapps_lehrerhandbuch.docx",
     "label": "DOCX, bearbeitbar",
-    "size": 10132813
+    "size": 10207821
    }
   ]
  }
