@@ -316,6 +316,8 @@ body.no-speech .speak{ display:none; }
 .t-levels label{ white-space:nowrap; padding:6px 0; }
 .t-ready{ font-size:16px; color:var(--hint-ink); font-weight:700; }
 .t-note,.t-mute{ color:var(--mute); font-size:16px; }
+.is-fixed{ opacity:.55; }
+.t-preset{ background:var(--hintbg); padding:8px 12px; border-radius:10px; color:inherit; }
 .t-privacy{ padding:10px 14px; border-left:6px solid var(--ok); background:var(--okbg); }
 .t-warn{ padding:10px 14px; border-left:6px solid var(--hint); background:var(--hintbg); color:#4d2c0a; }
 .t-add{ padding:12px; border-radius:10px; background:#f1f3f4; }
@@ -2547,6 +2549,114 @@ var LA_DATA = {
   LA.embed = embed;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 
+/* ===== core/preset.js ===== */
+/* preset.js – Vorgabe aus dem Kursbaukasten (dist/baukasten.html).
+   Quelle: var LA_PRESET = {…} (in die Datei eingesetzt) oder ?vorgabe=<base64url-JSON> (Link).
+   Format: { v:1, app, modi?, stufe?, stufeFest?, profil?, runde?, nichtleser?, app_settings?, abschluss?, titel? }
+   Die Vorgabe wird gegen das Manifest geprüft (Unbekanntes fällt weg) und auf die vorhandenen Mechanismen übertragen:
+   URL-Parameter (profil, stufe, runde, nichtleser, modus + lock), settings.modesOff, settings.app, Rundenlängen.
+   Mit Vorgabe speichert die App in einem eigenen Bereich (<app>~<key>); die normale App auf dem Gerät bleibt unberührt. */
+(function (g) {
+  'use strict';
+  const LA = g.LA = g.LA || {};
+  const LPS = { f: 'F', s: 'S', standard: 'S', fuchs: 'Fuchs' };
+  const isInt = (x, min, max) => Number.isInteger(x) && x >= min && x <= max;
+
+  function decode(s) {
+    const b = String(s).replace(/-/g, '+').replace(/_/g, '/');
+    const bin = typeof g.atob === 'function' ? g.atob(b) : Buffer.from(b, 'base64').toString('binary');
+    return JSON.parse(decodeURIComponent(Array.from(bin, c => '%' + c.charCodeAt(0).toString(16).padStart(2, '0')).join('')));
+  }
+
+  const preset = {
+    active: null,
+
+    parse(raw, m) {
+      let o = raw;
+      if (typeof raw === 'string') { try { o = decode(raw); } catch (e) { return null; } }
+      if (!o || typeof o !== 'object' || o.app !== m.id) return null;
+      const out = { v: 1, app: m.id };
+      const modes = m.modes || [];
+      if (Array.isArray(o.modi)) {
+        const ok = o.modi.filter((id, i) => modes.some(x => x.id === id) && o.modi.indexOf(id) === i);
+        if (ok.length) out.modi = ok;
+      }
+      const chosen = out.modi ? modes.filter(x => out.modi.includes(x.id)) : modes;
+      const lv = x => (x.levels || (m.levels || []).map(l => l.id));
+      if (isInt(o.stufe, 0, 99) && chosen.some(x => lv(x).includes(o.stufe))) out.stufe = o.stufe;
+      if (o.stufeFest === true && 'stufe' in out) out.stufeFest = true;
+      const lp = LPS[String(o.profil || '').toLowerCase()];
+      if (lp) out.profil = lp;
+      if (isInt(o.runde, 3, 30)) out.runde = o.runde;
+      if (o.nichtleser === true) out.nichtleser = true;
+      if (isInt(o.abschluss, 1, 50)) out.abschluss = o.abschluss;
+      if (typeof o.titel === 'string' && o.titel.trim()) out.titel = o.titel.trim().slice(0, 200);
+      if (o.app_settings && typeof o.app_settings === 'object') {
+        const def = m.settings || {}, as = {};
+        for (const [k, v] of Object.entries(o.app_settings)) {
+          if (!(k in def)) continue;
+          const t = typeof def[k];
+          if (t === 'boolean' && typeof v === 'boolean') as[k] = v;
+          else if (t === 'number' && Number.isFinite(Number(v)) && v !== '' && typeof v !== 'boolean') as[k] = Number(v);
+          else if (t === 'string' && (typeof v === 'string' || typeof v === 'number')) as[k] = String(v);
+        }
+        if (Object.keys(as).length) out.app_settings = as;
+      }
+      return out;
+    },
+
+    load(m, search) {
+      let p = null;
+      if (g.LA_PRESET) p = preset.parse(g.LA_PRESET, m);
+      else {
+        const v = new URLSearchParams(search || '').get('vorgabe');
+        if (v) p = preset.parse(v, m);
+      }
+      preset.active = p;
+      return p;
+    },
+
+    /** FNV-1a über die geprüfte Vorgabe → 8 Hex-Zeichen (Speicherbereich, SCORM-Kennung) */
+    key(p) {
+      const s = JSON.stringify(p);
+      let h = 0x811c9dc5;
+      for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+      return h.toString(16).padStart(8, '0');
+    },
+
+    applyParams(params, p) {
+      if (!p) return params;
+      if (p.profil) params.profil = p.profil;
+      if (p.runde) params.runde = p.runde;
+      if (p.nichtleser) params.nichtleser = true;
+      if ('stufe' in p) params.stufe = p.stufe;
+      if (p.stufeFest) params.stufeFest = true;
+      if (p.modi && p.modi.length === 1) { params.modus = p.modi[0]; params.lock = true; }
+      params.preset = true;
+      return params;
+    },
+
+    applySettings(settings, p, m) {
+      if (!p) return settings;
+      if (p.modi) settings.modesOff = (m.modes || []).map(x => x.id).filter(id => !p.modi.includes(id));
+      if (p.app_settings) settings.app = Object.assign(settings.app || {}, p.app_settings);
+      if (p.runde) { settings.roundF = p.runde; settings.roundS = p.runde; settings.roundFuchs = p.runde; }
+      return settings;
+    },
+
+    /** Für den Lehrkraftbereich: ist diese Einstellung von der Vorgabe festgelegt? */
+    fixed(kind, key) {
+      const p = preset.active;
+      if (!p) return false;
+      if (kind === 'app') return !!(p.app_settings && key in p.app_settings);
+      if (kind === 'modes') return !!p.modi;
+      if (kind === 'round') return !!p.runde;
+      return false;
+    }
+  };
+  LA.preset = preset;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
 /* ===== core/scorm.js ===== */
 /* scorm.js – optionale SCORM-1.2-Anbindung (T11.3). Nur im SCORM-Build aktiv (LA.data.build.scorm).
    Ohne SCORM-API im Elternfenster arbeitet dieselbe Datei normal mit localStorage. */
@@ -2647,7 +2757,8 @@ var LA_DATA = {
       scorm.set('cmi.core.score.min', 0);
       scorm.set('cmi.core.score.max', 100);
       scorm.set('cmi.core.score.raw', Math.round(summary.pct * 100));
-      scorm.set('cmi.core.lesson_status', 'completed');
+      const need = (LA.preset && LA.preset.active && LA.preset.active.abschluss) || 1;           // Kursbaukasten: abgeschlossen nach n Runden
+      scorm.set('cmi.core.lesson_status', (pdata.rounds || 0) >= need ? 'completed' : 'incomplete');
       scorm.saveState(pdata, lp, manifest);
     },
     finish() {
@@ -2988,7 +3099,10 @@ var LA_DATA = {
       const num = (label, key, min, max) => h('label', { class: 't-num' }, label + ' ', h('input', { type: 'number', min, max, value: s[key],
         onchange: e => { s[key] = LA.clamp(parseInt(e.target.value, 10) || s[key], min, max); e.target.value = s[key]; save(); } }));
 
-      box.append(h('h3', { text: 'Runde' }), h('div', { class: 't-row' }, num('Aufgaben je Runde – kleine Schritte (F):', 'roundF', 3, 20), num('Standard:', 'roundS', 3, 20), num('Forscher (Fuchs):', 'roundFuchs', 3, 20)));
+      const fixed = (kind, key) => LA.preset && LA.preset.fixed(kind, key);
+      const lockIf = (el, on) => { if (on) { el.querySelectorAll('input, select').forEach(x => { x.disabled = true; }); el.classList.add('is-fixed'); el.title = 'vom Kursbaukasten festgelegt'; } return el; };
+      if (LA.preset && LA.preset.active) box.append(h('p', { class: 't-note t-preset', text: 'Diese Datei wurde mit dem Kursbaukasten erstellt. Grau dargestellte Einstellungen sind festgelegt.' }));
+      box.append(h('h3', { text: 'Runde' }), lockIf(h('div', { class: 't-row' }, num('Aufgaben je Runde – kleine Schritte (F):', 'roundF', 3, 20), num('Standard:', 'roundS', 3, 20), num('Forscher (Fuchs):', 'roundFuchs', 3, 20)), fixed('round')));
       box.append(h('h3', { text: 'Vorlesen und Ton' }),
         check('Vorlesen anbieten (Knopf mit Lautsprecher)', () => s.speech, v => { s.speech = v; }),
         check('Im F-Profil jede Aufgabe automatisch vorlesen', () => s.autoSpeakF, v => { s.autoSpeakF = v; }),
@@ -3003,7 +3117,7 @@ var LA_DATA = {
         check('Übungen mit Zeit erlauben (im F-Profil immer aus)', () => s.timedModes, v => { s.timedModes = v; }),
         check('F-Profil: Aufstieg in die nächste Stufe nur nach Freigabe durch die Lehrkraft', () => s.fConfirmLevelUp, v => { s.fConfirmLevelUp = v; }),
         h('p', { class: 't-mute', text: 'Stufen je Kind sperren oder freigeben: Reiter „Kinder“.' }),
-        h('div', { class: 't-modes' }, (m.modes || []).map(mo => check(mo.title, () => !s.modesOff.includes(mo.id), v => { s.modesOff = s.modesOff.filter(x => x !== mo.id); if (!v) s.modesOff.push(mo.id); }))));
+        lockIf(h('div', { class: 't-modes' }, (m.modes || []).map(mo => check(mo.title, () => !s.modesOff.includes(mo.id), v => { s.modesOff = s.modesOff.filter(x => x !== mo.id); if (!v) s.modesOff.push(mo.id); }))), fixed('modes')));
 
       const info = m.settingsInfo || {};
       const keys = Object.keys(m.settings || {}).filter(k => info[k]);
@@ -3011,11 +3125,11 @@ var LA_DATA = {
         box.append(h('h3', { text: 'Einstellungen dieser App' }));
         for (const k of keys) {
           const i = info[k];
-          if (i.options) box.append(h('div', { class: 't-row' }, h('span', { text: i.label + ':' }), teacher.select(i.options.map(o => [String(o[0]), o[1]]), String(s.app[k]), v => {
-            const o = i.options.find(x => String(x[0]) === v); s.app[k] = o ? o[0] : v; save(); }, i.label)));
-          else if (typeof m.settings[k] === 'boolean') box.append(check(i.label, () => s.app[k], v => { s.app[k] = v; }));
-          else if (typeof m.settings[k] === 'number') box.append(h('label', { class: 't-num' }, i.label + ' ', h('input', { type: 'number', min: i.min, max: i.max, value: s.app[k],
-            onchange: e => { s.app[k] = LA.clamp(Number(e.target.value), i.min != null ? i.min : -1e9, i.max != null ? i.max : 1e9); e.target.value = s.app[k]; save(); } })));
+          if (i.options) box.append(lockIf(h('div', { class: 't-row' }, h('span', { text: i.label + ':' }), teacher.select(i.options.map(o => [String(o[0]), o[1]]), String(s.app[k]), v => {
+            const o = i.options.find(x => String(x[0]) === v); s.app[k] = o ? o[0] : v; save(); }, i.label)), fixed('app', k)));
+          else if (typeof m.settings[k] === 'boolean') box.append(lockIf(check(i.label, () => s.app[k], v => { s.app[k] = v; }), fixed('app', k)));
+          else if (typeof m.settings[k] === 'number') box.append(lockIf(h('label', { class: 't-num' }, i.label + ' ', h('input', { type: 'number', min: i.min, max: i.max, value: s.app[k],
+            onchange: e => { s.app[k] = LA.clamp(Number(e.target.value), i.min != null ? i.min : -1e9, i.max != null ? i.max : 1e9); e.target.value = s.app[k]; save(); } })), fixed('app', k)));
         }
       }
     },
@@ -3403,15 +3517,17 @@ var LA_DATA = {
       const m = shell.manifest = LA.data.manifest;
       shell.app = LA.app || { modes: {} };
       shell.params = LA.embed.params;
-      LA.storage.init(m.id);
+      const preset = LA.preset.load(m, g.location ? g.location.search : '');      // Kursbaukasten: Vorgabe in der Datei oder ?vorgabe=
+      LA.storage.init(preset ? m.id + '~' + LA.preset.key(preset) : m.id);       // eigener Speicherbereich, die normale App bleibt unberührt
       LA.profiles.load();
+      if (preset) { LA.preset.applySettings(LA.profiles.settings, preset, m); LA.preset.applyParams(shell.params, preset); }
       const s = LA.profiles.settings;
       LA.feedback.soundOn = !!s.sound;
       LA.speech.enabled = !!s.speech;
       LA.speech.init();
       LA.scorm.init();
 
-      document.title = m.title;
+      document.title = (preset && preset.titel) || m.title;
       const root = document.getElementById('app');
       shell.header = h('header', { class: 'top' });
       shell.main = h('main', { class: 'main', id: 'main' });
@@ -3467,13 +3583,15 @@ var LA_DATA = {
     },
     levels(modeId) {
       const locked = shell.session.profile.locked || [], P = shell.params;
+      if (P.stufeFest && LA.engine.levels(shell.manifest, modeId).some(l => l.id === P.stufe)) return LA.engine.levels(shell.manifest, modeId).filter(l => l.id === P.stufe);   // Kursbaukasten: Stufe festgehalten
       return LA.engine.levels(shell.manifest, modeId).filter(l => !locked.includes(l.id) &&
-        (LA.engine.released(shell.manifest, shell.session.pdata, modeId, l.id) || (P.modus === modeId && P.stufe === l.id)));      // Modusfreigabe; ein Link der Lehrkraft gilt immer
+        (LA.engine.released(shell.manifest, shell.session.pdata, modeId, l.id) || ((P.modus === modeId || P.preset) && P.stufe === l.id)));      // Modusfreigabe; ein Link der Lehrkraft (oder eine Vorgabe) gilt immer
     },
     levelFor(modeId) {
       const ls = shell.levels(modeId), s = shell.session;
       if (!ls.length) return (LA.engine.levels(shell.manifest, modeId)[0] || { id: 1 }).id;
-      const want = shell.params.stufe != null && !s.levelChosen ? shell.params.stufe : s.pdata.cur[modeId];
+      const P = shell.params, weiter = P.preset && !P.stufeFest && s.pdata.cur[modeId] != null;   // Kursbaukasten: Startstufe nur beim ersten Mal
+      const want = P.stufe != null && !s.levelChosen && !weiter ? P.stufe : s.pdata.cur[modeId];
       return (ls.find(l => l.id === want) || LA.engine.levelsForKlasse(ls, s.klasse)[0] || ls[0]).id;     // Q5: ohne Stand die erste Stufe der eigenen Klasse
     },
     ctx(extra) {
@@ -3950,6 +4068,7 @@ var LA_DATA = {
       const advice = h('div', { class: 'advice' });
       const locked = shell.params.lock;
       const levelNo = id => LA.engine.levels(shell.manifest, r.modeId).findIndex(l => l.id === id) + 1;
+      if (shell.params.stufeFest) { adv.up = null; adv.down = null; }      // Kursbaukasten: Stufe festgehalten, keine Empfehlung
       if (!locked && adv.up != null) {
         advice.append(h('p', { text: t('result.up', { n: levelNo(adv.up) }) }),
           h('button', { type: 'button', class: 'btn btn-primary', text: t('result.up.yes', { n: levelNo(adv.up) }), onclick: () => shell.startRound(r.modeId, adv.up) }));
