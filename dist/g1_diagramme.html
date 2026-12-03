@@ -527,6 +527,24 @@ body.embed .top-title{ font-size:1rem; }
   .tool-box.g1-free{ flex-direction:column; flex-wrap:nowrap; align-items:center; }
   .g1-left, .g1-right{ flex:0 0 auto; width:100%; }
 }
+
+/* Erweiterung 1.1: Diagramme kritisch lesen, große Werte, gerecht verteilen */
+.g1-crit{ max-width:100%; height:auto; background:#fff; border-radius:.6rem; box-shadow:0 0 0 .1rem var(--line); }
+.g1-ax{ stroke:#1f2937; stroke-width:2; }
+.g1-grid{ stroke:#e5e7eb; stroke-width:1; }
+.g1-tick{ font-size:16px; text-anchor:end; dominant-baseline:middle; fill:#374151; }
+.g1-name{ font-size:16px; text-anchor:middle; fill:#111827; font-weight:700; }
+.g1-bar.c0{ fill:#3b82f6; } .g1-bar.c1{ fill:#f59e0b; }
+.g1-pict{ text-anchor:middle; }
+.g1-cut{ stroke:#b91c1c; stroke-width:3; fill:none; }
+.g1-big{ padding:.3rem 1.4rem; border:.14rem solid var(--line); border-left:.6rem solid var(--accent); border-radius:.9rem; background:#fff; font-size:max(20px, 2.2rem); font-weight:700; }
+.g1-unit{ margin:0; font-size:max(20px, 1.1rem); }
+.g1-stacks{ display:flex; gap:1rem; align-items:flex-end; }
+.g1-stack{ display:flex; flex-direction:column; align-items:center; gap:.2rem; }
+.g1-col{ display:flex; flex-direction:column-reverse; gap:.12rem; }
+.g1-block{ display:block; width:2.2rem; height:1.1rem; border-radius:.2rem; }
+.g1-block.c0{ background:#3b82f6; } .g1-block.c1{ background:#f59e0b; } .g1-block.c2{ background:#10b981; } .g1-block.c3{ background:#ef4444; }
+.g1-sname{ font-weight:700; font-size:max(20px, 1rem); }
 </style>
 </head>
 <body data-lp="S">
@@ -656,6 +674,49 @@ var LA_DATA = {
     "profiles": [
      "Fuchs"
     ]
+   },
+   {
+    "id": "kritisch",
+    "title": "Diagramme kritisch lesen",
+    "phase": 2,
+    "ab": "II",
+    "levels": [
+     3,
+     4
+    ],
+    "profiles": [
+     "F",
+     "S",
+     "Fuchs"
+    ]
+   },
+   {
+    "id": "grosswerte",
+    "title": "Große Werte runden",
+    "phase": 4,
+    "ab": "I",
+    "levels": [
+     4
+    ],
+    "profiles": [
+     "F",
+     "S",
+     "Fuchs"
+    ]
+   },
+   {
+    "id": "mittel",
+    "title": "Gerecht verteilen",
+    "phase": 2,
+    "ab": "II",
+    "levels": [
+     4
+    ],
+    "profiles": [
+     "F",
+     "S",
+     "Fuchs"
+    ]
    }
   ],
   "levels": [
@@ -673,14 +734,52 @@ var LA_DATA = {
     "id": 3,
     "title": "Skalen wählen, 10er-Schritte",
     "zr": 100
+   },
+   {
+    "id": 4,
+    "title": "Große Werte, Runden, gerecht verteilen",
+    "zr": 1000000,
+    "klasse": 4
    }
   ],
   "settings": {},
   "errorCodes": {
    "EINS_DANEBEN": "um 1 verzählt oder eine Säule um einen Schritt daneben",
-   "SKALA_SCHRITT": "Schritte der Achse nicht beachtet (Linien gezählt statt die Zahlen an der Achse gelesen)"
+   "SKALA_SCHRITT": "Schritte der Achse nicht beachtet (Linien gezählt statt die Zahlen an der Achse gelesen)",
+   "DIAGRAMM_TAEUSCHT": "lässt sich von einem irreführenden Diagramm täuschen (Achse, Schritte, Bildgröße)",
+   "RUNDEN_ABGESCHNITTEN": "abgeschnitten statt gerundet",
+   "MITTEL_SUMME": "Summe statt gerechtem Anteil"
   },
   "competences": [
+   {
+    "id": "kritisch",
+    "title": "Diagramme kritisch lesen",
+    "modes": [
+     "kritisch"
+    ],
+    "hefte": {
+     "standard": [
+      "K4.runden_und_daten S. ?",
+      "FK4.daten_zufall S. ?"
+     ],
+     "F": [
+      "K4.runden_und_daten S. ?"
+     ]
+    }
+   },
+   {
+    "id": "mittel",
+    "title": "Mittelwert informell: gerecht verteilen",
+    "modes": [
+     "mittel"
+    ],
+    "hefte": {
+     "standard": [
+      "K4.runden_und_daten S. ?"
+     ],
+     "F": []
+    }
+   },
    {
     "id": "erfassen",
     "title": "Daten mit Strichliste erfassen (Fünferbündel)",
@@ -718,7 +817,8 @@ var LA_DATA = {
     "title": "Diagramme lesen und prüfen",
     "modes": [
      "lesen",
-     "fehler"
+     "fehler",
+     "grosswerte"
     ],
     "hefte": {
      "standard": [
@@ -791,6 +891,18 @@ var LA_DATA = {
    "heft": "35",
    "titel": "Daten, Zufall, Kombinieren",
    "bereich": "Sachrechnen und Größen (Flex und Flo E)"
+  },
+  "K4.runden_und_daten": {
+   "klasse": 4,
+   "heft": "32",
+   "titel": "Runden und Daten",
+   "bereich": "Sachrechnen und Größen (Flex und Flo inklusiv F)"
+  },
+  "FK4.daten_zufall": {
+   "klasse": 4,
+   "heft": "7",
+   "reihe": "Fuchs",
+   "titel": "Daten & Zufall"
   }
  },
  "texts": {
@@ -1132,7 +1244,39 @@ var LA_DATA = {
   "res.lesen.3": "Stark! Du liest Diagramme sicher.",
   "res.fehler.3": "Stark! Du findest Fehler im Diagramm.",
   "res.skala.3": "Stark! Du wählst passende Schritte.",
-  "res.forscher.3": "Stark geforscht! Du schaust genau auf die Achse."
+  "res.forscher.3": "Stark geforscht! Du schaust genau auf die Achse.",
+  "kr.p": "{claim} Stimmt dieser Eindruck?",
+  "kr.claim.doppelt": "Auf dem Bild sieht es so aus, als hätte {b} doppelt so viel wie {a}.",
+  "kr.claim.fast": "Auf dem Bild sieht es so aus, als hätten {a} und {b} fast gleich viel.",
+  "kr.claim.vier": "Auf dem Bild sieht es so aus, als hätte {b} viermal so viel wie {a}.",
+  "kr.stimmt": "Ja, der Eindruck stimmt.",
+  "kr.taeuscht": "Nein, das Diagramm täuscht.",
+  "kr.aria": "Diagramm: {list}",
+  "kr.h1.abgeschnitten": "Schau auf die Achse: Wo beginnt sie? Fängt sie bei 0 an?",
+  "kr.h2.abgeschnitten": "Die Achse beginnt erst bei {base}. {a} hat {va}, {b} hat {vb} – nur ein wenig mehr, nicht doppelt so viel.",
+  "kr.h1.ungleich": "Schau auf die Zahlen an der Achse: Sind die Abstände gleich groß?",
+  "kr.h2.ungleich": "Die Schritte sind ungleich (10, 10, 30, 50). {a} hat {va}, {b} hat {vb} – das ist ein großer Unterschied.",
+  "kr.h1.bild": "Das Bild ist doppelt so hoch, aber auch doppelt so breit. Wie viel ist es wirklich?",
+  "kr.h2.bild": "{a} hat {va}, {b} hat {vb}: doppelt so viel, nicht viermal so viel. Das große Bild täuscht.",
+  "kr.h1.fair": "Prüfe die Achse: beginnt bei 0, gleiche Schritte.",
+  "kr.h2.fair": "{a} hat {va}, {b} hat {vb}: wirklich doppelt so viel.",
+  "kr.ok.abgeschnitten": "Richtig erkannt: Die abgeschnittene Achse übertreibt den Unterschied.",
+  "kr.ok.ungleich": "Richtig erkannt: Ungleiche Schritte verzerren das Diagramm.",
+  "kr.ok.bild": "Richtig erkannt: Das Bild wächst in zwei Richtungen und wirkt viermal so groß.",
+  "kr.ok.fair": "Richtig: Dieses Diagramm ist ehrlich – {b} hat wirklich doppelt so viel.",
+  "gw.p": "{w}: genau {x}. Runde für das Diagramm auf {p}.",
+  "gw.h1": "Schau auf die Stelle rechts neben der Rundungsstelle: 0 bis 4 abrunden, 5 bis 9 aufrunden.",
+  "gw.h2": "{x} ≈ {r}.",
+  "gw.ok": "Richtig: {x} ≈ {r}.",
+  "mi.p": "{n} Kinder haben Sammelkarten: {list}. Wenn alle gleich viele hätten – wie viele hätte jedes Kind?",
+  "mi.aria": "Stapel: {list}",
+  "mi.aria.gleich": "gerecht verteilt: {list}",
+  "mi.h1": "Gib von den hohen Stapeln so lange an die niedrigen ab, bis alle gleich hoch sind. Oder: alle zusammen ({sum}) gerecht auf {n} Kinder verteilen.",
+  "mi.h2": "Gerecht verteilt hat jedes Kind {m} Karten: {sum} : {n} = {m}.",
+  "mi.ok": "Richtig: Gerecht verteilt hat jedes Kind {m} Karten.",
+  "res.kritisch.3": "Stark! Dich täuscht kein Diagramm.",
+  "res.grosswerte.3": "Stark! Du rundest große Werte sicher.",
+  "res.mittel.3": "Stark! Du verteilst gerecht."
  },
  "assets": {
   "mascots": {
@@ -1176,7 +1320,7 @@ var LA_DATA = {
  },
  "build": {
   "version": "1.0",
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "scorm": false,
   "web": "https://bingenberger.github.io/mathe_lernapps/"
  }
@@ -4203,7 +4347,98 @@ var LA_DATA = {
     resultText: resultText('forscher')
   };
 
-  LA.app = { modes: { zaehlen, uebertragen, lesen, fehler, skala, umfrage: { free: umfrage }, forscher }, TOPICS };
+  /* =====================================================================================================
+     Erweiterung 1.1 (W-G1): Diagramme kritisch lesen · große Werte mit Runden · Mittelwert („gerecht verteilen“)
+     ===================================================================================================== */
+  const NS = 'http://www.w3.org/2000/svg', F = n => LA.fmt(n);
+  /** Säulendiagramm als SVG. opts: { vals, names, base (Achsenstart), ticks (Beschriftungen, evtl. ungleichmäßig), pict (Bildsymbole, in beiden Richtungen skaliert) } */
+  function critSvg(o) {
+    const W = 380, H = 230, x0 = 58, y0 = 200, top = 20, n = o.vals.length, bw = 64, gap = (W - x0 - 20 - n * bw) / Math.max(1, n);
+    const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', `0 0 ${W} ${H + 30}`); svg.setAttribute('width', W); svg.setAttribute('height', H + 30); svg.setAttribute('class', 'g1-crit'); svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', T('kr.aria', { list: o.names.map((nm, i) => nm + ' ' + F(o.vals[i])).join(', ') }));
+    let s = `<line class="g1-ax" x1="${x0}" y1="${top - 6}" x2="${x0}" y2="${y0}"/><line class="g1-ax" x1="${x0}" y1="${y0}" x2="${W - 10}" y2="${y0}"/>`;
+    // Höhe: bei ungleichen Schritten liegen die Beschriftungen in gleichen Abständen (wie im Fehlerdiagramm)
+    const ticks = o.ticks, ypos = v => { if (o.uneven) { let i = 0; while (i < ticks.length - 1 && ticks[i + 1] < v) i++; const a = ticks[i], b = ticks[Math.min(i + 1, ticks.length - 1)], t = b > a ? (v - a) / (b - a) : 0; return y0 - (i + t) * (y0 - top) / (ticks.length - 1); } return y0 - (v - o.base) / (ticks[ticks.length - 1] - o.base) * (y0 - top); };
+    for (const t of ticks) { const y = ypos(t); s += `<line class="g1-grid" x1="${x0}" y1="${y}" x2="${W - 10}" y2="${y}"/><text class="g1-tick" x="${x0 - 6}" y="${y}">${F(t)}</text>`; }
+    if (o.base > 0) s += `<path class="g1-cut" d="M${x0 - 8} ${y0 - 14} l16 -6 M${x0 - 8} ${y0 - 6} l16 -6"/>`;
+    o.vals.forEach((v, i) => {
+      const x = x0 + gap / 2 + i * (bw + gap), y = ypos(v);
+      if (o.pict) { const k = v / o.vals[0], sz = 46 * k; s += `<text class="g1-pict" x="${x + bw / 2}" y="${y0 - 4}" font-size="${sz}">${o.pict}</text>`; }
+      else s += `<rect class="g1-bar c${i}" x="${x}" y="${y}" width="${bw}" height="${y0 - y}"/>`;
+      s += `<text class="g1-name" x="${x + bw / 2}" y="${y0 + 22}">${LA.esc(o.names[i])}</text>`;
+    });
+    svg.innerHTML = s;
+    return svg;
+  }
+  const KR = ['abgeschnitten', 'ungleich', 'bild', 'fair'];
+  const NAMES2 = [['Klasse 4a', 'Klasse 4b'], ['Montag', 'Dienstag'], ['Firma A', 'Firma B'], ['Eis Vanille', 'Eis Schoko']];
+  const kritisch = {
+    generate(level, lp, rng, forceKind) {
+      const kind = forceKind || rng.pick(KR), names = rng.pick(NAMES2);
+      let vals, base = 0, ticks, uneven = false, pict = null, claim, ok;
+      if (kind === 'abgeschnitten') { const a = 10 * rng.int(8, 12); vals = [a, a + 10 * rng.int(1, 2)]; base = a - 10 * rng.int(1, 2); ticks = [base, base + 10, base + 20, base + 30, base + 40].filter(t => t <= Math.max(...vals) + 10); claim = 'doppelt'; ok = false; }
+      else if (kind === 'ungleich') { vals = [rng.pick([20, 30, 40]), rng.pick([60, 80, 100])]; ticks = [0, 10, 20, 50, 100]; uneven = true; claim = 'fast'; ok = false; }
+      else if (kind === 'bild') { const a = rng.int(2, 5) * 10; vals = [a, 2 * a]; ticks = [0, a, 2 * a]; pict = rng.pick(['🍎', '🚲', '📚']); claim = 'vier'; ok = false; }
+      else { const a = rng.int(2, 5) * 10; vals = [a, 2 * a]; ticks = [0, a / 2, a, 3 * a / 2, 2 * a]; claim = 'doppelt'; ok = true; }
+      const v = { a: names[0], b: names[1], va: F(vals[0]), vb: F(vals[1]), f: (vals[1] / vals[0]).toString().replace('.', ','), base: F(base), claim: T('kr.claim.' + claim, { b: names[1], a: names[0] }) };
+      return { key: 'kr' + kind + vals.join('.') + names[0], kind, prompt: T('kr.p', v), data: { kind, vals, names, base, ticks, uneven, pict, ok, vars: v }, answerType: 'choice', solution: ok ? 'stimmt' : 'taeuscht',
+        choices: [{ value: 'stimmt', label: T('kr.stimmt') }, { value: 'taeuscht', label: T('kr.taeuscht') }], hints: [hint(1, 'kr.h1.' + kind, v, {}), hint(2, 'kr.h2.' + kind, v, {})], meta: { ab: kind === 'bild' ? 'III' : 'II', competence: 'kritisch' } };
+    },
+    check: (task, ans) => (ans === task.solution ? res(true) : res(false, task.data.ok ? undefined : 'DIAGRAMM_TAEUSCHT')),
+    solve: task => task.solution,
+    label: task => 'Kritisch lesen: ' + task.kind,
+    praise: task => T('kr.ok.' + task.kind, task.data.vars),
+    variant: (task, rng, lp) => kritisch.generate(task.level, lp, rng, task.kind),
+    render(stage, task, ctx) { const d = task.data; mount(stage, ctx); cur.wrap.append(critSvg(d)); },
+    resultText: resultText('kritisch')
+  };
+
+  /** Große Werte runden (Stufe 4): Besucherzahlen ablesen und sinnvoll gerundet angeben */
+  const GROSS = [['zoo', 'Besucher im Zoo'], ['stadion', 'Zuschauer im Stadion'], ['buecherei', 'ausgeliehene Bücher'], ['fahrrad', 'gezählte Fahrräder']];
+  const grosswerte = {
+    generate(level, lp, rng) {
+      const [id, what] = rng.pick(GROSS), place = rng.pick(lp === 'F' ? [1000] : [1000, 1000, 10000]), x = rng.int(12000, 98000) + rng.int(0, 999), r = Math.round(x / place) * place;
+      if (r === x) return grosswerte.generate(level, lp, rng);
+      const down = Math.floor(x / place) * place, v = { x: F(x), r: F(r), p: F(place), w: what, d: F(down) };
+      return { key: 'gw' + id + x + ':' + place, kind: 'p' + place + (r > x ? 'u' : 'd'), prompt: T('gw.p', v), data: { x, place, r, down, vars: v }, answerType: 'number', solution: r, maxLen: 6,
+        hints: [hint(1, 'gw.h1', v, {}), hint(2, 'gw.h2', v, {})], meta: { ab: 'I', competence: 'lesen' } };
+    },
+    check: (task, ans) => { const a = Number(ans), d = task.data; return a === d.r ? res(true) : res(false, a === d.down && d.down !== d.r ? 'RUNDEN_ABGESCHNITTEN' : undefined); },
+    solve: task => task.solution,
+    label: task => 'Runden ' + task.data.x + ' auf ' + task.data.place,
+    praise: task => T('gw.ok', task.data.vars),
+    render(stage, task, ctx) { mount(stage, ctx); cur.wrap.append(h('div', { class: 'g1-big', text: task.data.vars.x }), h('p', { class: 'g1-unit', text: task.data.vars.w })); },
+    resultText: resultText('grosswerte')
+  };
+
+  /** Mittelwert informell: „Wenn alle gleich viel hätten …“ – gerecht verteilen */
+  const mittel = {
+    generate(level, lp, rng) {
+      for (;;) {
+        const n = rng.int(3, lp === 'F' ? 3 : 5), m = rng.int(3, 9), vals = Array.from({ length: n }, () => m);
+        for (let k = 0; k < 6; k++) { const i = rng.int(0, n - 1), j = rng.int(0, n - 1), d = rng.int(1, 3); if (i !== j && vals[i] - d >= 1) { vals[i] -= d; vals[j] += d; } }
+        if (vals.every(x => x === m) || Math.max(...vals) > 12) continue;
+        const names = rng.shuffle(['Ida', 'Ben', 'Lina', 'Ali', 'Mia', 'Tom']).slice(0, n), v = { n, m, sum: vals.reduce((a, b) => a + b, 0), list: vals.join(' + ') };
+        return { key: 'mi' + vals.join('.'), kind: 'n' + n, prompt: T('mi.p', v), data: { vals, names, m, vars: v }, answerType: 'number', solution: m, maxLen: 2,
+          hints: [hint(1, 'mi.h1', v, {}), hint(2, 'mi.h2', v, { even: true })], meta: { ab: 'II', competence: 'mittel' } };
+      }
+    },
+    check: (task, ans) => { const a = Number(ans), d = task.data; return a === d.m ? res(true) : res(false, a === d.vars.sum ? 'MITTEL_SUMME' : undefined); },
+    solve: task => task.solution,
+    label: task => 'Gerecht verteilen: ' + task.data.vals.join(', '),
+    praise: task => T('mi.ok', task.data.vars),
+    stacks(task, even) {
+      const d = task.data, box = h('div', { class: 'g1-stacks', role: 'img', 'aria-label': T(even ? 'mi.aria.gleich' : 'mi.aria', { list: d.names.map((nm, i) => nm + ' ' + (even ? d.m : d.vals[i])).join(', ') }) });
+      d.vals.forEach((v, i) => box.append(h('div', { class: 'g1-stack' }, h('div', { class: 'g1-col' }, Array.from({ length: even ? d.m : v }, () => h('i', { class: 'g1-block c' + (i % 4) }))), h('span', { class: 'g1-sname', text: d.names[i] }))));
+      return box;
+    },
+    render(stage, task, ctx) { mount(stage, ctx); cur.stHost = h('div', {}, mittel.stacks(task, false)); cur.wrap.append(cur.stHost); },
+    applyHint(hi, task) { if ((hi.action || {}).even) cur.stHost.replaceChildren(mittel.stacks(task, true)); },
+    afterOk(task) { cur.stHost.replaceChildren(mittel.stacks(task, true)); },
+    resultText: resultText('mittel')
+  };
+
+  LA.app = { modes: { zaehlen, uebertragen, lesen, fehler, skala, umfrage: { free: umfrage }, forscher, kritisch, grosswerte, mittel }, TOPICS };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 </script>
 <script>
