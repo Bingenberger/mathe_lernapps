@@ -428,6 +428,23 @@ body.embed .top-title{ font-size:1rem; }
 .cover.no-anim{ animation:none; }
 @keyframes cover-in{ from{ clip-path:inset(0 100% 0 0); } to{ clip-path:inset(0 0 0 0); } }
 
+/* ===== core/components/measure.css ===== */
+.ms-wrap{ display:flex; flex-direction:column; gap:.3rem; max-width:100%; overflow:auto; }
+.ms-sheet{ touch-action:none; display:block; border-radius:.4rem; box-shadow:0 0 0 .1rem var(--line); }
+.ms-paper{ fill:#fff; }
+.ms-grid{ stroke:#b9d3e8; stroke-width:.15; fill:none; }
+.ms-dot{ fill:#7f9bb3; }
+.ms-seg{ stroke:var(--ink); stroke-width:.5; stroke-linecap:round; }
+.ms-seg.is-given{ stroke:#2b6cb0; }
+.ms-seg.is-draft{ stroke:var(--accent-d); stroke-dasharray:1.5 1; }
+.ms-pt{ fill:var(--accent-d); }
+.ms-len, .ms-name{ font-size:3.2px; fill:var(--ink); font-family:inherit; }
+.ms-name{ font-weight:700; }
+.ms-note{ margin:0; color:var(--mute); font-size:max(20px,.95rem); }
+.ms-cal-bar{ height:2.2rem; margin:.6rem 0; border-radius:.4rem; background:repeating-linear-gradient(90deg, var(--accent-soft) 0 9px, var(--accent) 9px 10px); box-shadow:0 0 0 .12rem var(--accent-d) inset; }
+.ms-cal-out{ min-width:10rem; }
+.ms-gname{ font-size:4.5px; fill:#2b6cb0; }
+
 /* ===== core/components/ruler.css ===== */
 /* Lineal und Strecke */
 .rl{ display:flex; flex-direction:column; align-items:center; gap:.4rem; max-width:100%; user-select:none; -webkit-user-select:none; line-height:1.2; }
@@ -511,6 +528,12 @@ body.embed .top-title{ font-size:1rem; }
   .e4-mat{ padding:.1rem; gap:.4rem; }
   .e4-step{ width:5.4rem; }
 }
+
+/* Erweiterung 1.1: Längen vergleichen (Kl. 1) */
+.e4-bandhost{ display:flex; justify-content:center; max-width:100%; }
+.e4-bands{ max-width:100%; height:auto; background:#fff; border-radius:.6rem; box-shadow:0 0 0 .1rem var(--line); }
+.e4-clip{ fill:none; stroke:#6b7280; stroke-width:3; }
+.e4-start{ stroke:#16a34a; stroke-width:3; stroke-dasharray:6 4; }
 </style>
 </head>
 <body data-lp="S">
@@ -530,6 +553,7 @@ var LA_DATA = {
   "layout": "side",
   "components": [
    "cover",
+   "measure",
    "ruler"
   ],
   "related": [
@@ -670,6 +694,49 @@ var LA_DATA = {
     "profiles": [
      "Fuchs"
     ]
+   },
+   {
+    "id": "vergleich",
+    "title": "Was ist länger?",
+    "spoken": "Was ist länger? Vergleiche die Schnüre.",
+    "phase": 1,
+    "ab": "I",
+    "levels": [
+     4
+    ],
+    "profiles": [
+     "F",
+     "S",
+     "Fuchs"
+    ]
+   },
+   {
+    "id": "komma",
+    "title": "Längen mit Komma",
+    "phase": 4,
+    "ab": "I",
+    "levels": [
+     5
+    ],
+    "profiles": [
+     "F",
+     "S",
+     "Fuchs"
+    ]
+   },
+   {
+    "id": "zweischritt",
+    "title": "In zwei Schritten umwandeln",
+    "phase": 4,
+    "ab": "II",
+    "levels": [
+     5
+    ],
+    "profiles": [
+     "F",
+     "S",
+     "Fuchs"
+    ]
    }
   ],
   "levels": [
@@ -687,13 +754,29 @@ var LA_DATA = {
     "id": 3,
     "title": "Meter und Kilometer",
     "zr": 1000
+   },
+   {
+    "id": 4,
+    "title": "Längen vergleichen ohne Maßeinheit",
+    "zr": 10,
+    "order": -1,
+    "vorlesen": true,
+    "klasse": 1
+   },
+   {
+    "id": 5,
+    "title": "Mit Komma, zwei Schritte",
+    "zr": 1000000,
+    "klasse": 4
    }
   ],
   "settings": {},
   "errorCodes": {
    "NULLPUNKT": "Lineal nicht bei 0 angelegt (ab der 1 oder ab einer anderen Zahl gemessen)",
    "EINHEIT": "Einheit nicht beachtet oder verwechselt (nur die Zahl verglichen, cm und mm vertauscht)",
-   "UMWANDLUNG_NULLEN": "beim Umwandeln zu viele oder zu wenige Nullen (3 m 5 cm = 35 cm)"
+   "UMWANDLUNG_NULLEN": "beim Umwandeln zu viele oder zu wenige Nullen (3 m 5 cm = 35 cm)",
+   "ENDE_STATT_LAENGE": "vergleicht nach dem Ende statt nach der Länge (nicht an einem Ende angelegt)",
+   "KOMMA_FALSCH": "Kommazahl falsch umgewandelt (1,5 m = 15 cm oder 105 cm)"
   },
   "competences": [
    {
@@ -719,7 +802,8 @@ var LA_DATA = {
     "modes": [
      "ordnen",
      "schaetzen",
-     "duell"
+     "duell",
+     "vergleich"
     ],
     "hefte": {
      "standard": [
@@ -734,7 +818,9 @@ var LA_DATA = {
     "title": "Längen umwandeln und mit Längen rechnen",
     "modes": [
      "umwandeln",
-     "raetsel"
+     "raetsel",
+     "komma",
+     "zweischritt"
     ],
     "hefte": {
      "standard": [
@@ -1184,7 +1270,32 @@ var LA_DATA = {
   "fo.stapel.s": "Ein Heft ist {t} mm dick. {n} Hefte liegen auf einem Stapel.",
   "fo.stapel.p": "Wie hoch ist der Stapel in cm?",
   "fo.kette.s": "Ein Stäbchen ist {a} cm lang. Du legst Stäbchen hintereinander, bis 1 m voll ist.",
-  "fo.kette.p": "Wie viele Stäbchen brauchst du?"
+  "fo.kette.p": "Wie viele Stäbchen brauchst du?",
+  "vl.p.direkt": "Welche Schnur ist länger: die rote oder die blaue?",
+  "vl.s.direkt": "Welche Schnur ist länger? Die rote oder die blaue?",
+  "vl.p.indirekt": "Die Schnüre wurden mit Büroklammern gemessen. Welche Schnur ist länger?",
+  "vl.s.indirekt": "Die Schnüre wurden mit Büroklammern gemessen. Welche Schnur ist länger?",
+  "vl.rot": "die rote",
+  "vl.blau": "die blaue",
+  "vl.aria": "zwei Schnüre",
+  "vl.h1.direkt": "Achtung: Die Schnüre fangen nicht an derselben Stelle an. Lege sie in Gedanken an einem Ende genau nebeneinander.",
+  "vl.h1.indirekt": "Zähle die Büroklammern bei jeder Schnur.",
+  "vl.h2": "Jetzt liegen beide an einem Ende nebeneinander: {w} Schnur ist länger.",
+  "vl.ok.direkt": "Richtig. An einem Ende angelegt sieht man es: {w} Schnur ist länger.",
+  "vl.ok.indirekt": "Richtig. {w} Schnur ist mehr Büroklammern lang.",
+  "kz.p.klein": "{dec} {big} = ? {small}",
+  "kz.p.gross": "{n} {small} = ? {big}",
+  "kz.h1": "{rule}. Die Zahl vor dem Komma sind ganze {big}.",
+  "kz.h2.klein": "{dec} {big} = {n} {small}.",
+  "kz.h2.gross": "{n} {small} = {dec} {big}.",
+  "kz.ok": "Richtig. {dec} {big} = {n} {small}.",
+  "zw.p": "Wandle in zwei Schritten um: {n} {a} = ? {b} = ? {c}",
+  "zw.h1": "Erst {a} in {b}, dann {b} in {c}. Schau auf die Treppe.",
+  "zw.h2": "{n} {a} = {x} {b} = {y} {c}.",
+  "zw.ok": "Richtig. {n} {a} = {x} {b} = {y} {c}.",
+  "res.vergleich.3": "Stark! Du vergleichst Längen richtig.",
+  "res.komma.3": "Stark! Längen mit Komma sitzen.",
+  "res.zweischritt.3": "Stark! Du wandelst in zwei Schritten um."
  },
  "assets": {
   "mascots": {
@@ -1228,7 +1339,7 @@ var LA_DATA = {
  },
  "build": {
   "version": "1.0",
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "scorm": false,
   "web": "https://bingenberger.github.io/mathe_lernapps/"
  }
@@ -3918,6 +4029,197 @@ var LA_DATA = {
   LA.Cover = Cover;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 
+/* ===== core/components/measure.js ===== */
+/* measure.js – gemeinsames Mess-Modul (Q6) für E4, F7, F8, F9: Zeichenblatt mit Karo-, Punkt- oder leerem Raster,
+   Kalibrierung auf echte Zentimeter (je Gerät, gilt für alle Apps), Längen- und Winkelmessung, Einrasten an
+   Rasterpunkten (abschaltbar), Rückgängig/Wiederholen.
+   Alle Koordinaten in Millimetern. Ohne Kalibrierung gilt ein üblicher Maßstab: „Bildschirm-cm“ (Hinweis wie in E4).
+
+   const sheet = new LA.Measure.Sheet(box, { grid: 'karo', widthMm: 160, heightMm: 100, tool: 'line', snap: true });
+   sheet.on('change', objs => …); sheet.undo(); sheet.redo(); sheet.getValue() → { points, segments }
+   LA.Measure.dist(a, b) · angle(a, b, c) · direction(seg) · isPerpendicular(s1, s2, tolDeg) · isParallel(s1, s2, tolDeg) */
+(function (g) {
+  'use strict';
+  const LA = g.LA = g.LA || {};
+  const NS = 'http://www.w3.org/2000/svg';
+  const DEVICE_KEY = 'ggs-lernapps:device:scale', E4_KEY = 'ggs-lernapps:v1:e4:ruler_scale';
+  const DEFAULT = 38, MIN = 24, MAX = 80;           // Bildschirmpunkte je cm (wie E4)
+  const CARD_MM = 85.6;                             // Breite einer Bankkarte/Schülerausweis (ISO 7810 ID-1)
+  let cached = null;
+
+  const store = () => { try { return g.localStorage || null; } catch (e) { return null; } };
+
+  const M = {
+    DEFAULT, CARD_MM,
+    /** Maßstab des Geräts { px (je cm), calibrated }. Liest die gemeinsame Kalibrierung, sonst die aus E4. */
+    get scale() {
+      if (cached) return cached;
+      let px = null;
+      const s = store();
+      for (const k of [DEVICE_KEY, E4_KEY]) {
+        try { const v = s && JSON.parse(s.getItem(k) || 'null'); if (v && Number(v.px) >= MIN && Number(v.px) <= MAX) { px = Number(v.px); break; } } catch (e) { /* weiter */ }
+      }
+      cached = px ? { px, calibrated: true } : { px: DEFAULT, calibrated: false };
+      return cached;
+    },
+    /** Kalibrierung speichern (Bildschirmpunkte je cm); null setzt zurück. Gilt für alle Apps auf diesem Gerät. */
+    setScale(px) {
+      cached = null;
+      const s = store();
+      try {
+        if (px == null) { if (s) s.removeItem(DEVICE_KEY); }
+        else {
+          px = Math.max(MIN, Math.min(MAX, Math.round(px * 10) / 10));
+          if (s) s.setItem(DEVICE_KEY, JSON.stringify({ px, date: new Date().toISOString().slice(0, 10) }));
+          else cached = { px, calibrated: true };
+        }
+      } catch (e) { if (px != null) cached = { px, calibrated: true }; }
+      return M.scale;
+    },
+    mmToPx: mm => mm * M.scale.px / 10,
+
+    /* ---------- Geometrie (rein rechnerisch, in Node testbar) ---------- */
+    dist: (a, b) => Math.hypot(b.x - a.x, b.y - a.y),
+    /** Richtung einer Strecke in Grad, 0 ≤ w < 180 (Geraden haben keine Pfeilrichtung). */
+    direction(s) { let w = Math.atan2(s.b.y - s.a.y, s.b.x - s.a.x) * 180 / Math.PI; w = ((w % 180) + 180) % 180; return w; },
+    /** Winkel bei b zwischen den Schenkeln b→a und b→c, 0–180°. */
+    angle(a, b, c) {
+      const u = Math.atan2(a.y - b.y, a.x - b.x), v = Math.atan2(c.y - b.y, c.x - b.x);
+      let w = Math.abs(u - v) * 180 / Math.PI; if (w > 180) w = 360 - w; return w;
+    },
+    /** Kleinster Winkel zwischen zwei Geraden (0–90°). */
+    between(s1, s2) { const d = Math.abs(M.direction(s1) - M.direction(s2)) % 180; return Math.min(d, 180 - d); },
+    isPerpendicular: (s1, s2, tol) => Math.abs(M.between(s1, s2) - 90) <= (tol == null ? 2 : tol),
+    isParallel: (s1, s2, tol) => M.between(s1, s2) <= (tol == null ? 2 : tol),
+    /** Abstand eines Punktes von der Geraden durch s. */
+    distToLine(p, s) { const L = M.dist(s.a, s.b); return L ? Math.abs((s.b.x - s.a.x) * (s.a.y - p.y) - (s.a.x - p.x) * (s.b.y - s.a.y)) / L : M.dist(p, s.a); },
+    /** Länge lesbar: 65 mm → „6,5 cm“, 60 → „6 cm“. */
+    fmtLen(mm) { const r = Math.round(mm); return r % 10 === 0 ? r / 10 + ' cm' : String(r / 10).replace('.', ',') + ' cm'; },
+    /** Rasterweite in mm: Karo 5 mm, Punkt 10 mm, blanko 1 mm (nur ganze mm). */
+    gridStep: grid => (grid === 'karo' ? 5 : grid === 'punkt' ? 10 : 1),
+    snap(p, grid, on) { const st = on ? M.gridStep(grid) : 1; return { x: Math.round(p.x / st) * st, y: Math.round(p.y / st) * st }; }
+  };
+
+  /** Zeichenblatt. Werkzeuge: 'line' (Strecke ziehen), 'point' (Punkt setzen, A, B, C …), 'none' (nur anzeigen). */
+  class Sheet {
+    constructor(container, opts) {
+      this.o = Object.assign({ grid: 'karo', widthMm: 160, heightMm: 100, tool: 'line', snap: true, showLengths: true, interactive: true }, opts);
+      this.objs = { points: [], segments: [] };
+      this.past = []; this.future = []; this.listeners = {};
+      const h = LA.h;
+      this.svg = document.createElementNS(NS, 'svg');
+      this.svg.setAttribute('class', 'ms-sheet');
+      this.svg.setAttribute('role', 'img');
+      this.note = h('p', { class: 'ms-note', hidden: M.scale.calibrated, text: 'Bildschirm-cm: Dieses Gerät ist noch nicht auf echte Zentimeter eingestellt.' });
+      this.live = h('p', { class: 'sr-only', 'aria-live': 'polite' });
+      this.el = h('div', { class: 'ms-wrap' }, this.svg, this.note, this.live);
+      container.append(this.el);
+      if (this.o.interactive) this.bind();
+      this.render();
+    }
+    on(ev, fn) { (this.listeners[ev] = this.listeners[ev] || []).push(fn); return this; }
+    emit(ev, v) { for (const fn of this.listeners[ev] || []) fn(v); }
+    get px() { return M.scale.px / 10; }                     // Bildschirmpunkte je mm
+    setTool(t) { this.o.tool = t; }
+    setSnap(on) { this.o.snap = !!on; }
+    setGrid(gr) { this.o.grid = gr; this.render(); }
+
+    /* Änderungen mit Rückgängig/Wiederholen */
+    commit(fn) { this.past.push(JSON.stringify(this.objs)); if (this.past.length > 100) this.past.shift(); this.future = []; fn(this.objs); this.changed(); }
+    undo() { if (!this.past.length) return false; this.future.push(JSON.stringify(this.objs)); this.objs = JSON.parse(this.past.pop()); this.changed(); return true; }
+    redo() { if (!this.future.length) return false; this.past.push(JSON.stringify(this.objs)); this.objs = JSON.parse(this.future.pop()); this.changed(); return true; }
+    clear() { this.commit(o => { o.points = []; o.segments = []; }); }
+    changed() { this.render(); this.emit('change', this.getValue()); }
+    addPoint(p, name) { const n = name || String.fromCharCode(65 + this.objs.points.length % 26); this.commit(o => o.points.push({ x: p.x, y: p.y, name: n })); return n; }
+    addSegment(a, b, extra) { this.commit(o => o.segments.push(Object.assign({ a: { x: a.x, y: a.y }, b: { x: b.x, y: b.y } }, extra || {}))); }
+    setValue(v) { this.objs = JSON.parse(JSON.stringify({ points: v.points || [], segments: v.segments || [] })); this.past = []; this.future = []; this.render(); }
+    getValue() { return JSON.parse(JSON.stringify(this.objs)); }
+
+    toMm(ev) {
+      const r = this.svg.getBoundingClientRect();
+      return { x: (ev.clientX - r.left) / this.px, y: (ev.clientY - r.top) / this.px };
+    }
+    bind() {
+      let start = null, id = null;
+      this.svg.addEventListener('pointerdown', ev => {
+        if (id != null || this.o.tool === 'none') return;
+        const p = M.snap(this.toMm(ev), this.o.grid, this.o.snap);
+        if (this.o.tool === 'point') { const n = this.addPoint(p); this.live.textContent = 'Punkt ' + n; return; }
+        if (this.o.tool !== 'line') return;
+        id = ev.pointerId; start = p; this.svg.setPointerCapture && this.svg.setPointerCapture(id);
+        this.draft = { a: p, b: p }; this.render();
+        ev.preventDefault();
+      });
+      this.svg.addEventListener('pointermove', ev => {
+        if (ev.pointerId !== id) return;
+        this.draft = { a: start, b: M.snap(this.toMm(ev), this.o.grid, this.o.snap) }; this.render();
+      });
+      const end = ev => {
+        if (ev.pointerId !== id) return;
+        id = null;
+        const d = this.draft; this.draft = null;
+        if (d && M.dist(d.a, d.b) >= 2) { this.addSegment(d.a, d.b); this.live.textContent = 'Strecke ' + M.fmtLen(M.dist(d.a, d.b)); }
+        else this.render();
+      };
+      this.svg.addEventListener('pointerup', end);
+      this.svg.addEventListener('pointercancel', end);
+    }
+
+    render() {
+      const o = this.o, k = this.px, W = o.widthMm * k, H = o.heightMm * k;
+      this.svg.setAttribute('width', W.toFixed(1)); this.svg.setAttribute('height', H.toFixed(1));
+      this.svg.setAttribute('viewBox', '0 0 ' + o.widthMm + ' ' + o.heightMm);
+      this.note.hidden = M.scale.calibrated;
+      let s = '<rect class="ms-paper" x="0" y="0" width="' + o.widthMm + '" height="' + o.heightMm + '"/>';
+      const st = M.gridStep(o.grid);
+      if (o.grid === 'karo') {
+        let d = '';
+        for (let x = st; x < o.widthMm; x += st) d += 'M' + x + ' 0V' + o.heightMm;
+        for (let y = st; y < o.heightMm; y += st) d += 'M0 ' + y + 'H' + o.widthMm;
+        s += '<path class="ms-grid" d="' + d + '"/>';
+      } else if (o.grid === 'punkt') {
+        for (let x = st; x < o.widthMm; x += st) for (let y = st; y < o.heightMm; y += st) s += '<circle class="ms-dot" cx="' + x + '" cy="' + y + '" r=".6"/>';
+      }
+      const seg = (q, cls) => '<line class="' + cls + '" x1="' + q.a.x + '" y1="' + q.a.y + '" x2="' + q.b.x + '" y2="' + q.b.y + '"/>' +
+        (q.name ? '<text class="ms-name ms-gname" x="' + (q.b.x - 6) + '" y="' + (q.b.y - 2.5) + '">' + LA.esc(q.name) + '</text>' : '') +
+        (o.showLengths && !q.noLen && M.dist(q.a, q.b) >= 4 ? '<text class="ms-len" x="' + ((q.a.x + q.b.x) / 2 + 2) + '" y="' + ((q.a.y + q.b.y) / 2 - 2) + '">' + M.fmtLen(M.dist(q.a, q.b)) + '</text>' : '');
+      for (const q of this.objs.segments) s += seg(q, 'ms-seg' + (q.given ? ' is-given' : ''));
+      if (this.draft) s += seg(this.draft, 'ms-seg is-draft');
+      for (const p of this.objs.points) s += '<circle class="ms-pt" cx="' + p.x + '" cy="' + p.y + '" r="1.2"/><text class="ms-name" x="' + (p.x + 2) + '" y="' + (p.y - 2) + '">' + LA.esc(p.name) + '</text>';
+      this.svg.innerHTML = s;
+      this.svg.setAttribute('aria-label', 'Zeichenblatt: ' + this.objs.segments.length + ' Strecken, ' + this.objs.points.length + ' Punkte');
+    }
+    destroy() { this.el.remove(); }
+  }
+  M.Sheet = Sheet;
+
+  /** Kalibrierung für die Lehrkraft: Eine Karte (Bankkarte, Schülerausweis) an den Bildschirm halten und die Leiste
+      gleich lang ziehen. onDone(scale) nach dem Speichern. */
+  M.calibrator = function (container, onDone) {
+    const h = LA.h;
+    let px = M.scale.px;
+    const bar = h('div', { class: 'ms-cal-bar' });
+    const out = h('output', { class: 'ms-cal-out' });
+    const draw = () => { bar.style.width = (px * CARD_MM / 10).toFixed(1) + 'px'; out.textContent = String(Math.round(px * 10) / 10).replace('.', ',') + ' Bildpunkte je cm'; };
+    const step = d => { px = Math.max(MIN, Math.min(MAX, px + d)); draw(); };
+    const box = h('div', { class: 'ms-cal adult' },
+      h('p', { text: 'Eine Karte im Scheckkartenformat (Bankkarte, Schülerausweis) an den Bildschirm halten. Die Leiste so lang machen wie die Karte breit ist.' }),
+      bar,
+      h('div', { class: 't-row' },
+        h('button', { type: 'button', class: 'btn', text: '−', 'aria-label': 'kürzer', onclick: () => step(-0.5) }),
+        h('button', { type: 'button', class: 'btn', text: '+', 'aria-label': 'länger', onclick: () => step(0.5) }),
+        out,
+        h('button', { type: 'button', class: 'btn btn-primary', text: 'Speichern', onclick: () => { const sc = M.setScale(px); if (onDone) onDone(sc); } }),
+        h('button', { type: 'button', class: 'btn', text: 'Zurücksetzen', onclick: () => { M.setScale(null); px = M.scale.px; draw(); if (onDone) onDone(M.scale); } })));
+    draw();
+    container.append(box);
+    return { el: box, get px() { return px; }, set px(v) { px = v; draw(); } };
+  };
+
+  M._reset = () => { cached = null; };
+  LA.Measure = M;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
 /* ===== core/components/ruler.js ===== */
 /* ruler.js – Lineal und Strecke: ein Gegenstand (Balken) oder eine gezeichnete Strecke und ein verschiebbares Lineal mit cm- und mm-Teilung.
    Alle Längen in Millimetern. Der Maßstab (Bildschirmpunkte je Zentimeter) kommt aus der Kalibrierung des Geräts
@@ -3933,9 +4235,11 @@ var LA_DATA = {
   class Ruler {
     static get DEFAULT() { return DEFAULT; }
     /** Maßstab des Geräts: { px: Bildschirmpunkte je cm, calibrated } */
-    static get scale() { if (cached) return cached; let v = null; try { v = LA.storage.load(KEY); } catch (e) { v = null; } const px = v && Number(v.px); cached = px >= MIN && px <= MAX ? { px, calibrated: true } : { px: DEFAULT, calibrated: false }; return cached; }
+    static get scale() { if (cached) return cached; let v = null; try { v = LA.storage.load(KEY); } catch (e) { v = null; } const px = v && Number(v.px); cached = px >= MIN && px <= MAX ? { px, calibrated: true } : (LA.Measure && LA.Measure.scale.calibrated ? { px: LA.Measure.scale.px, calibrated: true } : { px: DEFAULT, calibrated: false }); return cached; }      // eigene (E4) oder gemeinsame Kalibrierung (Q6)
     /** Kalibrierung speichern (je Gerät) · null setzt zurück */
-    static setScale(px) { cached = null; try { if (px == null) LA.storage.remove(KEY); else LA.storage.save(KEY, { px: Math.max(MIN, Math.min(MAX, Math.round(px * 10) / 10)) }); } catch (e) { /* ohne Speicher gilt der Wert bis zum Schließen */ } if (px != null && !Ruler.scale.calibrated) cached = { px: Math.max(MIN, Math.min(MAX, px)), calibrated: true }; return Ruler.scale; }
+    static setScale(px) { cached = null;
+      try { if (px == null) LA.storage.remove(KEY); else LA.storage.save(KEY, { px: Math.max(MIN, Math.min(MAX, Math.round(px * 10) / 10)) }); } catch (e) { /* ohne Speicher gilt der Wert bis zum Schließen */ } if (px != null && !Ruler.scale.calibrated) cached = { px: Math.max(MIN, Math.min(MAX, px)), calibrated: true }; if (LA.Measure) { LA.Measure.setScale(px); cached = null; }      // gilt auch für F7–F9 (Q6), danach neu lesen
+      return Ruler.scale; }
     /** Länge als Text: 74 → „7 cm 4 mm“, 70 → „7 cm“, 4 → „4 mm“ */
     static fmt(mm) { const c = Math.floor(mm / 10), r = mm % 10; return c && r ? c + ' cm ' + r + ' mm' : c ? c + ' cm' : r + ' mm'; }
     /** Umrechnen in Millimeter */
@@ -4341,7 +4645,120 @@ var LA_DATA = {
     resultText: resultText('forscher')
   };
 
-  LA.app = { modes: { messen, zeichnen, ordnen, umwandeln, schaetzen, raetsel, duell: { free: duell }, einstellen: { free: einstellen }, forscher }, THINGS };
+  /* =====================================================================================================
+     Erweiterung 1.1 (W-E4): Stufe 0 Längen direkt und indirekt vergleichen (Kl. 1, ohne Maßeinheit) ·
+     Stufe 5 Längen mit Komma (1,25 m) und Umwandeln in zwei Schritten
+     ===================================================================================================== */
+  const NSV = 'http://www.w3.org/2000/svg';
+  const BAND = ['rot', 'blau'];
+  const vergleich = {
+    generate(level, lp, rng, forceKind) {
+      const kind = forceKind || rng.pick(['direkt', 'direkt', 'indirekt']);
+      for (;;) {
+        const want = rng.pick(['rot', 'blau']), a = rng.int(3, 8), b = a + rng.pick([-2, -1, 1, 2, 3]);
+        if (b < 2 || b > 9) continue;
+        const len = { rot: want === 'rot' ? Math.max(a, b) : Math.min(a, b), blau: want === 'blau' ? Math.max(a, b) : Math.min(a, b) };
+        // direkt: Die kürzere Schnur beginnt weiter rechts und endet weiter rechts – nur Anlegen an einem Ende zeigt die Länge
+        const short = want === 'rot' ? 'blau' : 'rot', off = { rot: 0, blau: 0 }; off[short] = kind === 'direkt' ? len[want] - len[short] + rng.int(1, 2) : 0;
+        const ends = { rot: off.rot + len.rot, blau: off.blau + len.blau }, endTrap = ends.rot > ends.blau ? 'rot' : ends.blau > ends.rot ? 'blau' : null;
+        const v = { w: T('vl.' + want) };
+        return { key: 'vl' + kind + len.rot + ':' + len.blau + ':' + off.rot + off.blau, kind, prompt: T('vl.p.' + kind), spoken: T('vl.s.' + kind), data: { len, off, endTrap, vars: v }, answerType: 'choice', solution: want,
+          choices: BAND.map(x => ({ value: x, label: (x === 'rot' ? '🔴 ' : '🔵 ') + T('vl.' + x) })), hints: [hint(1, 'vl.h1.' + kind, v, {}), hint(2, 'vl.h2', v, { align: true })], meta: { ab: 'I', competence: 'vorstellen' } };
+      }
+    },
+    check: (task, ans) => (ans === task.solution ? res(true) : res(false, ans === task.data.endTrap ? 'ENDE_STATT_LAENGE' : undefined)),
+    solve: task => task.solution,
+    label: task => 'Vergleichen (' + task.kind + '): rot ' + task.data.len.rot + ', blau ' + task.data.len.blau,
+    praise: task => T('vl.ok.' + task.kind, task.data.vars),
+    variant: (task, rng, lp) => vergleich.generate(task.level, lp, rng, task.kind),
+    bands(task, aligned) {
+      const d = task.data, u = 46, W = 12 * u, svg = document.createElementNS(NSV, 'svg'), col = { rot: '#dc2626', blau: '#2563eb' };
+      svg.setAttribute('viewBox', `0 0 ${W} ${3 * u}`); svg.setAttribute('width', W); svg.setAttribute('height', 3 * u); svg.setAttribute('class', 'e4-bands'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', T('vl.aria'));
+      let s = '';
+      BAND.forEach((c, i) => {
+        const x0 = (aligned ? 0 : d.off[c]) * u + u / 2, y = (i + 0.9) * u, L = d.len[c] * u;
+        if (task.kind === 'indirekt') { for (let k = 0; k < d.len[c]; k++) s += `<rect class="e4-clip" x="${x0 + k * u + 3}" y="${y - 12}" width="${u - 6}" height="24" rx="12"/>`; s += `<line x1="${x0}" y1="${y + 20}" x2="${x0 + L}" y2="${y + 20}" stroke="${col[c]}" stroke-width="8" stroke-linecap="round"/>`; }
+        else s += `<line x1="${x0}" y1="${y}" x2="${x0 + L}" y2="${y}" stroke="${col[c]}" stroke-width="14" stroke-linecap="round"/>`;
+      });
+      if (aligned) s += `<line class="e4-start" x1="${u / 2}" y1="6" x2="${u / 2}" y2="${3 * u - 6}"/>`;
+      svg.innerHTML = s;
+      return svg;
+    },
+    render(stage, task, ctx) { mount(stage, ctx); cur.bands = h('div', { class: 'e4-bandhost' }, vergleich.bands(task, false)); cur.wrap.append(cur.bands); },
+    applyHint(hi, task) { if ((hi.action || {}).align) cur.bands.replaceChildren(vergleich.bands(task, true)); },
+    afterOk(task) { cur.bands.replaceChildren(vergleich.bands(task, true)); },
+    resultText: resultText('vergleich')
+  };
+
+  /** Längen mit Komma: 1,25 m = 125 cm; 3,5 cm = 35 mm; 2,5 km = 2500 m. Kommazahlen als Antwort werden ausgewählt (kein Komma im Ziffernblock). */
+  const kz = (n, f) => String(n / f).replace('.', ',');
+  const KM = ['m2cm', 'cm2mm', 'km2m', 'cm2m', 'm2km'];
+  const komma = {
+    generate(level, lp, rng, forceKind) {
+      const kind = forceKind || rng.pick(lp === 'F' ? ['m2cm', 'cm2mm', 'km2m'] : KM);
+      const big = { m2cm: 'm', cm2mm: 'cm', km2m: 'km', cm2m: 'm', m2km: 'km' }[kind], small = { m: 'cm', cm: 'mm', km: 'm' }[big], f = UNIT[big] / UNIT[small];
+      const whole = rng.int(1, 9), part = f === 10 ? rng.int(1, 9) : f === 100 ? rng.pick([5, 25, 50, 75, 20, 45, rng.int(1, 9) * 10]) : rng.pick([500, 250, 750, 100, 50]), n = whole * f + (f === 10 ? part : part);
+      const dec = kz(n, f), v = { dec, big, small, n: LA.fmt(n), rule: RULE[big + '-' + small] };
+      const toSmall = kind === 'm2cm' || kind === 'cm2mm' || kind === 'km2m';
+      const base = { key: 'kz' + kind + n, kind, data: { n, f, big, small, toSmall, vars: v }, hints: [hint(1, 'kz.h1', v, {}), hint(2, 'kz.h2.' + (toSmall ? 'klein' : 'gross'), v, {})], meta: { ab: 'I', competence: 'umwandeln' } };
+      if (toSmall) {
+        // typische Kommafehler: Ziffern einfach hintereinander (1,5 m → 15 cm) oder Nachkommazahl als Rest (1,5 m → 105 cm)
+        const [w, p2] = dec.split(','), traps = [Number(w + p2), whole * f + Number(p2)].filter(x => x !== n);
+        return Object.assign(base, { prompt: T('kz.p.klein', v), solution: n, answerType: 'number', maxLen: 5, data: Object.assign(base.data, { traps }) });
+      }
+      const opts = rng.shuffle([dec, kz(n, f * 10), kz(n * 10, f)]);
+      return Object.assign(base, { prompt: T('kz.p.gross', v), solution: dec, answerType: 'choice', choices: opts.map(o => ({ value: o, label: o + ' ' + big })) });
+    },
+    check(task, ans) {
+      const d = task.data;
+      if (!d.toSmall) return ans === task.solution ? res(true) : res(false, 'KOMMA_FALSCH');
+      const a = Number(ans); if (a === task.solution) return res(true);
+      if (d.traps.includes(a)) return res(false, 'KOMMA_FALSCH');
+      const q = a > task.solution ? a / task.solution : a > 0 ? task.solution / a : 0;
+      return res(false, [10, 100, 1000].includes(q) ? 'UMWANDLUNG_NULLEN' : undefined);
+    },
+    solve: task => task.solution,
+    label: task => 'Komma: ' + task.data.vars.dec + ' ' + task.data.big + ' = ' + task.data.n + ' ' + task.data.small,
+    praise: task => T('kz.ok', task.data.vars),
+    variant: (task, rng, lp) => komma.generate(task.level, lp, rng, task.kind),
+    render(stage, task, ctx) { mount(stage, ctx); cur.wrap.append(h('div', { class: 'e4-eq', text: task.data.vars.rule })); },
+    resultText: resultText('komma')
+  };
+
+  /** Umwandeln in zwei Schritten: 3 km = ? m = ? cm · 2 m = ? cm = ? mm */
+  const zweischritt = {
+    generate(level, lp, rng) {
+      const kind = rng.pick(['km-m-cm', 'm-cm-mm']), [a, b, c] = kind.split('-'), n = rng.int(2, 9), f1 = UNIT[a] / UNIT[b], f2 = UNIT[b] / UNIT[c];
+      const v = { n, a, b, c, x: LA.fmt(n * f1), y: LA.fmt(n * f1 * f2) };
+      return { key: 'zw' + kind + n, kind, prompt: T('zw.p', v), data: { n, f1, f2, units: [a, b, c], vars: v }, answerType: 'component', solution: [[n * f1, n * f1 * f2]],
+        hints: [hint(1, 'zw.h1', v, {}), hint(2, 'zw.h2', v, {})], meta: { ab: 'II', competence: 'umwandeln' } };
+    },
+    check(task, ans) {
+      const r = (ans || [])[0] || [], [x, y] = task.solution[0];
+      if (r[0] === x && r[1] === y) return res(true);
+      const z = (p, q) => p > 0 && [10, 100, 1000].includes(p > q ? p / q : q / p);
+      return res(false, z(r[0], x) || (r[0] === x && z(r[1], y)) ? 'UMWANDLUNG_NULLEN' : undefined);
+    },
+    brief: ans => ((ans || [])[0] || []).join(' / '),
+    solve: task => task.solution,
+    label: task => 'Zwei Schritte: ' + task.data.n + ' ' + task.data.units.join(' → '),
+    praise: task => T('zw.ok', task.data.vars),
+    render(stage, task, ctx) {
+      const d = task.data; mount(stage, ctx);
+      const steps = ['km', 'm', 'cm', 'mm'], fac = ['· 1000', '· 100', '· 10'];
+      cur.wrap.append(h('div', { class: 'e4-stairs', role: 'img', 'aria-label': 'Umwandlungs-Treppe' }, steps.map((u, i) => h('div', { class: 'e4-step e4-s' + i + (d.units.includes(u) ? ' is-on' : '') }, h('b', { text: u }), i < 3 ? h('span', { class: 'e4-fac', text: fac[i] }) : null))));
+    },
+    input(entry, task, submit) {
+      const d = task.data, tpl = [[String(d.n), d.units[0], '=', '_', d.units[1], '=', '_', d.units[2]]]; tpl.maxLen = 7;
+      const api = LA.inputs.slots(entry, 1, submit, null, tpl), box = entry.querySelector('.slots');
+      if (box) cur.wrap.append(box);                       // breite Zeile in den Arbeitsbereich, damit der Ziffernblock groß bleibt
+      const sol = api.solution; api.solution = t => sol(t.solution);
+      return api;
+    },
+    resultText: resultText('zweischritt')
+  };
+
+  LA.app = { modes: { messen, zeichnen, ordnen, umwandeln, schaetzen, raetsel, duell: { free: duell }, einstellen: { free: einstellen }, forscher, vergleich, komma, zweischritt }, THINGS };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 </script>
 <script>
