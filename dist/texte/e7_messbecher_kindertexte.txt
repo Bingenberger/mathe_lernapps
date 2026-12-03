@@ -1,0 +1,381 @@
+Kindertexte der App e7_messbecher – bitte gegenlesen (Rechtschreibung, kurze Sätze, Du-Form, Fachwörter wie in den Heften).
+Platzhalter in {Klammern} werden von der App ersetzt.
+
+App-Texte (apps/e7_messbecher/texts.json)
+-----------------------------------------
+[vs.aria]  {kind} mit Wasser
+[vs.kind.becher]  Messbecher
+[vs.kind.zylinder]  Glas
+[vs.kind.glas]  hohes schmales Glas
+[vs.kind.schale]  breite Schale
+[vs.kind.tasse]  Tasse
+[vs.kind.eimer]  Eimer
+[vs.kind.flasche]  Flasche
+[vs.kind.kegel]  Trichterglas
+[vg.p]  In welchem Gefäß ist mehr Wasser?
+[vg.A]  In A
+[vg.B]  In B
+[vg.gleich]  Gleich viel
+[vg.umschuetten]  In gleiche Gläser umschütten
+[vg.h1]  Achtung: Ein hohes schmales Gefäß sieht voller aus. Schütte in zwei gleiche Gläser um, dann kannst du vergleichen.
+[vg.h2]  Umgeschüttet: In A sind {a} ml, in B {b} ml.
+[vg.ok.A]  Richtig. In A ist mehr Wasser.
+[vg.ok.B]  Richtig. In B ist mehr Wasser.
+[vg.ok.gleich]  Richtig. In beiden ist gleich viel Wasser.
+[ab.p]  Wie viel Wasser ist im Messbecher? Lies ab.
+[ab.h1]  Schau zuerst, wie viel ein kleiner Strich bedeutet: Hier sind es {s} ml. Zähle vom letzten beschrifteten Strich weiter.
+[ab.h1.l]  Jeder Strich ist 1 Liter.
+[ab.h2]  Es sind {ml} ml.
+[ab.h2.l]  Es sind {l} Liter.
+[ab.ok]  Richtig. Es sind {ml} ml.
+[af.p]  Fülle genau {ml} ml in den Messbecher. Halte den Wasserhahn gedrückt.
+[af.hahn]  Wasserhahn (halten)
+[af.hahn.aria]  Wasserhahn: gedrückt halten, damit Wasser fließt
+[af.weg]  − {s} ml ausgießen
+[af.leer]  Ausleeren
+[af.voll]  Der Messbecher ist voll.
+[af.h1]  Lass den Hahn rechtzeitig los und gieße kleine Mengen wieder aus, bis die Wasserlinie genau am Strich ist.
+[af.h2]  So hoch steht das Wasser bei {ml} ml.
+[af.ok]  Richtig. Genau {ml} ml.
+[uw.p.l2ml]  {l} l = ? ml
+[uw.p.ml2l]  {ml} ml = ? l
+[uw.p.ml2lc]  {ml} ml sind wie viele Liter?
+[uw.merke]  1 l = 1000 ml
+[uw.h1]  1 Liter sind 1000 Milliliter. ½ l = 500 ml, ¼ l = 250 ml.
+[uw.h2]  {l} l = {ml} ml.
+[uw.ok]  Richtig. {l} l = {ml} ml.
+[st.p]  Wie viel passt ungefähr hinein: {o}?
+[st.loeffel]  ein Teelöffel
+[st.tasse]  eine Tasse
+[st.glas]  ein Trinkglas
+[st.joghurt]  ein Joghurtbecher
+[st.tetrapak]  eine Milchtüte
+[st.flasche]  eine Wasserflasche
+[st.grossflasche]  eine große Wasserflasche
+[st.eimer]  ein Putzeimer
+[st.giesskanne]  eine Gießkanne
+[st.badewanne]  eine Badewanne
+[st.aquarium]  ein Aquarium
+[st.spuele]  ein Spülbecken
+[st.h1]  Denke an Stützpunkte: Tasse etwa 200 ml, Milchtüte 1 l, Eimer 10 l, Badewanne etwa 150 l.
+[st.h2.ml]  Das ist klein: Man misst in Millilitern.
+[st.h2.l]  Das ist groß: Man misst in Litern.
+[st.ok]  Richtig. Ungefähr {r}.
+[uf.p]  Du hast einen {a}-l-Krug und einen {b}-l-Krug. Miss genau {z} l ab. Es geht in {n} Schritten.
+[uf.fa]  {a}-l-Krug füllen
+[uf.fb]  {b}-l-Krug füllen
+[uf.ea]  {a}-l-Krug leeren
+[uf.eb]  {b}-l-Krug leeren
+[uf.ab]  {a} l → {b} l umgießen
+[uf.ba]  {b} l → {a} l umgießen
+[uf.stand]  Im kleinen Krug {x} l, im großen {y} l · {m} Schritte
+[uf.h1]  Fülle einen Krug und gieße ihn in den anderen, bis der voll ist. Was bleibt übrig?
+[uf.h2]  Ein Weg (klein | groß): {weg}.
+[uf.ok]  Geschafft! Genau {z} l abgemessen.
+[sa.p.glaeser]  Eine Flasche enthält {fl} l Saft. Wie viele Gläser zu {gl} ml kann man füllen?
+[sa.p.tassen]  Für {n} Tassen Tee braucht man je {t} ml Wasser. Wie viele ml sind das zusammen?
+[sa.p.rest]  In einer {fl}-l-Flasche ist Wasser. Ben trinkt {dr} ml. Wie viele ml sind noch in der Flasche?
+[sa.p.flaschen]  Mia kauft {n} Flaschen zu je {f} ml. Wie viele ml sind das?
+[sa.p.tropf]  Ein Wasserhahn tropft: {d} ml in jeder Minute. Wie viele ml in {m} Minuten?
+[sa.h1.glaeser]  Rechne die Liter in ml um. Wie oft passt {gl} ml hinein?
+[sa.h1.tassen]  {n} mal {t} ml.
+[sa.h1.rest]  Rechne die Liter in ml um und ziehe ab.
+[sa.h1.flaschen]  {n} mal {f} ml.
+[sa.h1.tropf]  {d} ml mal {m}.
+[sa.h2.glaeser]  Es sind {s} Gläser.
+[sa.h2.tassen]  Zusammen {s} ml.
+[sa.h2.rest]  Es sind noch {s} ml.
+[sa.h2.flaschen]  Zusammen {s} ml.
+[sa.h2.tropf]  Es sind {s} ml.
+[sa.ok.glaeser]  Richtig. Man kann {s} Gläser füllen.
+[sa.ok.tassen]  Richtig. {s} ml Wasser.
+[sa.ok.rest]  Richtig. Noch {s} ml.
+[sa.ok.flaschen]  Richtig. {s} ml.
+[sa.ok.tropf]  Richtig. {s} ml – das ist viel Wasser!
+[du.p]  Wie viel Wasser ist im Gefäß? Beide schätzen. Wer näher dran ist, bekommt den Punkt.
+[du.kind]  Kind {k}
+[du.voll]  voll: {c} l
+[du.aufloesen]  Auflösen
+[du.sieg]  Es sind {ml} ml. Kind {k} war näher dran!
+[du.gleich]  Es sind {ml} ml. Beide gleich nah!
+[du.stand]  Punkte – Kind 1: {a}, Kind 2: {b}
+[du.weiter]  Nächstes Gefäß
+[res.vergleich.3]  Stark! Du lässt dich vom Wasserstand nicht täuschen.
+[res.ablesen.3]  Stark! Du liest Messbecher genau ab.
+[res.abfuellen.3]  Stark! Du füllst genau ab.
+[res.umwandeln.3]  Stark! Liter und Milliliter sitzen.
+[res.stuetz.3]  Stark! Du hast gute Vorstellungen von Hohlmaßen.
+[res.sach.3]  Stark! Du löst Sachaufgaben mit Hohlmaßen.
+[res.umfuell.3]  Stark! Du denkst wie ein Umfüll-Profi.
+
+Gemeinsame Texte aller Apps (core/texts.json)
+---------------------------------------------
+[np.ok]  OK
+[np.del]  Löschen
+[np.display]  Deine Eingabe
+[top.back]  Zurück
+[top.speak]  Vorlesen
+[top.help]  Hilfe
+[top.sound.on]  Ton ist an. Tippe für Ton aus.
+[top.sound.off]  Ton ist aus. Tippe für Ton an.
+[top.full]  Ganzer Bildschirm
+[top.link]  Link und QR-Code zu einer Übung
+[top.more]  Mehr dazu
+[more.text]  Diese Apps passen dazu:
+[dlg.close]  Schließen
+[info.title]  Bildnachweis
+[top.gear]  Für Lehrkräfte
+[top.gear.tip]  Für Lehrkräfte: 3 Sekunden gedrückt halten.
+[top.profile]  Du bist {name}. Tippe, um zu wechseln.
+[top.stars]  {n} Sterne gesammelt
+[prof.title]  Wer bist du?
+[prof.guest]  Gast
+[prof.lp.title]  Wie möchtest du üben?
+[prof.lp.F]  Kleine Schritte
+[prof.lp.S]  Standard
+[prof.lp.Fuchs]  Forscher
+[prof.help]  Tippe auf dein Tier.
+[prof.empty]  Für Lehrkräfte: Das Zahnrad oben rechts 3 Sekunden gedrückt halten, um Kinder anzulegen.
+[home.hello]  Hallo {name}! Was möchtest du üben?
+[home.hello · vorgelesen]  Hallo {name}! Tippe auf ein Bild. Ich sage dir, was es ist. Tippe noch einmal, dann geht es los.
+[home.hello.guest]  Hallo! Was möchtest du üben?
+[home.hello.guest · vorgelesen]  Hallo! Tippe auf ein Bild. Ich sage dir, was es ist. Tippe noch einmal, dann geht es los.
+[home.modes]  Übungen
+[home.level]  Stufe
+[home.level.more]  Mehr Stufen
+[home.go]  Los
+[home.help]  Wähle eine Übung und eine Stufe. Tippe dann auf Los.
+[home.none]  Für dich ist gerade keine Übung freigegeben. Frage deine Lehrerin oder deinen Lehrer.
+[home.partner]  zu zweit
+[home.timed]  mit Zeit
+[home.done]  kannst du schon
+[help.none]  Hier gibt es gerade keine Hilfe.
+[round.progress]  Aufgabe {i} von {n}
+[round.next]  Weiter
+[round.understood]  Verstanden
+[round.ok]  Richtig!
+[round.ok]  Genau.
+[round.ok]  Das stimmt.
+[round.again]  Schau noch einmal genau hin.
+[round.again · vorgelesen]  Schau noch einmal genau hin. Versuche es noch einmal.
+[round.hint]  Schau dir die Hilfe an. Versuche es noch einmal.
+[round.solution]  So geht es. Schau dir den Weg an.
+[round.repeat]  Diese Aufgaben üben wir noch einmal.
+[round.example]  So geht es:
+[round.example.go]  Jetzt du
+[easier.ask]  Das ist gerade schwer. Sollen wir eine Stufe leichter üben?
+[easier.yes]  Ja, leichter
+[easier.material]  Das ist gerade schwer. Sollen wir mit Material üben?
+[easier.material.yes]  Ja, mit Material
+[easier.no]  Nein, weiter
+[result.title]  Runde geschafft
+[result.stars]  {n} von 3 Sternen
+[result.count]  {correct} von {total} Aufgaben ohne Hilfe richtig.
+[result.3]  Stark! Das kannst du sicher.
+[result.2]  Gut gemacht. Das meiste klappt schon.
+[result.1]  Du hast geübt. Mit der Hilfe klappt es.
+[result.0]  Das war schwer. Wir üben es in Ruhe noch einmal.
+[result.again]  Noch eine Runde
+[result.other]  Andere Übung
+[result.up]  Du bist hier sicher. Möchtest du Stufe {n} probieren?
+[result.up.yes]  Stufe {n} probieren
+[result.down]  Sollen wir eine Stufe leichter üben?
+[result.down.yes]  Leichter üben
+[tool.none]  Diese App hat kein eigenes Werkzeug.
+[input.done]  Fertig
+[cover.label]  Das Material ist zugedeckt.
+[cover.text]  Augen zu
+[tf.label]  Plättchenfeld. Mit den Pfeiltasten bewegen, mit der Leertaste legen oder wenden.
+[tf.live]  {total} Plättchen, {red} {c1}, {blue} {c2}.
+[tf.live1]  1 Plättchen, {red} {c1}, {blue} {c2}.
+[tf.live.x]  {x} durchgestrichen.
+[tf.rule.row]  Fülle zuerst die obere Reihe.
+[tf.rule.frame]  Fülle zuerst das erste Zehnerfeld.
+[ab.label]  Rechenrahmen. Mit den Pfeiltasten nach oben und unten eine Stange wählen, nach links und rechts Kugeln schieben.
+[ab.live]  {total} Kugeln eingestellt. Je Stange: {rows}.
+[nl.label]  Zahlenstrahl. Mit den Pfeiltasten bewegen, mit der Leertaste setzen.
+[nl.live]  Gesetzt: {marks}. Sprünge: {jumps}.
+[pv.h]  Hunderter
+[pv.z]  Zehner
+[pv.e]  Einer
+[pv.t]  Tausender
+[pv.zt]  Zehntausender
+[pv.ht]  Hunderttausender
+[pv.m]  Millionen
+[pv.add]  {name} dazulegen
+[pv.remove]  {name} wegnehmen
+[pv.bundle]  Bündeln
+[pv.unbundle]  Wechseln
+[pv.bundle.aria]  10 {from} zu 1 {to} bündeln
+[pv.unbundle.aria]  1 {from} in 10 {to} wechseln
+[pv.table]  Stellentafel
+[pv.live]  {text}. Das ist {n}.
+[nh.floor]  Stockwerk: {a} und {b}
+[nh.empty]  leer
+[nh.up]  Stockwerk {a} und {b} nach oben
+[nh.down]  Stockwerk {a} und {b} nach unten
+[nh.live]  Zahlenhaus {n}. Stockwerke: {floors}.
+[sb.hidden]  verdeckt
+[sb.live.closed]  Box mit {n} Plättchen. Noch nicht geschüttelt.
+[sb.live]  Box mit {n} Plättchen. Links: {left}. Rechts: {right}.
+[hc.blank]  leeres Feld, Zeile {r}, Spalte {c}
+[hc.colored]  markiert
+[hc.prev]  eine Seite zurück
+[hc.next]  eine Seite weiter
+[hc.live]  Tafel von {a} bis {b}. {n} Felder markiert.
+[ol.start]  Startzahl
+[ol.size.plus]  Sprung {i} nach rechts: wie weit?
+[ol.size.minus]  Sprung {i} nach links: wie weit?
+[ol.to]  Zielzahl nach Sprung {i}
+[ol.live.empty]  Rechenstrich ohne Startzahl.
+[ol.live]  Rechenstrich: {text}.
+[gr.box.teller]  Teller
+[gr.box.tuete]  Tüten
+[gr.box.kiste]  Kisten
+[gr.item.apfel]  Äpfel
+[gr.item.ei]  Eier
+[gr.item.perle]  Perlen
+[gr.item.bonbon]  Bonbons
+[gr.box.aria]  Gruppe {i}: {n} {item}
+[gr.take]  aus Gruppe {i} eins wegnehmen
+[gr.put]  in Gruppe {i} eins dazulegen
+[gr.pool]  Vorrat
+[gr.pool.aria]  Vorrat: {n} {item}
+[gr.count]  {box}
+[gr.each]  in jeder Gruppe
+[gr.less]  eins weniger
+[gr.more]  eins mehr
+[gr.live]  {k} Gruppen: {list}. Zusammen {total}.
+[df.aria]  Punktefeld mit Malwinkel: {r} Reihen mit je {c}. Das sind {p}.
+[df.aria.split]  Punktefeld mit Malwinkel: {r} Reihen mit je {c}, zerlegt in {a} und {b}. Zusammen {p}.
+[mt.cell]  {r} mal {c}
+[mt.live]  Einmaleins-Tafel. {n} Felder gewählt.
+[pt.cell]  {r} plus {c}
+[pt.live]  1+1-Tafel. {n} Felder gewählt.
+[sc.aria]  Rechenschema
+[sc.cell.num]  Ziffer, Spalte {col}
+[sc.cell.res]  Ergebnis, Spalte {col}
+[sc.cell.carry]  Übertrag, Spalte {col}
+[sc.cell.ex]  Wechselzahl, Spalte {col}
+[sc.col.dec]  Nachkommastelle {n}
+[mo.purse]  Geldbörse
+[mo.tray]  Theke mit {n} Geldstücken
+[mo.addit]  {v} hinlegen
+[mo.takeit]  {v} wegnehmen
+[mo.swapit]  {v} tauschen
+[mo.swap]  Tauschen
+[mo.bundle]  Bündeln
+[mo.clear]  Alles zurück
+[mo.live]  {n} Geldstücke liegen auf der Theke.
+[ck.aria]  Uhr, es ist {time}
+[ck.aria.raw]  Uhr mit Zeigern
+[ck.h.minus]  Stunde zurück
+[ck.h.plus]  Stunde vor
+[ck.m.minus]  Minuten zurück
+[ck.m.plus]  Minuten vor
+[cu.aria]  Würfelgebäude aus {n} Würfeln
+[cu.add]  Bauen
+[cu.take]  Wegnehmen
+[cu.clear]  Alles weg
+[cu.turn]  Drehen
+[cu.cell]  Feld Reihe {r}, Platz {c}: {h} Würfel
+[pf.aria]  Hunderterfeld: {n} Punkte markiert, {a} rot und {b} blau.
+[pf.aria.sheet]  Hunderterfeld mit Abdeckblatt: zu sehen sind {r} Zeilen mit je {c} Punkten, zusammen {p}.
+[nt.pips]  {n} Augen
+[nt.scene.ok]  Gefalteter Würfel
+[nt.scene.no]  Gefaltete Figur: Zwei Flächen liegen übereinander
+[nt.die]  Spielwürfel: oben {u}, vorn {s}, rechts {e}
+[nt.aria]  Karoraster mit {n} Quadraten
+[nt.cell.on]  Reihe {r}, Platz {c}: Quadrat
+[nt.cell.off]  Reihe {r}, Platz {c}: leer
+[nt.full]  Mehr als {n} Quadrate gehen nicht.
+[gb.unit]  Kästchen
+[gb.peg]  Nagel Reihe {r}, Platz {c}
+[gb.aria]  Geobrett mit {n} mal {n} Nägeln, {f} Figuren
+[gb.color]  Farbe des Gummis
+[gb.color.0]  Rot
+[gb.color.1]  Blau
+[gb.color.2]  Grün
+[gb.color.3]  Lila
+[gb.undo]  Zurück
+[gb.clear]  Alles weg
+[gb.del]  Gummi weg
+[gb.pick]  Gummi wählen
+[mg.aria]  Kästchengitter {c} mal {r}, {n} Kästchen gefärbt
+[mg.cell.on]  Reihe {r}, Platz {c}: {f}
+[mg.cell.off]  Reihe {r}, Platz {c}: leer
+[mg.color]  Farbe
+[mg.color.1]  Blau
+[mg.color.2]  Orange
+[mg.color.3]  Grün
+[mg.clear]  Alles weg
+[setup.wait]  Diese App muss erst eingestellt werden. Bitte hole deine Lehrerin oder deinen Lehrer.
+[setup.open]  Für Lehrkräfte: App einstellen
+[tw.tower]  Turm {i}
+[tw.aria]  {name}: {n} Würfel
+[tw.add]  {name}: einen Würfel aufstecken
+[tw.take]  {name}: einen Würfel wegnehmen
+[rl.aria]  Lineal und Gegenstand. Am Ende des Gegenstands steht {r}.
+[rl.aria.draw]  Lineal und gezeichnete Strecke: {r}.
+[rl.notreal]  Am Bildschirm sind die Zentimeter nicht echt.
+[rl.ruler.l10]  Lineal 1 cm nach links
+[rl.ruler.l1]  Lineal 1 mm nach links
+[rl.ruler.r1]  Lineal 1 mm nach rechts
+[rl.ruler.r10]  Lineal 1 cm nach rechts
+[rl.end.l10]  Strecke 1 cm kürzer
+[rl.end.l1]  Strecke 1 mm kürzer
+[rl.end.r1]  Strecke 1 mm länger
+[rl.end.r10]  Strecke 1 cm länger
+[bl.pieces]  Gewichtsstücke
+[bl.add]  {v} auf die Waage legen
+[bl.undo]  Zurück
+[bl.clear]  Alles weg
+[bl.hold]  festgehalten
+[bl.aria.hold]  Balkenwaage, sie wird festgehalten.
+[bl.aria.eq]  Die Waage ist im Gleichgewicht.
+[bl.aria.left]  Die linke Schale ist unten.
+[bl.aria.right]  Die rechte Schale ist unten.
+[tl.aria]  Legebrett. {n} Plättchen liegen auf dem Brett.
+[tl.rot]  Drehen
+[tl.flip]  Wenden
+[tl.home]  Zurücklegen
+[tl.clear]  Alles weg
+[gp.aria]  Gitterplan
+[gp.block]  Hindernis
+[gp.fig]  Figur
+[gp.goal]  Ziel
+[ch.tally]  Strichliste: {n} Striche, {b} Fünferbündel und {r} einzelne
+[ch.less]  {c}: Säule niedriger
+[ch.more]  {c}: Säule höher
+[cn.wheel]  Glücksrad mit {n} Feldern
+[cn.sector]  Feld {i}: {c}
+[cn.jar]  Glas mit {n} Kugeln
+[cn.coin]  Münze
+[cn.faces]  Würfel mit den Seiten {f}
+[cb.clear]  Leeren
+[cb.build]  Bauplatz: {k} von {n} Teilen gewählt
+[cb.coll]  Sammlung mit {n} Möglichkeiten
+[cb.count]  Gefunden: {n}
+[cb.new]  Neu!
+[cb.dup]  Hast du schon.
+[cb.dup.order]  Hast du schon. Hier ist die Reihenfolge egal.
+[cb.table]  Tabelle
+[cb.tree]  Baum
+
+Titel im Manifest
+-----------------
+[title]  Messbecher
+[subtitle]  Hohlmaße: umschütten, ablesen, genau abfüllen, Liter und Milliliter
+[modus vergleich]  Mehr oder weniger?
+[modus ablesen]  Messbecher ablesen
+[modus abfuellen]  Genau abfüllen
+[modus umwandeln]  Liter und Milliliter
+[modus stuetz]  Wie viel passt hinein?
+[modus sach]  Sachaufgaben
+[modus duell]  Schätz-Duell
+[modus umfuell]  Umfüll-Rätsel
+[stufe 1]  Vergleichen ohne Einheit
+[stufe 2]  Ganze Liter
+[stufe 3]  Milliliter in 100er-Schritten
+[stufe 4]  50er- und 10er-Schritte
+[stufe 5]  Umwandeln mit Komma
