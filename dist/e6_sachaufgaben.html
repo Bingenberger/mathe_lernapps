@@ -428,6 +428,19 @@ body.embed .top-title{ font-size:1rem; }
 .cover.no-anim{ animation:none; }
 @keyframes cover-in{ from{ clip-path:inset(0 100% 0 0); } to{ clip-path:inset(0 0 0 0); } }
 
+/* ===== core/components/calculator.css ===== */
+.calculator{ display:flex; flex-direction:column; gap:.4rem; width:min(100%, 17rem); padding:.6rem; border-radius:1rem; background:#3b4043; color:#fff; }
+.calculator.is-off{ opacity:.55; }
+.calc-head{ font-weight:700; font-size:max(20px,.95rem); opacity:.8; }
+.calc-display{ display:flex; flex-direction:column; align-items:flex-end; min-height:3.6rem; padding:.3rem .6rem; border-radius:.5rem; background:#e9f1e4; color:#1d2a17; font-variant-numeric:tabular-nums; }
+.calc-expr{ min-height:1.2rem; font-size:max(20px,.95rem); color:#4c5a46; }
+.calc-main{ font-size:1.7rem; font-weight:700; }
+.calc-keys{ display:grid; grid-template-columns:repeat(4, 1fr); gap:.35rem; }
+.calc-key{ min-height:52px; border:0; border-radius:.6rem; background:#f4f5f6; color:#22272a; font-size:1.35rem; font-weight:700; }
+.calc-op{ background:#d9dde0; }
+.calc-eq{ background:var(--accent); color:var(--on-accent); }
+.calc-c{ background:#f2d7cf; }
+
 /* ===== apps/e6_sachaufgaben/app.css ===== */
 /* E6 Sachaufgaben-Werkstatt – Layout „side“ */
 .prompt-row{ flex-wrap:wrap; }
@@ -488,6 +501,27 @@ body.embed .top-title{ font-size:1rem; }
   .e6-brick{ font-size:1.25rem; }
   .e6-mark{ line-height:2.3; }
 }
+
+/* Erweiterung 1.1: Zuordnungstabelle, Rückwärts-Pfeilkette, Rechner */
+.e6-ztab{ border-collapse:collapse; background:#fff; font-size:max(20px, 1.35rem); }
+.e6-ztab th, .e6-ztab td{ padding:.35rem 1.2rem; border:.14rem solid #2f3437; text-align:center; min-width:6rem; }
+.e6-ztab th{ background:#e6eaee; }
+.e6-ztab tr.is-step td{ background:#fff7d6; }
+.e6-ztab .e6-slot .slot{ min-width:4rem; }
+.e6-hinttxt{ margin:0; color:var(--mute); font-size:max(20px, 1rem); }
+.e6-rhost{ max-width:100%; overflow-x:auto; }
+.e6-rchain{ display:flex; align-items:center; gap:.3rem; flex-wrap:wrap; justify-content:center; }
+.e6-rbox{ display:inline-grid; place-items:center; min-width:4rem; min-height:3.2rem; padding:0 .5rem; border:.16rem solid #2f3437; border-radius:.6rem; background:#fff; font-size:max(20px, 1.4rem); font-weight:700; }
+.e6-rbox.is-start{ border-color:var(--accent-d); background:var(--accent-soft); }
+.e6-rbox.is-end{ background:#e6eaee; }
+.e6-rarrow{ display:inline-flex; flex-direction:column; align-items:center; min-width:4.4rem; }
+.e6-rop{ font-weight:700; font-size:max(20px, 1.1rem); border-bottom:.16rem solid #2f3437; padding:0 .4rem; }
+.e6-rop::after{ content:' →'; }
+.e6-rinv{ font-weight:700; font-size:max(20px, 1rem); color:#b45309; }
+.e6-calc[hidden]{ display:none; }
+.e6-calctoggle{ min-height:3rem; }
+.e6-calc{ position:fixed; left:1rem; bottom:1rem; z-index:60; width:fit-content; max-width:calc(100vw - 2rem); max-height:calc(100vh - 6rem); overflow:auto; padding:.6rem; border-radius:1rem; background:#fff; box-shadow:0 .6rem 2rem rgba(0,0,0,.25); display:flex; flex-direction:column; gap:.4rem; }
+.e6-calcclose{ align-self:flex-end; min-height:3rem; }
 </style>
 </head>
 <body data-lp="S">
@@ -507,7 +541,8 @@ var LA_DATA = {
   "leitidee": "Größen und Messen",
   "layout": "side",
   "components": [
-   "cover"
+   "cover",
+   "calculator"
   ],
   "related": [
    "e1",
@@ -646,6 +681,70 @@ var LA_DATA = {
     "profiles": [
      "Fuchs"
     ]
+   },
+   {
+    "id": "gross",
+    "title": "Sachaufgaben bis 1 000 000",
+    "phase": 4,
+    "ab": "I",
+    "levels": [
+     6
+    ],
+    "profiles": [
+     "F",
+     "S",
+     "Fuchs"
+    ]
+   },
+   {
+    "id": "tabelle",
+    "title": "Mit Tabellen rechnen",
+    "phase": 2,
+    "ab": "II",
+    "levels": [
+     6
+    ],
+    "profiles": [
+     "F",
+     "S",
+     "Fuchs"
+    ]
+   },
+   {
+    "id": "rueckwaerts",
+    "title": "Rückwärts rechnen",
+    "phase": 2,
+    "ab": "II",
+    "levels": [
+     6
+    ],
+    "profiles": [
+     "F",
+     "S",
+     "Fuchs"
+    ]
+   },
+   {
+    "id": "fehlt",
+    "title": "Was musst du noch wissen?",
+    "ab": "III",
+    "levels": [
+     6
+    ],
+    "profiles": [
+     "Fuchs"
+    ]
+   },
+   {
+    "id": "widerspruch",
+    "title": "Stimmt etwas nicht?",
+    "ab": "III",
+    "levels": [
+     6
+    ],
+    "profiles": [
+     "Fuchs"
+    ]
    }
   ],
   "levels": [
@@ -673,14 +772,30 @@ var LA_DATA = {
     "id": 5,
     "title": "Bis 1000 mit Größen",
     "zr": 1000
+   },
+   {
+    "id": 6,
+    "title": "Bis 1 000 000, alle Größen",
+    "zr": 1000000,
+    "klasse": 4
    }
   ],
-  "settings": {},
+  "settings": {
+   "rechner": false
+  },
+  "settingsInfo": {
+   "rechner": {
+    "label": "Taschenrechner in Stufe 6 (bis 1 000 000) zuschalten"
+   }
+  },
   "errorCodes": {
    "SCHLUESSELWORT": "Rechenart nur nach dem Signalwort gewählt („weniger“ bei einer Plusaufgabe)",
    "ALLE_ZAHLEN": "alle Zahlen verrechnet oder markiert, auch die unwichtigen",
    "ANTWORT_FEHLT": "nur ein Zwischenergebnis genannt, die Frage ist noch nicht beantwortet",
-   "EINHEIT_FEHLT": "Einheit im Antwortsatz fehlt oder ist falsch"
+   "EINHEIT_FEHLT": "Einheit im Antwortsatz fehlt oder ist falsch",
+   "ZUORDNUNG_ADDITIV": "Zuordnung additiv statt multiplikativ fortgesetzt (3 → 6, 7 → 10)",
+   "VORWAERTS": "beim Rückwärtsrechnen die Rechenschritte vorwärts statt umgekehrt angewendet",
+   "WIDERSPRUCH": "Widerspruch in der Geschichte übersehen"
   },
   "competences": [
    {
@@ -691,7 +806,9 @@ var LA_DATA = {
      "wichtig",
      "frage",
      "kapitaen",
-     "skizze"
+     "skizze",
+     "fehlt",
+     "widerspruch"
     ],
     "hefte": {
      "standard": [
@@ -709,7 +826,10 @@ var LA_DATA = {
     "title": "Sachaufgaben lösen (Frage – Rechnung – Antwort)",
     "modes": [
      "fra",
-     "zwei"
+     "zwei",
+     "gross",
+     "tabelle",
+     "rueckwaerts"
     ],
     "hefte": {
      "standard": [
@@ -1144,7 +1264,132 @@ var LA_DATA = {
   "res.skizze.3": "Stark! Du wählst die passende Skizze.",
   "res.kapitaen.3": "Stark! Du merkst, wenn man etwas nicht ausrechnen kann.",
   "res.erfinden.3": "Stark! Du erfindest passende Rechengeschichten.",
-  "res.fermi.3": "Stark geforscht! Du schätzt mit guten Annahmen."
+  "res.fermi.3": "Stark geforscht! Du schätzt mit guten Annahmen.",
+  "gr.p": "Lies genau. Rechne und schreibe die Antwort mit Einheit.",
+  "gr.t.lkw": "Ein Lkw fährt jeden Tag {a} km. Im Jahr ist er an {b} Tagen unterwegs.",
+  "gr.q.lkw": "Wie viele Kilometer fährt er in einem Jahr?",
+  "gr.a.lkw": "Er fährt ___ im Jahr.",
+  "gr.t.wasser": "Ein Schwimmbecken fasst {a} l Wasser. Es sind schon {b} l eingefüllt.",
+  "gr.q.wasser": "Wie viel Wasser fehlt noch?",
+  "gr.a.wasser": "Es fehlen noch ___.",
+  "gr.t.kartoffeln": "Ein Bauer hat {a} kg Kartoffeln geerntet. Er füllt sie in Säcke zu je {b} kg.",
+  "gr.q.kartoffeln": "Wie viele Säcke kann er füllen?",
+  "gr.a.kartoffeln": "Er kann ___ Säcke füllen.",
+  "gr.t.auto": "Ein Auto kostet {a} €. Familie {N} zahlt {b} € sofort. Den Rest zahlt sie in {c} gleichen Raten.",
+  "gr.q.auto": "Wie hoch ist eine Rate?",
+  "gr.a.auto": "Eine Rate beträgt ___.",
+  "gr.t.zug": "Ein Güterzug hat {b} Wagen. Jeder Wagen hat {a} t Kohle geladen.",
+  "gr.q.zug": "Wie viel Kohle transportiert der Zug?",
+  "gr.a.zug": "Der Zug transportiert ___ Kohle.",
+  "gr.t.saft": "Eine Fabrik füllt {a} l Saft in kleine Flaschen zu je 250 ml.",
+  "gr.q.saft": "Wie viele Flaschen werden voll?",
+  "gr.a.saft": "Es werden ___ Flaschen voll.",
+  "gr.t.stadt": "In der großen Stadt wohnen {a} Menschen, in der kleineren {b}.",
+  "gr.q.stadt": "Wie viele Menschen wohnen in der großen Stadt mehr?",
+  "gr.a.stadt": "Es sind ___ Menschen mehr.",
+  "gr.t.flug": "Ein Flugzeug fliegt von Frankfurt nach New York und zurück. Eine Strecke ist {a} km lang. Das Flugzeug macht diesen Hin- und Rückflug {b}-mal.",
+  "gr.q.flug": "Wie viele Kilometer fliegt es insgesamt?",
+  "gr.a.flug": "Es fliegt insgesamt ___.",
+  "gr.h1": "Was ist gefragt? Welche Rechnung passt? Denke an die Einheit.",
+  "gr.h1.zwei": "Hier brauchst du zwei Rechenschritte. Das Zwischenergebnis ist noch nicht die Antwort.",
+  "gr.h2": "{term} = {r}.",
+  "gr.ok": "Richtig: {term} = {r}.",
+  "gr.rechner": "Rechner",
+  "gr.schliessen": "Rechner schließen",
+  "tb.p.hefte": "{n0} Hefte kosten {p0} €. Wie viel kosten {n1} Hefte?",
+  "tb.p.aepfel": "{n0} kg Äpfel kosten {p0} €. Wie viel kosten {n1} kg?",
+  "tb.p.tropfen": "Ein Wasserhahn tropft: In {n0} Minuten sind es {p0} ml. Wie viele ml sind es in {n1} Minuten?",
+  "tb.p.fahrt": "Ein Zug fährt in {n0} Stunden {p0} km. Wie weit fährt er in {n1} Stunden (gleich schnell)?",
+  "tb.p.saft": "In {n0} Flaschen sind {p0} l Saft. Wie viel Saft ist in {n1} Flaschen?",
+  "tb.p.kekse": "In {n0} Packungen sind {p0} Kekse. Wie viele Kekse sind in {n1} Packungen?",
+  "tb.tipp": "Fülle die Tabelle aus: erst für 1, dann für {n1}.",
+  "tb.h1": "Doppelt so viele – doppelt so viel. Rechne zuerst aus, wie viel 1 sind: teile durch {n0}.",
+  "tb.h2": "1 → {u}, also {n1} → {n1} · {u} = {p1}.",
+  "tb.ok": "Richtig. 1 → {u} und {n1} → {p1} {e}.",
+  "rw.p.zahl": "{N} denkt sich eine Zahl. {N} rechnet {words} und erhält {end}. Welche Zahl hat sich {N} gedacht?",
+  "rw.p.geld": "{N} hat Geld im Sparschwein. {N} {words}. Jetzt hat {N} {end} €. Wie viel Geld war am Anfang im Sparschwein?",
+  "rw.zahl.add": "plus {k}",
+  "rw.zahl.sub": "minus {k}",
+  "rw.zahl.mul": "mal {k}",
+  "rw.zahl.div": "geteilt durch {k}",
+  "rw.geld.add": "bekommt {k} € geschenkt",
+  "rw.geld.sub": "gibt {k} € aus",
+  "rw.aria": "Pfeilkette: ? {chain} = {end}",
+  "rw.h1": "Arbeite rückwärts: Beginne beim Ergebnis und rechne mit der Umkehraufgabe zurück: {back}.",
+  "rw.h2": "Rückwärts: {end} {back} … die Startzahl ist {start}.",
+  "rw.ok": "Richtig. Die Startzahl ist {start}. Probe: {start} {chain} = {end}.",
+  "fw.p": "Man kann die Frage nicht beantworten. Was musst du noch wissen?",
+  "fw.t.hefte": "{N} kauft {x} Hefte für die Schule.",
+  "fw.q.hefte": "Wie viel muss {N} bezahlen?",
+  "fw.t.kino": "{N} geht mit {x} Freunden ins Kino.",
+  "fw.q.kino": "Wie viel Eintritt zahlen alle zusammen?",
+  "fw.t.weg": "{N} läuft zur Schule. Der Weg ist {x} km lang.",
+  "fw.q.weg": "Wie lange braucht {N}?",
+  "fw.t.pizza": "Beim Geburtstag von {N} gibt es {x} Pizzen.",
+  "fw.q.pizza": "Wie viele Stücke gibt es?",
+  "fw.t.zaun": "Der Garten von {N} ist rechteckig und {x} m breit. Er soll einen Zaun bekommen.",
+  "fw.q.zaun": "Wie lang wird der Zaun?",
+  "fw.t.bus": "Für einen Ausflug fahren {x}0 Kinder mit Bussen.",
+  "fw.q.bus": "Wie viele Busse braucht man?",
+  "fw.t.tank": "Familie {N} fährt {x}00 km in den Urlaub.",
+  "fw.q.tank": "Wie viel Benzin braucht das Auto?",
+  "fw.t.beet": "Ein Beet ist {x} m lang. {N} will Blumen in eine Reihe pflanzen.",
+  "fw.q.beet": "Wie viele Blumen passen in die Reihe?",
+  "fw.o.preis": "Was kostet ein Heft?",
+  "fw.o.alter": "Wie alt ist {N}?",
+  "fw.o.farbe": "Welche Farbe haben die Hefte?",
+  "fw.o.eintritt": "Was kostet eine Eintrittskarte?",
+  "fw.o.uhr": "Um wie viel Uhr beginnt der Film?",
+  "fw.o.film": "Wie heißt der Film?",
+  "fw.o.tempo": "Wie viele Minuten braucht {N} für 1 km?",
+  "fw.o.schuhe": "Welche Schuhe trägt {N}?",
+  "fw.o.wetter": "Wie ist das Wetter?",
+  "fw.o.stuecke": "In wie viele Stücke wird eine Pizza geschnitten?",
+  "fw.o.belag": "Was ist auf den Pizzen?",
+  "fw.o.ofen": "Wie heiß ist der Ofen?",
+  "fw.o.laenge": "Wie lang ist der Garten?",
+  "fw.o.farbe2": "Welche Farbe soll der Zaun haben?",
+  "fw.o.nachbar": "Wer wohnt nebenan?",
+  "fw.o.plaetze": "Wie viele Kinder passen in einen Bus?",
+  "fw.o.fahrer": "Wie heißt der Busfahrer?",
+  "fw.o.nummer": "Welche Nummer hat der Bus?",
+  "fw.o.verbrauch": "Wie viel Benzin braucht das Auto für 100 km?",
+  "fw.o.marke": "Welche Marke hat das Auto?",
+  "fw.o.sitze": "Wie viele Sitze hat das Auto?",
+  "fw.o.abstand": "Wie viel Abstand braucht eine Blume?",
+  "fw.o.blume": "Welche Blumen pflanzt {N}?",
+  "fw.o.giessen": "Wie oft muss man gießen?",
+  "fw.h1": "Welche Angabe brauchst du für die Rechnung? Welche sind nur nett zu wissen?",
+  "fw.h2.hefte": "Für den Preis brauchst du den Preis eines Hefts.",
+  "fw.h2.kino": "Für den Eintritt brauchst du den Preis einer Karte.",
+  "fw.h2.weg": "Für die Zeit brauchst du, wie schnell {N} läuft.",
+  "fw.h2.pizza": "Du musst wissen, wie viele Stücke eine Pizza hat.",
+  "fw.h2.zaun": "Für den Umfang brauchst du auch die Länge.",
+  "fw.h2.bus": "Du musst wissen, wie viele Kinder in einen Bus passen.",
+  "fw.h2.tank": "Du musst den Verbrauch kennen.",
+  "fw.h2.beet": "Du musst den Abstand der Blumen kennen.",
+  "fw.ok": "Richtig: {o}",
+  "wd.p": "Lies genau. Stimmt die Geschichte?",
+  "wd.t.klasse": "In der Klasse 4b sind {m} Mädchen und {j} Jungen. Zusammen sind es {t} Kinder.",
+  "wd.t.geld": "{N} hat {g} €. {N} kauft ein Buch für {a} € und ein Spiel für {b} €. Jetzt hat {N} noch {r} €.",
+  "wd.t.zeit": "Der Ausflug beginnt um {s} Uhr und dauert {d} Stunden. Er endet um {e} Uhr.",
+  "wd.t.alter": "{N} ist {a} Jahre alt. {M} ist {b} Jahre jünger, also {c} Jahre alt.",
+  "wd.t.kugeln": "In einer Dose sind {r} rote und {b} blaue Kugeln, insgesamt {t} Kugeln.",
+  "wd.ja": "Ja, die Geschichte stimmt.",
+  "wd.nein": "Nein, da stimmt etwas nicht.",
+  "wd.h1": "Rechne nach: Passen alle Zahlen zusammen?",
+  "wd.h2.klasse": "{m} + {j} = ? Vergleiche mit {t}.",
+  "wd.h2.geld": "{g} − {a} − {b} = ? Vergleiche mit {r}.",
+  "wd.h2.zeit": "{s} + {d} = ? Vergleiche mit {e}.",
+  "wd.h2.alter": "{a} − {b} = ? Vergleiche mit {c}.",
+  "wd.h2.kugeln": "{r} + {b} = ? Vergleiche mit {t}.",
+  "wd.ok.ja": "Richtig. Alle Zahlen passen zusammen.",
+  "wd.ok.nein": "Richtig erkannt: Da stimmt etwas nicht – die Zahlen passen nicht zusammen.",
+  "res.gross.3": "Stark! Du löst Sachaufgaben mit großen Zahlen.",
+  "res.tabelle.3": "Stark! Du rechnest mit Tabellen wie ein Profi.",
+  "res.rueckwaerts.3": "Stark! Du arbeitest sicher rückwärts.",
+  "res.fehlt.3": "Stark! Du erkennst, was fehlt.",
+  "res.widerspruch.3": "Stark! Dir entgeht kein Widerspruch."
  },
  "assets": {
   "mascots": {
@@ -1188,7 +1433,7 @@ var LA_DATA = {
  },
  "build": {
   "version": "1.0",
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "scorm": false,
   "web": "https://bingenberger.github.io/mathe_lernapps/"
  }
@@ -3877,6 +4122,86 @@ var LA_DATA = {
   };
   LA.Cover = Cover;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
+
+/* ===== core/components/calculator.js ===== */
+/* calculator.js – einfacher Taschenrechner (Q9, K4-2/K4-12) mit großen Tasten und Zahlengruppierung nach Q1.
+   Je Aufgabe ein- und ausschaltbar; ein Protokoll hält fest, ob und wofür er benutzt wurde (für den Lehrkraftbereich
+   und Fehlercodes wie RECHNER_UNGEPRUEFT in B7).
+
+   const calc = new LA.Calculator(box, { enabled: true, onUse: entry => … });
+   calc.enable(false) · calc.reset() · calc.usage() → { used, count, entries:[{ expr, result }] }
+   LA.Calculator.compute(a, op, b) – reine Rechenfunktion (in Node testbar) */
+(function (g) {
+  'use strict';
+  const LA = g.LA = g.LA || {};
+  const LIMIT = 999999999;
+
+  /** a op b mit ganzen Zahlen; Division mit höchstens 4 Nachkommastellen; null bei Fehler (durch 0, zu groß, negativ ok). */
+  function compute(a, op, b) {
+    let r;
+    if (op === '+') r = a + b;
+    else if (op === '−') r = a - b;
+    else if (op === '·') r = a * b;
+    else if (op === ':') { if (b === 0) return null; r = Math.round(a / b * 10000) / 10000; }
+    else return null;
+    return Math.abs(r) > LIMIT ? null : r;
+  }
+  const show = n => (n == null ? 'Fehler' : Number.isInteger(n) ? LA.fmt(n) : LA.fmt(String(n).replace('.', ',')));
+
+  class Calculator {
+    constructor(container, opts) {
+      this.o = Object.assign({ enabled: true }, opts);
+      this.log = [];
+      this.reset(true);
+      const h = LA.h;
+      this.disp = h('output', { class: 'calc-display', 'aria-live': 'polite', 'aria-label': 'Anzeige des Rechners' });
+      this.keys = h('div', { class: 'calc-keys' });
+      const key = (label, fn, cls, aria) => { const b = h('button', { type: 'button', class: 'calc-key ' + (cls || ''), text: label, 'aria-label': aria || label, onclick: () => { if (this.enabled) fn(); } }); this.keys.append(b); return b; };
+      for (const row of [['7', '8', '9', ':'], ['4', '5', '6', '·'], ['1', '2', '3', '−'], ['C', '0', '=', '+']]) {
+        for (const k of row) {
+          if (/\d/.test(k)) key(k, () => this.digit(k));
+          else if (k === 'C') key(k, () => this.reset(), 'calc-c', 'Löschen');
+          else if (k === '=') key(k, () => this.equals(), 'calc-eq', 'ist gleich');
+          else key(k, () => this.op(k), 'calc-op', { ':': 'geteilt durch', '·': 'mal', '−': 'minus', '+': 'plus' }[k]);
+        }
+      }
+      this.el = h('div', { class: 'calculator' }, h('div', { class: 'calc-head', text: 'Rechner' }), this.disp, this.keys);
+      container.append(this.el);
+      this.enable(this.o.enabled);
+    }
+    enable(on) { this.enabled = !!on; if (this.el) { this.el.classList.toggle('is-off', !on); for (const b of this.keys.children) b.disabled = !on; } this.render(); }
+    reset(silent) { this.a = null; this.opr = null; this.cur = ''; this.result = null; this.top = ''; if (!silent) this.render(); }
+    digit(d) { if (this.result != null && !this.opr) { this.a = null; this.result = null; this.top = ''; } if (this.cur.length >= 9) return; this.cur = (this.cur === '0' ? '' : this.cur) + d; this.render(); }
+    op(o) {
+      if (this.cur === '' && this.result != null) this.a = this.result;
+      else if (this.cur !== '') { if (this.opr && this.a != null) this.equals(true); else this.a = Number(this.cur); }
+      if (this.a == null) return;
+      this.opr = o; this.cur = ''; this.result = null; this.top = show(this.a) + ' ' + o; this.render();
+    }
+    equals(chain) {
+      if (this.opr == null || this.a == null || this.cur === '') return;
+      const b = Number(this.cur), r = compute(this.a, this.opr, b);
+      const entry = { expr: show(this.a) + ' ' + this.opr + ' ' + show(b), result: r };
+      this.log.push(entry);
+      if (this.o.onUse) this.o.onUse(entry);
+      this.a = r; this.result = r; this.cur = ''; this.top = entry.expr + ' =';
+      if (!chain) this.opr = null;
+      if (r == null) { this.a = null; this.opr = null; }
+      this.render();
+    }
+    get value() { return this.cur !== '' ? Number(this.cur) : this.result; }
+    usage() { return { used: this.log.length > 0, count: this.log.length, entries: this.log.slice() }; }
+    render() {
+      if (!this.disp) return;
+      const main = this.cur !== '' ? LA.fmt(this.cur) : this.top.endsWith('=') ? show(this.result) : this.a != null ? show(this.a) : '0';
+      this.disp.innerHTML = '<span class="calc-expr">' + LA.esc(this.top) + '</span><span class="calc-main">' + LA.esc(this.enabled ? main : 'aus') + '</span>';
+    }
+    destroy() { this.el.remove(); }
+  }
+  Calculator.compute = compute;
+  Calculator.show = show;
+  LA.Calculator = Calculator;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
 </script>
 <script>
 /* ===== apps/e6_sachaufgaben/data.js ===== */
@@ -4419,7 +4744,189 @@ Y||{a} Gruppen mit je {b} Kindern gehen ins Museum. {c} Erwachsene gehen mit.|Wi
     resultText: resultText('fermi')
   };
 
-  LA.app = { modes: { zuordnen, wichtig, frage, fra, zwei, skizze, kapitaen, erfinden, fermi }, DB, TYPES, LEVEL_TYPES, situation, nums, infoTask, fill, FERMI, NOQ, NOISE };
+  /* =====================================================================================================
+     Erweiterung 1.1 (W-E6): Stufe K4 bis 1 000 000 mit allen Größen (auch Hohlmaße), Zuordnungstabelle (Proportionalität),
+     Rückwärts-Pfeilkette, Fuchs-Formate „Was musst du noch wissen?“ und „Stimmt etwas nicht?“, Rechner zuschaltbar (Q9)
+     ===================================================================================================== */
+  let forced = {};
+  const setting = (k, def) => { if (k in forced) return forced[k]; try { const a = LA.profiles.settings.app; return a && a[k] != null ? a[k] : def; } catch (e) { return def; } };
+  const F = n => LA.fmt(n);
+  const nm2 = rng => rng.shuffle(NAMES).slice(0, 2);
+  /** Sachaufgaben bis 1 000 000: Zahlen, Rechnung, Einheit; step = Zwischenergebnis bei zwei Schritten */
+  const GROSS = {
+    lkw: rng => { const a = 10 * rng.int(20, 60), b = rng.int(50, 300); return { a, b, r: a * b, unit: 'km', term: F(a) + ' · ' + b }; },
+    wasser: rng => { const a = 1000 * rng.int(300, 900), b = 1000 * rng.int(50, Math.floor(a / 1000) - 50); return { a, b, r: a - b, unit: 'l', term: F(a) + ' − ' + F(b) }; },
+    kartoffeln: rng => { const b = rng.pick([25, 50]), n = rng.int(100, 2000), a = b * n; return { a, b, r: n, unit: null, term: F(a) + ' : ' + b }; },
+    auto: rng => { for (;;) { const c = rng.pick([12, 24, 36, 48]), q = 10 * rng.int(20, 90), b = 1000 * rng.int(2, 9), a = b + c * q; if (a <= 60000) return { a, b, c, r: q, unit: '€', step: a - b, term: '(' + F(a) + ' − ' + F(b) + ') : ' + c }; } },
+    zug: rng => { const a = rng.int(40, 90), b = rng.int(20, 60); return { a, b, r: a * b, unit: 't', term: b + ' · ' + a }; },
+    saft: rng => { const a = 10 * rng.int(10, 200); return { a, b: 250, r: a * 4, unit: null, term: F(a * 1000) + ' ml : 250 ml' }; },
+    stadt: rng => { const a = 1000 * rng.int(300, 990) + rng.int(0, 999), b = 1000 * rng.int(50, 290) + rng.int(0, 999); return { a, b, r: a - b, unit: null, term: F(a) + ' − ' + F(b) }; },
+    flug: rng => { const a = 100 * rng.int(20, 95), b = rng.int(10, 50); return { a, b, r: 2 * a * b, unit: 'km', step: 2 * a, term: '2 · ' + F(a) + ' · ' + b }; }
+  };
+  const GK = Object.keys(GROSS);
+  const UNITS6 = ['€', 'km', 'm', 'kg', 't', 'l', 'ml'];
+  const gross = {
+    generate(level, lp, rng, forceKind) {
+      const kind = forceKind || rng.pick(lp === 'F' ? ['lkw', 'wasser', 'kartoffeln', 'zug', 'stadt'] : GK), n = GROSS[kind](rng), [N, Mn] = nm2(rng);
+      const v = { N, M: Mn, a: F(n.a), b: F(n.b), c: n.c, r: F(n.r), term: n.term, z: n.step != null ? F(n.step) : '' };
+      const units = n.unit ? rng.shuffle([n.unit].concat(rng.shuffle(UNITS6.filter(u => u !== n.unit)).slice(0, 2))) : [];
+      return { key: 'gr' + kind + n.a + ':' + n.b + ':' + (n.c || ''), kind, prompt: T('gr.p'), data: { n, units, text: T('gr.t.' + kind, v), q: T('gr.q.' + kind, v), ans: T('gr.a.' + kind, v), vars: v }, answerType: 'component', solution: { n: n.r, unit: n.unit },
+        hints: [hint(1, n.step != null ? 'gr.h1.zwei' : 'gr.h1', v, {}), hint(2, 'gr.h2', v, {})], meta: { ab: n.step != null ? 'II' : 'I', competence: 'loesen' } };
+    },
+    check(task, ans) {
+      const d = task.data.n, a = ans || {};
+      if (a.n === d.r) return !d.unit || a.unit === d.unit ? res(true) : res(false, 'EINHEIT_FEHLT');
+      if (d.step != null && a.n === d.step) return res(false, 'ANTWORT_FEHLT');
+      return res(false);
+    },
+    brief: ans => F((ans || {}).n) + ((ans || {}).unit ? ' ' + ans.unit : ''),
+    solve: task => task.solution,
+    label: task => 'Bis 1 000 000 (' + task.kind + '): ' + task.data.vars.term,
+    praise: task => T('gr.ok', task.data.vars),
+    variant: (task, rng, lp) => gross.generate(task.level, lp, rng, task.kind),
+    render(stage, task, ctx) {
+      const d = task.data, parts = d.ans.split('___');
+      mount(stage, ctx);
+      cur.target = h('span', { class: 'e6-slot' }); cur.unit = null;
+      cur.unitSpot = h('span', { class: 'e6-unitspot', text: d.n.unit ? '…' : '' });
+      cur.wrap.append(h('div', { class: 'e6-story' }, h('p', { class: 'e6-text', text: d.text }), h('p', { class: 'e6-q', text: d.q })), h('p', { class: 'e6-answer' }, parts[0], cur.target, d.n.unit ? cur.unitSpot : null, parts[1] || ''));
+      const chips = d.units.map(u => h('button', { type: 'button', class: 'btn e6-unit', 'aria-pressed': 'false', text: u, onclick: () => { if (cur.locked) return; cur.unit = cur.unit === u ? null : u; cur.drawUnits(); } }));
+      cur.drawUnits = () => { chips.forEach((b, i) => { const on = d.units[i] === cur.unit; b.setAttribute('aria-pressed', String(on)); b.classList.toggle('is-sel', on); }); if (d.n.unit) cur.unitSpot.textContent = ' ' + (cur.unit || '…'); };
+      if (chips.length) cur.wrap.append(h('div', { class: 'e6-units', role: 'group' }, chips));
+      if (setting('rechner', false)) {
+        // als schwebendes Fenster, damit Aufgabe und Ziffernblock sichtbar bleiben
+        const inner = h('div', { class: 'e6-calcbody' }), box = h('div', { class: 'e6-calc', role: 'dialog', 'aria-label': T('gr.rechner'), hidden: true }, inner);
+        const toggle = () => { box.hidden = !box.hidden; tg.setAttribute('aria-expanded', String(!box.hidden)); if (!cur.calc) cur.calc = new LA.Calculator(inner, { enabled: true, onUse: e => { LA.app.calcUsed = (LA.app.calcUsed || 0) + 1; LA.app.lastCalc = e; } }); };
+        const tg = h('button', { type: 'button', class: 'btn e6-calctoggle', text: T('gr.rechner'), 'aria-expanded': 'false', onclick: toggle });
+        box.prepend(h('button', { type: 'button', class: 'btn e6-calcclose', text: T('gr.schliessen'), onclick: toggle }));
+        cur.zone.append(tg); document.body.append(box); ctx.onLeave(() => box.remove());
+      }
+    },
+    input(entry, task, submit) {
+      const api = cellInput(entry, n => submit({ n, unit: cur.unit }), 7, cur.target);
+      api.solution = t => { api.fillNumber(t.data.n.r); cur.unit = t.data.n.unit || null; cur.drawUnits(); };
+      const lock = api.lock; api.lock = () => { cur.locked = true; if (lock) lock(); };
+      return api;
+    },
+    resultText: resultText('gross')
+  };
+
+  /** Zuordnungstabelle (Proportionalität): über die Einheit (1 Stück) zur gesuchten Menge – informeller Dreisatz */
+  const ZUO = [['hefte', 'Hefte', '€'], ['aepfel', 'kg Äpfel', '€'], ['tropfen', 'Minuten', 'ml'], ['fahrt', 'Stunden', 'km'], ['saft', 'Flaschen', 'l'], ['kekse', 'Packungen', 'Kekse']];
+  const tabelle = {
+    generate(level, lp, rng) {
+      for (;;) {
+        const [id, what, unit] = rng.pick(ZUO), u = id === 'fahrt' ? 10 * rng.int(4, 9) : id === 'kekse' ? rng.pick([12, 15, 20, 24]) : rng.int(2, 9), n0 = rng.int(2, 5), n1 = rng.int(lp === 'F' ? 2 : 6, lp === 'F' ? 10 : 12);
+        if (n1 === n0 || n1 === 1) continue;
+        const v = { n0, n1, w: what, u, p0: F(n0 * u), p1: F(n1 * u), e: unit, add: F(n0 * u + (n1 - n0)) };
+        return { key: 'tb' + id + u + ':' + n0 + ':' + n1, kind: id, prompt: T('tb.p.' + id, v), data: { id, u, n0, n1, unit, what, vars: v }, answerType: 'component', solution: [u, n1 * u],
+          hints: [hint(1, 'tb.h1', v, {}), hint(2, 'tb.h2', v, {})], meta: { ab: 'II', competence: 'loesen' } };
+      }
+    },
+    check(task, ans) {
+      const d = task.data, a = ans || [];
+      if (a[1] === d.n1 * d.u) return a[0] === d.u ? res(true) : res(false);
+      if (a[1] === d.n0 * d.u + (d.n1 - d.n0)) return res(false, 'ZUORDNUNG_ADDITIV');
+      return res(false);
+    },
+    brief: ans => (ans || []).join(' / '),
+    solve: task => task.solution,
+    label: task => 'Tabelle: ' + task.data.n0 + ' → ' + task.data.vars.p0 + ', ' + task.data.n1 + ' → ?',
+    praise: task => T('tb.ok', task.data.vars),
+    render(stage, task, ctx) {
+      const d = task.data; mount(stage, ctx);
+      cur.cells = [h('span', { class: 'e6-slot' }), h('span', { class: 'e6-slot' })];
+      const row = (a, b, cls) => h('tr', { class: cls || '' }, h('td', { text: a }), h('td', {}, b));
+      cur.wrap.append(h('table', { class: 'e6-ztab' }, h('thead', {}, h('tr', {}, h('th', { text: d.what }), h('th', { text: d.unit }))),
+        h('tbody', {}, row(String(d.n0), d.vars.p0), row('1', cur.cells[0], 'is-step'), row(String(d.n1), cur.cells[1]))));
+      cur.wrap.append(h('p', { class: 'e6-hinttxt', text: T('tb.tipp', d.vars) }));
+    },
+    input(entry, task, submit) {
+      const tpl = [['_'], ['_']]; tpl.maxLen = 4;
+      const api = LA.inputs.slots(entry, 2, rows => submit(rows.map(r => r[0])), null, tpl), box = entry.querySelector('.slots'), slots = [...box.querySelectorAll('.slot')];
+      slots.forEach((sl, i) => cur.cells[i].replaceChildren(sl)); box.hidden = true;
+      const sol = api.solution; api.solution = t => sol(t.solution.map(x => [x]));
+      api.mark = k => { cur.wrap.classList.remove('fb-ok', 'fb-again'); if (k) cur.wrap.classList.add('fb-' + k); };
+      return api;
+    },
+    resultText: resultText('tabelle')
+  };
+
+  /** Rückwärts-Pfeilkette: Startzahl gesucht; Operationen rückwärts mit der Umkehraufgabe */
+  const OPS = { add: (x, k) => x + k, sub: (x, k) => x - k, mul: (x, k) => x * k, div: (x, k) => x / k };
+  const INV = { add: 'sub', sub: 'add', mul: 'div', div: 'mul' }, SYM = { add: '+', sub: '−', mul: '·', div: ':' };
+  const rueckwaerts = {
+    generate(level, lp, rng) {
+      for (;;) {
+        const kind = rng.pick(['zahl', 'geld']), n = lp === 'F' ? 2 : rng.int(2, 3), ops = [];
+        for (let i = 0; i < n; i++) { const o = kind === 'geld' ? rng.pick(['add', 'sub']) : rng.pick(['add', 'sub', 'mul', 'div']); ops.push([o, o === 'mul' || o === 'div' ? rng.pick([2, 3, 4]) : rng.int(3, 25)]); }
+        const start = rng.int(kind === 'geld' ? 10 : 2, kind === 'geld' ? 60 : 40), vals = [start];
+        let ok = true; for (const [o, k] of ops) { const x = OPS[o](vals[vals.length - 1], k); if (!Number.isInteger(x) || x <= 0 || x > 500) ok = false; vals.push(x); }
+        if (!ok) continue;
+        const end = vals[vals.length - 1]; let fwd = end; for (const [o, k] of ops.slice().reverse()) fwd = OPS[o](fwd, k);
+        const [N] = nm2(rng), words = ops.map(([o, k]) => T('rw.' + kind + '.' + o, { k })).join(', ');
+        const v = { N, words, end: F(end), start, chain: ops.map(([o, k]) => SYM[o] + ' ' + k).join(' → '), back: ops.slice().reverse().map(([o, k]) => SYM[INV[o]] + ' ' + k).join(' → ') };
+        return { key: 'rw' + kind + start + ops.map(x => x.join('')).join(''), kind, prompt: T('rw.p.' + kind, v), data: { ops, vals, end, fwd: Number.isInteger(fwd) && fwd > 0 ? fwd : null, vars: v }, answerType: 'number', solution: start, maxLen: 3,
+          hints: [hint(1, 'rw.h1', v, { back: true }), hint(2, 'rw.h2', v, { back: true, show: true })], meta: { ab: 'II', competence: 'loesen' } };
+      }
+    },
+    check: (task, ans) => { const a = Number(ans), d = task.data; return a === task.solution ? res(true) : res(false, d.fwd != null && a === d.fwd && d.fwd !== task.solution ? 'VORWAERTS' : undefined); },
+    solve: task => task.solution,
+    label: task => 'Rückwärts: ? ' + task.data.vars.chain + ' = ' + task.data.end,
+    praise: task => T('rw.ok', task.data.vars),
+    chain(task, mode) {
+      const d = task.data, box = (txt, cls) => h('span', { class: 'e6-rbox ' + (cls || ''), text: txt });
+      const kids = [box(mode === 2 ? String(d.vals[0]) : '?', 'is-start')];
+      d.ops.forEach(([o, k], i) => { kids.push(h('span', { class: 'e6-rarrow' }, h('span', { class: 'e6-rop', text: SYM[o] + ' ' + k }), mode ? h('span', { class: 'e6-rinv', text: '← ' + SYM[INV[o]] + ' ' + k }) : null)); kids.push(box(i === d.ops.length - 1 ? F(d.end) : mode === 2 ? String(d.vals[i + 1]) : '', i === d.ops.length - 1 ? 'is-end' : '')); });
+      return h('div', { class: 'e6-rchain', role: 'img', 'aria-label': T('rw.aria', d.vars) }, kids);
+    },
+    render(stage, task, ctx) { mount(stage, ctx); cur.chainHost = h('div', { class: 'e6-rhost' }, rueckwaerts.chain(task, 0)); cur.wrap.append(cur.chainHost); },
+    applyHint(hi, task) { const a = hi.action || {}; if (a.back) cur.chainHost.replaceChildren(rueckwaerts.chain(task, a.show ? 2 : 1)); },
+    afterOk(task) { cur.chainHost.replaceChildren(rueckwaerts.chain(task, 2)); },
+    resultText: resultText('rueckwaerts')
+  };
+
+  /** Fuchs: Was musst du noch wissen? · Stimmt etwas nicht? */
+  const FEHLT = [
+    ['hefte', ['preis', 'alter', 'farbe']], ['kino', ['eintritt', 'uhr', 'film']], ['weg', ['tempo', 'schuhe', 'wetter']], ['pizza', ['stuecke', 'belag', 'ofen']],
+    ['zaun', ['laenge', 'farbe2', 'nachbar']], ['bus', ['plaetze', 'fahrer', 'nummer']], ['tank', ['verbrauch', 'marke', 'sitze']], ['beet', ['abstand', 'blume', 'giessen']]
+  ];
+  const fehlt = {
+    generate(level, lp, rng) {
+      const [id, opts] = rng.pick(FEHLT), [N] = nm2(rng), x = rng.int(3, 9), order = rng.shuffle(opts.slice()), v = { N, x };
+      return { key: 'fe' + id + x + order.join(''), kind: id, prompt: T('fw.p'), data: { id, text: T('fw.t.' + id, v), q: T('fw.q.' + id, v), vars: v }, answerType: 'choice', solution: opts[0],
+        choices: order.map(o => ({ value: o, label: T('fw.o.' + o, v) })), hints: [hint(1, 'fw.h1', v, {}), hint(2, 'fw.h2.' + id, v, {})], meta: { ab: 'III', competence: 'verstehen' } };
+    },
+    check: (task, ans) => (ans === task.solution ? res(true) : res(false)),
+    solve: task => task.solution,
+    label: task => 'Was fehlt? ' + task.kind,
+    praise: task => T('fw.ok', Object.assign({ o: T('fw.o.' + task.solution, task.data.vars) }, task.data.vars)),
+    render(stage, task, ctx) { mount(stage, ctx); cur.wrap.append(h('div', { class: 'e6-story' }, h('p', { class: 'e6-text', text: task.data.text }), h('p', { class: 'e6-q', text: task.data.q }))); },
+    resultText: resultText('fehlt')
+  };
+  const WID = ['klasse', 'geld', 'zeit', 'alter', 'kugeln'];
+  const widerspruch = {
+    generate(level, lp, rng) {
+      const id = rng.pick(WID), bad = rng.chance(0.55), [N, Mn] = nm2(rng);
+      let v;
+      if (id === 'klasse') { const m = rng.int(10, 15), j = rng.int(9, 14), t = m + j + (bad ? rng.pick([-1, 1, 2]) : 0); v = { m, j, t }; }
+      else if (id === 'geld') { const g = 5 * rng.int(4, 10), a = rng.int(3, 9), b = rng.int(3, 9), r = g - a - b + (bad ? rng.pick([-2, 1, 3]) : 0); v = { g, a, b, r }; }
+      else if (id === 'zeit') { const s = rng.int(8, 10), d = rng.int(2, 4), e = s + d + (bad ? rng.pick([-1, 1]) : 0); v = { s, d, e }; }
+      else if (id === 'alter') { const a = rng.int(7, 10), b = rng.int(2, 5), c = a - b + (bad ? rng.pick([1, 2, -1]) : 0); v = { a, b, c }; }
+      else { const r = rng.int(5, 12), b2 = rng.int(5, 12), t = r + b2 + (bad ? rng.pick([-1, 2]) : 0), x = r + b2 === t ? rng.int(1, r - 1) : 0; v = { r, b: b2, t }; void x; }
+      Object.assign(v, { N, M: Mn });
+      return { key: 'wi' + id + JSON.stringify(v), kind: id, prompt: T('wd.p'), data: { id, bad, text: T('wd.t.' + id, v), vars: v }, answerType: 'choice', solution: bad ? 'nein' : 'ja',
+        choices: [{ value: 'ja', label: T('wd.ja') }, { value: 'nein', label: T('wd.nein') }], hints: [hint(1, 'wd.h1', v, {}), hint(2, 'wd.h2.' + id, v, {})], meta: { ab: 'III', competence: 'verstehen' } };
+    },
+    check: (task, ans) => (ans === task.solution ? res(true) : res(false, task.solution === 'nein' ? 'WIDERSPRUCH' : undefined)),
+    solve: task => task.solution,
+    label: task => 'Widerspruch? ' + task.kind + ' (' + (task.data.bad ? 'ja' : 'nein') + ')',
+    praise: task => T(task.data.bad ? 'wd.ok.nein' : 'wd.ok.ja', task.data.vars),
+    render(stage, task, ctx) { mount(stage, ctx); cur.wrap.append(h('div', { class: 'e6-story' }, h('p', { class: 'e6-text', text: task.data.text }))); },
+    resultText: resultText('widerspruch')
+  };
+
+  LA.app = { setSetting(k, v) { if (v === undefined) delete forced[k]; else forced[k] = v; }, modes: { zuordnen, wichtig, frage, fra, zwei, skizze, kapitaen, erfinden, fermi, gross, tabelle, rueckwaerts, fehlt, widerspruch }, DB, TYPES, LEVEL_TYPES, situation, nums, infoTask, fill, FERMI, NOQ, NOISE, GROSS };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 </script>
 <script>

@@ -15486,7 +15486,7 @@ const DATA = {
    "kid": "groessen",
    "file": "e6_sachaufgaben.html",
    "present": true,
-   "size": 324250,
+   "size": 356870,
    "hefte": [
     "K1-44 „Sachrechnen und Daten“",
     "K2-52 „Infotafeln, Frage–Lösung–Antwort“",
@@ -15691,10 +15691,91 @@ const DATA = {
        "title": "Bis 1000 mit Größen"
       }
      ]
+    },
+    {
+     "id": "gross",
+     "title": "Sachaufgaben bis 1 000 000",
+     "profiles": [
+      "F",
+      "S",
+      "Fuchs"
+     ],
+     "free": false,
+     "partner": false,
+     "levels": [
+      {
+       "id": 6,
+       "title": "Bis 1 000 000, alle Größen"
+      }
+     ]
+    },
+    {
+     "id": "tabelle",
+     "title": "Mit Tabellen rechnen",
+     "profiles": [
+      "F",
+      "S",
+      "Fuchs"
+     ],
+     "free": false,
+     "partner": false,
+     "levels": [
+      {
+       "id": 6,
+       "title": "Bis 1 000 000, alle Größen"
+      }
+     ]
+    },
+    {
+     "id": "rueckwaerts",
+     "title": "Rückwärts rechnen",
+     "profiles": [
+      "F",
+      "S",
+      "Fuchs"
+     ],
+     "free": false,
+     "partner": false,
+     "levels": [
+      {
+       "id": 6,
+       "title": "Bis 1 000 000, alle Größen"
+      }
+     ]
+    },
+    {
+     "id": "fehlt",
+     "title": "Was musst du noch wissen?",
+     "profiles": [
+      "Fuchs"
+     ],
+     "free": false,
+     "partner": false,
+     "levels": [
+      {
+       "id": 6,
+       "title": "Bis 1 000 000, alle Größen"
+      }
+     ]
+    },
+    {
+     "id": "widerspruch",
+     "title": "Stimmt etwas nicht?",
+     "profiles": [
+      "Fuchs"
+     ],
+     "free": false,
+     "partner": false,
+     "levels": [
+      {
+       "id": 6,
+       "title": "Bis 1 000 000, alle Größen"
+      }
+     ]
     }
    ],
    "scorm": "scorm/e6_sachaufgaben_scorm.zip",
-   "scormSize": 109217,
+   "scormSize": 118254,
    "shot": "vorschau/e6_sachaufgaben.jpg",
    "partner": false,
    "modes": [
@@ -15733,6 +15814,26 @@ const DATA = {
     {
      "title": "Schätz-Forscher",
      "note": "nur Fuchs"
+    },
+    {
+     "title": "Sachaufgaben bis 1 000 000",
+     "note": ""
+    },
+    {
+     "title": "Mit Tabellen rechnen",
+     "note": ""
+    },
+    {
+     "title": "Rückwärts rechnen",
+     "note": ""
+    },
+    {
+     "title": "Was musst du noch wissen?",
+     "note": "nur Fuchs"
+    },
+    {
+     "title": "Stimmt etwas nicht?",
+     "note": "nur Fuchs"
     }
    ],
    "hb": {
@@ -15743,7 +15844,8 @@ const DATA = {
      "2 Text bis 100, eine Rechnung",
      "3 Zwei Rechnungen",
      "4 Infotafeln und Tabellen",
-     "5 Bis 1000 mit Größen"
+     "5 Bis 1000 mit Größen",
+     "6 Bis 1 000 000, alle Größen"
     ],
     "page": 123,
     "modes": [
@@ -15862,6 +15964,69 @@ const DATA = {
       "html": "<p>Schätz-Forscher: Wie viele Gläser Wasser trinkt eine Klasse an einem Schultag? Für solche Fragen braucht man vernünftige Annahmen. Die Kinder wählen Annahmen, rechnen damit und begründen, warum ein geschätztes Ergebnis sinnvoll ist.<\/p>",
       "img": "handbuch/bilder/e6_sachaufgaben_fermi.jpg",
       "start": "e6_sachaufgaben.html?modus=fermi&profil=Fuchs"
+     },
+     {
+      "id": "gross",
+      "title": "Sachaufgaben bis 1 000 000",
+      "meta": [
+       "Phase 4",
+       "AB I",
+       "Stufe 6",
+       "alle Profile"
+      ],
+      "html": "<p>Sachaufgaben bis 1 000 000 mit allen Größen (Kl. 4). Der Taschenrechner kann im Lehrkraftbereich zugeschaltet werden; er erscheint dann als eigenes Fenster.<\/p>",
+      "img": "handbuch/bilder/e6_sachaufgaben_gross.jpg",
+      "start": "e6_sachaufgaben.html?modus=gross"
+     },
+     {
+      "id": "tabelle",
+      "title": "Mit Tabellen rechnen",
+      "meta": [
+       "Phase 2",
+       "AB II",
+       "Stufe 6",
+       "alle Profile"
+      ],
+      "html": "<p>Zuordnungen in einer Tabelle: erst den Wert für 1 bestimmen, dann für die gesuchte Menge (informeller Dreisatz über Halbieren, Verdoppeln, Zwischenschritte).<\/p>",
+      "img": "handbuch/bilder/e6_sachaufgaben_tabelle.jpg",
+      "start": "e6_sachaufgaben.html?modus=tabelle"
+     },
+     {
+      "id": "rueckwaerts",
+      "title": "Rückwärts rechnen",
+      "meta": [
+       "Phase 2",
+       "AB II",
+       "Stufe 6",
+       "alle Profile"
+      ],
+      "html": "<p>Rückwärtsarbeiten mit der Pfeilkette: vom Ergebnis aus mit Umkehraufgaben zur Startzahl.<\/p>",
+      "img": "handbuch/bilder/e6_sachaufgaben_rueckwaerts.jpg",
+      "start": "e6_sachaufgaben.html?modus=rueckwaerts"
+     },
+     {
+      "id": "fehlt",
+      "title": "Was musst du noch wissen?",
+      "meta": [
+       "AB III",
+       "Stufe 6",
+       "nur Forscher"
+      ],
+      "html": "<p>Für Füchse: Welche Angabe fehlt, um die Frage zu beantworten?<\/p>",
+      "img": "handbuch/bilder/e6_sachaufgaben_fehlt.jpg",
+      "start": "e6_sachaufgaben.html?modus=fehlt&profil=Fuchs"
+     },
+     {
+      "id": "widerspruch",
+      "title": "Stimmt etwas nicht?",
+      "meta": [
+       "AB III",
+       "Stufe 6",
+       "nur Forscher"
+      ],
+      "html": "<p>Für Füchse: Stimmt die Geschichte – oder passen die Zahlen nicht zusammen?<\/p>",
+      "img": "handbuch/bilder/e6_sachaufgaben_widerspruch.jpg",
+      "start": "e6_sachaufgaben.html?modus=widerspruch&profil=Fuchs"
      }
     ]
    }
@@ -16096,7 +16261,7 @@ const DATA = {
      "4 50er- und 10er-Schritte",
      "5 Umwandeln mit Komma"
     ],
-    "page": 126,
+    "page": 127,
     "modes": [
      {
       "id": "vergleich",
@@ -16509,7 +16674,7 @@ const DATA = {
      "5 Drehen im Kopf",
      "6 Kugel, Würfel, Quader"
     ],
-    "page": 136,
+    "page": 137,
     "modes": [
      {
       "id": "frei",
@@ -16919,7 +17084,7 @@ const DATA = {
      "4 Würfel kippen",
      "5 Quadernetze"
     ],
-    "page": 140,
+    "page": 141,
     "modes": [
      {
       "id": "istnetz",
@@ -17277,7 +17442,7 @@ const DATA = {
      "3 Drehen, Spiegeln, Flächen",
      "4 Fläche und Umfang"
     ],
-    "page": 143,
+    "page": 144,
     "modes": [
      {
       "id": "frei",
@@ -17687,7 +17852,7 @@ const DATA = {
      "4 Spiegelbilder mit Bildern, eine Falte",
      "5 Drehen und schräge Achsen"
     ],
-    "page": 146,
+    "page": 147,
     "modes": [
      {
       "id": "zauber",
@@ -18131,7 +18296,7 @@ const DATA = {
      "4 Kreis, Dreieck, Viereck",
      "5 Parkett und Zerschneiden"
     ],
-    "page": 150,
+    "page": 151,
     "modes": [
      {
       "id": "umriss",
@@ -18552,7 +18717,7 @@ const DATA = {
      "3 Hindernisse und wachsende Muster",
      "4 Wahrnehmung: genau hinsehen"
     ],
-    "page": 154,
+    "page": 155,
     "modes": [
      {
       "id": "wo",
@@ -18942,7 +19107,7 @@ const DATA = {
      "4 Vierecke",
      "5 Muster"
     ],
-    "page": 157,
+    "page": 158,
     "modes": [
      {
       "id": "tour",
@@ -19361,7 +19526,7 @@ const DATA = {
      "5 cm² und m²",
      "6 Fläche oder Umfang"
     ],
-    "page": 129,
+    "page": 130,
     "modes": [
      {
       "id": "auslegen",
@@ -19726,7 +19891,7 @@ const DATA = {
      "4 1 : 1000 bis 1 : 100 000",
      "5 Pläne"
     ],
-    "page": 133,
+    "page": 134,
     "modes": [
      {
       "id": "vergroessern",
@@ -20042,7 +20207,7 @@ const DATA = {
      "2 Säulendiagramm mit 2er- und 5er-Schritten",
      "3 Skalen wählen, 10er-Schritte"
     ],
-    "page": 161,
+    "page": 162,
     "modes": [
      {
       "id": "zaehlen",
@@ -20356,7 +20521,7 @@ const DATA = {
      "2 Wahrscheinlicher, Glücksrad, Versuche",
      "3 Faire Spiele und Augensummen"
     ],
-    "page": 164,
+    "page": 165,
     "modes": [
      {
       "id": "sicher",
@@ -20647,7 +20812,7 @@ const DATA = {
      "2 Tabelle und Baum",
      "3 Reihenfolge und Rechnen"
     ],
-    "page": 167,
+    "page": 168,
     "modes": [
      {
       "id": "finde",
@@ -20735,12 +20900,12 @@ const DATA = {
   {
    "file": "pakete/mathe_lernapps_html.zip",
    "label": "Alle Apps als HTML-Dateien",
-   "size": 5880776
+   "size": 5889812
   },
   {
    "file": "pakete/mathe_lernapps_scorm.zip",
    "label": "Alle SCORM-Pakete",
-   "size": 5914550
+   "size": 5923587
   }
  ],
  "kidAreas": [
@@ -20829,12 +20994,12 @@ const DATA = {
    {
     "file": "handbuch/mathe_lernapps_lehrerhandbuch.pdf",
     "label": "PDF",
-    "size": 16621782
+    "size": 16795590
    },
    {
     "file": "handbuch/mathe_lernapps_lehrerhandbuch.docx",
     "label": "DOCX, bearbeitbar",
-    "size": 10302814
+    "size": 10421650
    }
   ]
  }
