@@ -13023,8 +13023,9 @@ const DATA = {
    "kid": "knobeln",
    "file": "d4_zauberquadrate.html",
    "present": true,
-   "size": 305156,
+   "size": 311517,
    "hefte": [
+    "Fuchs K4-3 „Mal- & Geteilt-Forscher“",
     "K2-1 „Wiederholung bis 20“",
     "K2-2 „Zehnerzahlen und Bündeln“",
     "K3-2 „Zahlen bis 1000“",
@@ -13054,6 +13055,14 @@ const DATA = {
       {
        "id": 2,
        "title": "Zahlen bis 100, drei Ziffernkarten"
+      },
+      {
+       "id": 3,
+       "title": "Bis 10 000, Ziffernkarten · schriftlich multiplizieren"
+      },
+      {
+       "id": 4,
+       "title": "Bis 1 000 000"
       }
      ]
     },
@@ -13168,6 +13177,22 @@ const DATA = {
      ]
     },
     {
+     "id": "malkarten",
+     "title": "Größtes Produkt aus Ziffernkarten",
+     "profiles": [
+      "S",
+      "Fuchs"
+     ],
+     "free": false,
+     "partner": false,
+     "levels": [
+      {
+       "id": 3,
+       "title": "Bis 10 000, Ziffernkarten · schriftlich multiplizieren"
+      }
+     ]
+    },
+    {
      "id": "forscher",
      "title": "Zauber-Fuchs",
      "profiles": [
@@ -13184,7 +13209,7 @@ const DATA = {
     }
    ],
    "scorm": "scorm/d4_zauberquadrate_scorm.zip",
-   "scormSize": 104455,
+   "scormSize": 105915,
    "shot": "vorschau/d4_zauberquadrate.jpg",
    "partner": true,
    "modes": [
@@ -13217,16 +13242,22 @@ const DATA = {
      "note": "Partnerspiel"
     },
     {
+     "title": "Größtes Produkt aus Ziffernkarten",
+     "note": ""
+    },
+    {
      "title": "Zauber-Fuchs",
      "note": "nur Fuchs"
     }
    ],
    "hb": {
     "kern": "<p>In einem Zauberquadrat ergeben alle Zeilen, Spalten und Diagonalen dieselbe Summe, die Zauberzahl. Die Kinder vervollständigen Zauberquadrate, legen eines aus den Zahlen 1 bis 9 und entdecken Strukturen: In der Mitte steht ein Drittel der Zauberzahl. Mit Ziffernkarten bilden sie größte und kleinste Zahlen und Summen nahe an einem Ziel. Gefördert werden Probieren mit System und das Stellenwertverständnis.<\/p>",
-    "unterricht": "<p>Einsatz in Klasse 2 und 3, besonders für Forscher- und Knobelphasen. Im Profil „Kleine Schritte“ und im Standardprofil steht die Zauberzahl beim Vervollständigen dabei, im Forscherprofil muss sie selbst gefunden werden. Die Partnerspiele (Ziffern-Duell, Quadrat-Tausch) eignen sich für die Freiarbeit.<\/p>",
+    "unterricht": "<p>Einsatz in Klasse 2 und 3, besonders für Forscher- und Knobelphasen. Im Profil „Kleine Schritte“ und im Standardprofil steht die Zauberzahl beim Vervollständigen dabei, im Forscherprofil muss sie selbst gefunden werden. Die Partnerspiele (Ziffern-Duell, Quadrat-Tausch) eignen sich für die Freiarbeit.<\/p>\n<p>Neu (Erweiterung 1.1): Zauberquadrate bis 10 000 und 1 000 000 aus Stufenzahlen für Klasse 4.<\/p>",
     "stufen": [
      "1 Zahlen bis 20, zwei Ziffernkarten",
-     "2 Zahlen bis 100, drei Ziffernkarten"
+     "2 Zahlen bis 100, drei Ziffernkarten",
+     "3 Bis 10 000, Ziffernkarten · schriftlich multiplizieren",
+     "4 Bis 1 000 000"
     ],
     "page": 102,
     "modes": [
@@ -13236,7 +13267,7 @@ const DATA = {
       "meta": [
        "Phase 4",
        "AB I",
-       "Stufen 1, 2",
+       "Stufen 1–4",
        "alle Profile"
       ],
       "html": "<p>Ein Zauberquadrat mit zwei bis fünf Lücken wird vervollständigt. Die Kinder rechnen und ergänzen; dabei prüfen sie jede Reihe.<\/p>",
@@ -13322,6 +13353,19 @@ const DATA = {
       "html": "<p>Ein Partnerspiel mit Editor: Ein Zauberquadrat mit Lücken erfinden und weitergeben, auch als Code an ein anderes Gerät. Das Partnerkind löst es.<\/p>",
       "img": "handbuch/bilder/d4_zauberquadrate_tausch.jpg",
       "start": "d4_zauberquadrate.html?modus=tausch"
+     },
+     {
+      "id": "malkarten",
+      "title": "Größtes Produkt aus Ziffernkarten",
+      "meta": [
+       "Phase 2",
+       "AB III",
+       "Stufe 3",
+       "Standard und Forscher"
+      ],
+      "html": "<p>Ziffernkarten-Puzzle zur schriftlichen Multiplikation (Kl. 4): Aus vier Karten zwei zweistellige Zahlen legen, deren Produkt möglichst groß (oder klein) ist. Systematisch probieren und schriftlich nachrechnen.<\/p>",
+      "img": "handbuch/bilder/d4_zauberquadrate_malkarten.jpg",
+      "start": "d4_zauberquadrate.html?modus=malkarten"
      },
      {
       "id": "forscher",
@@ -21397,12 +21441,12 @@ const DATA = {
   {
    "file": "pakete/mathe_lernapps_html.zip",
    "label": "Alle Apps als HTML-Dateien",
-   "size": 5996837
+   "size": 5998298
   },
   {
    "file": "pakete/mathe_lernapps_scorm.zip",
    "label": "Alle SCORM-Pakete",
-   "size": 6031287
+   "size": 6032747
   }
  ],
  "kidAreas": [
@@ -21491,12 +21535,12 @@ const DATA = {
    {
     "file": "handbuch/mathe_lernapps_lehrerhandbuch.pdf",
     "label": "PDF",
-    "size": 17121367
+    "size": 17149207
    },
    {
     "file": "handbuch/mathe_lernapps_lehrerhandbuch.docx",
     "label": "DOCX, bearbeitbar",
-    "size": 10609849
+    "size": 10626508
    }
   ]
  }
