@@ -1,0 +1,466 @@
+Kindertexte der App d6_forscher_labor – bitte gegenlesen (Rechtschreibung, kurze Sätze, Du-Form, Fachwörter wie in den Heften).
+Platzhalter in {Klammern} werden von der App ersetzt.
+
+App-Texte (apps/d6_forscher_labor/texts.json)
+---------------------------------------------
+[tab.entdecken]  1 Entdecken
+[tab.vermuten]  2 Vermuten
+[tab.begruenden]  3 Begründen
+[lb.anzahl]  {n} Beispiele untersucht
+[lb.anzahl1]  1 Beispiel untersucht
+[lb.systematisch]  systematisch geordnet
+[lb.leer]  Noch keine Beispiele – probiere aus!
+[lb.rechne]  Rechnen
+[lb.weniger]  weniger
+[lb.mehr]  mehr
+[lb.keinewertung]  Hier gibt es kein Richtig oder Falsch: Prüfe deine Vermutung mit weiteren Beispielen.
+[lb.titel]  Laborbuch
+[lb.nichts]  Noch keine Station untersucht.
+[lb.station]  Station
+[lb.beispiele]  Beispiele
+[lb.vorgehen]  Vorgehen
+[lb.vermutung]  Vermutung
+[lb.begruendung]  Begründung
+[lb.geordnet]  geordnet
+[lb.ungeordnet]  ungeordnet
+[spiegel.titel]  Spiegelzahlen
+[spiegel.frage]  Rechne: Zahl minus Spiegelzahl (größere minus kleinere). Was fällt dir an den Ergebnissen auf?
+[spiegel.pruef]  Meine Vermutung – prüfe sie mit fünf weiteren Zahlen.
+[spiegel.impuls]  Fuchs-Impuls: Warum ist das Ergebnis bei zweistelligen Zahlen immer durch 9 teilbar? Denke an Zehner und Einer.
+[spiegel.eingabe]  Zahl:
+[spiegel.zuklein]  Nimm mindestens eine zweistellige Zahl.
+[spiegel.h.zahl]  Zahl
+[spiegel.h.spiegel]  Spiegelzahl
+[spiegel.h.diff]  Differenz
+[spiegel.v.neun]  Das Ergebnis ist immer durch 9 teilbar.
+[spiegel.v.neunzehn]  Bei dreistelligen Zahlen ist es durch 99 teilbar.
+[spiegel.v.gerade]  Das Ergebnis ist immer gerade.
+[spiegel.v.null]  Manchmal kommt 0 heraus.
+[spiegel.b.stellen]  Zehner und Einer tauschen die Plätze: 10 · a + b − (10 · b + a) = 9 · (a − b).
+[spiegel.b.zehner]  Jeder Zehner ist 9 mehr als ein Einer.
+[spiegel.b.beispiel]  Ich habe viele Beispiele geprüft.
+[kaprekar.titel]  Wunderzahl 495 / 6174
+[kaprekar.frage]  Ordne die Ziffern: größte Zahl minus kleinste Zahl – und wiederhole. Wo endet die Kette?
+[kaprekar.pruef]  Meine Vermutung – mit welcher Zahl dauert es am längsten?
+[kaprekar.impuls]  Fuchs-Impuls: Warum geht es bei Zahlen mit lauter gleichen Ziffern nicht?
+[kaprekar.eingabe]  {d}-stellige Zahl:
+[kaprekar.stellen]  Nimm eine {d}-stellige Zahl.
+[kaprekar.sonderfall]  Sonderfall (0)
+[kaprekar.h.start]  Start
+[kaprekar.h.kette]  Kette
+[kaprekar.h.schritte]  Schritte
+[kaprekar.v.immer]  Am Ende kommt immer dieselbe Zahl heraus.
+[kaprekar.v.schritte]  Es dauert höchstens wenige Schritte.
+[kaprekar.v.gleich]  Bei gleichen Ziffern kommt 0 heraus.
+[kaprekar.v.null]  Die Kette wird immer kürzer.
+[kaprekar.b.geordnet]  Ich habe die Zahlen geordnet untersucht.
+[kaprekar.b.probiert]  Ich habe viele Zahlen ausprobiert.
+[kaprekar.b.sonderfall]  Gleiche Ziffern: größte und kleinste Zahl sind gleich, also 0.
+[zauber.titel]  Zauberzahl 142 857
+[zauber.frage]  Rechne 142 857 mal 1, 2, 3 … 7. Vergleiche die Ziffern der Ergebnisse.
+[zauber.pruef]  Meine Vermutung – was passiert bei mal 7?
+[zauber.impuls]  Fuchs-Impuls: Dreh den Ziffernkreis. Welche Ergebnisse findest du darin?
+[zauber.kreis]  Ziffernkreis 1 4 2 8 5 7
+[zauber.v.dreh]  Die Ergebnisse haben dieselben Ziffern, nur gedreht.
+[zauber.v.gleich]  Alle Ergebnisse sind gleich groß.
+[zauber.v.sieben]  Bei mal 7 kommt 999 999 heraus.
+[zauber.v.neun]  Die Ziffernsumme ist immer 27.
+[zauber.b.kreis]  Die Ergebnisse 1 bis 6 stehen alle im Ziffernkreis.
+[zauber.b.beispiel]  Ich habe alle Vielfachen nachgerechnet.
+[zauber.b.sieben]  Mal 7 passt nicht in den Kreis: 999 999.
+[gauss.titel]  Der Trick von Gauß
+[gauss.frage]  Wie viel ist 1 + 2 + 3 + … + n? Lass die Treppe wachsen.
+[gauss.pruef]  Meine Vermutung – verdopple die Treppe. Welche Form entsteht?
+[gauss.impuls]  Fuchs-Impuls: Zwei gleiche Treppen ergeben ein Rechteck mit n Reihen und n + 1 Spalten. Was folgt für die Summe?
+[gauss.verdoppeln]  Treppe verdoppeln
+[gauss.aria]  Plättchentreppe bis {n}
+[gauss.v.haelfte]  Die Summe ist die Hälfte von n · (n + 1).
+[gauss.v.rechteck]  Zwei Treppen ergeben ein Rechteck.
+[gauss.v.plus]  Die Summe wächst jedes Mal um n.
+[gauss.b.verdoppeln]  Die doppelte Treppe ist ein Rechteck: n · (n + 1). Die Summe ist die Hälfte.
+[gauss.b.paare]  Gauß hat Paare gebildet: 1 + n, 2 + (n − 1), … – alle gleich groß.
+[gauss.b.beispiel]  Ich habe es mit vielen n geprüft.
+[folgen.titel]  Summen aufeinanderfolgender Zahlen
+[folgen.frage]  Welche Zahlen bis 50 kann man als Summe aufeinanderfolgender Zahlen schreiben (wie 4 + 5 oder 1 + 2 + 3)?
+[folgen.pruef]  Meine Vermutung – welche Zahlen gehen nie?
+[folgen.impuls]  Fuchs-Impuls: 1, 2, 4, 8, 16, 32 … gehen nicht. Was haben diese Zahlen gemeinsam?
+[folgen.eingabe]  Zahl (1 bis 50):
+[folgen.bereich]  Nimm eine Zahl von 1 bis 50.
+[folgen.keine]  geht nicht
+[folgen.h.zahl]  Zahl
+[folgen.h.summen]  Summen
+[folgen.v.ungerade]  Ungerade Zahlen gehen immer (als Summe von zwei Zahlen).
+[folgen.v.zweier]  Zahlen wie 2, 4, 8, 16 gehen nicht.
+[folgen.v.drei]  Vielfache von 3 gehen als Summe von drei Zahlen.
+[folgen.v.alle]  Alle Zahlen gehen.
+[folgen.b.tabelle]  In meiner Tabelle sieht man es.
+[folgen.b.beispiel]  Ich habe jede Zahl ausprobiert.
+[folgen.b.zweier]  Die Zahlen, die nicht gehen, entstehen durch Verdoppeln.
+[hanoi.titel]  Türme von Hanoi
+[hanoi.frage]  Bringe den Turm vom linken auf den rechten Stab. Nie darf eine größere Scheibe auf einer kleineren liegen. Wie viele Züge brauchst du mindestens?
+[hanoi.pruef]  Meine Vermutung – wie viele Züge braucht man für eine Scheibe mehr?
+[hanoi.impuls]  Fuchs-Impuls: Um n Scheiben zu bewegen, musst du zweimal n − 1 Scheiben bewegen – und eine dazu.
+[hanoi.scheiben]  Scheiben:
+[hanoi.stab]  Stab {i} mit {n} Scheiben
+[hanoi.zuege]  Züge: {m} (mindestens {min})
+[hanoi.regel]  Nicht erlaubt: Große Scheiben dürfen nie auf kleineren liegen.
+[hanoi.fertig]  Geschafft in {m} Zügen! Mindestens nötig sind {min}.
+[hanoi.neu]  Neu anfangen
+[hanoi.h.scheiben]  Scheiben
+[hanoi.h.zuege]  deine Züge
+[hanoi.h.min]  mindestens
+[hanoi.v.verdoppeln]  Für eine Scheibe mehr braucht man doppelt so viele Züge und einen dazu.
+[hanoi.v.plus]  Es werden immer 2 Züge mehr.
+[hanoi.v.zweier]  Die Mindestzüge sind 1, 3, 7, 15 … – immer eins weniger als 2, 4, 8, 16.
+[hanoi.b.rekursiv]  Erst den kleineren Turm weg, dann die große Scheibe, dann den kleineren Turm drauf.
+[hanoi.b.tabelle]  Meine Tabelle zeigt das Muster.
+[hanoi.b.beispiel]  Ich habe es mit 3, 4 und 5 Scheiben gemacht.
+[rueckwaerts.titel]  Rückwärtsarbeiten
+[rueckwaerts.frage]  Ich denke mir eine Zahl … Finde die Startzahl, indem du rückwärts rechnest.
+[rueckwaerts.pruef]  Meine Vermutung – wie findet man die Startzahl am schnellsten?
+[rueckwaerts.impuls]  Fuchs-Impuls: Warum musst du beim Rückwärtsrechnen die Umkehraufgaben in umgekehrter Reihenfolge nehmen?
+[rueck.raetsel]  Ich denke mir eine Zahl. Ich rechne {ops} und erhalte {end}.
+[rueck.eingabe]  Startzahl:
+[rueck.ok]  Richtig! Die Startzahl ist {s}.
+[rueck.probe]  Probe: Mit {n} kommt {r} heraus. Rechne rückwärts!
+[rueck.neu]  Neues Rätsel
+[rueck.h.raetsel]  Rätsel
+[rueck.h.antwort]  deine Zahl
+[rueck.h.start]  richtig
+[rueckwaerts.v.umkehr]  Ich nehme die Umkehraufgaben.
+[rueckwaerts.v.hinten]  Ich fange beim Ergebnis an.
+[rueckwaerts.v.probe]  Mit der Probe sehe ich, ob es stimmt.
+[rueckwaerts.b.umkehr]  Plus wird minus, mal wird geteilt – in umgekehrter Reihenfolge.
+[rueckwaerts.b.probe]  Die Probe vorwärts bestätigt die Startzahl.
+[rueckwaerts.b.beispiel]  Ich habe mehrere Rätsel gelöst.
+[logical.titel]  Logicals
+[logical.frage]  Wer hat was? Trage in die Tabelle ✗ (geht nicht) und ✓ (passt) ein.
+[logical.pruef]  Meine Vermutung – wie hilft die Tabelle?
+[logical.impuls]  Fuchs-Impuls: Wenn in einer Reihe zwei ✗ stehen – was weißt du dann?
+[lg.s0]  leer
+[lg.s1]  geht nicht
+[lg.s2]  passt
+[lg.ok]  Gelöst! Jede Zuordnung passt zu den Hinweisen.
+[lg.nochmal]  Das passt noch nicht zu allen Hinweisen. Prüfe sie einzeln.
+[lg.neu]  Neues Rätsel
+[lg.h.raetsel]  Rätsel
+[lg.h.ergebnis]  Lösung
+[lg.c1.a]  Ida hat keinen Hund und keinen Hasen.
+[lg.c1.b]  Ben hat keine Katze.
+[lg.c1.c]  Mia hat keinen Hund.
+[lg.c2.a]  Lina mag Rot.
+[lg.c2.b]  Ali mag weder Rot noch Blau.
+[lg.c2.c]  Tom mag nicht Grün.
+[lg.c3.a]  Elif tanzt.
+[lg.c3.b]  Zoe schwimmt nicht und tanzt nicht.
+[lg.c3.c]  Noah spielt nicht Fußball.
+[logical.v.ausschluss]  Mit den ✗ schließe ich Möglichkeiten aus.
+[logical.v.eindeutig]  Am Ende bleibt in jeder Reihe genau ein ✓.
+[logical.v.reihe]  Steht ein ✓, kommen in Reihe und Spalte sonst nur ✗.
+[logical.b.ausschluss]  Zwei ✗ in einer Reihe: Das dritte Feld muss ✓ sein.
+[logical.b.tabelle]  Die Tabelle zeigt alle Möglichkeiten auf einmal.
+[logical.b.probe]  Ich habe am Ende jeden Hinweis geprüft.
+[quadrate.titel]  Quadrate im Gitter
+[quadrate.frage]  Wie viele Quadrate (aller Größen) stecken in einem n × n-Gitter?
+[quadrate.pruef]  Meine Vermutung – zähle systematisch: erst die kleinen, dann die größeren.
+[quadrate.impuls]  Fuchs-Impuls: Wie viele Quadrate der Größe k passen in ein n × n-Gitter? Warum sind das Quadratzahlen?
+[quadrate.groesse]  Gitter n =
+[quadrate.k]  Quadratgröße k =
+[quadrate.info]  {c} Quadrate der Größe {k} · insgesamt im {n} × {n}-Gitter: {s}
+[quadrate.h.anzahl]  alle Quadrate
+[quadrate.h.groessen]  nach Größen
+[quadrate.v.quadratzahlen]  Je Größe ist die Anzahl eine Quadratzahl.
+[quadrate.v.summe]  Insgesamt: 1 + 4 + 9 + … bis n · n.
+[quadrate.v.mehr]  Es sind mehr als n · n Quadrate.
+[quadrate.b.groessen]  Ein Quadrat der Größe k kann man in jede Richtung n − k + 1 Mal verschieben.
+[quadrate.b.tabelle]  Meine Tabelle zeigt die Quadratzahlen.
+[quadrate.b.beispiel]  Ich habe für n = 1 bis 5 gezählt.
+[invariante.titel]  Was bleibt gleich?
+[invariante.frage]  An der Tafel stehen die Zahlen 1 bis n. Wische zwei weg und schreibe ihren Unterschied hin – so lange, bis eine Zahl übrig ist. Ist sie gerade oder ungerade?
+[invariante.pruef]  Meine Vermutung – kommt bei gleichem n immer dasselbe heraus?
+[invariante.impuls]  Fuchs-Impuls: Was passiert bei jedem Schritt mit der Summe aller Zahlen – bleibt sie gerade bzw. ungerade?
+[inv.start]  Zahlen 1 bis {n}, Summe {s}. Tippe zwei Zahlen an.
+[inv.ende]  Übrig: {r} – {p}.
+[inv.gerade]  gerade
+[inv.ungerade]  ungerade
+[inv.neu]  Neu anfangen
+[inv.h.rest]  übrig
+[inv.h.summe]  Summe am Anfang
+[invariante.v.gerade]  Es kommt immer eine gerade Zahl heraus.
+[invariante.v.ungerade]  Es kommt immer eine ungerade Zahl heraus.
+[invariante.v.bleibt]  Ob gerade oder ungerade, hängt nur von n ab.
+[invariante.b.paritaet]  a + b und a − b sind beide gerade oder beide ungerade: Die Summe ändert sich um eine gerade Zahl.
+[invariante.b.summe]  Gerade oder ungerade bleibt die Summe immer gleich.
+[invariante.b.beispiel]  Ich habe es mehrmals ausprobiert.
+
+Gemeinsame Texte aller Apps (core/texts.json)
+---------------------------------------------
+[np.ok]  OK
+[np.del]  Löschen
+[np.display]  Deine Eingabe
+[top.back]  Zurück
+[top.speak]  Vorlesen
+[top.help]  Hilfe
+[top.sound.on]  Ton ist an. Tippe für Ton aus.
+[top.sound.off]  Ton ist aus. Tippe für Ton an.
+[top.full]  Ganzer Bildschirm
+[top.link]  Link und QR-Code zu einer Übung
+[top.more]  Mehr dazu
+[more.text]  Diese Apps passen dazu:
+[dlg.close]  Schließen
+[info.title]  Bildnachweis
+[top.gear]  Für Lehrkräfte
+[top.gear.tip]  Für Lehrkräfte: 3 Sekunden gedrückt halten.
+[top.profile]  Du bist {name}. Tippe, um zu wechseln.
+[top.stars]  {n} Sterne gesammelt
+[prof.title]  Wer bist du?
+[prof.guest]  Gast
+[prof.lp.title]  Wie möchtest du üben?
+[prof.lp.F]  Kleine Schritte
+[prof.lp.S]  Standard
+[prof.lp.Fuchs]  Forscher
+[prof.help]  Tippe auf dein Tier.
+[prof.empty]  Für Lehrkräfte: Das Zahnrad oben rechts 3 Sekunden gedrückt halten, um Kinder anzulegen.
+[home.hello]  Hallo {name}! Was möchtest du üben?
+[home.hello · vorgelesen]  Hallo {name}! Tippe auf ein Bild. Ich sage dir, was es ist. Tippe noch einmal, dann geht es los.
+[home.hello.guest]  Hallo! Was möchtest du üben?
+[home.hello.guest · vorgelesen]  Hallo! Tippe auf ein Bild. Ich sage dir, was es ist. Tippe noch einmal, dann geht es los.
+[home.modes]  Übungen
+[home.level]  Stufe
+[home.level.more]  Mehr Stufen
+[home.go]  Los
+[home.help]  Wähle eine Übung und eine Stufe. Tippe dann auf Los.
+[home.none]  Für dich ist gerade keine Übung freigegeben. Frage deine Lehrerin oder deinen Lehrer.
+[home.partner]  zu zweit
+[home.timed]  mit Zeit
+[home.done]  kannst du schon
+[help.none]  Hier gibt es gerade keine Hilfe.
+[round.progress]  Aufgabe {i} von {n}
+[round.next]  Weiter
+[round.understood]  Verstanden
+[round.ok]  Richtig!
+[round.ok]  Genau.
+[round.ok]  Das stimmt.
+[round.again]  Schau noch einmal genau hin.
+[round.again · vorgelesen]  Schau noch einmal genau hin. Versuche es noch einmal.
+[round.hint]  Schau dir die Hilfe an. Versuche es noch einmal.
+[round.solution]  So geht es. Schau dir den Weg an.
+[round.repeat]  Diese Aufgaben üben wir noch einmal.
+[round.example]  So geht es:
+[round.example.go]  Jetzt du
+[easier.ask]  Das ist gerade schwer. Sollen wir eine Stufe leichter üben?
+[easier.yes]  Ja, leichter
+[easier.material]  Das ist gerade schwer. Sollen wir mit Material üben?
+[easier.material.yes]  Ja, mit Material
+[easier.no]  Nein, weiter
+[result.title]  Runde geschafft
+[result.stars]  {n} von 3 Sternen
+[result.count]  {correct} von {total} Aufgaben ohne Hilfe richtig.
+[result.3]  Stark! Das kannst du sicher.
+[result.2]  Gut gemacht. Das meiste klappt schon.
+[result.1]  Du hast geübt. Mit der Hilfe klappt es.
+[result.0]  Das war schwer. Wir üben es in Ruhe noch einmal.
+[result.again]  Noch eine Runde
+[result.other]  Andere Übung
+[result.up]  Du bist hier sicher. Möchtest du Stufe {n} probieren?
+[result.up.yes]  Stufe {n} probieren
+[result.down]  Sollen wir eine Stufe leichter üben?
+[result.down.yes]  Leichter üben
+[tool.none]  Diese App hat kein eigenes Werkzeug.
+[input.done]  Fertig
+[cover.label]  Das Material ist zugedeckt.
+[cover.text]  Augen zu
+[tf.label]  Plättchenfeld. Mit den Pfeiltasten bewegen, mit der Leertaste legen oder wenden.
+[tf.live]  {total} Plättchen, {red} {c1}, {blue} {c2}.
+[tf.live1]  1 Plättchen, {red} {c1}, {blue} {c2}.
+[tf.live.x]  {x} durchgestrichen.
+[tf.rule.row]  Fülle zuerst die obere Reihe.
+[tf.rule.frame]  Fülle zuerst das erste Zehnerfeld.
+[ab.label]  Rechenrahmen. Mit den Pfeiltasten nach oben und unten eine Stange wählen, nach links und rechts Kugeln schieben.
+[ab.live]  {total} Kugeln eingestellt. Je Stange: {rows}.
+[nl.label]  Zahlenstrahl. Mit den Pfeiltasten bewegen, mit der Leertaste setzen.
+[nl.live]  Gesetzt: {marks}. Sprünge: {jumps}.
+[pv.h]  Hunderter
+[pv.z]  Zehner
+[pv.e]  Einer
+[pv.t]  Tausender
+[pv.zt]  Zehntausender
+[pv.ht]  Hunderttausender
+[pv.m]  Millionen
+[pv.add]  {name} dazulegen
+[pv.remove]  {name} wegnehmen
+[pv.bundle]  Bündeln
+[pv.unbundle]  Wechseln
+[pv.bundle.aria]  10 {from} zu 1 {to} bündeln
+[pv.unbundle.aria]  1 {from} in 10 {to} wechseln
+[pv.table]  Stellentafel
+[pv.live]  {text}. Das ist {n}.
+[nh.floor]  Stockwerk: {a} und {b}
+[nh.empty]  leer
+[nh.up]  Stockwerk {a} und {b} nach oben
+[nh.down]  Stockwerk {a} und {b} nach unten
+[nh.live]  Zahlenhaus {n}. Stockwerke: {floors}.
+[sb.hidden]  verdeckt
+[sb.live.closed]  Box mit {n} Plättchen. Noch nicht geschüttelt.
+[sb.live]  Box mit {n} Plättchen. Links: {left}. Rechts: {right}.
+[hc.blank]  leeres Feld, Zeile {r}, Spalte {c}
+[hc.colored]  markiert
+[hc.prev]  eine Seite zurück
+[hc.next]  eine Seite weiter
+[hc.live]  Tafel von {a} bis {b}. {n} Felder markiert.
+[ol.start]  Startzahl
+[ol.size.plus]  Sprung {i} nach rechts: wie weit?
+[ol.size.minus]  Sprung {i} nach links: wie weit?
+[ol.to]  Zielzahl nach Sprung {i}
+[ol.live.empty]  Rechenstrich ohne Startzahl.
+[ol.live]  Rechenstrich: {text}.
+[gr.box.teller]  Teller
+[gr.box.tuete]  Tüten
+[gr.box.kiste]  Kisten
+[gr.item.apfel]  Äpfel
+[gr.item.ei]  Eier
+[gr.item.perle]  Perlen
+[gr.item.bonbon]  Bonbons
+[gr.box.aria]  Gruppe {i}: {n} {item}
+[gr.take]  aus Gruppe {i} eins wegnehmen
+[gr.put]  in Gruppe {i} eins dazulegen
+[gr.pool]  Vorrat
+[gr.pool.aria]  Vorrat: {n} {item}
+[gr.count]  {box}
+[gr.each]  in jeder Gruppe
+[gr.less]  eins weniger
+[gr.more]  eins mehr
+[gr.live]  {k} Gruppen: {list}. Zusammen {total}.
+[df.aria]  Punktefeld mit Malwinkel: {r} Reihen mit je {c}. Das sind {p}.
+[df.aria.split]  Punktefeld mit Malwinkel: {r} Reihen mit je {c}, zerlegt in {a} und {b}. Zusammen {p}.
+[mt.cell]  {r} mal {c}
+[mt.live]  Einmaleins-Tafel. {n} Felder gewählt.
+[pt.cell]  {r} plus {c}
+[pt.live]  1+1-Tafel. {n} Felder gewählt.
+[sc.aria]  Rechenschema
+[sc.cell.num]  Ziffer, Spalte {col}
+[sc.cell.res]  Ergebnis, Spalte {col}
+[sc.cell.carry]  Übertrag, Spalte {col}
+[sc.cell.ex]  Wechselzahl, Spalte {col}
+[sc.col.dec]  Nachkommastelle {n}
+[mo.purse]  Geldbörse
+[mo.tray]  Theke mit {n} Geldstücken
+[mo.addit]  {v} hinlegen
+[mo.takeit]  {v} wegnehmen
+[mo.swapit]  {v} tauschen
+[mo.swap]  Tauschen
+[mo.bundle]  Bündeln
+[mo.clear]  Alles zurück
+[mo.live]  {n} Geldstücke liegen auf der Theke.
+[ck.aria]  Uhr, es ist {time}
+[ck.aria.raw]  Uhr mit Zeigern
+[ck.h.minus]  Stunde zurück
+[ck.h.plus]  Stunde vor
+[ck.m.minus]  Minuten zurück
+[ck.m.plus]  Minuten vor
+[cu.aria]  Würfelgebäude aus {n} Würfeln
+[cu.add]  Bauen
+[cu.take]  Wegnehmen
+[cu.clear]  Alles weg
+[cu.turn]  Drehen
+[cu.cell]  Feld Reihe {r}, Platz {c}: {h} Würfel
+[pf.aria]  Hunderterfeld: {n} Punkte markiert, {a} rot und {b} blau.
+[pf.aria.sheet]  Hunderterfeld mit Abdeckblatt: zu sehen sind {r} Zeilen mit je {c} Punkten, zusammen {p}.
+[nt.pips]  {n} Augen
+[nt.scene.ok]  Gefalteter Würfel
+[nt.scene.no]  Gefaltete Figur: Zwei Flächen liegen übereinander
+[nt.die]  Spielwürfel: oben {u}, vorn {s}, rechts {e}
+[nt.aria]  Karoraster mit {n} Quadraten
+[nt.cell.on]  Reihe {r}, Platz {c}: Quadrat
+[nt.cell.off]  Reihe {r}, Platz {c}: leer
+[nt.full]  Mehr als {n} Quadrate gehen nicht.
+[gb.unit]  Kästchen
+[gb.peg]  Nagel Reihe {r}, Platz {c}
+[gb.aria]  Geobrett mit {n} mal {n} Nägeln, {f} Figuren
+[gb.color]  Farbe des Gummis
+[gb.color.0]  Rot
+[gb.color.1]  Blau
+[gb.color.2]  Grün
+[gb.color.3]  Lila
+[gb.undo]  Zurück
+[gb.clear]  Alles weg
+[gb.del]  Gummi weg
+[gb.pick]  Gummi wählen
+[mg.aria]  Kästchengitter {c} mal {r}, {n} Kästchen gefärbt
+[mg.cell.on]  Reihe {r}, Platz {c}: {f}
+[mg.cell.off]  Reihe {r}, Platz {c}: leer
+[mg.color]  Farbe
+[mg.color.1]  Blau
+[mg.color.2]  Orange
+[mg.color.3]  Grün
+[mg.clear]  Alles weg
+[setup.wait]  Diese App muss erst eingestellt werden. Bitte hole deine Lehrerin oder deinen Lehrer.
+[setup.open]  Für Lehrkräfte: App einstellen
+[tw.tower]  Turm {i}
+[tw.aria]  {name}: {n} Würfel
+[tw.add]  {name}: einen Würfel aufstecken
+[tw.take]  {name}: einen Würfel wegnehmen
+[rl.aria]  Lineal und Gegenstand. Am Ende des Gegenstands steht {r}.
+[rl.aria.draw]  Lineal und gezeichnete Strecke: {r}.
+[rl.notreal]  Am Bildschirm sind die Zentimeter nicht echt.
+[rl.ruler.l10]  Lineal 1 cm nach links
+[rl.ruler.l1]  Lineal 1 mm nach links
+[rl.ruler.r1]  Lineal 1 mm nach rechts
+[rl.ruler.r10]  Lineal 1 cm nach rechts
+[rl.end.l10]  Strecke 1 cm kürzer
+[rl.end.l1]  Strecke 1 mm kürzer
+[rl.end.r1]  Strecke 1 mm länger
+[rl.end.r10]  Strecke 1 cm länger
+[bl.pieces]  Gewichtsstücke
+[bl.add]  {v} auf die Waage legen
+[bl.undo]  Zurück
+[bl.clear]  Alles weg
+[bl.hold]  festgehalten
+[bl.aria.hold]  Balkenwaage, sie wird festgehalten.
+[bl.aria.eq]  Die Waage ist im Gleichgewicht.
+[bl.aria.left]  Die linke Schale ist unten.
+[bl.aria.right]  Die rechte Schale ist unten.
+[tl.aria]  Legebrett. {n} Plättchen liegen auf dem Brett.
+[tl.rot]  Drehen
+[tl.flip]  Wenden
+[tl.home]  Zurücklegen
+[tl.clear]  Alles weg
+[gp.aria]  Gitterplan
+[gp.block]  Hindernis
+[gp.fig]  Figur
+[gp.goal]  Ziel
+[ch.tally]  Strichliste: {n} Striche, {b} Fünferbündel und {r} einzelne
+[ch.less]  {c}: Säule niedriger
+[ch.more]  {c}: Säule höher
+[cn.wheel]  Glücksrad mit {n} Feldern
+[cn.sector]  Feld {i}: {c}
+[cn.jar]  Glas mit {n} Kugeln
+[cn.coin]  Münze
+[cn.faces]  Würfel mit den Seiten {f}
+[cb.clear]  Leeren
+[cb.build]  Bauplatz: {k} von {n} Teilen gewählt
+[cb.coll]  Sammlung mit {n} Möglichkeiten
+[cb.count]  Gefunden: {n}
+[cb.new]  Neu!
+[cb.dup]  Hast du schon.
+[cb.dup.order]  Hast du schon. Hier ist die Reihenfolge egal.
+[cb.table]  Tabelle
+[cb.tree]  Baum
+
+Titel im Manifest
+-----------------
+[title]  Forscher-Labor
+[subtitle]  Forscherseiten der Fuchs-Hefte: rechnen lassen, vermuten, prüfen, begründen
+[modus spiegel]  Spiegelzahlen
+[modus kaprekar]  Die Wunderzahl 495 / 6174
+[modus zauber]  Zauberzahl 142 857
+[modus gauss]  Der Trick von Gauß
+[modus folgen]  Summen aufeinanderfolgender Zahlen
+[modus hanoi]  Türme von Hanoi
+[modus rueckwaerts]  Rückwärtsarbeiten
+[modus logical]  Logicals
+[modus quadrate]  Quadrate im Gitter
+[modus invariante]  Was bleibt gleich? (Invarianten)
+[stufe 1]  Stationen für Klasse 2
+[stufe 2]  Stationen für Klasse 3
+[stufe 3]  Stationen für Klasse 4
