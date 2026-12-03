@@ -1,0 +1,361 @@
+Kindertexte der App d5_gleich_werkstatt – bitte gegenlesen (Rechtschreibung, kurze Sätze, Du-Form, Fachwörter wie in den Heften).
+Platzhalter in {Klammern} werden von der App ersetzt.
+
+App-Texte (apps/d5_gleich_werkstatt/texts.json)
+-----------------------------------------------
+[sc.aria.gleich]  Waage im Gleichgewicht
+[sc.aria.links]  Waage: links ist mehr
+[sc.aria.rechts]  Waage: rechts ist mehr
+[wa.p]  Lege Plättchen dazu, bis die Waage im Gleichgewicht ist.
+[wa.s]  Lege Plättchen dazu, bis die Waage gerade ist.
+[wa.plusl]  + 1 links
+[wa.minusl]  − 1 links
+[wa.plusr]  + 1 rechts
+[wa.minusr]  − 1 rechts
+[wa.h1]  Welche Seite ist leichter? Lege dort Plättchen dazu. Links sind {L}, rechts {r}.
+[wa.h2]  Rechts fehlen {fehlt} Plättchen: {l} = {r} + {fehlt}.
+[wa.ok]  Richtig. Jetzt ist auf beiden Seiten gleich viel: {L}.
+[wg.p]  Welche Gleichung passt zur Waage?
+[wg.s]  Welche Gleichung passt zur Waage?
+[wg.h1]  Links und rechts liegt gleich viel. Schreibe auf, was links liegt, dann =, dann was rechts liegt.
+[wg.h2]  {e}: Links und rechts ist gleich viel.
+[wg.ok]  Richtig: {e}. Das Gleichheitszeichen heißt „ist so viel wie“.
+[st.p]  Stimmt das?
+[st.wahr]  Ja, das stimmt.
+[st.falsch]  Nein, das stimmt nicht.
+[st.h1]  Rechne beide Seiten aus. Ist links so viel wie rechts?
+[st.h2.beide]  Beide Seiten haben denselben Wert.
+[st.h2.links]  Das Ergebnis darf auch links stehen: Beide Seiten sind gleich viel.
+[st.h2.gleich]  Eine Zahl ist so viel wie sie selbst.
+[st.h2.kette]  Rechts steht mehr als links – „=“ heißt nicht „ergibt, und dann weiter“.
+[st.h2.falsch]  Links und rechts sind verschieden viel.
+[st.ok.beide]  Richtig. Beide Seiten sind gleich viel.
+[st.ok.links]  Richtig. Auch so herum stimmt es: Beide Seiten sind gleich viel.
+[st.ok.gleich]  Richtig. Das stimmt – beide Seiten sind gleich.
+[st.ok.kette]  Richtig erkannt: Rechts ist mehr als links.
+[st.ok.falsch]  Richtig erkannt: Links und rechts sind verschieden viel.
+[ph.p]  Welche Zahl gehört in die Lücke?
+[ph.h1]  „=“ heißt „ist so viel wie“. Rechne die volle Seite aus: Sie hat den Wert {s}. Die andere Seite muss auch {s} ergeben.
+[ph.h2]  So ist die Waage im Gleichgewicht: {full}.
+[ph.waage]  Schau auf die Waage: Mit deiner Zahl ist links {l} und rechts {r} – nicht gleich viel. Beide Seiten müssen gleich viel sein.
+[ph.ok]  Richtig: {full}.
+[ke.p]  Finde alle Karten, die so viel sind wie {s}.
+[ke.h1]  Rechne jede Karte aus. Welche haben den Wert {s}?
+[ke.h2]  Diese {n} Karten sind so viel wie {s}.
+[ke.ok]  Richtig. Alle sind so viel wie {s} – eine Gleich-Kette.
+[sy.p1]  Wie viel ist {A} wert?
+[sy.p2]  Wie viel ist {B} wert?
+[sy.h1.1]  Gleiche Symbole haben den gleichen Wert. Teile die Zahl gerecht auf.
+[sy.h2.1]  {k} gleiche Symbole sind {s}: Jedes ist {a}.
+[sy.h1.2]  Löse zuerst die Waage, auf der nur ein Symbol vorkommt.
+[sy.h2.2]  {A} ist {a}. Dann ist {B} = {a} + ? … also {b}.
+[sy.ok]  Richtig: {x} ist {n} wert.
+[gw.p]  Die Waage ist im Gleichgewicht. Wie schwer ist das Paket „?“
+[gw.h1]  Links liegen das Paket und {k} g, rechts {tot} g. Beide Seiten sind gleich schwer.
+[gw.h2]  ? + {k} g = {tot} g, also ? = {tot} g − {k} g = {x} g.
+[gw.ok]  Richtig. Das Paket wiegt {x} g.
+[fo.ben.p]  Ben schreibt: {k}. Was ist falsch?
+[fo.ben.a]  {r1} stimmt, aber {r1} + … ist nicht 9. Richtig: {r1} und {r2}.
+[fo.ben.b]  Nichts, das ist richtig gerechnet.
+[fo.ben.c]  Die letzte Zahl ist falsch ausgerechnet.
+[fo.ben.h1]  Prüfe jedes Gleichheitszeichen einzeln: Ist links so viel wie rechts?
+[fo.ben.h2]  Die Ergebnisse stimmen, aber die Kette nicht. Schreibe zwei Gleichungen: {r1} und {r2}.
+[fo.ben.ok]  Richtig. Jedes „=“ muss stimmen: {r1} und {r2}.
+[fo.anzahl.p]  Wie viele Lösungen hat __ + __ = {p} + {q}? (Die Zahlen 0 bis {s} sind erlaubt, die Reihenfolge zählt.)
+[fo.anzahl.h1]  Die rechte Seite ist {s}. Gehe systematisch vor: 0 + {s}, 1 + …, 2 + …
+[fo.anzahl.h2]  Von 0 + {s} bis {s} + 0 sind es {n} Lösungen.
+[fo.anzahl.ok]  Richtig. Es gibt {n} Lösungen – systematisch gefunden.
+[fo.warum.p]  Wenn man auf beide Schalen einer Waage im Gleichgewicht 2 Plättchen dazulegt, bleibt sie im Gleichgewicht. Warum?
+[fo.warum.a]  Beide Seiten bekommen gleich viel dazu – es bleibt auf beiden Seiten gleich viel.
+[fo.warum.b]  Weil 2 eine kleine Zahl ist.
+[fo.warum.c]  Weil die Waage dann schwerer wird.
+[fo.warum.h1]  Was war vorher? Was kommt auf jede Seite dazu?
+[fo.warum.h2]  Gleich viel + gleich viel = gleich viel.
+[fo.warum.ok]  Richtig begründet: Beide Seiten bleiben gleich viel.
+[du.p]  Kind {k}: Lege 1, 2 oder 3 Plättchen rechts dazu. Wer die Waage ins Gleichgewicht bringt, bekommt den Punkt.
+[du.leg]  + {n}
+[du.sieg]  Gleichgewicht! Kind {k} bekommt den Punkt.
+[du.stand]  Punkte – Kind 1: {a}, Kind 2: {b}
+[du.weiter]  Neue Runde
+[res.waage.3]  Stark! Du bringst jede Waage ins Gleichgewicht.
+[res.waagegleichung.3]  Stark! Du schreibst Waagen als Gleichungen.
+[res.stimmt.3]  Stark! Du weißt, was „=“ bedeutet.
+[res.platzhalter.3]  Stark! Du findest jede Lücke.
+[res.ketten.3]  Stark! Du baust Gleich-Ketten.
+[res.symbol.3]  Stark! Du knackst Symbolrätsel.
+[res.gewichte.3]  Stark! Du rechnest mit Gleichungs-Waagen.
+[res.forscher.3]  Stark! Du denkst wie ein Gleich-Forscher.
+
+Gemeinsame Texte aller Apps (core/texts.json)
+---------------------------------------------
+[np.ok]  OK
+[np.del]  Löschen
+[np.display]  Deine Eingabe
+[top.back]  Zurück
+[top.speak]  Vorlesen
+[top.help]  Hilfe
+[top.sound.on]  Ton ist an. Tippe für Ton aus.
+[top.sound.off]  Ton ist aus. Tippe für Ton an.
+[top.full]  Ganzer Bildschirm
+[top.link]  Link und QR-Code zu einer Übung
+[top.more]  Mehr dazu
+[more.text]  Diese Apps passen dazu:
+[dlg.close]  Schließen
+[info.title]  Bildnachweis
+[top.gear]  Für Lehrkräfte
+[top.gear.tip]  Für Lehrkräfte: 3 Sekunden gedrückt halten.
+[top.profile]  Du bist {name}. Tippe, um zu wechseln.
+[top.stars]  {n} Sterne gesammelt
+[prof.title]  Wer bist du?
+[prof.guest]  Gast
+[prof.lp.title]  Wie möchtest du üben?
+[prof.lp.F]  Kleine Schritte
+[prof.lp.S]  Standard
+[prof.lp.Fuchs]  Forscher
+[prof.help]  Tippe auf dein Tier.
+[prof.empty]  Für Lehrkräfte: Das Zahnrad oben rechts 3 Sekunden gedrückt halten, um Kinder anzulegen.
+[home.hello]  Hallo {name}! Was möchtest du üben?
+[home.hello · vorgelesen]  Hallo {name}! Tippe auf ein Bild. Ich sage dir, was es ist. Tippe noch einmal, dann geht es los.
+[home.hello.guest]  Hallo! Was möchtest du üben?
+[home.hello.guest · vorgelesen]  Hallo! Tippe auf ein Bild. Ich sage dir, was es ist. Tippe noch einmal, dann geht es los.
+[home.modes]  Übungen
+[home.level]  Stufe
+[home.level.more]  Mehr Stufen
+[home.go]  Los
+[home.help]  Wähle eine Übung und eine Stufe. Tippe dann auf Los.
+[home.none]  Für dich ist gerade keine Übung freigegeben. Frage deine Lehrerin oder deinen Lehrer.
+[home.partner]  zu zweit
+[home.timed]  mit Zeit
+[home.done]  kannst du schon
+[help.none]  Hier gibt es gerade keine Hilfe.
+[round.progress]  Aufgabe {i} von {n}
+[round.next]  Weiter
+[round.understood]  Verstanden
+[round.ok]  Richtig!
+[round.ok]  Genau.
+[round.ok]  Das stimmt.
+[round.again]  Schau noch einmal genau hin.
+[round.again · vorgelesen]  Schau noch einmal genau hin. Versuche es noch einmal.
+[round.hint]  Schau dir die Hilfe an. Versuche es noch einmal.
+[round.solution]  So geht es. Schau dir den Weg an.
+[round.repeat]  Diese Aufgaben üben wir noch einmal.
+[round.example]  So geht es:
+[round.example.go]  Jetzt du
+[easier.ask]  Das ist gerade schwer. Sollen wir eine Stufe leichter üben?
+[easier.yes]  Ja, leichter
+[easier.material]  Das ist gerade schwer. Sollen wir mit Material üben?
+[easier.material.yes]  Ja, mit Material
+[easier.no]  Nein, weiter
+[result.title]  Runde geschafft
+[result.stars]  {n} von 3 Sternen
+[result.count]  {correct} von {total} Aufgaben ohne Hilfe richtig.
+[result.3]  Stark! Das kannst du sicher.
+[result.2]  Gut gemacht. Das meiste klappt schon.
+[result.1]  Du hast geübt. Mit der Hilfe klappt es.
+[result.0]  Das war schwer. Wir üben es in Ruhe noch einmal.
+[result.again]  Noch eine Runde
+[result.other]  Andere Übung
+[result.up]  Du bist hier sicher. Möchtest du Stufe {n} probieren?
+[result.up.yes]  Stufe {n} probieren
+[result.down]  Sollen wir eine Stufe leichter üben?
+[result.down.yes]  Leichter üben
+[tool.none]  Diese App hat kein eigenes Werkzeug.
+[input.done]  Fertig
+[cover.label]  Das Material ist zugedeckt.
+[cover.text]  Augen zu
+[tf.label]  Plättchenfeld. Mit den Pfeiltasten bewegen, mit der Leertaste legen oder wenden.
+[tf.live]  {total} Plättchen, {red} {c1}, {blue} {c2}.
+[tf.live1]  1 Plättchen, {red} {c1}, {blue} {c2}.
+[tf.live.x]  {x} durchgestrichen.
+[tf.rule.row]  Fülle zuerst die obere Reihe.
+[tf.rule.frame]  Fülle zuerst das erste Zehnerfeld.
+[ab.label]  Rechenrahmen. Mit den Pfeiltasten nach oben und unten eine Stange wählen, nach links und rechts Kugeln schieben.
+[ab.live]  {total} Kugeln eingestellt. Je Stange: {rows}.
+[nl.label]  Zahlenstrahl. Mit den Pfeiltasten bewegen, mit der Leertaste setzen.
+[nl.live]  Gesetzt: {marks}. Sprünge: {jumps}.
+[pv.h]  Hunderter
+[pv.z]  Zehner
+[pv.e]  Einer
+[pv.t]  Tausender
+[pv.zt]  Zehntausender
+[pv.ht]  Hunderttausender
+[pv.m]  Millionen
+[pv.add]  {name} dazulegen
+[pv.remove]  {name} wegnehmen
+[pv.bundle]  Bündeln
+[pv.unbundle]  Wechseln
+[pv.bundle.aria]  10 {from} zu 1 {to} bündeln
+[pv.unbundle.aria]  1 {from} in 10 {to} wechseln
+[pv.table]  Stellentafel
+[pv.live]  {text}. Das ist {n}.
+[nh.floor]  Stockwerk: {a} und {b}
+[nh.empty]  leer
+[nh.up]  Stockwerk {a} und {b} nach oben
+[nh.down]  Stockwerk {a} und {b} nach unten
+[nh.live]  Zahlenhaus {n}. Stockwerke: {floors}.
+[sb.hidden]  verdeckt
+[sb.live.closed]  Box mit {n} Plättchen. Noch nicht geschüttelt.
+[sb.live]  Box mit {n} Plättchen. Links: {left}. Rechts: {right}.
+[hc.blank]  leeres Feld, Zeile {r}, Spalte {c}
+[hc.colored]  markiert
+[hc.prev]  eine Seite zurück
+[hc.next]  eine Seite weiter
+[hc.live]  Tafel von {a} bis {b}. {n} Felder markiert.
+[ol.start]  Startzahl
+[ol.size.plus]  Sprung {i} nach rechts: wie weit?
+[ol.size.minus]  Sprung {i} nach links: wie weit?
+[ol.to]  Zielzahl nach Sprung {i}
+[ol.live.empty]  Rechenstrich ohne Startzahl.
+[ol.live]  Rechenstrich: {text}.
+[gr.box.teller]  Teller
+[gr.box.tuete]  Tüten
+[gr.box.kiste]  Kisten
+[gr.item.apfel]  Äpfel
+[gr.item.ei]  Eier
+[gr.item.perle]  Perlen
+[gr.item.bonbon]  Bonbons
+[gr.box.aria]  Gruppe {i}: {n} {item}
+[gr.take]  aus Gruppe {i} eins wegnehmen
+[gr.put]  in Gruppe {i} eins dazulegen
+[gr.pool]  Vorrat
+[gr.pool.aria]  Vorrat: {n} {item}
+[gr.count]  {box}
+[gr.each]  in jeder Gruppe
+[gr.less]  eins weniger
+[gr.more]  eins mehr
+[gr.live]  {k} Gruppen: {list}. Zusammen {total}.
+[df.aria]  Punktefeld mit Malwinkel: {r} Reihen mit je {c}. Das sind {p}.
+[df.aria.split]  Punktefeld mit Malwinkel: {r} Reihen mit je {c}, zerlegt in {a} und {b}. Zusammen {p}.
+[mt.cell]  {r} mal {c}
+[mt.live]  Einmaleins-Tafel. {n} Felder gewählt.
+[pt.cell]  {r} plus {c}
+[pt.live]  1+1-Tafel. {n} Felder gewählt.
+[sc.aria]  Rechenschema
+[sc.cell.num]  Ziffer, Spalte {col}
+[sc.cell.res]  Ergebnis, Spalte {col}
+[sc.cell.carry]  Übertrag, Spalte {col}
+[sc.cell.ex]  Wechselzahl, Spalte {col}
+[sc.col.dec]  Nachkommastelle {n}
+[mo.purse]  Geldbörse
+[mo.tray]  Theke mit {n} Geldstücken
+[mo.addit]  {v} hinlegen
+[mo.takeit]  {v} wegnehmen
+[mo.swapit]  {v} tauschen
+[mo.swap]  Tauschen
+[mo.bundle]  Bündeln
+[mo.clear]  Alles zurück
+[mo.live]  {n} Geldstücke liegen auf der Theke.
+[ck.aria]  Uhr, es ist {time}
+[ck.aria.raw]  Uhr mit Zeigern
+[ck.h.minus]  Stunde zurück
+[ck.h.plus]  Stunde vor
+[ck.m.minus]  Minuten zurück
+[ck.m.plus]  Minuten vor
+[cu.aria]  Würfelgebäude aus {n} Würfeln
+[cu.add]  Bauen
+[cu.take]  Wegnehmen
+[cu.clear]  Alles weg
+[cu.turn]  Drehen
+[cu.cell]  Feld Reihe {r}, Platz {c}: {h} Würfel
+[pf.aria]  Hunderterfeld: {n} Punkte markiert, {a} rot und {b} blau.
+[pf.aria.sheet]  Hunderterfeld mit Abdeckblatt: zu sehen sind {r} Zeilen mit je {c} Punkten, zusammen {p}.
+[nt.pips]  {n} Augen
+[nt.scene.ok]  Gefalteter Würfel
+[nt.scene.no]  Gefaltete Figur: Zwei Flächen liegen übereinander
+[nt.die]  Spielwürfel: oben {u}, vorn {s}, rechts {e}
+[nt.aria]  Karoraster mit {n} Quadraten
+[nt.cell.on]  Reihe {r}, Platz {c}: Quadrat
+[nt.cell.off]  Reihe {r}, Platz {c}: leer
+[nt.full]  Mehr als {n} Quadrate gehen nicht.
+[gb.unit]  Kästchen
+[gb.peg]  Nagel Reihe {r}, Platz {c}
+[gb.aria]  Geobrett mit {n} mal {n} Nägeln, {f} Figuren
+[gb.color]  Farbe des Gummis
+[gb.color.0]  Rot
+[gb.color.1]  Blau
+[gb.color.2]  Grün
+[gb.color.3]  Lila
+[gb.undo]  Zurück
+[gb.clear]  Alles weg
+[gb.del]  Gummi weg
+[gb.pick]  Gummi wählen
+[mg.aria]  Kästchengitter {c} mal {r}, {n} Kästchen gefärbt
+[mg.cell.on]  Reihe {r}, Platz {c}: {f}
+[mg.cell.off]  Reihe {r}, Platz {c}: leer
+[mg.color]  Farbe
+[mg.color.1]  Blau
+[mg.color.2]  Orange
+[mg.color.3]  Grün
+[mg.clear]  Alles weg
+[setup.wait]  Diese App muss erst eingestellt werden. Bitte hole deine Lehrerin oder deinen Lehrer.
+[setup.open]  Für Lehrkräfte: App einstellen
+[tw.tower]  Turm {i}
+[tw.aria]  {name}: {n} Würfel
+[tw.add]  {name}: einen Würfel aufstecken
+[tw.take]  {name}: einen Würfel wegnehmen
+[rl.aria]  Lineal und Gegenstand. Am Ende des Gegenstands steht {r}.
+[rl.aria.draw]  Lineal und gezeichnete Strecke: {r}.
+[rl.notreal]  Am Bildschirm sind die Zentimeter nicht echt.
+[rl.ruler.l10]  Lineal 1 cm nach links
+[rl.ruler.l1]  Lineal 1 mm nach links
+[rl.ruler.r1]  Lineal 1 mm nach rechts
+[rl.ruler.r10]  Lineal 1 cm nach rechts
+[rl.end.l10]  Strecke 1 cm kürzer
+[rl.end.l1]  Strecke 1 mm kürzer
+[rl.end.r1]  Strecke 1 mm länger
+[rl.end.r10]  Strecke 1 cm länger
+[bl.pieces]  Gewichtsstücke
+[bl.add]  {v} auf die Waage legen
+[bl.undo]  Zurück
+[bl.clear]  Alles weg
+[bl.hold]  festgehalten
+[bl.aria.hold]  Balkenwaage, sie wird festgehalten.
+[bl.aria.eq]  Die Waage ist im Gleichgewicht.
+[bl.aria.left]  Die linke Schale ist unten.
+[bl.aria.right]  Die rechte Schale ist unten.
+[tl.aria]  Legebrett. {n} Plättchen liegen auf dem Brett.
+[tl.rot]  Drehen
+[tl.flip]  Wenden
+[tl.home]  Zurücklegen
+[tl.clear]  Alles weg
+[gp.aria]  Gitterplan
+[gp.block]  Hindernis
+[gp.fig]  Figur
+[gp.goal]  Ziel
+[ch.tally]  Strichliste: {n} Striche, {b} Fünferbündel und {r} einzelne
+[ch.less]  {c}: Säule niedriger
+[ch.more]  {c}: Säule höher
+[cn.wheel]  Glücksrad mit {n} Feldern
+[cn.sector]  Feld {i}: {c}
+[cn.jar]  Glas mit {n} Kugeln
+[cn.coin]  Münze
+[cn.faces]  Würfel mit den Seiten {f}
+[cb.clear]  Leeren
+[cb.build]  Bauplatz: {k} von {n} Teilen gewählt
+[cb.coll]  Sammlung mit {n} Möglichkeiten
+[cb.count]  Gefunden: {n}
+[cb.new]  Neu!
+[cb.dup]  Hast du schon.
+[cb.dup.order]  Hast du schon. Hier ist die Reihenfolge egal.
+[cb.table]  Tabelle
+[cb.tree]  Baum
+
+Titel im Manifest
+-----------------
+[title]  Gleich-Werkstatt
+[subtitle]  Das Gleichheitszeichen heißt „ist so viel wie“ – mit Waage, Gleichungen und Symbolrätseln
+[modus waage]  Bring die Waage ins Gleichgewicht
+[modus waagegleichung]  Waage und Gleichung
+[modus stimmt]  Stimmt das?
+[modus platzhalter]  Platzhalter überall
+[modus ketten]  Gleich-Ketten
+[modus symbol]  Symbolrätsel
+[modus gewichte]  Gleichungs-Waage mit Gewichten
+[modus duell]  Waagen-Duell
+[modus forscher]  Gleich-Forscher
+[stufe 1]  Waage mit Plättchen bis 10
+[stufe 2]  Gleichungen bis 10, Terme auf beiden Seiten
+[stufe 3]  Gleichungen bis 20
+[stufe 4]  Symbolrätsel mit einem Symbol
+[stufe 5]  Symbolrätsel mit zwei Symbolen
+[stufe 6]  Bis 1000, Gleichungs-Waagen mit Gewichten
