@@ -453,6 +453,39 @@ button.mg-cell{ cursor:pointer; touch-action:manipulation; }
 .mg-color[aria-pressed="true"]{ box-shadow:0 0 0 .26rem #22262a; }
 .mg-btn{ min-height:3rem; padding:.2rem .8rem; }
 
+/* ===== core/components/measure.css ===== */
+.ms-wrap{ display:flex; flex-direction:column; gap:.3rem; max-width:100%; overflow:auto; }
+.ms-sheet{ touch-action:none; display:block; border-radius:.4rem; box-shadow:0 0 0 .1rem var(--line); }
+.ms-paper{ fill:#fff; }
+.ms-grid{ stroke:#b9d3e8; stroke-width:.15; fill:none; }
+.ms-dot{ fill:#7f9bb3; }
+.ms-seg{ stroke:var(--ink); stroke-width:.5; stroke-linecap:round; }
+.ms-seg.is-given{ stroke:#2b6cb0; }
+.ms-seg.is-draft{ stroke:var(--accent-d); stroke-dasharray:1.5 1; }
+.ms-pt{ fill:var(--accent-d); }
+.ms-len, .ms-name{ font-size:3.2px; fill:var(--ink); font-family:inherit; }
+.ms-name{ font-weight:700; }
+.ms-note{ margin:0; color:var(--mute); font-size:max(20px,.95rem); }
+.ms-cal-bar{ height:2.2rem; margin:.6rem 0; border-radius:.4rem; background:repeating-linear-gradient(90deg, var(--accent-soft) 0 9px, var(--accent) 9px 10px); box-shadow:0 0 0 .12rem var(--accent-d) inset; }
+.ms-cal-out{ min-width:10rem; }
+.ms-gname{ font-size:4.5px; fill:#2b6cb0; }
+
+/* ===== core/components/geodreieck.css ===== */
+/* Geodreieck als Ebene über dem Zeichenblatt */
+.geo-layer{ position:absolute; left:0; top:0; pointer-events:none; overflow:visible; touch-action:none; }
+.geo-body{ fill:rgba(190, 220, 240, .55); stroke:#1d5f8a; stroke-width:.5; pointer-events:all; cursor:move; }
+.geo-par{ stroke:#1d5f8a; stroke-width:.15; opacity:.55; pointer-events:none; }
+.geo-par.is-cm{ stroke-width:.25; opacity:.8; }
+.geo-mid{ stroke:#c2410c; stroke-width:.35; pointer-events:none; }
+.geo-tick{ stroke:#11354f; stroke-width:.25; pointer-events:none; }
+.geo-num{ font-size:3.4px; font-weight:700; text-anchor:middle; dominant-baseline:middle; fill:#11354f; pointer-events:none; }
+.geo-num.is-zero{ fill:#c2410c; font-size:4px; }
+.geo-edge{ fill:transparent; pointer-events:none; }
+.geo-edge.is-pencil{ fill:rgba(255, 200, 40, .25); pointer-events:all; cursor:crosshair; }
+.geo-grip{ fill:#fff; stroke:#1d5f8a; stroke-width:.6; pointer-events:all; cursor:grab; }
+.geo-griparrow{ fill:none; stroke:#1d5f8a; stroke-width:.6; pointer-events:none; }
+.geo-penline{ stroke:#2f3437; stroke-width:.6; stroke-dasharray:1.5 1; pointer-events:none; }
+
 /* ===== apps/f4_spiegeln/app.css ===== */
 /* F4 Spiegeln und Symmetrie – Layout „side“ */
 .prompt-row{ flex-wrap:wrap; }
@@ -530,6 +563,15 @@ button.mg-cell{ cursor:pointer; touch-action:manipulation; }
 .f4-bs.is-a .sym-img{ transform:scaleX(-1); }
 .f4-bs.is-gedreht .sym-img{ transform:rotate(180deg); }
 .f4-bs.is-kopf .sym-img{ transform:scaleY(-1); }
+
+/* Erweiterung 1.1: Drehen, Drehsymmetrie, Spiegeln mit dem Geodreieck */
+.f4-pivot{ position:absolute; left:50%; top:50%; width:1.1rem; height:1.1rem; margin:-.55rem 0 0 -.55rem; border-radius:50%; background:#dc2626; box-shadow:0 0 0 .2rem #fff; pointer-events:none; z-index:2; }
+.f4-spin{ animation:f4spin 2.4s ease-in-out 1; }
+@keyframes f4spin{ 0%{ transform:rotate(0); } 40%{ transform:rotate(90deg); } 60%{ transform:rotate(90deg); } 100%{ transform:rotate(180deg); } }
+@media (prefers-reduced-motion: reduce){ .f4-spin{ animation:none; } }
+.f4-sheet{ display:flex; justify-content:center; }
+.f4-tools{ display:flex; flex-wrap:wrap; gap:.4rem; }
+.f4-tools .btn{ min-height:3rem; }
 </style>
 </head>
 <body data-lp="S">
@@ -550,7 +592,9 @@ var LA_DATA = {
   "layout": "side",
   "components": [
    "cover",
-   "mirrorgrid"
+   "mirrorgrid",
+   "measure",
+   "geodreieck"
   ],
   "symbole": [
    "auto",
@@ -682,6 +726,48 @@ var LA_DATA = {
     ]
    },
    {
+    "id": "drehen",
+    "title": "Drehen um einen Punkt",
+    "phase": 1,
+    "ab": "II",
+    "levels": [
+     5
+    ],
+    "profiles": [
+     "F",
+     "S",
+     "Fuchs"
+    ]
+   },
+   {
+    "id": "drehsym",
+    "title": "Drehsymmetrie: Windrad",
+    "phase": 2,
+    "ab": "II",
+    "levels": [
+     5
+    ],
+    "profiles": [
+     "F",
+     "S",
+     "Fuchs"
+    ]
+   },
+   {
+    "id": "schraeg",
+    "title": "Spiegeln mit dem Geodreieck",
+    "phase": 1,
+    "ab": "II",
+    "levels": [
+     5
+    ],
+    "profiles": [
+     "F",
+     "S",
+     "Fuchs"
+    ]
+   },
+   {
     "id": "forscher",
     "title": "Spiegel-Fuchs",
     "ab": "III",
@@ -715,6 +801,12 @@ var LA_DATA = {
     "zr": 10,
     "order": -1,
     "vorlesen": true
+   },
+   {
+    "id": 5,
+    "title": "Drehen und schräge Achsen",
+    "zr": 20,
+    "klasse": 4
    }
   ],
   "settings": {},
@@ -727,9 +819,27 @@ var LA_DATA = {
    "ACHSE_VERSCHOBEN": "Achse in der richtigen Richtung, aber an der falschen Stelle",
    "SPIEGELN_DREHEN": "verwechselt Spiegeln und Drehen",
    "FALTSCHNITT_KOPIERT": "Schnitt beim Aufklappen verschoben statt gespiegelt",
-   "FALTSCHNITT_EINE_LAGE": "Schnitt nur in einer Lage (Faltung nicht berücksichtigt)"
+   "FALTSCHNITT_EINE_LAGE": "Schnitt nur in einer Lage (Faltung nicht berücksichtigt)",
+   "DREHRICHTUNG": "in die Gegenrichtung gedreht (gegen den Uhrzeigersinn)",
+   "DREHWINKEL": "um einen anderen Winkel gedreht"
   },
   "competences": [
+   {
+    "id": "drehpunkt",
+    "title": "Drehen um einen Punkt, Drehsymmetrie",
+    "modes": [
+     "drehen",
+     "drehsym"
+    ],
+    "hefte": {
+     "standard": [
+      "K4.symmetrie_und_drehen S. ?"
+     ],
+     "F": [
+      "K4.symmetrie_und_drehen S. ?"
+     ]
+    }
+   },
    {
     "id": "spiegelbild",
     "title": "Spiegelbilder im Gitter erzeugen",
@@ -737,7 +847,8 @@ var LA_DATA = {
      "zauber",
      "ergaenzen",
      "duell",
-     "bildspiegel"
+     "bildspiegel",
+     "schraeg"
     ],
     "hefte": {
      "standard": [
@@ -1004,6 +1115,12 @@ var LA_DATA = {
    "heft": "24",
    "titel": "Symmetrie und Muster",
    "bereich": "Geometrie (Flex und Flo E)"
+  },
+  "K4.symmetrie_und_drehen": {
+   "klasse": 4,
+   "heft": "24",
+   "titel": "Symmetrie und Drehen",
+   "bereich": "Geometrie (Flex und Flo inklusiv F)"
   }
  },
  "texts": {
@@ -1375,7 +1492,46 @@ var LA_DATA = {
   "res.symmetrisch.3": "Stark! Du findest Spiegelachsen.",
   "res.gespiegelt.3": "Stark! Du unterscheidest Spiegeln und Drehen.",
   "res.faltschnitt.3": "Stark! Du sagst Faltschnitte richtig voraus.",
-  "res.forscher.3": "Stark geforscht! Du kennst dich mit Symmetrie aus."
+  "res.forscher.3": "Stark geforscht! Du kennst dich mit Symmetrie aus.",
+  "dr.w.1": "eine Vierteldrehung (90°)",
+  "dr.w.2": "eine halbe Drehung (180°)",
+  "dr.w.3": "eine Dreivierteldrehung (270°)",
+  "dr.p": "Drehe die Figur um den roten Punkt: {w} im Uhrzeigersinn. Färbe das Bild.",
+  "dr.punkt": "Drehpunkt",
+  "dr.h1.1": "Eine Vierteldrehung im Uhrzeigersinn: Was oben links ist, kommt nach oben rechts. Lege ein Blatt auf und drehe es mit dem Finger auf dem Punkt.",
+  "dr.h1.2": "Eine halbe Drehung: Was oben links ist, kommt nach unten rechts – und steht auf dem Kopf.",
+  "dr.h1.3": "Eine Dreivierteldrehung im Uhrzeigersinn ist dasselbe wie eine Vierteldrehung gegen den Uhrzeigersinn: oben links kommt nach unten links.",
+  "dr.h2": "So sieht die Figur nach {w} aus.",
+  "dr.ok": "Richtig gedreht: {w}.",
+  "ds.p": "Ist das Muster drehsymmetrisch? Passt es nach einer Drehung um den Punkt wieder auf sich selbst?",
+  "ds.viertel": "ja, schon nach einer Vierteldrehung",
+  "ds.halb": "ja, nach einer halben Drehung",
+  "ds.keine": "nein, nicht drehsymmetrisch",
+  "ds.h1": "Drehe in Gedanken um den roten Punkt: erst eine Vierteldrehung, dann eine halbe. Sieht das Muster wieder genauso aus?",
+  "ds.h2.viertel": "Wie ein Windrad: Nach jeder Vierteldrehung sieht es gleich aus.",
+  "ds.h2.halb": "Nach einer Vierteldrehung sieht es anders aus, nach einer halben Drehung wieder gleich.",
+  "ds.h2.keine": "Das Muster ist spiegelsymmetrisch, aber nach keiner Drehung wieder gleich.",
+  "ds.ok.viertel": "Richtig: drehsymmetrisch wie ein Windrad – schon nach einer Vierteldrehung.",
+  "ds.ok.halb": "Richtig: drehsymmetrisch nach einer halben Drehung.",
+  "ds.ok.keine": "Richtig: nicht drehsymmetrisch. Spiegelsymmetrisch ist nicht dasselbe!",
+  "ds.un.p": "Wurde die Figur gedreht oder gespiegelt?",
+  "ds.gedreht": "gedreht",
+  "ds.gespiegelt": "gespiegelt",
+  "ds.vorher": "vorher",
+  "ds.nachher": "nachher",
+  "ds.un.h1": "Drehen: Die Figur bleibt dieselbe, sie liegt nur anders. Spiegeln: Die Figur ist seitenverkehrt – wie im Spiegel.",
+  "ds.un.h2.gedreht": "Lege die Figur in Gedanken und drehe sie: Sie passt ohne Umdrehen.",
+  "ds.un.h2.gespiegelt": "Du müsstest die Figur umdrehen (wenden), damit sie passt: gespiegelt.",
+  "ds.un.ok": "Richtig: {r}.",
+  "sc.p": "Spiegle die Punkte an der Achse a. Setze {names} mit dem Geodreieck: Mittellinie auf die Achse, gleich weit auf der anderen Seite.",
+  "sc.h1": "Lege die rote Mittellinie des Geodreiecks auf die Achse und schiebe die Kante durch den Punkt. Miss den Abstand zur Achse und trage ihn auf der anderen Seite ab.",
+  "sc.h2": "Die Verbindungslinie steht senkrecht auf der Achse, beide Punkte sind gleich weit entfernt.",
+  "sc.ok": "Richtig gespiegelt: senkrecht zur Achse und gleich weit entfernt.",
+  "sc.undo": "Zurück",
+  "sc.drehen": "Geodreieck drehen 15°",
+  "res.drehen.3": "Stark! Du drehst sicher um den Punkt.",
+  "res.drehsym.3": "Stark! Du erkennst Drehsymmetrie.",
+  "res.schraeg.3": "Stark! Du spiegelst mit dem Geodreieck."
  },
  "assets": {
   "mascots": {
@@ -1419,7 +1575,7 @@ var LA_DATA = {
  },
  "build": {
   "version": "1.0",
-  "date": "2026-12-02",
+  "date": "2026-12-03",
   "scorm": false,
   "web": "https://bingenberger.github.io/mathe_lernapps/"
  }
@@ -4252,6 +4408,357 @@ var LA_DATA = {
   }
   LA.MirrorGrid = MirrorGrid;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
+
+/* ===== core/components/measure.js ===== */
+/* measure.js – gemeinsames Mess-Modul (Q6) für E4, F7, F8, F9: Zeichenblatt mit Karo-, Punkt- oder leerem Raster,
+   Kalibrierung auf echte Zentimeter (je Gerät, gilt für alle Apps), Längen- und Winkelmessung, Einrasten an
+   Rasterpunkten (abschaltbar), Rückgängig/Wiederholen.
+   Alle Koordinaten in Millimetern. Ohne Kalibrierung gilt ein üblicher Maßstab: „Bildschirm-cm“ (Hinweis wie in E4).
+
+   const sheet = new LA.Measure.Sheet(box, { grid: 'karo', widthMm: 160, heightMm: 100, tool: 'line', snap: true });
+   sheet.on('change', objs => …); sheet.undo(); sheet.redo(); sheet.getValue() → { points, segments }
+   LA.Measure.dist(a, b) · angle(a, b, c) · direction(seg) · isPerpendicular(s1, s2, tolDeg) · isParallel(s1, s2, tolDeg) */
+(function (g) {
+  'use strict';
+  const LA = g.LA = g.LA || {};
+  const NS = 'http://www.w3.org/2000/svg';
+  const DEVICE_KEY = 'ggs-lernapps:device:scale', E4_KEY = 'ggs-lernapps:v1:e4:ruler_scale';
+  const DEFAULT = 38, MIN = 24, MAX = 80;           // Bildschirmpunkte je cm (wie E4)
+  const CARD_MM = 85.6;                             // Breite einer Bankkarte/Schülerausweis (ISO 7810 ID-1)
+  let cached = null;
+
+  const store = () => { try { return g.localStorage || null; } catch (e) { return null; } };
+
+  const M = {
+    DEFAULT, CARD_MM,
+    /** Maßstab des Geräts { px (je cm), calibrated }. Liest die gemeinsame Kalibrierung, sonst die aus E4. */
+    get scale() {
+      if (cached) return cached;
+      let px = null;
+      const s = store();
+      for (const k of [DEVICE_KEY, E4_KEY]) {
+        try { const v = s && JSON.parse(s.getItem(k) || 'null'); if (v && Number(v.px) >= MIN && Number(v.px) <= MAX) { px = Number(v.px); break; } } catch (e) { /* weiter */ }
+      }
+      cached = px ? { px, calibrated: true } : { px: DEFAULT, calibrated: false };
+      return cached;
+    },
+    /** Kalibrierung speichern (Bildschirmpunkte je cm); null setzt zurück. Gilt für alle Apps auf diesem Gerät. */
+    setScale(px) {
+      cached = null;
+      const s = store();
+      try {
+        if (px == null) { if (s) s.removeItem(DEVICE_KEY); }
+        else {
+          px = Math.max(MIN, Math.min(MAX, Math.round(px * 10) / 10));
+          if (s) s.setItem(DEVICE_KEY, JSON.stringify({ px, date: new Date().toISOString().slice(0, 10) }));
+          else cached = { px, calibrated: true };
+        }
+      } catch (e) { if (px != null) cached = { px, calibrated: true }; }
+      return M.scale;
+    },
+    mmToPx: mm => mm * M.scale.px / 10,
+
+    /* ---------- Geometrie (rein rechnerisch, in Node testbar) ---------- */
+    dist: (a, b) => Math.hypot(b.x - a.x, b.y - a.y),
+    /** Richtung einer Strecke in Grad, 0 ≤ w < 180 (Geraden haben keine Pfeilrichtung). */
+    direction(s) { let w = Math.atan2(s.b.y - s.a.y, s.b.x - s.a.x) * 180 / Math.PI; w = ((w % 180) + 180) % 180; return w; },
+    /** Winkel bei b zwischen den Schenkeln b→a und b→c, 0–180°. */
+    angle(a, b, c) {
+      const u = Math.atan2(a.y - b.y, a.x - b.x), v = Math.atan2(c.y - b.y, c.x - b.x);
+      let w = Math.abs(u - v) * 180 / Math.PI; if (w > 180) w = 360 - w; return w;
+    },
+    /** Kleinster Winkel zwischen zwei Geraden (0–90°). */
+    between(s1, s2) { const d = Math.abs(M.direction(s1) - M.direction(s2)) % 180; return Math.min(d, 180 - d); },
+    isPerpendicular: (s1, s2, tol) => Math.abs(M.between(s1, s2) - 90) <= (tol == null ? 2 : tol),
+    isParallel: (s1, s2, tol) => M.between(s1, s2) <= (tol == null ? 2 : tol),
+    /** Abstand eines Punktes von der Geraden durch s. */
+    distToLine(p, s) { const L = M.dist(s.a, s.b); return L ? Math.abs((s.b.x - s.a.x) * (s.a.y - p.y) - (s.a.x - p.x) * (s.b.y - s.a.y)) / L : M.dist(p, s.a); },
+    /** Länge lesbar: 65 mm → „6,5 cm“, 60 → „6 cm“. */
+    fmtLen(mm) { const r = Math.round(mm); return r % 10 === 0 ? r / 10 + ' cm' : String(r / 10).replace('.', ',') + ' cm'; },
+    /** Rasterweite in mm: Karo 5 mm, Punkt 10 mm, blanko 1 mm (nur ganze mm). */
+    gridStep: grid => (grid === 'karo' ? 5 : grid === 'punkt' ? 10 : 1),
+    snap(p, grid, on) { const st = on ? M.gridStep(grid) : 1; return { x: Math.round(p.x / st) * st, y: Math.round(p.y / st) * st }; }
+  };
+
+  /** Zeichenblatt. Werkzeuge: 'line' (Strecke ziehen), 'point' (Punkt setzen, A, B, C …), 'none' (nur anzeigen). */
+  class Sheet {
+    constructor(container, opts) {
+      this.o = Object.assign({ grid: 'karo', widthMm: 160, heightMm: 100, tool: 'line', snap: true, showLengths: true, interactive: true }, opts);
+      this.objs = { points: [], segments: [] };
+      this.past = []; this.future = []; this.listeners = {};
+      const h = LA.h;
+      this.svg = document.createElementNS(NS, 'svg');
+      this.svg.setAttribute('class', 'ms-sheet');
+      this.svg.setAttribute('role', 'img');
+      this.note = h('p', { class: 'ms-note', hidden: M.scale.calibrated, text: 'Bildschirm-cm: Dieses Gerät ist noch nicht auf echte Zentimeter eingestellt.' });
+      this.live = h('p', { class: 'sr-only', 'aria-live': 'polite' });
+      this.el = h('div', { class: 'ms-wrap' }, this.svg, this.note, this.live);
+      container.append(this.el);
+      if (this.o.interactive) this.bind();
+      this.render();
+    }
+    on(ev, fn) { (this.listeners[ev] = this.listeners[ev] || []).push(fn); return this; }
+    emit(ev, v) { for (const fn of this.listeners[ev] || []) fn(v); }
+    get px() { return M.scale.px / 10; }                     // Bildschirmpunkte je mm
+    setTool(t) { this.o.tool = t; }
+    setSnap(on) { this.o.snap = !!on; }
+    setGrid(gr) { this.o.grid = gr; this.render(); }
+
+    /* Änderungen mit Rückgängig/Wiederholen */
+    commit(fn) { this.past.push(JSON.stringify(this.objs)); if (this.past.length > 100) this.past.shift(); this.future = []; fn(this.objs); this.changed(); }
+    undo() { if (!this.past.length) return false; this.future.push(JSON.stringify(this.objs)); this.objs = JSON.parse(this.past.pop()); this.changed(); return true; }
+    redo() { if (!this.future.length) return false; this.past.push(JSON.stringify(this.objs)); this.objs = JSON.parse(this.future.pop()); this.changed(); return true; }
+    clear() { this.commit(o => { o.points = []; o.segments = []; }); }
+    changed() { this.render(); this.emit('change', this.getValue()); }
+    addPoint(p, name) { const n = name || String.fromCharCode(65 + this.objs.points.length % 26); this.commit(o => o.points.push({ x: p.x, y: p.y, name: n })); return n; }
+    addSegment(a, b, extra) { this.commit(o => o.segments.push(Object.assign({ a: { x: a.x, y: a.y }, b: { x: b.x, y: b.y } }, extra || {}))); }
+    setValue(v) { this.objs = JSON.parse(JSON.stringify({ points: v.points || [], segments: v.segments || [] })); this.past = []; this.future = []; this.render(); }
+    getValue() { return JSON.parse(JSON.stringify(this.objs)); }
+
+    toMm(ev) {
+      const r = this.svg.getBoundingClientRect();
+      return { x: (ev.clientX - r.left) / this.px, y: (ev.clientY - r.top) / this.px };
+    }
+    bind() {
+      let start = null, id = null;
+      this.svg.addEventListener('pointerdown', ev => {
+        if (id != null || this.o.tool === 'none') return;
+        const p = M.snap(this.toMm(ev), this.o.grid, this.o.snap);
+        if (this.o.tool === 'point') { const n = this.addPoint(p); this.live.textContent = 'Punkt ' + n; return; }
+        if (this.o.tool !== 'line') return;
+        id = ev.pointerId; start = p; this.svg.setPointerCapture && this.svg.setPointerCapture(id);
+        this.draft = { a: p, b: p }; this.render();
+        ev.preventDefault();
+      });
+      this.svg.addEventListener('pointermove', ev => {
+        if (ev.pointerId !== id) return;
+        this.draft = { a: start, b: M.snap(this.toMm(ev), this.o.grid, this.o.snap) }; this.render();
+      });
+      const end = ev => {
+        if (ev.pointerId !== id) return;
+        id = null;
+        const d = this.draft; this.draft = null;
+        if (d && M.dist(d.a, d.b) >= 2) { this.addSegment(d.a, d.b); this.live.textContent = 'Strecke ' + M.fmtLen(M.dist(d.a, d.b)); }
+        else this.render();
+      };
+      this.svg.addEventListener('pointerup', end);
+      this.svg.addEventListener('pointercancel', end);
+    }
+
+    render() {
+      const o = this.o, k = this.px, W = o.widthMm * k, H = o.heightMm * k;
+      this.svg.setAttribute('width', W.toFixed(1)); this.svg.setAttribute('height', H.toFixed(1));
+      this.svg.setAttribute('viewBox', '0 0 ' + o.widthMm + ' ' + o.heightMm);
+      this.note.hidden = M.scale.calibrated;
+      let s = '<rect class="ms-paper" x="0" y="0" width="' + o.widthMm + '" height="' + o.heightMm + '"/>';
+      const st = M.gridStep(o.grid);
+      if (o.grid === 'karo') {
+        let d = '';
+        for (let x = st; x < o.widthMm; x += st) d += 'M' + x + ' 0V' + o.heightMm;
+        for (let y = st; y < o.heightMm; y += st) d += 'M0 ' + y + 'H' + o.widthMm;
+        s += '<path class="ms-grid" d="' + d + '"/>';
+      } else if (o.grid === 'punkt') {
+        for (let x = st; x < o.widthMm; x += st) for (let y = st; y < o.heightMm; y += st) s += '<circle class="ms-dot" cx="' + x + '" cy="' + y + '" r=".6"/>';
+      }
+      const seg = (q, cls) => '<line class="' + cls + '" x1="' + q.a.x + '" y1="' + q.a.y + '" x2="' + q.b.x + '" y2="' + q.b.y + '"/>' +
+        (q.name ? '<text class="ms-name ms-gname" x="' + (q.b.x - 6) + '" y="' + (q.b.y - 2.5) + '">' + LA.esc(q.name) + '</text>' : '') +
+        (o.showLengths && !q.noLen && M.dist(q.a, q.b) >= 4 ? '<text class="ms-len" x="' + ((q.a.x + q.b.x) / 2 + 2) + '" y="' + ((q.a.y + q.b.y) / 2 - 2) + '">' + M.fmtLen(M.dist(q.a, q.b)) + '</text>' : '');
+      for (const q of this.objs.segments) s += seg(q, 'ms-seg' + (q.given ? ' is-given' : ''));
+      if (this.draft) s += seg(this.draft, 'ms-seg is-draft');
+      for (const p of this.objs.points) s += '<circle class="ms-pt" cx="' + p.x + '" cy="' + p.y + '" r="1.2"/><text class="ms-name" x="' + (p.x + 2) + '" y="' + (p.y - 2) + '">' + LA.esc(p.name) + '</text>';
+      this.svg.innerHTML = s;
+      this.svg.setAttribute('aria-label', 'Zeichenblatt: ' + this.objs.segments.length + ' Strecken, ' + this.objs.points.length + ' Punkte');
+    }
+    destroy() { this.el.remove(); }
+  }
+  M.Sheet = Sheet;
+
+  /** Kalibrierung für die Lehrkraft: Eine Karte (Bankkarte, Schülerausweis) an den Bildschirm halten und die Leiste
+      gleich lang ziehen. onDone(scale) nach dem Speichern. */
+  M.calibrator = function (container, onDone) {
+    const h = LA.h;
+    let px = M.scale.px;
+    const bar = h('div', { class: 'ms-cal-bar' });
+    const out = h('output', { class: 'ms-cal-out' });
+    const draw = () => { bar.style.width = (px * CARD_MM / 10).toFixed(1) + 'px'; out.textContent = String(Math.round(px * 10) / 10).replace('.', ',') + ' Bildpunkte je cm'; };
+    const step = d => { px = Math.max(MIN, Math.min(MAX, px + d)); draw(); };
+    const box = h('div', { class: 'ms-cal adult' },
+      h('p', { text: 'Eine Karte im Scheckkartenformat (Bankkarte, Schülerausweis) an den Bildschirm halten. Die Leiste so lang machen wie die Karte breit ist.' }),
+      bar,
+      h('div', { class: 't-row' },
+        h('button', { type: 'button', class: 'btn', text: '−', 'aria-label': 'kürzer', onclick: () => step(-0.5) }),
+        h('button', { type: 'button', class: 'btn', text: '+', 'aria-label': 'länger', onclick: () => step(0.5) }),
+        out,
+        h('button', { type: 'button', class: 'btn btn-primary', text: 'Speichern', onclick: () => { const sc = M.setScale(px); if (onDone) onDone(sc); } }),
+        h('button', { type: 'button', class: 'btn', text: 'Zurücksetzen', onclick: () => { M.setScale(null); px = M.scale.px; draw(); if (onDone) onDone(M.scale); } })));
+    draw();
+    container.append(box);
+    return { el: box, get px() { return px; }, set px(v) { px = v; draw(); } };
+  };
+
+  M._reset = () => { cached = null; };
+  LA.Measure = M;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+/* ===== core/components/geodreieck.js ===== */
+/* geodreieck.js – virtuelles Geodreieck (F7, auch für W-F4) als Ebene über einem Zeichenblatt (LA.Measure.Sheet).
+   Alle Maße in Millimetern. Beschriftung wie beim echten Werkzeug: lange Kante mit Skala −7 … 0 … 7 cm (0 in der Mitte),
+   Mittelsenkrechte vom Nullpunkt zur Spitze, Parallelen-Linien zur langen Kante im Abstand 5 mm.
+   Bedienung: ein Finger verschiebt · zwei Finger drehen und verschieben (ohne Sprung) · Drehgriff an der Spitze (Maus, ein Finger) ·
+   Anlegen rastet an vorhandenen Linien ein (Kante, Mittellinie, Parallelen-Linien; abschaltbar) ·
+   Bleistift zeichnet nur entlang der langen Kante (ziehen dicht an der Kante).
+
+   const geo = new LA.Geodreieck(sheet, { x: 80, y: 60, angle: 0, snap: true });
+   geo.setPose({ x, y, angle }) · geo.pose · geo.setPencil(true|false) · geo.on('change'|'draw', fn) · geo.destroy()
+   LA.Geodreieck.frame(pose) → { c, u (Richtung der Kante), n (Richtung zur Spitze), ends, apex } – rein rechnerisch */
+(function (g) {
+  'use strict';
+  const LA = g.LA = g.LA || {};
+  const NS = 'http://www.w3.org/2000/svg';
+  const HALF = 70, HEIGHT = 70;                    // halbe Kantenlänge (7 cm) und Höhe bis zur Spitze
+  const rad = d => d * Math.PI / 180;
+  const add = (p, v, k) => ({ x: p.x + v.x * k, y: p.y + v.y * k });
+
+  class Geodreieck {
+    /** Lage: Nullpunkt (x, y) in mm, Winkel der langen Kante in Grad (0 = waagerecht, Spitze zeigt nach oben) */
+    static frame(pose) {
+      const a = rad(pose.angle), u = { x: Math.cos(a), y: Math.sin(a) }, n = { x: Math.sin(a), y: -Math.cos(a) };
+      const c = { x: pose.x, y: pose.y };
+      return { c, u, n, ends: [add(c, u, -HALF), add(c, u, HALF)], apex: add(c, n, HEIGHT) };
+    }
+    /** Punkt p auf die Gerade der langen Kante projizieren: Lage t (mm ab Nullpunkt) und Abstand d (positiv zur Spitze) */
+    static local(pose, p) { const f = Geodreieck.frame(pose), v = { x: p.x - f.c.x, y: p.y - f.c.y }; return { t: v.x * f.u.x + v.y * f.u.y, d: v.x * f.n.x + v.y * f.n.y }; }
+    static inside(pose, p) { const q = Geodreieck.local(pose, p); return q.d >= 0 && q.d <= HEIGHT && Math.abs(q.t) <= HALF - q.d; }
+    /** Einrasten: liegt eine Linie des Dreiecks (lange Kante, Mittellinie, Parallele im Abstand k · 5 mm) fast auf einer Strecke s,
+        wird die Lage so gedreht und verschoben, dass sie genau darauf liegt. Ergebnis: neue Lage oder null */
+    static snapTo(pose, segs, tolMm, tolDeg) {
+      let best = null;
+      for (const s of segs) {
+        const dir = Math.atan2(s.b.y - s.a.y, s.b.x - s.a.x) * 180 / Math.PI;
+        for (const kind of ['kante', 'mitte']) {
+          const target = kind === 'kante' ? dir : dir + 90;
+          // nächstgelegener gleichwertiger Winkel (Kante hat keine Pfeilrichtung, aber die Spitze soll auf derselben Seite bleiben)
+          let da = ((target - pose.angle) % 180 + 540) % 180; if (da > 90) da -= 180;
+          if (Math.abs(da) > tolDeg) continue;
+          const np = Object.assign({}, pose, { angle: pose.angle + da }), f = Geodreieck.frame(np);
+          const L = Math.hypot(s.b.x - s.a.x, s.b.y - s.a.y); if (!L) continue;
+          if (kind === 'kante') {
+            // Abstand der Strecke von der Kante bzw. einer Parallelen-Linie (Vielfache von 5 mm im Dreieck)
+            const da0 = (s.a.x - f.c.x) * f.n.x + (s.a.y - f.c.y) * f.n.y, k = Math.max(0, Math.min(HEIGHT - 5, Math.round(da0 / 5) * 5)), off = da0 - k;
+            if (Math.abs(off) > tolMm) continue;
+            const cand = { x: np.x + f.n.x * off, y: np.y + f.n.y * off, angle: np.angle, line: k ? 'parallele' : 'kante', d: Math.abs(off) + Math.abs(da) * 0.2 };
+            if (!best || cand.d < best.d) best = cand;
+          } else {
+            const off = (s.a.x - f.c.x) * f.u.x + (s.a.y - f.c.y) * f.u.y;      // Mittellinie durch den Nullpunkt
+            if (Math.abs(off) > tolMm) continue;
+            const cand = { x: np.x + f.u.x * off, y: np.y + f.u.y * off, angle: np.angle, line: 'mitte', d: Math.abs(off) + Math.abs(da) * 0.2 };
+            if (!best || cand.d < best.d) best = cand;
+          }
+        }
+      }
+      return best ? { x: best.x, y: best.y, angle: best.angle, line: best.line } : null;
+    }
+
+    constructor(sheet, opts) {
+      this.sheet = sheet;
+      this.o = Object.assign({ x: 80, y: 60, angle: 0, snap: true, tolMm: 2.5, tolDeg: 4, pencil: false }, opts);
+      this.pose = { x: this.o.x, y: this.o.y, angle: this.o.angle };
+      this.handlers = {};
+      this.pointers = new Map();
+      this.svg = document.createElementNS(NS, 'svg');
+      this.svg.setAttribute('class', 'geo-layer');
+      this.svg.setAttribute('aria-label', LA.t ? 'Geodreieck' : 'Geodreieck');
+      sheet.el.style.position = 'relative';
+      sheet.el.insertBefore(this.svg, sheet.svg.nextSibling);
+      this.svg.addEventListener('pointerdown', e => this.down(e));
+      this.svg.addEventListener('pointermove', e => this.move(e));
+      this.svg.addEventListener('pointerup', e => this.up(e));
+      this.svg.addEventListener('pointercancel', e => this.up(e));
+      this.render();
+      Geodreieck.last = this;
+    }
+    on(ev, fn) { (this.handlers[ev] = this.handlers[ev] || []).push(fn); return this; }
+    emit(ev, v) { for (const fn of this.handlers[ev] || []) fn(v, this); }
+    setPose(p) { Object.assign(this.pose, p); this.render(); this.emit('change', Object.assign({}, this.pose)); }
+    setPencil(on) { this.o.pencil = !!on; this.render(); }
+    setSnap(on) { this.o.snap = !!on; }
+    toMm(e) { const r = this.sheet.svg.getBoundingClientRect(), k = this.sheet.px; return { x: (e.clientX - r.left) / k, y: (e.clientY - r.top) / k }; }
+
+    /* ----- Zeiger: Verschieben, Drehen mit zwei Fingern, Drehgriff, Bleistift an der Kante ----- */
+    down(e) {
+      const p = this.toMm(e), q = Geodreieck.local(this.pose, p), part = e.target.dataset ? e.target.dataset.part : null;
+      try { this.svg.setPointerCapture(e.pointerId); } catch (err) { /* egal */ }
+      e.preventDefault();
+      if (part === 'kante' && this.o.pencil && this.pointers.size === 0) {
+        this.pen = { id: e.pointerId, t0: Math.max(-HALF, Math.min(HALF, q.t)), t1: Math.max(-HALF, Math.min(HALF, q.t)) }; this.render(); return;
+      }
+      this.pointers.set(e.pointerId, { p, start: p, t: Date.now() });
+      if (part === 'griff') { this.rot = { id: e.pointerId, a0: this.pose.angle, w0: Math.atan2(p.y - this.pose.y, p.x - this.pose.x) * 180 / Math.PI }; return; }
+      this.gesture = this.snapshot();
+    }
+    snapshot() {
+      const ps = [...this.pointers.values()].map(x => x.p);
+      if (ps.length >= 2) { const [a, b] = ps; return { pose: Object.assign({}, this.pose), mid: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, w: Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI, two: true }; }
+      return { pose: Object.assign({}, this.pose), mid: ps[0], two: false };
+    }
+    move(e) {
+      const p = this.toMm(e);
+      if (this.pen && e.pointerId === this.pen.id) { const q = Geodreieck.local(this.pose, p); this.pen.t1 = Math.max(-HALF, Math.min(HALF, q.t)); this.render(); return; }
+      const ptr = this.pointers.get(e.pointerId); if (!ptr) return;
+      ptr.p = p;
+      if (this.rot && this.rot.id === e.pointerId) { const w = Math.atan2(p.y - this.pose.y, p.x - this.pose.x) * 180 / Math.PI; this.pose.angle = this.rot.a0 + (w - this.rot.w0); this.render(); this.emit('change', Object.assign({}, this.pose)); return; }
+      const g0 = this.gesture; if (!g0) return;
+      const ps = [...this.pointers.values()].map(x => x.p);
+      if (g0.two && ps.length >= 2) {
+        // Drehen um den Mittelpunkt der Finger, Verschieben mit ihm: kein Sprung, weil alles relativ zum Beginn der Geste gerechnet wird
+        const [a, b] = ps, mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, w = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI, dw = w - g0.w, r = rad(dw);
+        const vx = g0.pose.x - g0.mid.x, vy = g0.pose.y - g0.mid.y;
+        this.pose.x = mid.x + vx * Math.cos(r) - vy * Math.sin(r); this.pose.y = mid.y + vx * Math.sin(r) + vy * Math.cos(r); this.pose.angle = g0.pose.angle + dw;
+      } else if (!g0.two && ps.length === 1) { this.pose.x = g0.pose.x + (ps[0].x - g0.mid.x); this.pose.y = g0.pose.y + (ps[0].y - g0.mid.y); }
+      this.render(); this.emit('change', Object.assign({}, this.pose));
+    }
+    up(e) {
+      if (this.pen && e.pointerId === this.pen.id) {
+        const f = Geodreieck.frame(this.pose), a = add(f.c, f.u, this.pen.t0), b = add(f.c, f.u, this.pen.t1);
+        this.pen = null;
+        if (Math.abs(b.x - a.x) + Math.abs(b.y - a.y) >= 2) { const r1 = v => Math.round(v * 10) / 10; this.sheet.addSegment({ x: r1(a.x), y: r1(a.y) }, { x: r1(b.x), y: r1(b.y) }); this.emit('draw', this.sheet.getValue()); }
+        this.render(); return;
+      }
+      const was = this.pointers.get(e.pointerId);
+      this.pointers.delete(e.pointerId);
+      if (this.rot && this.rot.id === e.pointerId) this.rot = null;
+      // kurzes Antippen ohne Bewegung: an die Seite weitergeben (z. B. Punkt setzen), wenn gewünscht (Option onTap)
+      if (this.o.onTap && was && this.pointers.size === 0 && !this.rot && Math.hypot(was.p.x - was.start.x, was.p.y - was.start.y) < 1.2 && Date.now() - was.t < 600) { this.pose = this.gesture ? this.gesture.pose : this.pose; this.gesture = null; this.render(); this.o.onTap(was.start); return; }
+      if (this.pointers.size === 0) {
+        this.gesture = null;
+        if (this.o.snap) { const s = Geodreieck.snapTo(this.pose, this.sheet.getValue().segments, this.o.tolMm, this.o.tolDeg); if (s) { this.pose = { x: s.x, y: s.y, angle: s.angle }; this.snapped = s.line; this.emit('snap', s.line); } else this.snapped = null; }
+        this.render(); this.emit('change', Object.assign({}, this.pose));
+      } else this.gesture = this.snapshot();      // ein Finger dazu oder weg: neu ansetzen, ohne Sprung
+    }
+
+    render() {
+      const sv = this.sheet.svg, f = Geodreieck.frame(this.pose), P = p => p.x.toFixed(2) + ',' + p.y.toFixed(2);
+      this.svg.setAttribute('viewBox', sv.getAttribute('viewBox'));
+      this.svg.setAttribute('width', sv.getAttribute('width')); this.svg.setAttribute('height', sv.getAttribute('height'));
+      let s = `<polygon class="geo-body" data-part="body" points="${P(f.ends[0])} ${P(f.ends[1])} ${P(f.apex)}"/>`;
+      // Parallelen-Linien (alle 5 mm), Mittelsenkrechte
+      for (let k = 5; k < HEIGHT - 4; k += 5) { const w = HALF - k, a = add(add(f.c, f.n, k), f.u, -w + 2), b = add(add(f.c, f.n, k), f.u, w - 2); s += `<line class="geo-par${k % 10 ? '' : ' is-cm'}" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}"/>`; }
+      const m2 = add(f.c, f.n, HEIGHT - 6); s += `<line class="geo-mid" x1="${f.c.x}" y1="${f.c.y}" x2="${m2.x}" y2="${m2.y}"/>`;
+      // Skala an der langen Kante: −7 … 0 … 7 cm
+      for (let t = -HALF + 1; t <= HALF - 1; t++) { const len = t % 10 === 0 ? 4 : t % 5 === 0 ? 2.8 : 1.6, a = add(f.c, f.u, t), b = add(a, f.n, len); s += `<line class="geo-tick" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}"/>`; if (t % 10 === 0) { const q = add(add(f.c, f.u, t), f.n, 7); s += `<text class="geo-num${t ? '' : ' is-zero'}" x="${q.x}" y="${q.y}" transform="rotate(${this.pose.angle} ${q.x} ${q.y})">${Math.abs(t / 10)}</text>`; } }
+      // Kante für den Bleistift (Streifen außen an der langen Kante), Drehgriff an der Spitze
+      const e0 = add(f.ends[0], f.n, -6), e1 = add(f.ends[1], f.n, -6);
+      s += `<polygon class="geo-edge${this.o.pencil ? ' is-pencil' : ''}" data-part="kante" points="${P(f.ends[0])} ${P(f.ends[1])} ${P(e1)} ${P(e0)}"/>`;
+      const gp = add(f.c, f.n, HEIGHT - 14); s += `<circle class="geo-grip" data-part="griff" cx="${gp.x}" cy="${gp.y}" r="5"/><path class="geo-griparrow" d="M${gp.x - 3} ${gp.y}a3 3 0 1 1 3 3" />`;
+      if (this.pen) { const a = add(f.c, f.u, this.pen.t0), b = add(f.c, f.u, this.pen.t1); s += `<line class="geo-penline" x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}"/>`; }
+      this.svg.innerHTML = s;
+      LA.app && (LA.app.geo = { x: this.pose.x, y: this.pose.y, angle: this.pose.angle, snapped: this.snapped || null });
+    }
+    destroy() { this.svg.remove(); this.handlers = {}; }
+  }
+  Geodreieck.HALF = HALF; Geodreieck.HEIGHT = HEIGHT;
+  LA.Geodreieck = Geodreieck;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
 </script>
 <script>
 /* ===== apps/f4_spiegeln/app.js ===== */
@@ -4690,7 +5197,153 @@ var LA_DATA = {
     resultText: resultText('forscher')
   };
 
-  LA.app = { modes: { zauber: { free: zauber }, ergaenzen, symmetrisch, gespiegelt, faltschnitt, duell: { free: duell }, forscher, bildspiegel }, BILDER, LETTERS, PICS, unfold, complete, pad, axesText };
+  /* =====================================================================================================
+     Erweiterung 1.1 (W-F4): Drehen um einen Punkt · Drehsymmetrie und Drehen/Spiegeln · Spiegeln an schrägen Achsen (Geodreieck)
+     ===================================================================================================== */
+  const SIZE = 8;
+  /** Figur im Viertel links oben, nicht selbst drehsymmetrisch und nicht spiegelsymmetrisch (sonst sähen Drehen und Spiegeln gleich aus) */
+  function quarterFig(rng, n, colors) {
+    for (let tries = 0; ; tries++) {
+      if (tries > 3000) throw new Error('keine unsymmetrische Figur mit ' + n + ' Kästchen');
+      const a = grow(rng, SIZE, SIZE, n, colors, (x, y) => x < SIZE / 2 && y < SIZE / 2), c = MG.crop(a);
+      if (MG.symmetric(c, 'v') || MG.symmetric(c, 'h') || (c.length === c[0].length && (MG.symmetric(c, 'd') || MG.symmetric(c, 'e')))) continue;
+      return a;
+    }
+  }
+  const union = (a, b) => a.map((r, y) => r.map((v, x) => v || b[y][x]));
+  const ANG = { 1: 90, 2: 180, 3: 270 };
+  const drehen = {
+    generate(level, lp, rng) {
+      const k = lp === 'F' ? rng.pick([1, 2]) : rng.pick([1, 2, 3]), given = quarterFig(rng, lp === 'F' ? 4 : rng.int(4, 6), [1]), image = MG.rotate(given, k), full = union(given, image);
+      const v = { w: T('dr.w.' + k) };
+      return { key: 'dr' + k + MG.key(given), kind: 'k' + k, prompt: T('dr.p', v), data: { k, given, image, full, vars: v }, answerType: 'component', solution: full,
+        hints: [hint(1, 'dr.h1.' + k, v, {}), hint(2, 'dr.h2', v, { show: true })], meta: { ab: 'II', competence: 'drehpunkt' } };
+    },
+    check(task, ans) {
+      const d = task.data, a = ans.cells;
+      if (MG.equal(a, d.full)) return res(true);
+      // gespiegelt statt gedreht (an der senkrechten oder waagerechten Mittellinie bzw. am Punkt in die falsche Richtung)
+      for (const t of ['v', 'h']) if (MG.equal(a, union(d.given, MG.mirror(d.given, t)))) return res(false, 'SPIEGELN_DREHEN');
+      for (const k of [1, 2, 3]) if (k !== d.k && MG.equal(a, union(d.given, MG.rotate(d.given, k)))) return res(false, k === 4 - d.k ? 'DREHRICHTUNG' : 'DREHWINKEL');
+      return res(false);
+    },
+    brief(ans, task) { const d = task.data; let good = 0, own = 0; ans.cells.forEach((r, y) => r.forEach((c, x) => { if (c && !d.given[y][x]) { own++; if (d.image[y][x]) good++; } })); return own + ' Kästchen gefärbt, ' + good + ' richtig'; },
+    solve: task => ({ cells: task.solution }),
+    label: task => 'Drehen ' + ANG[task.data.k] + '°: ' + MG.key(task.data.given),
+    praise: task => T('dr.ok', task.data.vars),
+    render(stage, task, ctx) {
+      const d = task.data, a = host(); mount(stage, ctx); cur.wrap.append(panel(null, a));
+      cur.m = grid(a, { cells: d.given, cols: SIZE, rows: SIZE, edit: 'q', colors: [1] });
+      cur.m.wrap.append(h('span', { class: 'f4-pivot', role: 'img', 'aria-label': T('dr.punkt') }));
+    },
+    input: (entry, task, submit) => doneInput(entry, submit, () => ({ cells: cur.m.getValue().cells })),
+    applyHint(hi, task) { if ((hi.action || {}).show) { cur.m.setInteractive(false); cur.m.setState({ cells: task.data.given }); cur.m.animateSolution([{ cells: union(task.data.given, MG.rotate(task.data.given, 1)) }].slice(0, task.data.k === 1 ? 0 : 1).concat([{ cells: task.data.full }])); } },
+    resultText: resultText('drehen')
+  };
+
+  /** Drehsymmetrie (Windrad) erkennen · gedreht oder gespiegelt? */
+  const DS = ['viertel', 'halb', 'keine'];
+  const drehsym = {
+    generate(level, lp, rng, forceKind) {
+      const kind = forceKind || rng.pick(['windrad', 'windrad', 'unterschied']);
+      if (kind === 'unterschied') {
+        for (;;) {
+          const base = MG.crop(quarterFig(rng, rng.int(4, 6), [1])), how = rng.pick(['gedreht', 'gespiegelt']), img = how === 'gedreht' ? MG.rotate(base, rng.pick([1, 2, 3])) : MG.mirror(base, rng.pick(['v', 'h']));
+          const rel = MG.relation(base, img); if (rel.turn && rel.flip) continue;           // eindeutig
+          const v = { r: T('ds.' + how) };
+          return { key: 'un' + how + MG.key(base) + MG.key(img), kind, prompt: T('ds.un.p'), data: { base, img, how, vars: v }, answerType: 'choice', solution: how,
+            choices: ['gedreht', 'gespiegelt'].map(x => ({ value: x, label: T('ds.' + x) })), hints: [hint(1, 'ds.un.h1', v, {}), hint(2, 'ds.un.h2.' + how, v, {})], meta: { ab: 'II', competence: 'drehpunkt' } };
+        }
+      }
+      for (;;) {
+        const want = rng.pick(DS), q = quarterFig(rng, rng.int(4, 6), [1]);      // einfarbig: Dreier-Figuren sind alle symmetrisch
+        let full;
+        if (want === 'viertel') full = [0, 1, 2, 3].reduce((acc, k) => union(acc, MG.rotate(q, k)), MG.empty(SIZE, SIZE));
+        else if (want === 'halb') full = union(q, MG.rotate(q, 2));
+        else full = union(q, MG.mirror(q, rng.pick(['v', 'h'])));                     // nur spiegelsymmetrisch – Falle für „drehsymmetrisch“
+        const sol = MG.equal(full, MG.rotate(full, 1)) ? 'viertel' : MG.equal(full, MG.rotate(full, 2)) ? 'halb' : 'keine';
+        if (sol !== want) continue;
+        const v = { r: T('ds.' + sol) };
+        return { key: 'ws' + MG.key(full), kind: sol, prompt: T('ds.p'), data: { full, mirror: ['v', 'h'].some(t => MG.symmetric(full, t)), vars: v }, answerType: 'choice', solution: sol,
+          choices: DS.map(x => ({ value: x, label: T('ds.' + x) })), hints: [hint(1, 'ds.h1', v, {}), hint(2, 'ds.h2.' + sol, v, { turn: true })], meta: { ab: 'II', competence: 'drehpunkt' } };
+      }
+    },
+    check(task, ans) {
+      if (ans === task.solution) return res(true);
+      return res(false, task.kind === 'unterschied' || (task.solution === 'keine' && task.data.mirror) ? 'SPIEGELN_DREHEN' : undefined);
+    },
+    solve: task => task.solution,
+    label: task => (task.kind === 'unterschied' ? 'Gedreht oder gespiegelt: ' + task.solution : 'Drehsymmetrie: ' + task.solution),
+    praise: task => T(task.kind === 'unterschied' ? 'ds.un.ok' : 'ds.ok.' + task.solution, task.data.vars),
+    variant: (task, rng, lp) => drehsym.generate(task.level, lp, rng, task.kind === 'unterschied' ? 'unterschied' : 'windrad'),
+    render(stage, task, ctx) {
+      const d = task.data; mount(stage, ctx);
+      if (task.kind === 'unterschied') { const a = host(), b = host(); cur.wrap.append(panel(T('ds.vorher'), a), panel(T('ds.nachher'), b)); grid(a, { cells: d.base, edit: 'none', tools: false, palette: false }); grid(b, { cells: d.img, edit: 'none', tools: false, palette: false }); return; }
+      const a = host(); cur.wrap.classList.add('f4-view'); cur.wrap.append(panel(null, a)); cur.m = grid(a, { cells: d.full, edit: 'none', tools: false, palette: false });
+      cur.m.wrap.append(h('span', { class: 'f4-pivot', role: 'img', 'aria-label': T('dr.punkt') }));
+    },
+    applyHint(hi) { if ((hi.action || {}).turn && cur.m) { cur.m.wrap.classList.remove('f4-spin'); void cur.m.wrap.offsetWidth; cur.m.wrap.classList.add('f4-spin'); } },
+    resultText: resultText('drehsym')
+  };
+
+  /** Spiegeln an einer schrägen Achse mit dem Geodreieck: Spiegelpunkte A', B', C' setzen */
+  const MS = LA.Measure, GD = LA.Geodreieck;
+  const reflect = (p, s) => { const dx = s.b.x - s.a.x, dy = s.b.y - s.a.y, L2 = dx * dx + dy * dy, t = ((p.x - s.a.x) * dx + (p.y - s.a.y) * dy) / L2, f = { x: s.a.x + t * dx, y: s.a.y + t * dy }; return { x: 2 * f.x - p.x, y: 2 * f.y - p.y }; };
+  const NAMES = ['A', 'B', 'C', 'D'];
+  const schraeg = {
+    generate(level, lp, rng) {
+      for (;;) {
+        const w = rng.pick(lp === 'F' ? [45, -45] : [45, -45, 30, 60, -30, -60]), c = { x: 75, y: 45 }, r = w * Math.PI / 180, axis = { a: { x: c.x - Math.cos(r) * 60, y: c.y - Math.sin(r) * 60 }, b: { x: c.x + Math.cos(r) * 60, y: c.y + Math.sin(r) * 60 }, given: true, noLen: true, name: 'a' };
+        const n = lp === 'F' ? 2 : 3, pts = [];
+        for (let i = 0; i < n; i++) pts.push({ x: 5 * rng.int(4, 26), y: 5 * rng.int(2, 16) });
+        const side = p => Math.sign((axis.b.x - axis.a.x) * (p.y - axis.a.y) - (axis.b.y - axis.a.y) * (p.x - axis.a.x));
+        if (!pts.every(p => side(p) === side(pts[0]) && MS.distToLine(p, axis) >= 8 && MS.distToLine(p, axis) <= 32)) continue;
+        const imgs = pts.map(p => reflect(p, axis));
+        if (!imgs.every(q => q.x > 6 && q.x < 144 && q.y > 6 && q.y < 84)) continue;
+        if (pts.some((p, i) => pts.some((q, j) => j > i && MS.dist(p, q) < 12))) continue;
+        const v = { n, w: Math.abs(w), names: NAMES.slice(0, n).map(x => x + "'").join(', ') };
+        return { key: 'sc' + w + pts.map(p => p.x + '.' + p.y).join('|'), kind: 'w' + Math.abs(w), prompt: T('sc.p', v), data: { w, axis, pts, imgs, grid45: Math.abs(w) === 45, vars: v }, answerType: 'component', solution: { points: imgs.map((q, i) => ({ x: q.x, y: q.y, name: NAMES[i] + "'" })) },
+          hints: [hint(1, 'sc.h1', v, {}), hint(2, 'sc.h2', v, { show: true })], meta: { ab: 'II', competence: 'spiegelbild' } };
+      }
+    },
+    check(task, ans) {
+      const d = task.data, got = ((ans && ans.points) || []).filter(p => !p.given), tol = 2.2;
+      if (got.length < d.imgs.length) return res(false);
+      const mine = got.slice(-d.imgs.length);
+      if (d.imgs.every((q, i) => MS.dist(q, mine[i]) <= tol)) return res(true);
+      // auf der Senkrechten, aber falscher Abstand · gleich weit, aber nicht senkrecht (verschoben)
+      const i = d.imgs.findIndex((q, k) => MS.dist(q, mine[k]) > tol), p = d.pts[i], m = mine[i], perpDist = MS.distToLine(m, { a: p, b: d.imgs[i] });
+      if (perpDist <= tol) return res(false, 'SPIEGEL_ABSTAND');
+      if (Math.abs(MS.distToLine(m, d.axis) - MS.distToLine(p, d.axis)) <= tol) return res(false, 'SPIEGEL_VERSCHOBEN');
+      return res(false);
+    },
+    brief: (ans, task) => ((ans && ans.points) || []).filter(p => !p.given).map(p => p.name + ' (' + Math.round(p.x) + '|' + Math.round(p.y) + ')').join(', ') || 'keine Punkte',
+    solve: task => ({ points: task.solution.points }),
+    label: task => 'Spiegeln an schräger Achse (' + task.data.w + '°)',
+    praise: () => T('sc.ok'),
+    render(stage, task, ctx) {
+      const d = task.data; mount(stage, ctx);
+      const holder = h('div', { class: 'f4-sheet' }); cur.wrap.append(holder);
+      const sheet = new MS.Sheet(holder, { grid: 'karo', widthMm: 150, heightMm: 90, tool: 'point', snap: d.grid45, showLengths: false });
+      const base = { segments: [d.axis], points: d.pts.map((p, i) => ({ x: p.x, y: p.y, name: NAMES[i], given: true })) };
+      sheet.setValue(base);
+      let k = 0;
+      sheet.addPoint = function (p) { if (k >= d.pts.length) return null; const name = NAMES[k++] + "'"; this.commit(o => o.points.push({ x: Math.round(p.x * 10) / 10, y: Math.round(p.y * 10) / 10, name })); return name; };
+      sheet.on('change', v => { k = v.points.filter(p => !p.given).length; });
+      // Antippen ohne Verschieben setzt auch auf dem Geodreieck einen Punkt (wie ein Bleistiftpunkt am Werkzeug)
+      const geo = new GD(sheet, { x: 75, y: 82, angle: 0, pencil: false, onTap: p => { const q = MS.snap(p, 'karo', sheet.o.snap), n = sheet.addPoint(q); if (n) sheet.live.textContent = 'Punkt ' + n; } });
+      cur.sheet = sheet; cur.geo = geo; cur.parts.push({ destroy: () => { geo.destroy(); sheet.destroy(); } });
+      cur.zone.append(h('div', { class: 'f4-tools' },
+        h('button', { type: 'button', class: 'btn f4-undo', text: T('sc.undo'), onclick: () => sheet.undo() }),
+        h('button', { type: 'button', class: 'btn f4-turn', text: T('sc.drehen'), onclick: () => geo.setPose({ angle: geo.pose.angle + 15 }) })));
+      LA.app.sheet = sheet;
+    },
+    input: (entry, task, submit) => doneInput(entry, submit, () => cur.sheet.getValue(), () => { cur.sheet.setTool('none'); }),
+    applyHint(hi, task) { if ((hi.action || {}).show) { const v = cur.sheet.getValue(); v.segments = v.segments.concat(task.data.pts.map((p, i) => ({ a: p, b: task.data.imgs[i], given: true, noLen: true }))); v.points = v.points.filter(p => p.given).concat(task.solution.points.map(p => Object.assign({ given: true }, p))); cur.sheet.setValue(v); } },
+    resultText: resultText('schraeg')
+  };
+
+  LA.app = { modes: { zauber: { free: zauber }, ergaenzen, symmetrisch, gespiegelt, faltschnitt, duell: { free: duell }, forscher, bildspiegel, drehen, drehsym, schraeg }, BILDER, LETTERS, PICS, unfold, complete, pad, axesText, reflect, quarterFig };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 </script>
 <script>
