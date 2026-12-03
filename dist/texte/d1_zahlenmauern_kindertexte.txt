@@ -83,6 +83,8 @@ App-Texte (apps/d1_zahlenmauern/texts.json)
 [res.ziel.3]  Stark! Du triffst die Zielzahl.
 [res.alle.3]  Stark! Du findest alle Mauern.
 [res.forscher.3]  Stark geforscht! Du kennst die Zählzahlen.
+[ho.p.bild]  Wie viele Plättchen sind es zusammen? Zwei Steine nebeneinander ergeben den Stein darüber.
+[ho.s.bild]  Zähle die Plättchen. Zwei Steine nebeneinander ergeben den Stein darüber.
 
 Gemeinsame Texte aller Apps (core/texts.json)
 ---------------------------------------------
@@ -354,3 +356,6 @@ Titel im Manifest
 [stufe 3]  Vierer-Mauer bis 100
 [stufe 4]  Vierer-Mauer bis 1000
 [stufe 5]  Mauern mit Minus-Regel (Unterschied)
+[stufe 6]  Vierer-Mauer bis 10 000
+[stufe 7]  Dreier-Mauer bis 1 000 000
+[stufe 8]  Mauern mit Plättchen bis 10
