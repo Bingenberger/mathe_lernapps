@@ -217,6 +217,11 @@ details li small{ color:var(--mute); }
 .lg-form select{ min-height:2.6rem; padding:.2rem .4rem; border:2px solid var(--ink); border-radius:.4rem; background:#fff; font:inherit; min-width:0; }
 .lg-check{ display:flex; align-items:center; gap:.5rem; min-height:2.4rem; font-size:.95rem; }
 .lg-check input{ width:1.3rem; height:1.3rem; flex:none; }
+.lg-sets{ display:flex; flex-direction:column; gap:.4rem; margin:0; padding:.4rem .7rem .5rem; border:2px solid var(--line); border-radius:.5rem; min-width:0; }
+.lg-sets legend{ font-weight:700; font-size:.92rem; padding:0 .3rem; }
+#lg-sets-in{ display:flex; flex-direction:column; gap:.4rem; }
+.lg-set{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,11rem); align-items:center; gap:.5rem; font-size:.92rem; }
+.lg-set input[type=number]{ min-height:2.6rem; padding:.2rem .4rem; border:2px solid var(--ink); border-radius:.4rem; font:inherit; min-width:0; }
 .lg-url{ width:100%; min-height:2.6rem; padding:.2rem .5rem; border:2px solid var(--line); border-radius:.4rem; font-size:.85rem; }
 .lg-note{ font-size:.85rem; color:var(--mute); }
 .lg-fig{ margin:0; text-align:center; }
@@ -326,6 +331,8 @@ details li small{ color:var(--mute); }
         <label class="lg-check"><input type="checkbox" id="lg-embed"> Einbetten (ohne Kopfzeile, z. B. in Moodle oder im Heft)</label>
         <label class="lg-check"><input type="checkbox" id="lg-lock"> Nur diese Übung anbieten</label>
         <label class="lg-check"><input type="checkbox" id="lg-noread"> Für Kinder, die noch nicht lesen</label>
+        <fieldset class="lg-sets" id="lg-sets" hidden><legend>Einstellungen der App</legend><div id="lg-sets-in"></div>
+          <p class="lg-note">Abweichungen von der Voreinstellung nimmt der Link mit. Der Lernstand wird dann getrennt von der normalen App gespeichert.</p></fieldset>
         <input type="text" readonly class="lg-url" id="lg-url" aria-label="Link">
         <p class="lg-note" id="lg-off" hidden>Die Seite ist als Datei geöffnet: Der Link zeigt auf die Online-Fassung.</p>
       </div>
@@ -596,7 +603,7 @@ const DATA = {
    "kid": "zahl",
    "file": "a10_mengen.html",
    "present": true,
-   "size": 496430,
+   "size": 500714,
    "hefte": [
     "K1-1 „Mengen und Würfelbilder“",
     "K1-1F „Mengen und Würfelbilder“",
@@ -868,8 +875,41 @@ const DATA = {
      ]
     }
    ],
+   "settings": {
+    "thema": "gemischt",
+    "blitzMs": 1000
+   },
+   "settingsInfo": {
+    "thema": {
+     "label": "Bilder zum Zählen",
+     "options": [
+      [
+       "gemischt",
+       "gemischt"
+      ],
+      [
+       "obst",
+       "Obst"
+      ],
+      [
+       "spielzeug",
+       "Spielzeug"
+      ],
+      [
+       "tiere",
+       "Tiere"
+      ]
+     ]
+    },
+    "blitzMs": {
+     "label": "Blitzzeit in Millisekunden (500–1500):",
+     "min": 500,
+     "max": 1500
+    }
+   },
+   "requiredSettings": [],
    "scorm": "scorm/a10_mengen_scorm.zip",
-   "scormSize": 212460,
+   "scormSize": 213371,
    "shot": "vorschau/a10_mengen.jpg",
    "partner": true,
    "modes": [
@@ -1054,7 +1094,7 @@ const DATA = {
    "kid": "zahl",
    "file": "a11_ziffern.html",
    "present": true,
-   "size": 360268,
+   "size": 364552,
    "hefte": [
     "K1-2 „Ziffern 1 bis 5“",
     "K1-3 „Ziffern 6 bis 10 und die 0“",
@@ -1235,8 +1275,95 @@ const DATA = {
      ]
     }
    ],
+   "settings": {
+    "eins": "aufstrich",
+    "sieben": "ohne",
+    "vier": "offen",
+    "hand": "rechts",
+    "strenge": 2,
+    "stift": false,
+    "verse": true
+   },
+   "settingsInfo": {
+    "eins": {
+     "label": "Ziffernform 1",
+     "options": [
+      [
+       "aufstrich",
+       "mit Aufstrich (Voreinstellung)"
+      ],
+      [
+       "strich",
+       "nur senkrechter Strich"
+      ]
+     ]
+    },
+    "sieben": {
+     "label": "Ziffernform 7",
+     "options": [
+      [
+       "ohne",
+       "ohne Querstrich (Voreinstellung)"
+      ],
+      [
+       "mit",
+       "mit Querstrich"
+      ]
+     ]
+    },
+    "vier": {
+     "label": "Ziffernform 4",
+     "options": [
+      [
+       "offen",
+       "offen (Voreinstellung)"
+      ],
+      [
+       "geschlossen",
+       "geschlossen (Spitze oben)"
+      ]
+     ]
+    },
+    "hand": {
+     "label": "Schreibhand",
+     "options": [
+      [
+       "rechts",
+       "rechts"
+      ],
+      [
+       "links",
+       "links (Startnummern rechts, Handauflage links, 0 in beide Richtungen)"
+      ]
+     ]
+    },
+    "strenge": {
+     "label": "Strenge beim Nachspuren",
+     "options": [
+      [
+       1,
+       "großzügig"
+      ],
+      [
+       2,
+       "mittel"
+      ],
+      [
+       3,
+       "genau"
+      ]
+     ]
+    },
+    "stift": {
+     "label": "Stiftmodus: nur der Eingabestift schreibt (Finger und Handballen werden nicht gezählt)"
+    },
+    "verse": {
+     "label": "Sprechverse beim Vorschreiben"
+    }
+   },
+   "requiredSettings": [],
    "scorm": "scorm/a11_ziffern_scorm.zip",
-   "scormSize": 121791,
+   "scormSize": 122730,
    "shot": "vorschau/a11_ziffern.jpg",
    "partner": true,
    "modes": [
@@ -1387,7 +1514,7 @@ const DATA = {
    "kid": "zahl",
    "file": "a12_runden.html",
    "present": true,
-   "size": 357939,
+   "size": 362223,
    "hefte": [
     "K4-9 „Runden“",
     "K4-8 „Zahlen bis 1 000 000“",
@@ -1597,7 +1724,7 @@ const DATA = {
     }
    ],
    "scorm": "scorm/a12_runden_scorm.zip",
-   "scormSize": 119884,
+   "scormSize": 120822,
    "shot": "vorschau/a12_runden.jpg",
    "partner": true,
    "modes": [
@@ -1783,7 +1910,7 @@ const DATA = {
    "kid": "zahl",
    "file": "a1_plaettchenfeld.html",
    "present": true,
-   "size": 397505,
+   "size": 401789,
    "hefte": [
     "K1-15 „Zehner und Einer“",
     "K1-16 „Zwanzigerfeld und Stellentafel“",
@@ -2104,8 +2231,77 @@ const DATA = {
      ]
     }
    ],
+   "settings": {
+    "field": "20",
+    "colors": "rot-blau",
+    "flashMs": 1200,
+    "fillRule": "row"
+   },
+   "settingsInfo": {
+    "field": {
+     "label": "Feld beim freien Legen",
+     "options": [
+      [
+       "5",
+       "Fünferfeld"
+      ],
+      [
+       "10",
+       "Zehnerfeld"
+      ],
+      [
+       "20",
+       "Zwanzigerfeld"
+      ],
+      [
+       "d10",
+       "Doppel-Zehnerfeld"
+      ]
+     ]
+    },
+    "colors": {
+     "label": "Farben der Wendeplättchen",
+     "options": [
+      [
+       "rot-blau",
+       "rot / blau"
+      ],
+      [
+       "rot-gelb",
+       "rot / gelb"
+      ],
+      [
+       "blau-gelb",
+       "blau / gelb"
+      ]
+     ]
+    },
+    "flashMs": {
+     "label": "Blitzzeit in Millisekunden (500–2000):",
+     "min": 500,
+     "max": 2000
+    },
+    "fillRule": {
+     "label": "Füllregel beim Legen",
+     "options": [
+      [
+       "free",
+       "frei"
+      ],
+      [
+       "row",
+       "erst die obere Reihe"
+      ],
+      [
+       "frame",
+       "erst das erste Zehnerfeld"
+      ]
+     ]
+    }
+   },
+   "requiredSettings": [],
    "scorm": "scorm/a1_plaettchenfeld_scorm.zip",
-   "scormSize": 129980,
+   "scormSize": 130918,
    "shot": "vorschau/a1_plaettchenfeld.jpg",
    "partner": true,
    "modes": [
@@ -2364,7 +2560,7 @@ const DATA = {
    "kid": "zahl",
    "file": "a2_rechenrahmen20.html",
    "present": true,
-   "size": 358470,
+   "size": 362754,
    "hefte": [
     "K1-15 „Zehner und Einer“",
     "K1-16 „Zwanzigerfeld und Stellentafel“",
@@ -2558,8 +2754,55 @@ const DATA = {
      ]
     }
    ],
+   "settings": {
+    "direction": "rtl",
+    "colors": "rot-blau",
+    "showGrips": true,
+    "flashMs": 1200
+   },
+   "settingsInfo": {
+    "direction": {
+     "label": "Schieberichtung",
+     "options": [
+      [
+       "rtl",
+       "Kugeln starten rechts, links wird gezählt"
+      ],
+      [
+       "ltr",
+       "Kugeln starten links, rechts wird gezählt"
+      ]
+     ]
+    },
+    "colors": {
+     "label": "Farben der Kugeln",
+     "options": [
+      [
+       "rot-blau",
+       "rot / blau"
+      ],
+      [
+       "rot-gelb",
+       "rot / gelb"
+      ],
+      [
+       "blau-gelb",
+       "blau / gelb"
+      ]
+     ]
+    },
+    "showGrips": {
+     "label": "Griffzähler in den Übungen anzeigen"
+    },
+    "flashMs": {
+     "label": "Blitzzeit in Millisekunden (500–2000):",
+     "min": 500,
+     "max": 2000
+    }
+   },
+   "requiredSettings": [],
    "scorm": "scorm/a2_rechenrahmen20_scorm.zip",
-   "scormSize": 119108,
+   "scormSize": 120049,
    "shot": "vorschau/a2_rechenrahmen20.jpg",
    "partner": true,
    "modes": [
@@ -2743,7 +2986,7 @@ const DATA = {
    "kid": "zahl",
    "file": "a3_rechenrahmen100.html",
    "present": true,
-   "size": 366371,
+   "size": 370655,
    "hefte": [
     "K2-3 „Zahlen bis 100“",
     "K3-1 „Wiederholung: Rechnen bis 100“",
@@ -2940,8 +3183,77 @@ const DATA = {
      ]
     }
    ],
+   "settings": {
+    "direction": "rtl",
+    "colors": "rot-blau",
+    "showGrips": true,
+    "flashMs": 1500,
+    "zahlwort": true,
+    "strict": true,
+    "raum": "100"
+   },
+   "settingsInfo": {
+    "direction": {
+     "label": "Schieberichtung",
+     "options": [
+      [
+       "rtl",
+       "Kugeln starten rechts, links wird gezählt"
+      ],
+      [
+       "ltr",
+       "Kugeln starten links, rechts wird gezählt"
+      ]
+     ]
+    },
+    "colors": {
+     "label": "Farben der Kugeln",
+     "options": [
+      [
+       "rot-blau",
+       "rot / blau"
+      ],
+      [
+       "rot-gelb",
+       "rot / gelb"
+      ],
+      [
+       "blau-gelb",
+       "blau / gelb"
+      ]
+     ]
+    },
+    "showGrips": {
+     "label": "Griffzähler in den Übungen anzeigen"
+    },
+    "flashMs": {
+     "label": "Blitzzeit in Millisekunden (500–2000):",
+     "min": 500,
+     "max": 2000
+    },
+    "zahlwort": {
+     "label": "Zahlwörter ansagen (Vorlesen der Zahl beim Einstellen)"
+    },
+    "strict": {
+     "label": "Konvention prüfen: erst volle Stangen, dann die Einer auf der nächsten Stange"
+    },
+    "raum": {
+     "label": "Rahmen beim freien Schieben",
+     "options": [
+      [
+       "100",
+       "Hunderter-Rahmen (10 Stangen)"
+      ],
+      [
+       "20",
+       "Zwanziger-Rahmen (2 Stangen)"
+      ]
+     ]
+    }
+   },
+   "requiredSettings": [],
    "scorm": "scorm/a3_rechenrahmen100_scorm.zip",
-   "scormSize": 121802,
+   "scormSize": 122740,
    "shot": "vorschau/a3_rechenrahmen100.jpg",
    "partner": true,
    "modes": [
@@ -3141,7 +3453,7 @@ const DATA = {
    "kid": "zahl",
    "file": "a4_zahlenhaus.html",
    "present": true,
-   "size": 430852,
+   "size": 435136,
    "hefte": [
     "K1-13 „Zahlen zerlegen und ergänzen“",
     "K1-22 „Ergänzen, Verdoppeln, Nachbaraufgaben“",
@@ -3350,8 +3662,31 @@ const DATA = {
      ]
     }
    ],
+   "settings": {
+    "tausch": "eigene",
+    "feld": false
+   },
+   "settingsInfo": {
+    "tausch": {
+     "label": "Tauschzerlegungen (3 | 4 und 4 | 3) zählen als",
+     "options": [
+      [
+       "eigene",
+       "eigene Zerlegung"
+      ],
+      [
+       "gleich",
+       "gleiche Zerlegung"
+      ]
+     ]
+    },
+    "feld": {
+     "label": "Plättchenfeld von Anfang an zeigen (sonst erst als Hilfe)"
+    }
+   },
+   "requiredSettings": [],
    "scorm": "scorm/a4_zahlenhaus_scorm.zip",
-   "scormSize": 156603,
+   "scormSize": 157536,
    "shot": "vorschau/a4_zahlenhaus.jpg",
    "partner": true,
    "modes": [
@@ -3523,7 +3858,7 @@ const DATA = {
    "kid": "zahl",
    "file": "a5_zahlenstrahl.html",
    "present": true,
-   "size": 396343,
+   "size": 400627,
    "hefte": [
     "K1-14 „Zahlenreihe bis 10“",
     "K1-17 „Zahlenreihe bis 20“",
@@ -3888,8 +4223,17 @@ const DATA = {
      ]
     }
    ],
+   "settings": {
+    "figur": true
+   },
+   "settingsInfo": {
+    "figur": {
+     "label": "Figur (Eule oder Fuchs) springt bei den Hilfen über den Strahl"
+    }
+   },
+   "requiredSettings": [],
    "scorm": "scorm/a5_zahlenstrahl_scorm.zip",
-   "scormSize": 129705,
+   "scormSize": 130645,
    "shot": "vorschau/a5_zahlenstrahl.jpg",
    "partner": true,
    "modes": [
@@ -4131,7 +4475,7 @@ const DATA = {
    "kid": "zahl",
    "file": "a6_hunderterfeld.html",
    "present": true,
-   "size": 333585,
+   "size": 337869,
    "hefte": [
     "K2-3 „Zahlen bis 100“",
     "K2-3F „Zahlen bis 100“",
@@ -4255,7 +4599,7 @@ const DATA = {
     }
    ],
    "scorm": "scorm/a6_hunderterfeld_scorm.zip",
-   "scormSize": 113496,
+   "scormSize": 114427,
    "shot": "vorschau/a6_hunderterfeld.jpg",
    "partner": false,
    "modes": [
@@ -4388,7 +4732,7 @@ const DATA = {
    "kid": "zahl",
    "file": "a7_hundertertafel.html",
    "present": true,
-   "size": 360726,
+   "size": 365010,
    "hefte": [
     "K2-4 „Hundertertafel“",
     "K3-3 „Hundertertafel, Zahlenstrahl, Vergleichen“",
@@ -4655,8 +4999,17 @@ const DATA = {
      ]
     }
    ],
+   "settings": {
+    "null": false
+   },
+   "settingsInfo": {
+    "null": {
+     "label": "Tafel von 0 bis 99 (sonst 1 bis 100)"
+    }
+   },
+   "requiredSettings": [],
    "scorm": "scorm/a7_hundertertafel_scorm.zip",
-   "scormSize": 119546,
+   "scormSize": 120483,
    "shot": "vorschau/a7_hundertertafel.jpg",
    "partner": true,
    "modes": [
@@ -4848,7 +5201,7 @@ const DATA = {
    "kid": "zahl",
    "file": "a8_stellenwert.html",
    "present": true,
-   "size": 373466,
+   "size": 377750,
    "hefte": [
     "K1-15 „Zehner und Einer“",
     "K2-2 „Zehnerzahlen und Bündeln“",
@@ -5149,8 +5502,35 @@ const DATA = {
      ]
     }
    ],
+   "settings": {
+    "farben": "gruen-rot-blau"
+   },
+   "settingsInfo": {
+    "farben": {
+     "label": "Stellenwertfarben H / Z / E",
+     "options": [
+      [
+       "gruen-rot-blau",
+       "grün / rot / blau"
+      ],
+      [
+       "blau-rot-gruen",
+       "blau / rot / grün"
+      ],
+      [
+       "gelb-rot-blau",
+       "gelb / rot / blau"
+      ],
+      [
+       "grau",
+       "einfarbig grau (nur Buchstaben)"
+      ]
+     ]
+    }
+   },
+   "requiredSettings": [],
    "scorm": "scorm/a8_stellenwert_scorm.zip",
-   "scormSize": 123037,
+   "scormSize": 123965,
    "shot": "vorschau/a8_stellenwert.jpg",
    "partner": true,
    "modes": [
@@ -5354,7 +5734,7 @@ const DATA = {
    "kid": "zahl",
    "file": "a9_vergleichen.html",
    "present": true,
-   "size": 420397,
+   "size": 424681,
    "hefte": [
     "K1-14 „Zahlenreihe bis 10“",
     "K1-27 „Tabellen, Tafeln, Ungleichungen“",
@@ -5552,8 +5932,17 @@ const DATA = {
      ]
     }
    ],
+   "settings": {
+    "krokodil": false
+   },
+   "settingsInfo": {
+    "krokodil": {
+     "label": "Relationszeichen als Krokodilmaul zeigen (mit Zähnen)"
+    }
+   },
+   "requiredSettings": [],
    "scorm": "scorm/a9_vergleichen_scorm.zip",
-   "scormSize": 154827,
+   "scormSize": 155771,
    "shot": "vorschau/a9_vergleichen.jpg",
    "partner": true,
    "modes": [
@@ -5736,7 +6125,7 @@ const DATA = {
    "kid": "rechnen",
    "file": "b1_zehneruebergang.html",
    "present": true,
-   "size": 409407,
+   "size": 413691,
    "hefte": [
     "K1-23 „Plus mit Zehnerübergang“",
     "K1-25 „Minus mit Zehnerübergang“",
@@ -5941,8 +6330,31 @@ const DATA = {
      ]
     }
    ],
+   "settings": {
+    "material": "feld"
+   },
+   "settingsInfo": {
+    "material": {
+     "label": "Material",
+     "options": [
+      [
+       "feld",
+       "Zwanzigerfeld"
+      ],
+      [
+       "rahmen",
+       "Rechenrahmen"
+      ],
+      [
+       "reihe",
+       "Zahlenreihe"
+      ]
+     ]
+    }
+   },
+   "requiredSettings": [],
    "scorm": "scorm/b1_zehneruebergang_scorm.zip",
-   "scormSize": 131809,
+   "scormSize": 132750,
    "shot": "vorschau/b1_zehneruebergang.jpg",
    "partner": false,
    "modes": [
@@ -6111,7 +6523,7 @@ const DATA = {
    "kid": "rechnen",
    "file": "b2_aufgabenwerkstatt.html",
    "present": true,
-   "size": 345965,
+   "size": 350249,
    "hefte": [
     "K1-22 „Ergänzen, Verdoppeln, Nachbaraufgaben“",
     "K1-24 „Halbieren und Minus zur 10“",
@@ -6297,7 +6709,7 @@ const DATA = {
     }
    ],
    "scorm": "scorm/b2_aufgabenwerkstatt_scorm.zip",
-   "scormSize": 115594,
+   "scormSize": 116531,
    "shot": "vorschau/b2_aufgabenwerkstatt.jpg",
    "partner": true,
    "modes": [
@@ -6464,7 +6876,7 @@ const DATA = {
    "kid": "rechnen",
    "file": "b3_rechenstrich.html",
    "present": true,
-   "size": 411601,
+   "size": 415885,
    "hefte": [
     "K2-7 „Rechenstrich“",
     "K2-11 „Addieren ohne Überschreiten“",
@@ -6689,8 +7101,35 @@ const DATA = {
      ]
     }
    ],
+   "settings": {
+    "material": false,
+    "rechenart": "beides"
+   },
+   "settingsInfo": {
+    "material": {
+     "label": "Stellenwertmaterial neben dem Rechenstrich zeigen (Schrittweise)"
+    },
+    "rechenart": {
+     "label": "Rechenart",
+     "options": [
+      [
+       "beides",
+       "Plus und Minus"
+      ],
+      [
+       "plus",
+       "nur Plus"
+      ],
+      [
+       "minus",
+       "nur Minus"
+      ]
+     ]
+    }
+   },
+   "requiredSettings": [],
    "scorm": "scorm/b3_rechenstrich_scorm.zip",
-   "scormSize": 133089,
+   "scormSize": 134019,
    "shot": "vorschau/b3_rechenstrich.jpg",
    "partner": true,
    "modes": [
@@ -6866,7 +7305,7 @@ const DATA = {
    "kid": "rechnen",
    "file": "b4_aufgabenfamilien.html",
    "present": true,
-   "size": 334437,
+   "size": 338721,
    "hefte": [
     "K1-26 „Umkehraufgaben und Unterschied“",
     "K2-16 „Aufgabenfamilien und Sachaufgaben“",
@@ -7125,7 +7564,7 @@ const DATA = {
     }
    ],
    "scorm": "scorm/b4_aufgabenfamilien_scorm.zip",
-   "scormSize": 112501,
+   "scormSize": 113439,
    "shot": "vorschau/b4_aufgabenfamilien.jpg",
    "partner": true,
    "modes": [
@@ -7311,7 +7750,7 @@ const DATA = {
    "kid": "rechnen",
    "file": "b5_schriftlich_addieren.html",
    "present": true,
-   "size": 359427,
+   "size": 363711,
    "hefte": [
     "K3-7 „Schriftlich addieren“",
     "K3-7F „Schriftlich addieren“",
@@ -7555,8 +7994,27 @@ const DATA = {
      ]
     }
    ],
+   "settings": {
+    "uebertrag": "unten"
+   },
+   "settingsInfo": {
+    "uebertrag": {
+     "label": "Übertrag notieren",
+     "options": [
+      [
+       "unten",
+       "unter den Zahlen, über dem Strich"
+      ],
+      [
+       "oben",
+       "über der ersten Zahl"
+      ]
+     ]
+    }
+   },
+   "requiredSettings": [],
    "scorm": "scorm/b5_schriftlich_addieren_scorm.zip",
-   "scormSize": 119651,
+   "scormSize": 120592,
    "shot": "vorschau/b5_schriftlich_addieren.jpg",
    "partner": true,
    "modes": [
@@ -7745,7 +8203,7 @@ const DATA = {
    "kid": "rechnen",
    "file": "b6_schriftlich_subtrahieren.html",
    "present": true,
-   "size": 356052,
+   "size": 360336,
    "hefte": [
     "K3-8 „Schriftlich subtrahieren – Abziehen“",
     "K3-9 „Schriftlich subtrahieren – Ergänzen“",
@@ -7954,8 +8412,30 @@ const DATA = {
      ]
     }
    ],
+   "settings": {
+    "verfahren": ""
+   },
+   "settingsInfo": {
+    "verfahren": {
+     "label": "Verfahren der schriftlichen Subtraktion",
+     "help": "Die Kinder sehen nur das gewählte Verfahren. Ändern lässt es sich später im Bereich für Lehrkräfte unter „Einstellungen“.",
+     "options": [
+      [
+       "abziehen",
+       "Abziehen mit Entbündeln (wechseln, durchstreichen)"
+      ],
+      [
+       "ergaenzen",
+       "Ergänzen mit Erweitern (Übertrag unten)"
+      ]
+     ]
+    }
+   },
+   "requiredSettings": [
+    "verfahren"
+   ],
    "scorm": "scorm/b6_schriftlich_subtrahieren_scorm.zip",
-   "scormSize": 119405,
+   "scormSize": 120351,
    "shot": "vorschau/b6_schriftlich_subtrahieren.jpg",
    "partner": true,
    "modes": [
@@ -8126,7 +8606,7 @@ const DATA = {
    "kid": "rechnen",
    "file": "b7_rechendetektiv.html",
    "present": true,
-   "size": 368056,
+   "size": 372340,
    "hefte": [
     "K2-13 „Addieren mit Überschreiten“",
     "K2-14 „Subtrahieren mit Überschreiten“",
@@ -8323,7 +8803,7 @@ const DATA = {
     }
    ],
    "scorm": "scorm/b7_rechendetektiv_scorm.zip",
-   "scormSize": 122410,
+   "scormSize": 123348,
    "shot": "vorschau/b7_rechendetektiv.jpg",
    "partner": true,
    "modes": [
@@ -8492,7 +8972,7 @@ const DATA = {
    "kid": "rechnen",
    "file": "b8_rechengeschichten.html",
    "present": true,
-   "size": 426956,
+   "size": 431240,
    "hefte": [
     "K1-7 „Addieren“",
     "K1-19 „Plus und Minus bis 10“",
@@ -8717,7 +9197,7 @@ const DATA = {
     }
    ],
    "scorm": "scorm/b8_rechengeschichten_scorm.zip",
-   "scormSize": 154359,
+   "scormSize": 155324,
    "shot": "vorschau/b8_rechengeschichten.jpg",
    "partner": true,
    "modes": [
@@ -8902,7 +9382,7 @@ const DATA = {
    "kid": "mal",
    "file": "c1_malaufgaben.html",
    "present": true,
-   "size": 341260,
+   "size": 345544,
    "hefte": [
     "K2-17 „Gleich große Gruppen“",
     "K2-18 „Malaufgaben in Bildern“",
@@ -9091,8 +9571,17 @@ const DATA = {
      ]
     }
    ],
+   "settings": {
+    "malzeichen": false
+   },
+   "settingsInfo": {
+    "malzeichen": {
+     "label": "Malzeichen (Malpunkt) ist eingeführt – sonst steht überall „mal“"
+    }
+   },
+   "requiredSettings": [],
    "scorm": "scorm/c1_malaufgaben_scorm.zip",
-   "scormSize": 114378,
+   "scormSize": 115310,
    "shot": "vorschau/c1_malaufgaben.jpg",
    "partner": true,
    "modes": [
@@ -9276,7 +9765,7 @@ const DATA = {
    "kid": "mal",
    "file": "c2_malwinkel.html",
    "present": true,
-   "size": 340048,
+   "size": 344332,
    "hefte": [
     "K2-18 „Malaufgaben in Bildern“",
     "K3-11 „Einmaleins wiederholen“",
@@ -9571,7 +10060,7 @@ const DATA = {
     }
    ],
    "scorm": "scorm/c2_malwinkel_scorm.zip",
-   "scormSize": 114114,
+   "scormSize": 115045,
    "shot": "vorschau/c2_malwinkel.jpg",
    "partner": true,
    "modes": [
@@ -9777,7 +10266,7 @@ const DATA = {
    "kid": "mal",
    "file": "c3_einmaleins.html",
    "present": true,
-   "size": 359668,
+   "size": 363952,
    "hefte": [
     "K2-25 „Einmaleins-Tafel“",
     "K3-11 „Einmaleins wiederholen“",
@@ -10073,8 +10562,31 @@ const DATA = {
      ]
     }
    ],
+   "settings": {
+    "zeit": 4,
+    "zeitF": false,
+    "tausch": true,
+    "rennen": false
+   },
+   "settingsInfo": {
+    "zeit": {
+     "label": "Blitz-Zeit in Sekunden (schneller = eine Karte weiter)",
+     "min": 2,
+     "max": 10
+    },
+    "zeitF": {
+     "label": "Zeitgrenze auch im F-Profil (sonst zählt dort nur richtig oder falsch)"
+    },
+    "tausch": {
+     "label": "Tauschaufgaben gemeinsam färben und einordnen (6 · 7 und 7 · 6)"
+    },
+    "rennen": {
+     "label": "Einmaleins-Rennen freischalten (Zeitspiel zu zweit)"
+    }
+   },
+   "requiredSettings": [],
    "scorm": "scorm/c3_einmaleins_scorm.zip",
-   "scormSize": 119715,
+   "scormSize": 120649,
    "shot": "vorschau/c3_einmaleins.jpg",
    "partner": true,
    "modes": [
@@ -10318,7 +10830,7 @@ const DATA = {
    "kid": "mal",
    "file": "c4_teilen.html",
    "present": true,
-   "size": 326988,
+   "size": 331272,
    "hefte": [
     "K2-24 „Malaufgaben verstehen“",
     "K2-25 „Einmaleins-Tafel“",
@@ -10496,7 +11008,7 @@ const DATA = {
     }
    ],
    "scorm": "scorm/c4_teilen_scorm.zip",
-   "scormSize": 110648,
+   "scormSize": 111594,
    "shot": "vorschau/c4_teilen.jpg",
    "partner": true,
    "modes": [
@@ -10649,7 +11161,7 @@ const DATA = {
    "kid": "mal",
    "file": "c5_malkreuz.html",
    "present": true,
-   "size": 337824,
+   "size": 342108,
    "hefte": [
     "K3-16 „Halbschriftlich multiplizieren“",
     "K3-17 „Halbschriftlich dividieren“",
@@ -10855,7 +11367,7 @@ const DATA = {
     }
    ],
    "scorm": "scorm/c5_malkreuz_scorm.zip",
-   "scormSize": 112916,
+   "scormSize": 113847,
    "shot": "vorschau/c5_malkreuz.jpg",
    "partner": true,
    "modes": [
@@ -11043,7 +11555,7 @@ const DATA = {
    "kid": "mal",
    "file": "c6_schriftlich_multiplizieren.html",
    "present": true,
-   "size": 327777,
+   "size": 332061,
    "hefte": [
     "K4-15 „Schriftlich multiplizieren, einstellig“",
     "K4-15F „Schriftlich multiplizieren, einstellig“",
@@ -11258,7 +11770,7 @@ const DATA = {
     }
    ],
    "scorm": "scorm/c6_schriftlich_multiplizieren_scorm.zip",
-   "scormSize": 111777,
+   "scormSize": 112705,
    "shot": "vorschau/c6_schriftlich_multiplizieren.jpg",
    "partner": true,
    "modes": [
@@ -11444,7 +11956,7 @@ const DATA = {
    "kid": "mal",
    "file": "c7_schriftlich_dividieren.html",
    "present": true,
-   "size": 325345,
+   "size": 329629,
    "hefte": [
     "K4-18 „Schriftlich dividieren“",
     "K4-18F „Schriftlich dividieren“",
@@ -11676,7 +12188,7 @@ const DATA = {
     }
    ],
    "scorm": "scorm/c7_schriftlich_dividieren_scorm.zip",
-   "scormSize": 110785,
+   "scormSize": 111719,
    "shot": "vorschau/c7_schriftlich_dividieren.jpg",
    "partner": true,
    "modes": [
@@ -11880,7 +12392,7 @@ const DATA = {
    "kid": "knobeln",
    "file": "d1_zahlenmauern.html",
    "present": true,
-   "size": 332561,
+   "size": 336845,
    "hefte": [
     "K1-23 „Plus mit Zehnerübergang“",
     "K1-25 „Minus mit Zehnerübergang“",
@@ -12095,7 +12607,7 @@ const DATA = {
     }
    ],
    "scorm": "scorm/d1_zahlenmauern_scorm.zip",
-   "scormSize": 112879,
+   "scormSize": 113810,
    "shot": "vorschau/d1_zahlenmauern.jpg",
    "partner": true,
    "modes": [
@@ -12250,7 +12762,7 @@ const DATA = {
    "kid": "knobeln",
    "file": "d2_rechendreiecke.html",
    "present": true,
-   "size": 326520,
+   "size": 330804,
    "hefte": [
     "K2-3 „Zahlen bis 100“",
     "K3-3 „Hundertertafel, Zahlenstrahl, Vergleichen“"
@@ -12419,7 +12931,7 @@ const DATA = {
     }
    ],
    "scorm": "scorm/d2_rechendreiecke_scorm.zip",
-   "scormSize": 111538,
+   "scormSize": 112475,
    "shot": "vorschau/d2_rechendreiecke.jpg",
    "partner": true,
    "modes": [
@@ -12572,7 +13084,7 @@ const DATA = {
    "kid": "knobeln",
    "file": "d3_entdeckerpaeckchen.html",
    "present": true,
-   "size": 349864,
+   "size": 354148,
    "hefte": [
     "K1-20 „Plus im 2. Zehner“",
     "K1-21 „Minus im 2. Zehner“",
@@ -12827,7 +13339,7 @@ const DATA = {
     }
    ],
    "scorm": "scorm/d3_entdeckerpaeckchen_scorm.zip",
-   "scormSize": 116840,
+   "scormSize": 117776,
    "shot": "vorschau/d3_entdeckerpaeckchen.jpg",
    "partner": true,
    "modes": [
@@ -13028,7 +13540,7 @@ const DATA = {
    "kid": "knobeln",
    "file": "d4_zauberquadrate.html",
    "present": true,
-   "size": 344190,
+   "size": 348474,
    "hefte": [
     "Fuchs K4-3 „Mal- & Geteilt-Forscher“",
     "K2-1 „Wiederholung bis 20“",
@@ -13214,7 +13726,7 @@ const DATA = {
     }
    ],
    "scorm": "scorm/d4_zauberquadrate_scorm.zip",
-   "scormSize": 115683,
+   "scormSize": 116629,
    "shot": "vorschau/d4_zauberquadrate.jpg",
    "partner": true,
    "modes": [
@@ -13401,7 +13913,7 @@ const DATA = {
    "kid": "knobeln",
    "file": "d5_gleich_werkstatt.html",
    "present": true,
-   "size": 339374,
+   "size": 343658,
    "hefte": [
     "Fuchs K1-3 „Gleich & Waage“",
     "K1-27 „Tabellen, Tafeln, Ungleichungen“",
@@ -13604,7 +14116,7 @@ const DATA = {
     }
    ],
    "scorm": "scorm/d5_gleich_werkstatt_scorm.zip",
-   "scormSize": 115168,
+   "scormSize": 116107,
    "shot": "vorschau/d5_gleich_werkstatt.jpg",
    "partner": true,
    "modes": [
@@ -13791,7 +14303,7 @@ const DATA = {
    "kid": "knobeln",
    "file": "d6_forscher_labor.html",
    "present": true,
-   "size": 333912,
+   "size": 338196,
    "hefte": [
     "Fuchs K3-1 „Zahlen-Detektive“",
     "Fuchs K4-1 „Zahlen-Detektive bis zur Million“",
@@ -14006,8 +14518,17 @@ const DATA = {
      ]
     }
    ],
+   "settings": {
+    "fuerAlle": false
+   },
+   "settingsInfo": {
+    "fuerAlle": {
+     "label": "Forscher-Labor für alle Kinder freischalten (sonst nur Fuchs-Profil)"
+    }
+   },
+   "requiredSettings": [],
    "scorm": "scorm/d6_forscher_labor_scorm.zip",
-   "scormSize": 113665,
+   "scormSize": 114608,
    "shot": "vorschau/d6_forscher_labor.jpg",
    "partner": false,
    "modes": [
@@ -14208,7 +14729,7 @@ const DATA = {
    "kid": "groessen",
    "file": "e1_rechengeld.html",
    "present": true,
-   "size": 396774,
+   "size": 401058,
    "hefte": [
     "K1-36 „Unser Geld – Euro“",
     "K1-37 „Legen und vergleichen – Euro“",
@@ -14510,7 +15031,7 @@ const DATA = {
     }
    ],
    "scorm": "scorm/e1_rechengeld_scorm.zip",
-   "scormSize": 140124,
+   "scormSize": 141074,
    "shot": "vorschau/e1_rechengeld.jpg",
    "partner": true,
    "modes": [
@@ -14732,7 +15253,7 @@ const DATA = {
    "kid": "groessen",
    "file": "e2_lernuhr.html",
    "present": true,
-   "size": 364623,
+   "size": 368907,
    "hefte": [
     "K4-28 „Zeit“",
     "K4-28F „Zeit“",
@@ -15032,8 +15553,27 @@ const DATA = {
      ]
     }
    ],
+   "settings": {
+    "sprechweise": "nach"
+   },
+   "settingsInfo": {
+    "sprechweise": {
+     "label": "Sprechweise der Uhrzeit",
+     "options": [
+      [
+       "nach",
+       "viertel nach zwei · halb drei · viertel vor drei"
+      ],
+      [
+       "ost",
+       "viertel drei · halb drei · drei viertel drei"
+      ]
+     ]
+    }
+   },
+   "requiredSettings": [],
    "scorm": "scorm/e2_lernuhr_scorm.zip",
-   "scormSize": 120309,
+   "scormSize": 121268,
    "shot": "vorschau/e2_lernuhr.jpg",
    "partner": true,
    "modes": [
@@ -15291,7 +15831,7 @@ const DATA = {
    "kid": "groessen",
    "file": "e3_kalender.html",
    "present": true,
-   "size": 344058,
+   "size": 348342,
    "hefte": [
     "K1-42 „Jahr, Woche, Tag“",
     "K2-50 „Uhr und Kalender“",
@@ -15460,7 +16000,7 @@ const DATA = {
     }
    ],
    "scorm": "scorm/e3_kalender_scorm.zip",
-   "scormSize": 115633,
+   "scormSize": 116578,
    "shot": "vorschau/e3_kalender.jpg",
    "partner": true,
    "modes": [
@@ -15644,7 +16184,7 @@ const DATA = {
    "kid": "groessen",
    "file": "e4_laengen.html",
    "present": true,
-   "size": 369385,
+   "size": 373669,
    "hefte": [
     "K2-45 „Längen messen“",
     "K2-51 „Zentimeter und Millimeter“",
@@ -15890,7 +16430,7 @@ const DATA = {
     }
    ],
    "scorm": "scorm/e4_laengen_scorm.zip",
-   "scormSize": 123267,
+   "scormSize": 124213,
    "shot": "vorschau/e4_laengen.jpg",
    "partner": true,
    "modes": [
@@ -16127,7 +16667,7 @@ const DATA = {
    "kid": "groessen",
    "file": "e5_waage.html",
    "present": true,
-   "size": 337705,
+   "size": 341989,
    "hefte": [
     "K3-33 „Gewichte“",
     "Fuchs K2-8 „Größen & Sachsituationen“"
@@ -16282,7 +16822,7 @@ const DATA = {
     }
    ],
    "scorm": "scorm/e5_waage_scorm.zip",
-   "scormSize": 114689,
+   "scormSize": 115627,
    "shot": "vorschau/e5_waage.jpg",
    "partner": true,
    "modes": [
@@ -16449,7 +16989,7 @@ const DATA = {
    "kid": "groessen",
    "file": "e6_sachaufgaben.html",
    "present": true,
-   "size": 389538,
+   "size": 393822,
    "hefte": [
     "K1-44 „Sachrechnen und Daten“",
     "K2-52 „Infotafeln, Frage–Lösung–Antwort“",
@@ -16737,8 +17277,17 @@ const DATA = {
      ]
     }
    ],
+   "settings": {
+    "rechner": false
+   },
+   "settingsInfo": {
+    "rechner": {
+     "label": "Taschenrechner in Stufe 6 (bis 1 000 000) zuschalten"
+    }
+   },
+   "requiredSettings": [],
    "scorm": "scorm/e6_sachaufgaben_scorm.zip",
-   "scormSize": 127973,
+   "scormSize": 128922,
    "shot": "vorschau/e6_sachaufgaben.jpg",
    "partner": false,
    "modes": [
@@ -17006,7 +17555,7 @@ const DATA = {
    "kid": "groessen",
    "file": "e7_messbecher.html",
    "present": true,
-   "size": 329563,
+   "size": 333847,
    "hefte": [
     "K4-31 „Rauminhalt und Sachrechnen mit Größen“",
     "K4-31F „Rauminhalt und Sachrechnen mit Größen“",
@@ -17177,7 +17726,7 @@ const DATA = {
     }
    ],
    "scorm": "scorm/e7_messbecher_scorm.zip",
-   "scormSize": 112640,
+   "scormSize": 113582,
    "shot": "vorschau/e7_messbecher.jpg",
    "partner": true,
    "modes": [
@@ -17346,7 +17895,7 @@ const DATA = {
    "kid": "geo",
    "file": "f1_wuerfelbauwerke.html",
    "present": true,
-   "size": 377365,
+   "size": 381649,
    "hefte": [
     "K1-33 „Körper und Bauen“",
     "K2-33 „Körper und Baupläne“",
@@ -17577,7 +18126,7 @@ const DATA = {
     }
    ],
    "scorm": "scorm/f1_wuerfelbauwerke_scorm.zip",
-   "scormSize": 132179,
+   "scormSize": 133119,
    "shot": "vorschau/f1_wuerfelbauwerke.jpg",
    "partner": true,
    "modes": [
@@ -17798,7 +18347,7 @@ const DATA = {
    "kid": "geo",
    "file": "f2_wuerfelnetze.html",
    "present": true,
-   "size": 369342,
+   "size": 373626,
    "hefte": [
     "K2-39 „Würfelnetze, Baupläne, Winkelsteine“",
     "K3-21 „Körper und Würfelnetze“",
@@ -17992,7 +18541,7 @@ const DATA = {
     }
    ],
    "scorm": "scorm/f2_wuerfelnetze_scorm.zip",
-   "scormSize": 122562,
+   "scormSize": 123517,
    "shot": "vorschau/f2_wuerfelnetze.jpg",
    "partner": true,
    "modes": [
@@ -18195,7 +18744,7 @@ const DATA = {
    "kid": "geo",
    "file": "f3_geobrett.html",
    "present": true,
-   "size": 356138,
+   "size": 360422,
    "hefte": [
     "K4-23 „Flächeninhalt und Umfang“",
     "K4-23F „Flächeninhalt und Umfang“",
@@ -18359,7 +18908,7 @@ const DATA = {
     }
    ],
    "scorm": "scorm/f3_geobrett_scorm.zip",
-   "scormSize": 119145,
+   "scormSize": 120088,
    "shot": "vorschau/f3_geobrett.jpg",
    "partner": true,
    "modes": [
@@ -18528,7 +19077,7 @@ const DATA = {
    "kid": "geo",
    "file": "f4_spiegeln.html",
    "present": true,
-   "size": 533765,
+   "size": 538049,
    "hefte": [
     "K4-24 „Symmetrie und Drehen“",
     "K4-24F „Symmetrie und Drehen“",
@@ -18756,7 +19305,7 @@ const DATA = {
     }
    ],
    "scorm": "scorm/f4_spiegeln_scorm.zip",
-   "scormSize": 216003,
+   "scormSize": 216949,
    "shot": "vorschau/f4_spiegeln.jpg",
    "partner": true,
    "modes": [
@@ -18977,7 +19526,7 @@ const DATA = {
    "kid": "geo",
    "file": "f5_legen.html",
    "present": true,
-   "size": 375198,
+   "size": 379482,
    "hefte": [
     "K4-22 „Flächen“",
     "K4-22F „Flächen“",
@@ -19200,7 +19749,7 @@ const DATA = {
     }
    ],
    "scorm": "scorm/f5_legen_scorm.zip",
-   "scormSize": 125027,
+   "scormSize": 125971,
    "shot": "vorschau/f5_legen.jpg",
    "partner": true,
    "modes": [
@@ -19420,7 +19969,7 @@ const DATA = {
    "kid": "geo",
    "file": "f6_lage_wege_muster.html",
    "present": true,
-   "size": 573669,
+   "size": 577953,
    "hefte": [
     "K1-32 „Formen und Lage“",
     "K2-32 „Lage und Wege“",
@@ -19626,7 +20175,7 @@ const DATA = {
     }
    ],
    "scorm": "scorm/f6_lage_wege_muster_scorm.zip",
-   "scormSize": 260343,
+   "scormSize": 261310,
    "shot": "vorschau/f6_lage_wege_muster.jpg",
    "partner": true,
    "modes": [
@@ -19827,7 +20376,7 @@ const DATA = {
    "kid": "geo",
    "file": "f7_geodreieck.html",
    "present": true,
-   "size": 352349,
+   "size": 356633,
    "hefte": [
     "K4-21 „Strecken, Geraden, Winkel“",
     "K3-23 „Pläne und Flächen“",
@@ -20014,8 +20563,57 @@ const DATA = {
      ]
     }
    ],
+   "settings": {
+    "toleranzMm": 1,
+    "toleranzGrad": 2,
+    "einrasten": true,
+    "laengen": true
+   },
+   "settingsInfo": {
+    "toleranzMm": {
+     "label": "Toleranz bei Längen",
+     "options": [
+      [
+       1,
+       "± 1 mm (Voreinstellung)"
+      ],
+      [
+       2,
+       "± 2 mm"
+      ],
+      [
+       3,
+       "± 3 mm"
+      ]
+     ]
+    },
+    "toleranzGrad": {
+     "label": "Toleranz bei Winkeln",
+     "options": [
+      [
+       2,
+       "± 2° (Voreinstellung)"
+      ],
+      [
+       3,
+       "± 3°"
+      ],
+      [
+       5,
+       "± 5°"
+      ]
+     ]
+    },
+    "einrasten": {
+     "label": "Geodreieck rastet beim Anlegen an Linien ein"
+    },
+    "laengen": {
+     "label": "Längen der Strecken anzeigen"
+    }
+   },
+   "requiredSettings": [],
    "scorm": "scorm/f7_geodreieck_scorm.zip",
-   "scormSize": 118042,
+   "scormSize": 118986,
    "shot": "vorschau/f7_geodreieck.jpg",
    "partner": true,
    "modes": [
@@ -20217,7 +20815,7 @@ const DATA = {
    "kid": "geo",
    "file": "f8_flaeche_umfang.html",
    "present": true,
-   "size": 335955,
+   "size": 340239,
    "hefte": [
     "K3-23 „Pläne und Flächen“",
     "K4-23 „Flächeninhalt und Umfang“",
@@ -20429,7 +21027,7 @@ const DATA = {
     }
    ],
    "scorm": "scorm/f8_flaeche_umfang_scorm.zip",
-   "scormSize": 113628,
+   "scormSize": 114581,
    "shot": "vorschau/f8_flaeche_umfang.jpg",
    "partner": true,
    "modes": [
@@ -20648,7 +21246,7 @@ const DATA = {
    "kid": "geo",
    "file": "f9_massstab.html",
    "present": true,
-   "size": 345562,
+   "size": 349846,
    "hefte": [
     "K4-25 „Maßstab und Pläne“",
     "K4-25F „Maßstab und Pläne“",
@@ -20807,7 +21405,7 @@ const DATA = {
     }
    ],
    "scorm": "scorm/f9_massstab_scorm.zip",
-   "scormSize": 117370,
+   "scormSize": 118313,
    "shot": "vorschau/f9_massstab.jpg",
    "partner": true,
    "modes": [
@@ -20976,7 +21574,7 @@ const DATA = {
    "kid": "knobeln",
    "file": "g1_diagramme.html",
    "present": true,
-   "size": 354859,
+   "size": 359143,
    "hefte": [
     "K4-32 „Runden und Daten“",
     "Fuchs K4-7 „Daten & Zufall“",
@@ -21187,7 +21785,7 @@ const DATA = {
     }
    ],
    "scorm": "scorm/g1_diagramme_scorm.zip",
-   "scormSize": 118964,
+   "scormSize": 119904,
    "shot": "vorschau/g1_diagramme.jpg",
    "partner": true,
    "modes": [
@@ -21388,7 +21986,7 @@ const DATA = {
    "kid": "knobeln",
    "file": "g2_zufallslabor.html",
    "present": true,
-   "size": 370074,
+   "size": 374358,
    "hefte": [
     "K4-33 „Zufall und Kombinieren“",
     "K4-33F „Zufall und Kombinieren“",
@@ -21584,7 +22182,7 @@ const DATA = {
     }
    ],
    "scorm": "scorm/g2_zufallslabor_scorm.zip",
-   "scormSize": 122924,
+   "scormSize": 123854,
    "shot": "vorschau/g2_zufallslabor.jpg",
    "partner": true,
    "modes": [
@@ -21785,7 +22383,7 @@ const DATA = {
    "kid": "knobeln",
    "file": "g3_kombinieren.html",
    "present": true,
-   "size": 346544,
+   "size": 350828,
    "hefte": [
     "K2-47 „Sachaufgaben, Strichliste, Kombinieren“",
     "K2-53 „Diagramme, Kombinieren, Zufall“",
@@ -21934,7 +22532,7 @@ const DATA = {
     }
    ],
    "scorm": "scorm/g3_kombinieren_scorm.zip",
-   "scormSize": 116372,
+   "scormSize": 117310,
    "shot": "vorschau/g3_kombinieren.jpg",
    "partner": true,
    "modes": [
@@ -22077,12 +22675,12 @@ const DATA = {
   {
    "file": "pakete/mathe_lernapps_html.zip",
    "label": "Alle Apps als HTML-Dateien",
-   "size": 6619835
+   "size": 6668729
   },
   {
    "file": "pakete/mathe_lernapps_scorm.zip",
    "label": "Alle SCORM-Pakete",
-   "size": 6654959
+   "size": 6703853
   }
  ],
  "kidAreas": [
@@ -22120,7 +22718,7 @@ const DATA = {
    },
    {
     "title": "Apps starten und verteilen",
-    "html": "<p><strong>Das Lernapp-Regal für Kinder:<\/strong> Die Startseite zeigt den Kindern große Kacheln. Beim ersten Öffnen wählt das Kind seine Klasse; das Gerät merkt sich die Wahl, der Knopf „Klasse“ oben ändert sie. Der Lautsprecher auf jeder Kachel liest den Namen der App vor. In Klasse 1 liest schon das erste Tippen auf eine Kachel den Namen vor, erst das zweite Tippen startet die App. Ein Link wie <code>index.html#kinder=2<\/code> öffnet direkt die Apps der Klasse 2, zum Beispiel als QR-Code an der Tafel.<\/p>\n<figure class=\"shot\"><img src=\"handbuch/bilder/grundlagen_regal_klasse.jpg\" alt=\"\"><figcaption>Beim ersten Öffnen wählt das Kind seine Klasse. Das Gerät merkt sich die Wahl.<\/figcaption><\/figure>\n<figure class=\"shot\"><img src=\"handbuch/bilder/grundlagen_regal.jpg\" alt=\"\"><figcaption>Das Regal der Klasse 2: ① Klasse wechseln · ② Namen der App vorlesen · ③ Zahnrad „Lehrkräfte“, 3 Sekunden gedrückt halten.<\/figcaption><\/figure>\n<p><strong>Über die Übersichtsseite für Lehrkräfte:<\/strong> Oben rechts im Regal das Zahnrad „Lehrkräfte“ 3 Sekunden gedrückt halten und die Rechenaufgabe lösen. Die Übersichtsseite zeigt alle Apps mit Filter nach Klasse und Bereich. Die Suche findet Stichwörter („Rechenrahmen“) und Heftnummern („K2-15“). Die Ansicht „Tabelle mit Heftbezug“ listet alle Apps mit Klasse, Leitidee, passenden Heften und Lernwegen. „Link und QR-Code“ erzeugt einen Link zu einer bestimmten Übung, Stufe und Rundenlänge, wahlweise eingebettet, gesperrt oder für Kinder, die noch nicht lesen – für Moodle, das interaktive Heft oder die Tafel. „Starten“ öffnet eine App direkt im Browser. „HTML“ lädt die Datei herunter; per Doppelklick startet sie auf jedem Gerät. „SCORM“ lädt ein Paket für Lernplattformen wie Moodle herunter (die ganze App; einzelne Übungen mit fester Einstellung erzeugt der Kursbaukasten, siehe „Kurse in Moodle und LearningView“). Unten auf der Seite gibt es alle Apps gesammelt als ZIP-Datei.<\/p>\n<figure class=\"shot\"><img src=\"handbuch/bilder/grundlagen_regal_zugang.jpg\" alt=\"\"><figcaption>① Die Rechenaufgabe lösen, dann öffnet sich die Übersichtsseite für Lehrkräfte.<\/figcaption><\/figure>\n<figure class=\"shot\"><img src=\"handbuch/bilder/grundlagen_uebersicht.jpg\" alt=\"\"><figcaption>Die Übersichtsseite: ① Suche nach Stichwort oder Heftnummer · ② Filter nach Klasse, darunter nach Bereich · ③ Tabelle mit Heftbezug · ④ Kursbaukasten · ⑤ Starten, HTML, SCORM sowie Link und QR-Code zu jeder App.<\/figcaption><\/figure>\n<figure class=\"shot\"><img src=\"handbuch/bilder/grundlagen_tabelle.jpg\" alt=\"\"><figcaption>Die Ansicht „Tabelle mit Heftbezug“: alle Apps mit Klasse, Leitidee, passenden Heften und Lernwegen.<\/figcaption><\/figure>\n<p><strong>Auf Tablets:<\/strong> Die HTML-Datei kann auf dem Tablet gespeichert und von dort geöffnet werden, oder die Apps werden direkt über die Übersichtsseite gestartet. Für die dauerhafte Nutzung mit Lernständen sollte immer dasselbe Gerät mit demselben Browser verwendet werden, weil die Daten im Browser gespeichert werden.<\/p>\n<p><strong>In der Lernplattform:<\/strong> Das SCORM-Paket wird wie eine Lernaktivität hochgeladen. Die Lernplattform übernimmt dann den Namen des Kindes; Stufen, Sterne und Kompetenzstände werden in der Plattform gespeichert.<\/p>\n<p><strong>Link und QR-Code zu einer Übung:<\/strong> In jeder App öffnet das QR-Symbol oben in der Kopfzeile ein Fenster. Dort werden Übung, Stufe und Lernweg gewählt (Kleine Schritte, Standard, Forscher oder „nicht festlegen“), auf Wunsch auch „nur diese Übung“. Die App zeigt den fertigen Link und den QR-Code. „Link kopieren“ legt den Link in die Zwischenablage, „QR-Code speichern“ speichert den Code mit Beschriftung als Bild, etwa für ein Arbeitsblatt oder den Wochenplan. Der Link führt immer zur Online-Fassung der App. Wer ihn öffnet oder den Code mit dem Tablet scannt, startet direkt die gewählte Übung.<\/p>\n<figure class=\"shot\"><img src=\"handbuch/bilder/grundlagen_link_qr.jpg\" alt=\"\"><figcaption>Link und QR-Code: ① Übung, darunter die Stufe · ② Lernweg · ③ nur diese Übung anbieten · ④ QR-Code mit Beschriftung · ⑤ Link kopieren.<\/figcaption><\/figure>\n<p><strong>Links mit Voreinstellungen:<\/strong> Hinter die Adresse einer App lassen sich Angaben hängen, etwa für einen Wochenplan oder einen QR-Code. Beispiel: <code>a3_rechenrahmen100.html?profil=S&amp;modus=rechnen&amp;stufe=4&amp;lock=1<\/code><\/p>\n<ul><li><code>profil=F<\/code>, <code>profil=S<\/code> oder <code>profil=Fuchs<\/code> legt das Lernprofil für diese Sitzung fest.<\/li><li><code>modus=…<\/code> startet direkt eine Spielvariante. Die Kurzbezeichnung steht in diesem Handbuch bei jeder Variante.<\/li><li><code>stufe=…<\/code> wählt die Stufe.<\/li><li><code>lock=1<\/code> hält das Kind in dieser Variante (kein Wechsel zu anderen Übungen).<\/li><li><code>runde=…<\/code> legt die Zahl der Aufgaben je Runde fest.<\/li><li><code>embed=1<\/code> blendet Profilauswahl und Menü aus, etwa zum Einbetten in eine andere Seite.<\/li><li><code>werkzeug=1<\/code> öffnet nur das freie Werkzeug der App, zum Beispiel für die digitale Tafel.<\/li><li><code>nichtleser=1<\/code> liest alles vor und zeigt Symbole statt Wörter, etwa für Links in Heften der Klasse 1.<\/li><li><code>klasse=1<\/code> bis <code>klasse=4<\/code> zeigt zuerst die Stufen dieser Klasse.<\/li><\/ul>\n<p><strong>Mehr dazu:<\/strong> Der Knopf mit den vier Kästchen oben in der Kopfzeile schlägt passende andere Apps vor. Die Links funktionieren, wenn alle Apps im selben Ordner liegen, also in der Online-Fassung und im heruntergeladenen Gesamtpaket.<\/p>"
+    "html": "<p><strong>Das Lernapp-Regal für Kinder:<\/strong> Die Startseite zeigt den Kindern große Kacheln. Beim ersten Öffnen wählt das Kind seine Klasse; das Gerät merkt sich die Wahl, der Knopf „Klasse“ oben ändert sie. Der Lautsprecher auf jeder Kachel liest den Namen der App vor. In Klasse 1 liest schon das erste Tippen auf eine Kachel den Namen vor, erst das zweite Tippen startet die App. Ein Link wie <code>index.html#kinder=2<\/code> öffnet direkt die Apps der Klasse 2, zum Beispiel als QR-Code an der Tafel.<\/p>\n<figure class=\"shot\"><img src=\"handbuch/bilder/grundlagen_regal_klasse.jpg\" alt=\"\"><figcaption>Beim ersten Öffnen wählt das Kind seine Klasse. Das Gerät merkt sich die Wahl.<\/figcaption><\/figure>\n<figure class=\"shot\"><img src=\"handbuch/bilder/grundlagen_regal.jpg\" alt=\"\"><figcaption>Das Regal der Klasse 2: ① Klasse wechseln · ② Namen der App vorlesen · ③ Zahnrad „Lehrkräfte“, 3 Sekunden gedrückt halten.<\/figcaption><\/figure>\n<p><strong>Über die Übersichtsseite für Lehrkräfte:<\/strong> Oben rechts im Regal das Zahnrad „Lehrkräfte“ 3 Sekunden gedrückt halten und die Rechenaufgabe lösen. Die Übersichtsseite zeigt alle Apps mit Filter nach Klasse und Bereich. Die Suche findet Stichwörter („Rechenrahmen“) und Heftnummern („K2-15“). Die Ansicht „Tabelle mit Heftbezug“ listet alle Apps mit Klasse, Leitidee, passenden Heften und Lernwegen. „Link und QR-Code“ erzeugt einen Link zu einer bestimmten Übung, Stufe und Rundenlänge, wahlweise eingebettet, gesperrt oder für Kinder, die noch nicht lesen, und mit eigenen Einstellungen der App (etwa „nur Minus“ im Rechenstrich) – für Moodle, das interaktive Heft oder die Tafel. „Starten“ öffnet eine App direkt im Browser. „HTML“ lädt die Datei herunter; per Doppelklick startet sie auf jedem Gerät. „SCORM“ lädt ein Paket für Lernplattformen wie Moodle herunter (die ganze App; einzelne Übungen mit fester Einstellung erzeugt der Kursbaukasten, siehe „Kurse in Moodle und LearningView“). Unten auf der Seite gibt es alle Apps gesammelt als ZIP-Datei.<\/p>\n<figure class=\"shot\"><img src=\"handbuch/bilder/grundlagen_regal_zugang.jpg\" alt=\"\"><figcaption>① Die Rechenaufgabe lösen, dann öffnet sich die Übersichtsseite für Lehrkräfte.<\/figcaption><\/figure>\n<figure class=\"shot\"><img src=\"handbuch/bilder/grundlagen_uebersicht.jpg\" alt=\"\"><figcaption>Die Übersichtsseite: ① Suche nach Stichwort oder Heftnummer · ② Filter nach Klasse, darunter nach Bereich · ③ Tabelle mit Heftbezug · ④ Kursbaukasten · ⑤ Starten, HTML, SCORM sowie Link und QR-Code zu jeder App.<\/figcaption><\/figure>\n<figure class=\"shot\"><img src=\"handbuch/bilder/grundlagen_tabelle.jpg\" alt=\"\"><figcaption>Die Ansicht „Tabelle mit Heftbezug“: alle Apps mit Klasse, Leitidee, passenden Heften und Lernwegen.<\/figcaption><\/figure>\n<p><strong>Auf Tablets:<\/strong> Die HTML-Datei kann auf dem Tablet gespeichert und von dort geöffnet werden, oder die Apps werden direkt über die Übersichtsseite gestartet. Für die dauerhafte Nutzung mit Lernständen sollte immer dasselbe Gerät mit demselben Browser verwendet werden, weil die Daten im Browser gespeichert werden.<\/p>\n<p><strong>In der Lernplattform:<\/strong> Das SCORM-Paket wird wie eine Lernaktivität hochgeladen. Die Lernplattform übernimmt dann den Namen des Kindes; Stufen, Sterne und Kompetenzstände werden in der Plattform gespeichert.<\/p>\n<p><strong>Link und QR-Code zu einer Übung:<\/strong> In jeder App öffnet das QR-Symbol oben in der Kopfzeile ein Fenster. Dort werden Übung, Stufe und Lernweg gewählt (Kleine Schritte, Standard, Forscher oder „nicht festlegen“), auf Wunsch auch „nur diese Übung“. Unter „Einstellungen der App“ stehen dieselben Einstellungen wie im Zahnrad, zum Beispiel die Rechenart im Rechenstrich oder die Figur im Zahlenstrahl. Was von der Voreinstellung abweicht, nimmt der Link mit; die Beschriftung unter dem QR-Code nennt dann „mit eigenen Einstellungen“. Kinder, die über einen solchen Link üben, haben ihren Lernstand getrennt von der normalen App. Die App zeigt den fertigen Link und den QR-Code. „Link kopieren“ legt den Link in die Zwischenablage, „QR-Code speichern“ speichert den Code mit Beschriftung als Bild, etwa für ein Arbeitsblatt oder den Wochenplan. Der Link führt immer zur Online-Fassung der App. Wer ihn öffnet oder den Code mit dem Tablet scannt, startet direkt die gewählte Übung.<\/p>\n<figure class=\"shot\"><img src=\"handbuch/bilder/grundlagen_link_qr.jpg\" alt=\"\"><figcaption>Link und QR-Code: ① Übung, darunter die Stufe · ② Lernweg · ③ nur diese Übung anbieten · ④ QR-Code mit Beschriftung · ⑤ Link kopieren.<\/figcaption><\/figure>\n<p><strong>Links mit Voreinstellungen:<\/strong> Hinter die Adresse einer App lassen sich Angaben hängen, etwa für einen Wochenplan oder einen QR-Code. Beispiel: <code>a3_rechenrahmen100.html?profil=S&amp;modus=rechnen&amp;stufe=4&amp;lock=1<\/code><\/p>\n<ul><li><code>profil=F<\/code>, <code>profil=S<\/code> oder <code>profil=Fuchs<\/code> legt das Lernprofil für diese Sitzung fest.<\/li><li><code>modus=…<\/code> startet direkt eine Spielvariante. Die Kurzbezeichnung steht in diesem Handbuch bei jeder Variante.<\/li><li><code>stufe=…<\/code> wählt die Stufe.<\/li><li><code>lock=1<\/code> hält das Kind in dieser Variante (kein Wechsel zu anderen Übungen).<\/li><li><code>runde=…<\/code> legt die Zahl der Aufgaben je Runde fest.<\/li><li><code>embed=1<\/code> blendet Profilauswahl und Menü aus, etwa zum Einbetten in eine andere Seite.<\/li><li><code>werkzeug=1<\/code> öffnet nur das freie Werkzeug der App, zum Beispiel für die digitale Tafel.<\/li><li><code>nichtleser=1<\/code> liest alles vor und zeigt Symbole statt Wörter, etwa für Links in Heften der Klasse 1.<\/li><li><code>klasse=1<\/code> bis <code>klasse=4<\/code> zeigt zuerst die Stufen dieser Klasse.<\/li><\/ul>\n<p><strong>Mehr dazu:<\/strong> Der Knopf mit den vier Kästchen oben in der Kopfzeile schlägt passende andere Apps vor. Die Links funktionieren, wenn alle Apps im selben Ordner liegen, also in der Online-Fassung und im heruntergeladenen Gesamtpaket.<\/p>"
    },
    {
     "title": "Kurse in Moodle und LearningView",
@@ -22175,12 +22773,12 @@ const DATA = {
    {
     "file": "handbuch/mathe_lernapps_lehrerhandbuch.pdf",
     "label": "PDF",
-    "size": 19962105
+    "size": 19962820
    },
    {
     "file": "handbuch/mathe_lernapps_lehrerhandbuch.docx",
     "label": "DOCX, bearbeitbar",
-    "size": 12749194
+    "size": 12749350
    }
   ]
  }
@@ -22380,7 +22978,34 @@ const DATA = {
   const online = /^https?:$/.test(location.protocol);
   const baseFor = app => online ? new URL(app.file, location.href).href : DATA.web + app.file;
   let lgApp = null, lgReturn = null, lgCurrent = null;
-  /** Adresse aus gewählten Werten. o: { modus, stufe, profil, runde, embed, lock, nichtleser } */
+  const b64u = s => btoa(unescape(encodeURIComponent(s))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const unb64u = s => JSON.parse(decodeURIComponent(escape(atob(String(s).replace(/-/g, '+').replace(/_/g, '/')))));
+  /** Einstellungen der App, die der Link mitnimmt: Abweichungen von der Voreinstellung und Pflicht-Einstellungen */
+  let lgVals = {};
+  const lgChanged = app => { const def = app.settings || {}, need = app.requiredSettings || [], out = {}; for (const k of Object.keys(lgVals)) if (lgVals[k] !== def[k] || (need.includes(k) && lgVals[k] !== '')) out[k] = lgVals[k]; return out; };
+  function lgSettings(app) {
+    const info = app.settingsInfo || {}, def = app.settings || {}, need = app.requiredSettings || [];
+    lgVals = Object.assign({}, def);
+    const rows = Object.keys(def).map(k => {
+      const i = info[k], d = def[k];
+      if (i.options) {
+        const s = h('select', { 'data-set': k, 'aria-label': i.label }, ...((need.includes(k) || d === '') ? [h('option', { value: '', text: '– bitte wählen –' })] : []), ...i.options.map(o => h('option', { value: String(o[0]), text: o[1] })));
+        s.value = String(d);
+        s.addEventListener('change', () => { const o = i.options.find(x => String(x[0]) === s.value); lgVals[k] = o ? o[0] : s.value; lgDraw(); });
+        return h('label', { class: 'lg-set' }, h('span', { text: i.label }), s);
+      }
+      if (typeof d === 'boolean') { const cb = h('input', { type: 'checkbox', 'data-set': k }); cb.checked = d; cb.addEventListener('change', () => { lgVals[k] = cb.checked; lgDraw(); }); return h('label', { class: 'lg-check' }, cb, ' ' + i.label); }
+      if (typeof d === 'number') {
+        const n = h('input', { type: 'number', 'data-set': k, min: i.min, max: i.max, value: d, 'aria-label': i.label });
+        n.addEventListener('input', () => { const v = Number(n.value); lgVals[k] = n.value !== '' && Number.isFinite(v) ? Math.max(i.min != null ? i.min : v, Math.min(i.max != null ? i.max : v, v)) : d; lgDraw(); });
+        return h('label', { class: 'lg-set' }, h('span', { text: i.label }), n);
+      }
+      return null;
+    }).filter(Boolean);
+    $('lg-sets-in').replaceChildren(...rows);
+    $('lg-sets').hidden = !rows.length;
+  }
+  /** Adresse aus gewählten Werten. o: { modus, stufe, profil, runde, embed, lock, nichtleser, settings } */
   REGAL.linkFor = (code, o) => {
     const app = DATA.apps.find(a => a.code.toLowerCase() === String(code).toLowerCase());
     const q = new URLSearchParams();
@@ -22389,6 +23014,7 @@ const DATA = {
     if (o.profil) q.set('profil', o.profil);
     if (o.runde) q.set('runde', String(o.runde));
     for (const f of ['embed', 'lock', 'nichtleser']) if (o[f]) q.set(f, '1');
+    if (o.settings && Object.keys(o.settings).length) q.set('vorgabe', b64u(JSON.stringify({ v: 1, app: app.code.toLowerCase(), app_settings: o.settings })));      // Format von core/preset.js
     const qs = q.toString();
     return baseFor(app) + (qs ? '?' + qs : '');
   };
@@ -22398,7 +23024,18 @@ const DATA = {
     const app = DATA.apps.find(a => a.file === file && a.present);
     if (!app) return ['unbekannte Datei ' + file];
     const bad = [], p = u.searchParams, mode = app.link.find(m => m.id === p.get('modus'));
-    for (const k of p.keys()) if (!['modus', 'stufe', 'profil', 'runde', 'embed', 'lock', 'nichtleser'].includes(k)) bad.push('unbekannter Parameter ' + k);
+    for (const k of p.keys()) if (!['modus', 'stufe', 'profil', 'runde', 'embed', 'lock', 'nichtleser', 'vorgabe'].includes(k)) bad.push('unbekannter Parameter ' + k);
+    if (p.has('vorgabe')) {
+      let v = null; try { v = unb64u(p.get('vorgabe')); } catch (e) { bad.push('Vorgabe nicht lesbar'); }
+      if (v) {
+        if (v.v !== 1 || v.app !== app.code.toLowerCase()) bad.push('Vorgabe gehört nicht zu dieser App');
+        for (const [k, x] of Object.entries(v.app_settings || {})) {
+          const i = (app.settingsInfo || {})[k], d = (app.settings || {})[k];
+          if (!i) bad.push('unbekannte Einstellung ' + k);
+          else if (i.options ? !i.options.some(o => o[0] === x) : typeof x !== typeof d || (typeof x === 'number' && ((i.min != null && x < i.min) || (i.max != null && x > i.max)))) bad.push('Einstellung ' + k + ' = ' + x);
+        }
+      }
+    }
     if (p.has('modus') && !mode) bad.push('unbekannte Übung ' + p.get('modus'));
     if (p.has('stufe') && !(mode && mode.levels.some(l => String(l.id) === p.get('stufe')))) bad.push('Stufe ' + p.get('stufe') + ' gibt es in dieser Übung nicht');
     if (p.has('profil') && !(mode && mode.profiles.includes(p.get('profil')))) bad.push('Lernweg ' + p.get('profil') + ' passt nicht zur Übung');
@@ -22422,10 +23059,10 @@ const DATA = {
   function lgDraw() {
     const mode = lgApp.link.find(m => m.id === lgSel.mode.value);
     const o = { modus: mode.id, stufe: $('lg-level-row').hidden ? null : lgSel.level.value, profil: lgSel.lp.value,
-      runde: $('lg-runde-row').hidden ? '' : lgSel.runde.value, embed: $('lg-embed').checked, lock: $('lg-lock').checked, nichtleser: $('lg-noread').checked };
+      runde: $('lg-runde-row').hidden ? '' : lgSel.runde.value, embed: $('lg-embed').checked, lock: $('lg-lock').checked, nichtleser: $('lg-noread').checked, settings: lgChanged(lgApp) };
     const url = REGAL.linkFor(lgApp.code, o);
     const lv = mode.levels.find(l => String(l.id) === String(o.stufe));
-    const cap = [lgApp.title, mode.title, lv ? 'Stufe „' + lv.title + '“' : null, o.profil ? (LP_LONG.find(x => x[0] === o.profil) || [])[1] : null].filter(Boolean);
+    const cap = [lgApp.title, mode.title, lv ? 'Stufe „' + lv.title + '“' : null, o.profil ? (LP_LONG.find(x => x[0] === o.profil) || [])[1] : null, Object.keys(o.settings).length ? 'mit eigenen Einstellungen' : null].filter(Boolean);
     $('lg-url').value = url;
     $('lg-qr').innerHTML = LA.qr.svg(url, { label: 'QR-Code: ' + cap.join(', ') });
     $('lg-cap').textContent = cap.join(' · ');
@@ -22440,6 +23077,7 @@ const DATA = {
     lgSel.runde.replaceChildren(h('option', { value: '', text: 'wie eingestellt' }), ...RUNDEN.map(n => h('option', { value: String(n), text: n + ' Aufgaben' })));
     for (const id of ['lg-embed', 'lg-lock', 'lg-noread']) $(id).checked = false;
     lgSel.lp.replaceChildren();
+    lgSettings(lgApp);
     $('lg-off').hidden = online;
     lgFill(false);
     lgReturn = from || null;
@@ -22469,7 +23107,7 @@ const DATA = {
     cap.forEach((t, i) => { ctx.font = (i === 0 ? '700 ' : '') + '24px "Lernapps Schrift", sans-serif'; ctx.fillText(t, w / 2, (qd.size + 2 * z) * cell + 30 + 34 * i, w - 20); });
     const a = document.createElement('a');
     a.href = c.toDataURL('image/png');
-    a.download = ['qr', lgApp.code.toLowerCase(), o.modus, o.stufe != null ? 'stufe' + o.stufe : null, o.profil || null].filter(Boolean).join('_') + '.png';
+    a.download = ['qr', lgApp.code.toLowerCase(), o.modus, o.stufe != null ? 'stufe' + o.stufe : null, o.profil || null, Object.keys(o.settings || {}).length ? 'einstellungen' : null].filter(Boolean).join('_') + '.png';
     document.body.append(a); a.click(); a.remove();
   });
 
