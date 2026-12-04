@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="learningview-settings" content="1">
 <meta name="generator" content="GGS Lernapps build.py 1.0">
 <title>Zauberquadrate</title>
 <style>
@@ -1099,6 +1100,11 @@ var LA_DATA = {
   "cb.dup.order": "Hast du schon. Hier ist die Reihenfolge egal.",
   "cb.table": "Tabelle",
   "cb.tree": "Baum",
+  "prof.me": "Ich",
+  "lv.loading": "Einen Moment …",
+  "lv.savefail": "Speichern hat gerade nicht geklappt. Ich versuche es gleich noch einmal.",
+  "lv.loadfail": "Dein Stand konnte nicht geladen werden. Du kannst üben, aber es wird nichts gespeichert.",
+  "lv.preview": "Vorschau: Es wird nichts gespeichert.",
   "magic": "Zauberzahl: {s}",
   "cell": "Feld Reihe {r}, Platz {c}",
   "card": "Karte {n}",
@@ -1244,7 +1250,7 @@ var LA_DATA = {
  },
  "build": {
   "version": "1.0",
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "scorm": false,
   "web": "https://bingenberger.github.io/mathe_lernapps/"
  }
@@ -1540,6 +1546,7 @@ var LA_DATA = {
       storage.backend = null;
       storage.persistent = false;
       try {
+        if (backend === false) throw new Error('nur Arbeitsspeicher');      // LearningView: der Stand liegt in der Plattform
         const b = backend || g.localStorage;
         const probe = PREFIX + appId + ':__probe';
         b.setItem(probe, '1');
@@ -2489,12 +2496,14 @@ var LA_DATA = {
       return out;
     },
 
-    load(m, search) {
+    /** fallback: Vorgabe aus der Vorlage einer LearningView-Aufgabe (gilt nur ohne Vorgabe in Datei oder Link). */
+    load(m, search, fallback) {
       let p = null;
       if (g.LA_PRESET) p = preset.parse(g.LA_PRESET, m);
       else {
         const v = new URLSearchParams(search || '').get('vorgabe');
         if (v) p = preset.parse(v, m);
+        else if (fallback) p = preset.parse(fallback, m);
       }
       preset.active = p;
       return p;
@@ -2652,6 +2661,206 @@ var LA_DATA = {
     }
   };
   LA.scorm = scorm;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+/* ===== core/learningview.js ===== */
+/* learningview.js – Anbindung an LearningView (Embed API, Beschreibung: learningview.org, Seite embed-api.php).
+   Aktiv nur, wenn LearningView vor dem ersten Skript window.learningView setzt und die App eingebettet läuft.
+   Nachrichten gehen nur an die feste Origin; Antworten zählen nur von window.parent mit dieser Origin.
+   Modi: student (üben, Stand laden/speichern, Ergebnis melden) · studentReview (Auswertung eines Kindes, nur lesen)
+         class (Klassenübersicht) · preview (üben ohne Speichern) · settings (Lehrkraft legt die Vorgabe der Aufgabe fest).
+   Speicherstand je Kind und Aufgabe: { version:1, app, lp, pdata } als JSON, höchstens 1 MiB (sonst Protokoll gekürzt).
+   Vorlage der Aufgabe (appTemplate): { version:1, preset:{…} } im Format des Kursbaukastens (core/preset.js), ohne Personendaten. */
+(function (g) {
+  'use strict';
+  const LA = g.LA = g.LA || {};
+  const ORIGIN = 'https://learningview.org';
+  const MODES = ['class', 'student', 'studentReview', 'preview', 'settings'];
+  const LPS = ['F', 'S', 'Fuchs'];
+
+  const lv = {
+    ORIGIN, MAX_BYTES: 1048576, TARGET_BYTES: 1000000, GAP_MS: 2000, DEBOUNCE_MS: 400, RETRY_MS: 5000,
+    active: false, mode: '', template: '', win: null,
+    handlers: {}, canSave: false,
+    pending: null, inflight: false, lastSend: 0, status: 'idle', lastError: null, onStatus: null, timer: null,
+
+    /** LearningView erkennen. win: Fenster (Tests), sonst globalThis. */
+    detect(win) {
+      win = win || g;
+      const o = win.learningView;
+      lv.win = win;
+      lv.active = !!(o && typeof o === 'object' && win.parent && win.parent !== win);
+      lv.mode = lv.active ? (MODES.includes(o.mode) ? o.mode : 'student') : '';
+      lv.template = lv.active && typeof o.appTemplate === 'string' ? o.appTemplate : '';
+      lv.handlers = {}; lv.tpl = { pending: null, inflight: false }; lv.pending = null; lv.inflight = false; lv.status = 'idle'; lv.lastError = null; lv.canSave = false;
+      if (lv.active && win.addEventListener && win.__lvListen !== true) {
+        win.__lvListen = true;
+        win.addEventListener('message', e => lv.receive(e, win));
+      }
+      return lv.active;
+    },
+    send(msg) {
+      if (!lv.active) return;
+      try { lv.win.parent.postMessage(msg, ORIGIN); } catch (e) { /* Elternfenster weg */ }
+    },
+    receive(e, win) {
+      if (!lv.active || win !== lv.win || e.source !== win.parent || e.origin !== ORIGIN) return;
+      const d = e.data, key = typeof d === 'string' ? d : (d && (d.type || d.action));
+      const fn = key && lv.handlers[key];
+      if (fn) fn(d);
+    },
+    on(type, fn) { lv.handlers[type] = fn; },
+    off(type) { delete lv.handlers[type]; },
+
+    /* ---------- Vorlage der Aufgabe ---------- */
+    templateConfig() {
+      if (!lv.template) return null;
+      try { const o = JSON.parse(lv.template); return o && typeof o === 'object' ? o : null; } catch (e) { return null; }
+    },
+    templatePreset() { const c = lv.templateConfig(); return c && c.preset && typeof c.preset === 'object' ? c.preset : null; },
+    /** Vorlage aus einer Vorgabe: nur die geprüften Felder (preset.parse), keine Namen, IDs oder Ergebnisse. */
+    templateFor(m, raw) {
+      const p = LA.preset.parse(Object.assign({}, raw, { v: 1, app: m.id }), m) || { v: 1, app: m.id };
+      delete p.titel;
+      return JSON.stringify({ version: 1, preset: p });
+    },
+
+    /* ---------- Speicherstand ---------- */
+    bytes: s => (typeof TextEncoder !== 'undefined' ? new TextEncoder().encode(s).byteLength : unescape(encodeURIComponent(s)).length),
+    pack(session, appId) {
+      const lp = LPS.includes(session.lp) ? session.lp : null;
+      let s = JSON.stringify({ version: 1, app: appId, lp, pdata: session.pdata });
+      if (lv.bytes(s) <= lv.TARGET_BYTES) return s;
+      const pd = JSON.parse(JSON.stringify(session.pdata));          // Kopie: der Stand im Arbeitsspeicher bleibt vollständig
+      let keep = pd.log.length;
+      while (lv.bytes(s) > lv.TARGET_BYTES && keep > 0) {
+        keep = Math.floor(keep * 0.7);
+        LA.log.compact(pd, keep);
+        s = JSON.stringify({ version: 1, app: appId, lp, pdata: pd });
+      }
+      return s;
+    },
+    unpack(str, appId) {
+      if (!str) return null;
+      let o;
+      try { o = JSON.parse(str); } catch (e) { return null; }
+      if (!o || o.version !== 1 || o.app !== appId || !o.pdata || typeof o.pdata !== 'object') return null;
+      const pd = Object.assign(LA.profiles.freshData(), o.pdata);
+      if (!Array.isArray(pd.log)) pd.log = [];
+      for (const k of ['cur', 'agg', 'upReady']) if (!pd[k] || typeof pd[k] !== 'object') pd[k] = {};
+      return { lp: LPS.includes(o.lp) ? o.lp : null, pdata: pd };
+    },
+    load(cb, timeoutMs) {
+      let done = false;
+      const timer = setTimeout(() => { if (done) return; done = true; lv.off('sendAnswerData'); cb(null, 'timeout'); }, timeoutMs || 8000);
+      lv.on('sendAnswerData', d => {
+        if (done) return;
+        done = true; clearTimeout(timer); lv.off('sendAnswerData');
+        cb(typeof d.data === 'string' ? d.data : '', null);
+      });
+      lv.send({ type: 'getAnswerData' });
+    },
+
+    /* Speichern: nie parallel, erst nach "SAVED" der nächste (neueste) Stand; Fehler werden gemeldet und später wiederholt. */
+    setStatus(st, err) { lv.status = st; lv.lastError = err || null; if (lv.onStatus) lv.onStatus(st, err); },
+    saveNow(str) {
+      lv.pending = str;
+      if (!lv.inflight) lv.flush();
+    },
+    flush() {
+      if (lv.inflight || lv.pending == null) return;
+      const data = lv.pending;
+      lv.pending = null;
+      lv.inflight = true;
+      lv.lastSend = Date.now();
+      lv.setStatus('saving');
+      lv.on('SAVED', () => lv.answered(null));
+      lv.on('saveAnswerDataError', d => lv.answered(d.error || 'SAVE_FAILED', data));
+      lv.send({ type: 'saveAnswerData', data });
+    },
+    answered(err, data) {
+      lv.inflight = false;
+      if (err) {
+        lv.setStatus('error', err);
+        if (err === 'SAVE_FAILED' && lv.pending == null) setTimeout(() => { if (lv.pending == null && !lv.inflight) { lv.pending = data; lv.flush(); } }, lv.RETRY_MS);
+      } else lv.setStatus(lv.pending != null ? 'saving' : 'saved');
+      if (lv.pending != null) setTimeout(lv.flush, Math.max(0, lv.GAP_MS - (Date.now() - lv.lastSend)));
+    },
+    /** Nach jeder Änderung des Arbeitsstands (shell.save): gebündelt speichern. */
+    queue(session) {
+      if (!lv.active || lv.mode !== 'student' || !lv.canSave || !session) return;
+      clearTimeout(lv.timer);
+      const p = session.profile || {};
+      lv.timer = setTimeout(() => lv.saveNow(lv.pack({ lp: p.lpChosen ? p.lp : null, pdata: session.pdata }, LA.data.manifest.id)), lv.DEBOUNCE_MS);
+    },
+
+    /* Vorlage speichern (nur im Modus settings): ebenfalls nacheinander, der neueste Stand gewinnt. */
+    tpl: { pending: null, inflight: false },
+    onTemplateStatus: null,
+    saveTemplate(str) {
+      lv.tpl.pending = str;
+      lv.flushTemplate();
+    },
+    flushTemplate() {
+      const q = lv.tpl;
+      if (q.inflight || q.pending == null) return;
+      const data = q.pending;
+      q.pending = null; q.inflight = true;
+      const done = err => {
+        q.inflight = false;
+        if (lv.onTemplateStatus) lv.onTemplateStatus(err ? 'error' : (q.pending != null ? 'saving' : 'saved'), err);
+        if (q.pending != null) setTimeout(lv.flushTemplate, 0);
+      };
+      lv.on('APP_TEMPLATE_SAVED', () => done(null));
+      lv.on('saveAppTemplateError', d => done(d.error || 'SAVE_FAILED'));
+      if (lv.onTemplateStatus) lv.onTemplateStatus('saving');
+      lv.send({ type: 'saveAppTemplate', data });
+    },
+
+    /* ---------- Ergebnis, Dialog, Klasse ---------- */
+    score(pct) {
+      if (!lv.active || lv.mode !== 'student') return;
+      const x = Math.max(0, Math.min(1, Number(pct) || 0));
+      lv.send({ result: { score: { scaled: Math.round(x * 1000) / 1000 } } });
+    },
+    dialogMax() { lv.send({ type: 'setDialogSize', size: 'max' }); },
+    /** Klassenübersicht: cb({pending}) während der Zustimmung, dann cb({data, error}). */
+    classData(cb, timeoutMs) {
+      let waiting = true;
+      const timer = setTimeout(() => { if (waiting) { waiting = false; lv.off('sendClassAnswerData'); lv.off('classDataConsentPending'); cb({ data: [], error: 'TIMEOUT' }); } }, timeoutMs || 10000);
+      lv.on('classDataConsentPending', () => { clearTimeout(timer); cb({ pending: true }); });
+      lv.on('sendClassAnswerData', d => {
+        waiting = false; clearTimeout(timer); lv.off('sendClassAnswerData'); lv.off('classDataConsentPending');
+        cb({ data: Array.isArray(d.data) ? d.data : [], error: d.error || null });
+      });
+      lv.send({ type: 'getClassAnswerData' });
+    },
+
+    /* ---------- Einstellungen: gleiche Regeln wie der Kursbaukasten (core/baukasten/lib.js) ---------- */
+    modesOf: (m, modi) => (m.modes || []).filter(x => (modi || []).includes(x.id)),
+    commonLevels(m, modi) {
+      const ms = lv.modesOf(m, modi);
+      if (!ms.length) return [];
+      const lists = ms.map(x => LA.engine.levels(m, x.id));
+      return lists[0].filter(l => lists.every(ls => ls.some(y => y.id === l.id)));
+    },
+    commonProfiles(m, modi, appSettings) {
+      const ms = lv.modesOf(m, modi), as = appSettings || {};
+      if (!ms.length) return [];
+      return LPS.filter(p => ms.every(x => (x.unlock && as[x.unlock] === true) || (x.profiles || LPS).includes(p)));
+    },
+    /** allowAll (LearningView): ohne Auswahl stehen alle Übungen offen, das ist kein Fehler. */
+    problems(m, p, allowAll) {
+      const out = [], as = p.app_settings || {};
+      if (!(p.modi || []).length && !allowAll) out.push('Bitte mindestens eine Übung wählen.');
+      for (const k of m.requiredSettings || []) {
+        if (as[k] == null || as[k] === '') out.push('Bitte die Einstellung „' + ((m.settingsInfo || {})[k] || {}).label + '“ wählen – ohne sie kann kein Kind üben.');
+      }
+      if ((p.modi || []).length && !lv.commonProfiles(m, p.modi, as).length) out.push('Für diese Übungen gibt es keinen gemeinsamen Lernweg. Bitte weniger Übungen zusammen wählen.');
+      return out;
+    }
+  };
+  LA.lv = lv;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 
 /* ===== core/hefte.js ===== */
@@ -2933,8 +3142,17 @@ var LA_DATA = {
       const p = P.get(teacher.child), pd = P.loadData(p.id);
       box.append(h('div', { class: 't-row' }, h('strong', { text: 'Kind:' }),
         teacher.select(kids.map(k => [k.id, k.name]), p.id, v => { teacher.child = v; teacher.show('auswertung'); }, 'Kind'),
-        h('span', { class: 't-mute', text: P.LP[p.lp] + ' · ' + pd.rounds + (pd.rounds === 1 ? ' Runde · ' : ' Runden · ') + pd.stars + (pd.stars === 1 ? ' Stern · ' : ' Sterne · ') + pd.log.length + (pd.log.length === 1 ? ' protokollierte Aufgabe' : ' protokollierte Aufgaben') })));
-
+        teacher.childSummary(p, pd)));
+      teacher.childReport(box, p, pd, false);
+      box.append(h('div', { class: 't-row' }, h('button', { type: 'button', class: 'btn btn-small', text: 'Ergebnisse dieses Kindes zurücksetzen', onclick: () =>
+        teacher.confirm('Ergebnisse zurücksetzen?', 'Alle Ergebnisse von „' + p.name + '“ in dieser App werden gelöscht. Das Profil bleibt.', 'Zurücksetzen', () => { P.resetData(p.id); if (LA.recorder.supported) LA.recorder.removeAll(m.id, p.id).catch(() => {}); teacher.show('auswertung'); }) })));
+    },
+    childSummary(p, pd) {
+      return h('span', { class: 't-mute', text: (LA.profiles.LP[p.lp] || p.lp) + ' · ' + pd.rounds + (pd.rounds === 1 ? ' Runde · ' : ' Runden · ') + pd.stars + (pd.stars === 1 ? ' Stern · ' : ' Sterne · ') + pd.log.length + (pd.log.length === 1 ? ' protokollierte Aufgabe' : ' protokollierte Aufgaben') });
+    },
+    /** Kompetenzen, Fehlertypen und Abschnitt der App für ein Kind (auch für LearningView, dort nur lesend). */
+    childReport(box, p, pd, readonly) {
+      const m = LA.data.manifest;
       box.append(h('h3', { text: 'Kompetenzen' }));
       for (const c of LA.log.competenceStats(pd, m)) {
         const cl = LA.log.CLASSES[c.cls];
@@ -2956,22 +3174,24 @@ var LA_DATA = {
         h('thead', {}, h('tr', {}, ['Fehlertyp', 'Code', 'Anzahl', 'Beispiele (Aufgabe → Antwort)'].map(x => h('th', { text: x })))),
         h('tbody', {}, errs.map(e => h('tr', {}, h('td', { text: e.title }), h('td', {}, h('code', { text: e.code })), h('td', { text: String(e.n) }), h('td', { text: e.examples.join(' · ') })))))));
 
-      if (LA.recorder) LA.recorder.teacherSection(box, p.id);         // Q8: Sprachaufnahmen anhören und löschen
+      if (LA.recorder && !readonly) LA.recorder.teacherSection(box, p.id);         // Q8: Sprachaufnahmen anhören und löschen
       // eigener Abschnitt der App (z. B. Stand der Leitner-Kartei)
       if (LA.app && LA.app.teacherView) { const sec = h('div', { class: 't-app' }); LA.app.teacherView(sec, pd, p); box.append(sec); }
-
-      box.append(h('div', { class: 't-row' }, h('button', { type: 'button', class: 'btn btn-small', text: 'Ergebnisse dieses Kindes zurücksetzen', onclick: () =>
-        teacher.confirm('Ergebnisse zurücksetzen?', 'Alle Ergebnisse von „' + p.name + '“ in dieser App werden gelöscht. Das Profil bleibt.', 'Zurücksetzen', () => { P.resetData(p.id); if (LA.recorder.supported) LA.recorder.removeAll(m.id, p.id).catch(() => {}); teacher.show('auswertung'); }) })));
     },
 
     /* ---------- Klassenübersicht ---------- */
     tab_klasse(box) {
-      const P = LA.profiles, m = LA.data.manifest, comps = m.competences || [];
-      const rows = teacher.children().map(p => ({ p, stats: LA.log.competenceStats(P.loadData(p.id), m) }));
+      const P = LA.profiles, m = LA.data.manifest;
+      teacher.classTable(box, teacher.children().map(p => ({ name: p.name, lp: p.lp, stats: LA.log.competenceStats(P.loadData(p.id), m) })));
+    },
+    /** rows: [{ name, lp, stats, pick? }] – mit pick wird der Name zum Knopf (LearningView: Auswertung des Kindes öffnen). */
+    classTable(box, rows) {
+      const comps = LA.data.manifest.competences || [];
       box.append(h('div', { class: 't-scroll' }, h('table', { class: 't-table t-class' },
         h('thead', {}, h('tr', {}, h('th', { text: 'Kind' }), h('th', { text: 'Profil' }), comps.map(c => h('th', { text: c.title })))),
-        h('tbody', {}, rows.map(r => h('tr', {}, h('td', { text: r.p.name }), h('td', { text: r.p.lp }),
-          r.stats.map(c => h('td', {}, h('span', { class: 'amp amp-' + c.cls, text: LA.log.CLASSES[c.cls].symbol }), ' ' + LA.log.CLASSES[c.cls].label + (c.recentN ? ' (' + c.recentPct + ' %)' : '')))))))));
+        h('tbody', {}, rows.map(r => h('tr', {}, h('td', {}, r.pick ? h('button', { type: 'button', class: 'btn btn-small t-pick', text: r.name, onclick: r.pick }) : r.name), h('td', { text: r.lp || '–' }),
+          r.stats ? r.stats.map(c => h('td', {}, h('span', { class: 'amp amp-' + c.cls, text: LA.log.CLASSES[c.cls].symbol }), ' ' + LA.log.CLASSES[c.cls].label + (c.recentN ? ' (' + c.recentPct + ' %)' : '')))
+            : h('td', { colspan: String(comps.length || 1), class: 't-mute', text: r.note || '' })))))));
       box.append(h('p', { class: 't-legend' }, Object.entries(LA.log.CLASSES).map(([k, c]) => h('span', {}, h('span', { class: 'amp amp-' + k, text: c.symbol }), ' ' + c.label))));
     },
 
@@ -3056,6 +3276,207 @@ var LA_DATA = {
     }
   };
   LA.teacher = teacher;
+})(typeof globalThis !== 'undefined' ? globalThis : this);
+
+/* ===== core/lvui.js ===== */
+/* lvui.js – Ansichten für LearningView (Protokoll und Speicherstand: core/learningview.js).
+   student: Stand laden, dann normal üben (ein Kind je Aufgabe, ohne Profilwahl) · preview: üben ohne Speichern
+   studentReview: Auswertung des gewählten Kindes, nur lesen · class: Klassenübersicht aus den Speicherständen
+   settings: Vorgabe der Aufgabe festlegen (Übungen, Stufe, Lernweg, Rundenlänge, Nichtleser, App-Einstellungen). */
+(function (g) {
+  'use strict';
+  const LA = g.LA = g.LA || {};
+  const h = (...a) => LA.h(...a), t = (...a) => LA.t(...a);
+
+  const lvui = {
+    start() {
+      const lv = LA.lv, shell = LA.shell, m = LA.data.manifest;
+      lv.dialogMax();
+      shell.screen = 'lv-' + lv.mode;
+      if (lv.mode === 'settings') return lvui.showSettings();
+      if (lv.mode === 'class') return lvui.showClass();
+      if (lv.mode === 'studentReview') { lvui.loading(); return lv.load((data, err) => lvui.showReview(data, err)); }
+      if (lv.mode === 'preview') { lvui.kid(null); return shell.toast(t('lv.preview')); }
+      lvui.loading();
+      lv.onStatus = (st, err) => { if (st === 'error') shell.toast(t('lv.savefail')); else if (err) shell.toast(err); };
+      lv.load((data, err) => {
+        if (err) { lvui.kid(null); return shell.toast(t('lv.loadfail')); }
+        lv.canSave = true;
+        lvui.kid(lv.unpack(data, m.id));
+      });
+    },
+    loading() {
+      LA.shell.setScreen('lvload', h('section', { class: 'screen lv-load' }, h('p', { class: 'prompt', text: t('lv.loading') })));
+    },
+
+    /** Das eine Kind dieser Aufgabe. Den Lernweg wählt es beim ersten Start selbst, wenn die Aufgabe keinen festlegt. */
+    kid(state) {
+      const shell = LA.shell, P = LA.profiles;
+      const pd = state ? state.pdata : P.freshData();
+      const p = { id: 'lv', name: t('prof.me'), animal: 'gast', lp: (state && state.lp) || 'S', lpChosen: !!(state && state.lp), locked: [], anon: true };
+      P.root.profiles = [p];
+      P.saveData('lv', pd);
+      const go = () => { shell.selectProfile(p); shell.save(); };
+      if (!shell.params.profil && !p.lpChosen) return shell.showGuestLevels(lp => { p.lp = lp; p.lpChosen = true; go(); });
+      go();
+    },
+
+    /* ---------- Rahmen wie der Lehrkraftbereich ---------- */
+    panel(title, extra) {
+      if (lvui.el) lvui.el.remove();
+      const body = h('div', { class: 't-body' });
+      lvui.el = h('div', { class: 'overlay teacher adult lv-view' },
+        h('div', { class: 't-panel', role: 'region', 'aria-label': title },
+          h('div', { class: 't-head' }, h('h2', { text: title }), extra || null), body));
+      document.body.append(lvui.el);
+      LA.shell.screen = 'lv-' + LA.lv.mode;
+      return body;
+    },
+    note: (text, cls) => h('p', { class: cls || 't-note', role: cls === 't-warn' ? 'alert' : null, text }),
+
+    /* ---------- Einzelne Schülerlösung (nur lesen) ---------- */
+    showReview(data, err) {
+      const m = LA.data.manifest, box = lvui.panel(m.title + ' – Auswertung');
+      if (err) return box.append(lvui.note('LearningView hat den Lernstand nicht geliefert. Bitte die Ansicht schließen und erneut öffnen.', 't-warn'));
+      const st = LA.lv.unpack(data, m.id);
+      if (!st) return box.append(lvui.note(data ? 'Der gespeicherte Stand stammt aus einer anderen App oder Version und kann hier nicht angezeigt werden.' : 'Dieses Kind hat die Übung noch nicht bearbeitet.'));
+      lvui.report(box, st);
+    },
+    report(box, st) {
+      const p = { id: 'lv', name: '', lp: st.lp || 'S' };
+      box.append(h('div', { class: 't-row' }, h('strong', { text: 'Lernweg und Umfang:' }), LA.teacher.childSummary(p, st.pdata)));
+      LA.teacher.childReport(box, p, st.pdata, true);
+      box.append(h('p', { class: 't-mute', text: 'Nur zur Ansicht. Ergebnisse ändern oder löschen ist in LearningView nicht möglich.' }));
+    },
+
+    /* ---------- Klassenübersicht ---------- */
+    showClass() {
+      const m = LA.data.manifest, lv = LA.lv;
+      const again = h('button', { type: 'button', class: 'btn', text: 'Aktualisieren', onclick: () => load() });
+      const box = lvui.panel(m.title + ' – Klassenübersicht', again);
+      const load = () => {
+        box.replaceChildren(lvui.note('Die Klassenübersicht wird geladen …', 't-mute'));
+        lv.classData(res => {
+          if (res.pending) return box.replaceChildren(lvui.note('LearningView fragt nach, ob die Lernstände der Klasse an diese Übung übergeben werden dürfen. Bitte im Dialog von LearningView entscheiden.'));
+          box.replaceChildren();
+          if (res.error) {
+            const msg = { CLASS_DATA_CONSENT_DENIED: 'Die Lernstände wurden nicht freigegeben. Ohne Freigabe zeigt die Übung keine Namen und keine Ergebnisse.',
+              TIMEOUT: 'LearningView hat nicht geantwortet. Bitte „Aktualisieren“ wählen.' }[res.error] ||
+              'Die Klassenübersicht ist hier nicht verfügbar. Sie funktioniert in der Kursansicht für Lehrpersonen, wenn die Aufgabe die Abgabeform „keine“ hat.';
+            return box.append(lvui.note(msg, 't-warn'));
+          }
+          if (!res.data.length) return box.append(lvui.note('Im Kurs sind noch keine Lernenden.'));
+          let withData = 0;
+          const rows = res.data.map(s => {
+            const name = [s.name, s.surname].filter(x => typeof x === 'string' && x.trim()).join(' ') || 'ohne Namen';
+            const st = lv.unpack(typeof s.data === 'string' ? s.data : '', m.id);
+            if (!st) return { name, note: s.data ? 'Stand nicht lesbar (andere App oder ältere Version)' : 'noch nicht geübt' };
+            withData++;
+            return { name, lp: st.lp, stats: LA.log.competenceStats(st.pdata, m), pick: () => lvui.showChild(box, name, st, load) };
+          });
+          box.append(h('p', { class: 't-mute', text: res.data.length + (res.data.length === 1 ? ' Kind im Kurs, ' : ' Kinder im Kurs, ') + withData + ' mit Lernstand. Auf einen Namen tippen: Auswertung des Kindes.' }));
+          LA.teacher.classTable(box, rows);
+        });
+      };
+      load();
+    },
+    showChild(box, name, st, back) {
+      box.replaceChildren(h('div', { class: 't-row' }, h('button', { type: 'button', class: 'btn btn-small t-back', text: '← Zur Klassenübersicht', onclick: back }), h('h3', { text: name })));
+      lvui.report(box, st);
+    },
+
+    /* ---------- Einstellungen der Aufgabe ---------- */
+    showSettings() {
+      const m = LA.data.manifest, lv = LA.lv, box = lvui.panel(m.title + ' – Einstellungen für diese Aufgabe');
+      if (g.LA_PRESET) {
+        return box.append(lvui.note('Diese Datei wurde mit dem Kursbaukasten erstellt. Ihre Vorgaben gelten fest, hier ist nichts einzustellen. Für eine Aufgabe, die sich in LearningView einstellen lässt, die normale App-Datei hochladen.'));
+      }
+      const cur = LA.preset.parse(lv.templatePreset() || { v: 1, app: m.id }, m) || { v: 1, app: m.id };
+      const status = h('p', { class: 't-mute lv-status', role: 'status', 'aria-live': 'polite' });
+      const probs = h('ul', { class: 't-warn lv-problems', hidden: true });
+      const modeBox = h('div', { class: 't-modes' }, (m.modes || []).map(mo => {
+        const cb = h('input', { type: 'checkbox', name: 'modus', value: mo.id, onchange: () => update() });
+        cb.checked = (cur.modi || []).includes(mo.id);
+        return h('label', { class: 't-check' }, cb, ' ' + mo.title, (mo.profiles || []).length === 1 && mo.profiles[0] === 'Fuchs' ? h('small', { text: ' (Forscher)' }) : null);
+      }));
+      const stufe = h('select', { id: 'lv-stufe', 'aria-label': 'Stufe', onchange: () => update() });
+      const fest = h('input', { type: 'checkbox', id: 'lv-fest', onchange: () => update() });
+      const profil = h('select', { id: 'lv-profil', 'aria-label': 'Lernweg', onchange: () => update() });
+      const runde = h('input', { type: 'number', id: 'lv-runde', min: 3, max: 30, placeholder: 'Standard', value: cur.runde || '', onchange: () => update() });
+      const nl = h('input', { type: 'checkbox', id: 'lv-nichtleser', onchange: () => update() });
+      fest.checked = !!cur.stufeFest; nl.checked = !!cur.nichtleser;
+      const info = m.settingsInfo || {}, sets = Object.keys(m.settings || {}).filter(k => info[k]);
+      const setEls = sets.map(k => {
+        const i = info[k], def = m.settings[k], need = (m.requiredSettings || []).includes(k);
+        const val = cur.app_settings && k in cur.app_settings ? cur.app_settings[k] : def;
+        let el;
+        if (i.options) {
+          el = h('select', { 'data-set': k, 'aria-label': i.label, onchange: () => update() }, (need || def === '') ? h('option', { value: '', text: '– bitte wählen –' }) : null,
+            i.options.map(o => h('option', { value: String(o[0]), text: o[1] })));
+          el.value = String(val);
+          return h('div', { class: 't-row' }, h('span', { text: i.label + ':' }), el);
+        }
+        if (typeof def === 'boolean') { el = h('input', { type: 'checkbox', 'data-set': k, onchange: () => update() }); el.checked = !!val; return h('label', { class: 't-check' }, el, ' ' + i.label); }
+        if (typeof def === 'number') return h('label', { class: 't-num' }, i.label + ' ', h('input', { type: 'number', 'data-set': k, min: i.min, max: i.max, value: val, onchange: () => update() }));
+        return null;
+      }).filter(Boolean);
+      const fill = (sel, items, want) => {
+        sel.replaceChildren(...items.map(([v, text]) => h('option', { value: v, text })));
+        sel.value = items.some(([v]) => v === want) ? want : items[0][0];
+      };
+      const appSettings = () => {
+        const out = {};
+        for (const el of box.querySelectorAll('[data-set]')) {
+          const k = el.dataset.set, def = m.settings[k];
+          let v;
+          if (el.type === 'checkbox') v = el.checked;
+          else if (el.type === 'number') { if (el.value === '') continue; v = Number(el.value); }
+          else { const o = (info[k].options || []).find(x => String(x[0]) === el.value); v = o ? o[0] : el.value; }
+          if (v !== def || (m.requiredSettings || []).includes(k)) out[k] = v;
+        }
+        return out;
+      };
+      let first = true;
+      const update = () => {
+        const modi = [...modeBox.querySelectorAll('input:checked')].map(x => x.value), as = appSettings();
+        const basis = modi.length ? modi : (m.modes || []).map(x => x.id);
+        fill(stufe, [['', 'frei (wie das Kind steht)']].concat(lv.commonLevels(m, basis).map(l => [String(l.id), 'Stufe ' + l.id + ': ' + l.title])), first ? String(cur.stufe != null ? cur.stufe : '') : stufe.value);
+        fest.disabled = stufe.value === '';
+        if (fest.disabled) fest.checked = false;
+        const lps = lv.commonProfiles(m, basis, as), all = lps.length === 3;
+        fill(profil, (all ? [['', 'Kind wählt beim ersten Start']] : []).concat(lps.map(p => [p, LA.profiles.LP[p]])), first ? (cur.profil || '') : profil.value);
+        const raw = { v: 1, app: m.id };
+        if (modi.length) raw.modi = modi;
+        if (stufe.value !== '') { raw.stufe = Number(stufe.value); if (fest.checked) raw.stufeFest = true; }
+        if (profil.value) raw.profil = profil.value;
+        const r = parseInt(runde.value, 10); if (r >= 3 && r <= 30) raw.runde = r;
+        if (nl.checked) raw.nichtleser = true;
+        if (Object.keys(as).length) raw.app_settings = as;
+        const pr = lv.problems(m, raw, true);
+        probs.replaceChildren(...pr.map(x => h('li', { text: x })));
+        probs.hidden = !pr.length;
+        if (!first) lv.saveTemplate(lv.templateFor(m, raw));
+        first = false;
+      };
+      lv.onTemplateStatus = (st, err) => {
+        status.textContent = st === 'saving' ? 'Wird gespeichert …' : st === 'saved' ? 'Gespeichert. LearningView übernimmt die Einstellung beim Speichern der Aufgabe.' : 'Speichern fehlgeschlagen (' + err + '). Bitte eine Einstellung erneut ändern.';
+        status.classList.toggle('t-warn', st === 'error');
+      };
+      box.append(
+        lvui.note('Hier wird festgelegt, wie die Kinder diese Aufgabe üben. Ohne Auswahl stehen alle Übungen offen. Bei Aufgaben mit Niveaustufen gilt die Einstellung je Niveau.'),
+        h('h3', { text: 'Übungen' }), modeBox,
+        h('h3', { text: 'Stufe und Lernweg' }),
+        h('div', { class: 't-row' }, h('span', { text: 'Stufe:' }), stufe, h('label', { class: 't-check' }, fest, ' Stufe festhalten (kein Auf- und Absteigen)')),
+        h('div', { class: 't-row' }, h('span', { text: 'Lernweg:' }), profil),
+        h('h3', { text: 'Runde und Vorlesen' }),
+        h('label', { class: 't-num' }, 'Aufgaben je Runde (3–30, leer = Standard des Lernwegs) ', runde),
+        h('label', { class: 't-check' }, nl, ' Für Kinder, die noch nicht lesen: alles vorlesen, Symbole statt Wörter'),
+        setEls.length ? h('h3', { text: 'Einstellungen dieser App' }) : null, ...setEls,
+        probs, status);
+      update();
+    }
+  };
+  LA.lvui = lvui;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
 
 /* ===== core/qr.js ===== */
@@ -3401,8 +3822,9 @@ var LA_DATA = {
       const m = shell.manifest = LA.data.manifest;
       shell.app = LA.app || { modes: {} };
       shell.params = LA.embed.params;
-      const preset = LA.preset.load(m, g.location ? g.location.search : '');      // Kursbaukasten: Vorgabe in der Datei oder ?vorgabe=
-      LA.storage.init(preset ? m.id + '~' + LA.preset.key(preset) : m.id);       // eigener Speicherbereich, die normale App bleibt unberührt
+      const lv = LA.lv.detect();                                                  // LearningView: Stand und Vorgabe kommen aus der Plattform
+      const preset = LA.preset.load(m, g.location ? g.location.search : '', lv ? LA.lv.templatePreset() : null);      // Kursbaukasten: Vorgabe in der Datei oder ?vorgabe=
+      LA.storage.init(preset ? m.id + '~' + LA.preset.key(preset) : m.id, lv ? false : undefined);       // eigener Speicherbereich, die normale App bleibt unberührt
       LA.profiles.load();
       if (preset) { LA.preset.applySettings(LA.profiles.settings, preset, m); LA.preset.applyParams(shell.params, preset); }
       const s = LA.profiles.settings;
@@ -3421,6 +3843,7 @@ var LA_DATA = {
       document.documentElement.classList.toggle('layout-side', m.layout === 'side');      // Material links in voller Höhe, Aufgabe und Eingabe rechts
       document.addEventListener('keydown', e => { if (e.key === 'Escape') { const o = document.querySelector('.overlay:last-of-type [data-esc]'); if (o) o.click(); } });
 
+      if (lv) return LA.lvui.start();
       if (shell.params.werkzeug) return shell.showTool();
       const student = LA.scorm.student();
       if (student) {
@@ -3432,7 +3855,7 @@ var LA_DATA = {
       shell.showProfiles();
     },
 
-    get fixedProfile() { return shell.params.embed || LA.scorm.active; },
+    get fixedProfile() { return shell.params.embed || LA.scorm.active || LA.lv.active; },
     get lp() { return shell.session ? shell.session.lp : (shell.params.profil || 'S'); },
     /** Q2: Kind kann noch nicht lesen → alles wird vorgelesen, Knöpfe zeigen Symbole. */
     get noread() { return shell.session ? !!shell.session.noread : !!shell.params.nichtleser; },
@@ -3445,7 +3868,7 @@ var LA_DATA = {
       return { profile: p, lp: shell.params.profil || p.lp, pdata: LA.profiles.loadData(p.id), guestDefault: p.guest ? LA.profiles.root.guestLp : null,
         noread: shell.params.nichtleser || LA.profiles.noread(p), klasse: shell.params.klasse || p.klasse || null };
     },
-    save() { const s = shell.session; if (s) LA.profiles.saveData(s.profile.id, s.pdata); },
+    save() { const s = shell.session; if (s) { LA.profiles.saveData(s.profile.id, s.pdata); LA.lv.queue(s); } },
 
     selectProfile(p) {
       shell.session = shell.makeSession(p);
@@ -3513,9 +3936,10 @@ var LA_DATA = {
       }, 'top-btn sound');
       snd.setAttribute('aria-pressed', String(LA.feedback.soundOn));
       right.append(snd);
-      if (!slim && !LA.data.build.scorm && (LA.data.related || []).length) right.append(LA.iconBtn('more', t('top.more'), () => shell.showRelated(), 'top-btn more'));
-      if (!slim) right.append(LA.iconBtn('qr', t('top.link'), () => LA.link.open(), 'top-btn link'));
-      if (!slim) {
+      const inLv = LA.lv.active;      // LearningView: keine Links zu anderen Apps, keine Downloads, Einstellungen über die Aufgabe
+      if (!slim && !inLv && !LA.data.build.scorm && (LA.data.related || []).length) right.append(LA.iconBtn('more', t('top.more'), () => shell.showRelated(), 'top-btn more'));
+      if (!slim && !inLv) right.append(LA.iconBtn('qr', t('top.link'), () => LA.link.open(), 'top-btn link'));
+      if (!slim && !inLv) {
         if (document.fullscreenEnabled) right.append(LA.iconBtn('fullscreen', t('top.full'), () => {
           if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch(() => {});
         }, 'top-btn full'));
@@ -3612,17 +4036,17 @@ var LA_DATA = {
 
     /** Gast: Das Kind wählt, wie es üben möchte (kleine Schritte, Standard, Forscher). Markiert ist die Voreinstellung
         der Lehrkraft („Lernprofil Gast“). Die Wahl gilt für diese Sitzung; mit ?profil=… in der Adresse entfällt sie. */
-    showGuestLevels() {
+    showGuestLevels(onPick) {                      // onPick (LearningView): eigene Übernahme der Wahl, ohne Zurück zur Profilwahl
       shell.session = null;
       shell.currentText = () => t('prof.lp.title');
       const guest = LA.profiles.guest(), list = h('div', { class: 'profile-grid' });
       for (const lp of ['F', 'S', 'Fuchs']) {
         const b = h('button', { type: 'button', class: 'lp-tile' + (guest.lp === lp ? ' is-last' : ''), 'data-lp': lp,
-          onclick: () => shell.selectProfile(Object.assign(LA.profiles.guest(), { lp })) }, LA.feedback.mascot(lp), h('span', { text: t('prof.lp.' + lp) }));
+          onclick: () => (onPick ? onPick(lp) : shell.selectProfile(Object.assign(LA.profiles.guest(), { lp }))) }, LA.feedback.mascot(lp), h('span', { text: t('prof.lp.' + lp) }));
         list.append(b);
       }
       const node = h('section', { class: 'screen profiles' }, h('div', { class: 'hello' }, h('h2', { class: 'big-q', text: t('prof.lp.title') })), list);
-      shell.setScreen('guestlp', node, { back: () => shell.showProfiles() });
+      shell.setScreen('guestlp', node, onPick ? {} : { back: () => shell.showProfiles() });
     },
 
     /* ---------- Startbildschirm ---------- */
@@ -3645,7 +4069,9 @@ var LA_DATA = {
         input.addEventListener('keydown', e => { if (e.key === 'Enter') { check(); dlg.close(); } });
         input.focus();
       };
-      const node = h('section', { class: 'screen home setup' }, coach.el, h('div', { class: 'setup-box' }, h('button', { type: 'button', class: 'btn btn-primary setup-open adult', text: t('setup.open'), onclick: gate })));
+      const node = h('section', { class: 'screen home setup' }, coach.el, h('div', { class: 'setup-box' }, LA.lv.active
+        ? h('p', { class: 'adult-note lv-setup', text: 'Für Lehrkräfte: In LearningView bei dieser Aufgabe „Einstellungen“ öffnen und „' + info.label + '“ wählen.' })
+        : h('button', { type: 'button', class: 'btn btn-primary setup-open adult', text: t('setup.open'), onclick: gate })));
       shell.setScreen('setup', node, shell.fixedProfile ? {} : { back: () => shell.showProfiles() });
       shell.currentText = () => t('setup.wait');
       coach.say(t('setup.wait'), {});
@@ -3657,8 +4083,9 @@ var LA_DATA = {
       const s = shell.session, modes = shell.modes();
       shell.round = null;
       let sel = modes.find(m => m.id === s.pdata.lastMode) || modes[0];
-      const hello = s.profile.guest ? t('home.hello.guest') : t('home.hello', { name: s.profile.name });
-      const helloSpoken = s.noread ? LA.ts(s.profile.guest ? 'home.hello.guest' : 'home.hello', { name: s.profile.name }) : hello;
+      const anon = s.profile.guest || s.profile.anon;
+      const hello = anon ? t('home.hello.guest') : t('home.hello', { name: s.profile.name });
+      const helloSpoken = s.noread ? LA.ts(anon ? 'home.hello.guest' : 'home.hello', { name: s.profile.name }) : hello;
       let armed = null;                                         // Q2: erstes Tippen liest vor, zweites Tippen startet
       shell.currentText = () => hello;
       const coach = shell.coach = new LA.feedback.Coach(shell.lp);
@@ -3942,6 +4369,7 @@ var LA_DATA = {
       shell.lastSummary = sum;
       LA.embed.post(sum);
       LA.scorm.roundDone(sum, s.pdata, r.lp, shell.manifest);
+      LA.lv.score(sum.pct);
 
       const stars = h('div', { class: 'stars', role: 'img', 'aria-label': t('result.stars', { n: sum.stars }) });
       stars.innerHTML = [0, 1, 2].map(i => '<span class="star ' + (i < sum.stars ? 'is-on' : '') + '">' + LA.icon(i < sum.stars ? 'star' : 'star-empty') + '</span>').join('');
